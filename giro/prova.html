@@ -331,9 +331,9 @@ function trFine(){const A=altezze();let h=shH-tr.v*220;const opz=["basso","meta"
 // testa: si trascina sempre (i tocchi senza movimento restano tocchi sui bottoni)
 const head=$("#shHead");let hp=null;
 head.addEventListener("pointerdown",e=>{hp={id:e.pointerId,y:e.clientY,mosso:false}});
-head.addEventListener("pointermove",e=>{if(!hp||e.pointerId!==hp.id)return;if(!hp.mosso&&Math.abs(e.clientY-hp.y)>6){hp.mosso=true;try{head.setPointerCapture(e.pointerId)}catch(x){}trInizio(hp.y,true)}if(hp.mosso)trMuovi(e.clientY)});
+addEventListener("pointermove",e=>{if(!hp||e.pointerId!==hp.id)return;if(!hp.mosso&&Math.abs(e.clientY-hp.y)>6){hp.mosso=true;try{head.setPointerCapture(e.pointerId)}catch(x){}trInizio(hp.y,true)}if(hp.mosso)trMuovi(e.clientY)});
 function hpFine(e){if(!hp)return;if(hp.mosso){trFine();head._noclick=performance.now()}hp=null}
-head.addEventListener("pointerup",hpFine);head.addEventListener("pointercancel",hpFine);
+addEventListener("pointerup",hpFine);addEventListener("pointercancel",hpFine);
 head.addEventListener("click",e=>{if(head._noclick&&performance.now()-head._noclick<300){e.stopPropagation();e.preventDefault()}},true);
 // contenuto: trascina il sheet se non è aperto del tutto, o se si tira giù quando è già in cima
 let bt=null;
@@ -566,7 +566,7 @@ function itiMappa(pl,fit){lIti.clearLayers();const pts=[[pl.S.lat,pl.S.lng]];
     L.polyline([[prev.lat,prev.lng],[p.lat,p.lng]],{color:x.v.w?"#1e74ff":"#e63946",weight:5,opacity:.85,dashArray:x.v.w?null:"9 9"}).addTo(lIti);
     const mk=L.marker([p.lat,p.lng],{icon:L.divIcon({className:"",html:`<div class="npin" style="background:${SEZC[p.s]}">${n}</div>`,iconSize:[28,28],iconAnchor:[14,14]}),zIndexOffset:100+n}).addTo(lIti);
     mk.on("click",()=>apriDett(p.id));pts.push([p.lat,p.lng]);prev=p});
-  if(pl.rit){L.polyline([[prev.lat,prev.lng],[HOTEL.lat,HOTEL.lng]],{color:pl.rit.v.w?"#1e74ff":"#e63946",weight:4,opacity:.55,dashArray:"4 9"}).addTo(lIti);
+  if(pl.rit){L.polyline([[prev.lat,prev.lng],[HOTEL.lat,HOTEL.lng]],{color:pl.rit.v.w?"#1e74ff":"#e63946",weight:5,opacity:.8,dashArray:"10 8"}).addTo(lIti);
     if(!pl.S.hotel)L.marker([HOTEL.lat,HOTEL.lng],{icon:L.divIcon({className:"",html:'<div class="pin hotel">H</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(lIti).on("click",()=>apriDett("hotel"));pts.push([HOTEL.lat,HOTEL.lng])}
   if(fit&&tab==="iti")inquadra(pts,16)}
 function itiSez(){const c=$("#iSez");c.innerHTML="";
@@ -621,7 +621,7 @@ $("#iTappe").addEventListener("pointerdown",e=>{const hd=e.target.closest("[data
   const li=hd.closest("li.tp");const lis=[...$("#iTappe").querySelectorAll("li.tp")];
   dg={li,lis,da:lis.indexOf(li),a:lis.indexOf(li),y0:e.clientY,mids:lis.map(x=>{const r=x.getBoundingClientRect();return r.top+r.height/2}),h:li.getBoundingClientRect().height+0,id:e.pointerId,s0:body.scrollTop};
   try{hd.setPointerCapture(e.pointerId)}catch(x){}li.classList.add("trascino");lis.forEach(x=>{if(x!==li)x.classList.add("sposta")})});
-$("#iTappe").addEventListener("pointermove",e=>{if(!dg||e.pointerId!==dg.id)return;e.preventDefault();
+addEventListener("pointermove",e=>{if(!dg||e.pointerId!==dg.id)return;e.preventDefault();
   const br=body.getBoundingClientRect();if(e.clientY<br.top+50)body.scrollTop-=8;else if(e.clientY>br.top+visibile()-$("#shHead").offsetHeight-60)body.scrollTop+=8;
   const dy=e.clientY-dg.y0+(body.scrollTop-dg.s0);dg.li.style.transform=`translateY(${dy}px)`;const cy=dg.mids[dg.da]+dy;
   let a=0;dg.mids.forEach((m,j)=>{if(j!==dg.da&&m<cy)a++});dg.a=a;
@@ -629,7 +629,7 @@ $("#iTappe").addEventListener("pointermove",e=>{if(!dg||e.pointerId!==dg.id)retu
 function dgFine(e){if(!dg)return;const{lis,da,a}=dg;dg=null;
   if(a!==da){const ids=lis.map(x=>x.dataset.id);const [m]=ids.splice(da,1);ids.splice(a,0,m);IT.manuale=ids;itiSalva()}
   itiRender(false)}
-$("#iTappe").addEventListener("pointerup",dgFine);$("#iTappe").addEventListener("pointercancel",dgFine);
+addEventListener("pointerup",dgFine);addEventListener("pointercancel",dgFine);
 
 // ===== aggiornamenti =====
 function aggiornaTutto(primo){renderSugg();if(tab==="posti")renderLista();if(tab==="dett")renderDett();
