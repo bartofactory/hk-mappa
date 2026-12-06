@@ -1,22 +1,60 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hong Kong oggi</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<style>html,body{margin:0;height:100%;font-family:-apple-system,sans-serif}#m{height:68%}#l{height:32%;overflow:auto;padding:8px 12px;box-sizing:border-box}
-.s{margin:6px 0}.s b{display:inline-block;background:#d33;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;margin-right:6px}</style></head>
-<body><div id="m"></div><div id="l"></div>
+<style>
+html,body{margin:0;height:100%;font-family:-apple-system,system-ui,sans-serif;font-size:14px}
+#m{position:absolute;top:44px;left:0;right:0;bottom:36%}
+#bar{position:absolute;top:0;left:0;right:0;height:44px;display:flex;gap:6px;align-items:center;padding:0 8px;overflow-x:auto;background:#fff;box-shadow:0 1px 4px #0003;z-index:1000}
+.f{border:1px solid #bbb;background:#fff;border-radius:16px;padding:5px 10px;white-space:nowrap}.f.on{background:#222;color:#fff;border-color:#222}
+#l{position:absolute;left:0;right:0;bottom:0;height:36%;overflow:auto;background:#fafafa;padding:6px 10px;box-sizing:border-box}
+.s{display:flex;gap:8px;padding:7px 4px;border-bottom:1px solid #eee}.s.sel{background:#fff3cd}
+.n{flex:0 0 24px;height:24px;border-radius:50%;color:#fff;text-align:center;line-height:24px;font-weight:700}
+.t{color:#666;font-size:12px}.h{background:#f4f4f4;font-weight:600;padding:4px;margin-top:6px;border-radius:4px}
+.pin{border-radius:50%;color:#fff;text-align:center;font-weight:700;border:2px solid #fff;box-shadow:0 1px 3px #0006}
+</style></head><body>
+<div id="bar"></div><div id="m"></div><div id="l"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
+const C={vie:['#8e44ad','Vicoli e strade'],food:['#e67e22','Street food'],vista:['#2980b9','Panorama'],tempio:['#c0392b','Tempio'],hotel:['#27ae60','Hotel'],trasp:['#555','Trasporti']};
+// [lat,lng,nome,cat,ora,nota,ordine itinerario o 0]
 const P=[
-[22.2841,114.1500,"Man Mo Temple","14:30 · Tempio storico tra i grattacieli, 20 min"],
-[22.2815,114.1537,"Tai Kwun","15:15 · Ex prigione e caserma, cortili e caffè. PMQ a due passi"],
-[22.2873,114.1620,"Star Ferry (Central Pier 7)","17:00 · Traghetto per Tsim Sha Tsui, 10 min, vista skyline"],
-[22.2930,114.1744,"Tsim Sha Tsui Promenade","17:30 · Tramonto sulla baia. Alle 20:00 Symphony of Lights"]];
-const m=L.map('m').setView([22.289,114.158],14);
+[22.2837,114.1550,'Graham Street Market','food','14:30','Mercato di frutta, verdura e banchi locali sotto i palazzi. Partenza dalla fermata Central.',1],
+[22.2836,114.1540,'Sing Heung Yuen (Mee Lun St)','food','14:50','Dai pai dong storico: tè al latte e toast alla hongkonghese, in piedi in vicolo.',2],
+[22.2825,114.1537,'Tai Cheong Bakery','food','15:05','Le egg tart più famose di HK. Prendine due.',3],
+[22.2830,114.1545,'Mid-Levels Escalator','vie','15:15','La scala mobile più lunga del mondo: sali tra vicoli, bar e insegne. Scendi a Hollywood Rd.',4],
+[22.2836,114.1493,'Hollywood Road','vie','15:35','Gallerie e antiquari, la strada tipica del vecchio Central.',5],
+[22.2842,114.1498,'Cat Street (Upper Lascar Row)','vie','15:45','Vicolo di bancarelle: monete, giada, souvenir.',6],
+[22.2841,114.1500,'Man Mo Temple','tempio','15:55','Tempio con le spirali di incenso. 10 minuti.',7],
+[22.2840,114.1485,'Wing Lee Street','vie','16:05','Vicolo colorato di Sheung Wan, bello per le foto (opzionale, 4 min a piedi).',0],
+[22.2788,114.1593,'Peak Tram (Garden Road)','trasp','16:30','Funicolare per il Peak, 8 minuti. Biglietto andata e ritorno.',8],
+[22.2711,114.1506,'Victoria Peak, Sky Terrace','vista','16:50','Panorama sulla città. Tramonto verso le 17:40: resta fino al blu.',9],
+[22.2813,114.1558,'Lan Kwai Fong','vie','18:15','Strade in discesa con locali, solo se ti avanza tempo prima di tornare.',0],
+[22.3066,114.1706,'Temple Street Night Market','food','—','Mercato notturno con street food, ma è a Kowloon e apre verso le 18. Per un altro giorno.',0]
+];
+const m=L.map('m').setView([22.282,114.152],14);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);
-L.polyline(P.map(p=>[p[0],p[1]]),{color:'#d33',dashArray:'6 6'}).addTo(m);
-let h='';P.forEach((p,i)=>{
-L.marker([p[0],p[1]],{icon:L.divIcon({html:'<div style="background:#d33;color:#fff;border-radius:50%;width:26px;height:26px;line-height:26px;text-align:center;font-weight:bold;border:2px solid #fff">'+(i+1)+'</div>',iconSize:[26,26],className:''})}).addTo(m).bindPopup('<b>'+p[2]+'</b><br>'+p[3]+'<br><a target=_blank href="https://www.google.com/maps/dir/?api=1&destination='+p[0]+','+p[1]+'&travelmode=transit">Indicazioni</a>');
-h+='<div class="s"><b>'+(i+1)+'</b><strong>'+p[2]+'</strong><br>'+p[3]+'</div>'});
-h+='<div class="s">🍽 Cena con gli amici: aggiungi il posto e lo segno.</div>';
-document.getElementById('l').innerHTML=h;
+const icon=(c,t)=>L.divIcon({html:`<div class="pin" style="background:${c};width:26px;height:26px;line-height:22px">${t}</div>`,iconSize:[26,26],className:''});
+const gm=(a,b)=>`https://www.google.com/maps/dir/?api=1&destination=${a},${b}&travelmode=walking`;
+const mk={};let on=new Set(Object.keys(C));
+const route=L.polyline(P.filter(p=>p[6]).sort((a,b)=>a[6]-b[6]).map(p=>[p[0],p[1]]),{color:'#d33',dashArray:'6 6'}).addTo(m);
+P.forEach((p,i)=>{const mm=L.marker([p[0],p[1]],{icon:icon(C[p[3]][0],p[6]||'·')}).bindPopup(`<b>${p[2]}</b><br>${p[4]} · ${p[5]}<br><a target=_blank href="${gm(p[0],p[1])}">Indicazioni a piedi</a>`).on('click',()=>sel(i));mk[i]=mm});
+let hotel=JSON.parse(localStorage.hotel||'null'),hm=null;
+function setHotel(ll){hotel=ll;localStorage.hotel=JSON.stringify(ll);if(hm)m.removeLayer(hm);hm=L.marker(ll,{icon:icon(C.hotel[0],'H')}).addTo(m).bindPopup('<b>Hotel</b><br><a target=_blank href="'+gm(ll[0],ll[1])+'">Indicazioni a piedi</a><br><a href="#" onclick="clearHotel();return false">Rimuovi</a>');render()}
+function clearHotel(){hotel=null;localStorage.removeItem('hotel');if(hm)m.removeLayer(hm);hm=null;render()}
+m.on('contextmenu',e=>setHotel([e.latlng.lat,e.latlng.lng]));
+if(hotel)setHotel(hotel);
+const bar=document.getElementById('bar');
+Object.entries(C).forEach(([k,v])=>{const b=document.createElement('button');b.className='f on';b.textContent=v[1];b.onclick=()=>{on.has(k)?on.delete(k):on.add(k);b.classList.toggle('on');render()};bar.appendChild(b)});
+const gps=document.createElement('button');gps.className='f';gps.textContent='📍 Io';gps.onclick=()=>m.locate({setView:false,enableHighAccuracy:true});bar.appendChild(gps);
+let me=null;m.on('locationfound',e=>{if(me)m.removeLayer(me);me=L.circleMarker(e.latlng,{radius:8,color:'#fff',weight:2,fillColor:'#1a73e8',fillOpacity:1}).addTo(m);m.setView(e.latlng,15)});
+const sh=document.createElement('button');sh.className='f';sh.textContent='🏨 Hotel qui';sh.onclick=()=>{if(me)setHotel([me.getLatLng().lat,me.getLatLng().lng]);else alert('Tocca prima 📍 Io, poi di nuovo qui. Oppure tieni premuto sulla mappa.')};bar.appendChild(sh);
+function sel(i){document.querySelectorAll('.s').forEach(e=>e.classList.toggle('sel',e.dataset.i==i));const e=document.querySelector('.s[data-i="'+i+'"]');e&&e.scrollIntoView({block:'nearest'})}
+function render(){let h='<div class="h">Itinerario: arrivo 14:30, rientro in hotel per le 18:30, cena alle 19:00</div>';
+P.forEach((p,i)=>{if(on.has(p[3])){mk[i].addTo(m)}else m.removeLayer(mk[i])});
+const order=[...P.keys()].sort((a,b)=>(P[a][6]||99)-(P[b][6]||99));
+let sep=false;order.forEach(i=>{const p=P[i];if(!on.has(p[3]))return;if(!p[6]&&!sep){sep=true;h+='<div class="h">Se avanza tempo / altro giorno</div>'}
+h+=`<div class="s" data-i="${i}" onclick="m.setView([${p[0]},${p[1]}],17);mk[${i}].openPopup();sel(${i})"><div class="n" style="background:${C[p[3]][0]}">${p[6]||'·'}</div><div><b>${p[2]}</b> <span class="t">${p[4]}</span><br><span class="t">${p[5]}</span></div></div>`});
+h+=hotel?`<div class="s" onclick="m.setView([${hotel[0]},${hotel[1]}],16)"><div class="n" style="background:${C.hotel[0]}">H</div><div><b>Hotel</b> <span class="t">18:30</span><br><span class="t">Posizione salvata. <a target=_blank href="${gm(hotel[0],hotel[1])}">Indicazioni</a></span></div></div>`:`<div class="s"><div class="n" style="background:${C.hotel[0]}">H</div><div><b>Hotel (Hotel)</b><br><span class="t">Tieni premuto sulla mappa dove si trova, o usa 🏨 Hotel qui.</span></div></div>`;
+document.getElementById('l').innerHTML=h}
+render();
 </script></body></html>
