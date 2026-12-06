@@ -404,21 +404,25 @@ function pianifica(){
   if(IT.manuale){ // ordine scelto a mano: non riordino, segnalo i problemi
     const ord=IT.manuale.map(id=>sel.find(p=>p.id===id)).filter(Boolean).concat(sel.filter(p=>!IT.manuale.includes(p.id)));
     return{S,ini,fine,man:true,...simula(S,ord,ini,fine,IT.ritorno),fuori:[]};}
-  let ord=ordinaDistanza(S,sel,IT.ritorno);
-  // riparo gli orari: sposto le tappe chiuse dove sono aperte, se si può
+  // 1) giro per distanza; se non sta nella giornata tolgo la tappa più fuori strada e rifaccio il giro
+  const fin=IT.ritorno?HOTEL:null;
+  const geo=o=>{let t=0,pr=S;for(const p of o){t+=viaggio(pr,p).min;pr=p}if(fin)t+=viaggio(pr,fin).min;return t};
+  const durata=o=>geo(o)+o.reduce((s,p)=>s+p.dur,0);
+  let rest=sel.slice(),fuori=[],ord=ordinaDistanza(S,rest,IT.ritorno);
+  while(ord.length&&ini+durata(ord)>fine){
+    let best=null,bs=-1;ord.forEach((p,i)=>{const pr=i?ord[i-1]:S,nx=i<ord.length-1?ord[i+1]:fin;
+      const sv=viaggio(pr,p).min+(nx?viaggio(p,nx).min-viaggio(pr,nx).min:0)+p.dur*.3;if(sv>bs){bs=sv;best=p}});
+    fuori.push({p:best,ko:"non c'è tempo nella giornata: è la tappa più fuori strada rispetto alle altre"});
+    rest=rest.filter(p=>p!==best);ord=ordinaDistanza(S,rest,IT.ritorno)}
+  // 2) orari: sposto una tappa chiusa solo se la deviazione è piccola (massimo 30 minuti in più di spostamenti)
   let sim=simula(S,ord,ini,fine,IT.ritorno);
-  for(let giro=0;giro<4&&sim.pen>0;giro++){let cambiato=false;
+  for(let giro=0;giro<4&&sim.pen>0;giro++){let cambiato=false;const g0=geo(ord);
     for(const x of sim.out.filter(x=>x.ko)){const base=ord.filter(p=>p!==x.p);let best=null,bc=sim.costo;
-      for(let i=0;i<=base.length;i++){const prova=base.slice(0,i).concat([x.p],base.slice(i));const s2=simula(S,prova,ini,fine,IT.ritorno);if(s2.costo<bc-.5){bc=s2.costo;best=prova}}
+      for(let i=0;i<=base.length;i++){const prova=base.slice(0,i).concat([x.p],base.slice(i));if(geo(prova)-g0>30)continue;const s2=simula(S,prova,ini,fine,IT.ritorno);if(s2.pen<sim.pen&&s2.costo<bc){bc=s2.costo;best=prova}}
       if(best){ord=best;sim=simula(S,ord,ini,fine,IT.ritorno);cambiato=true}}
     if(!cambiato)break}
-  // or-opt: provo a spostare ogni tappa per accorciare la giornata
-  for(let giro=0;giro<2;giro++){let cambiato=false;
-    for(const p of ord.slice()){const base=ord.filter(q=>q!==p);for(let i=0;i<=base.length;i++){const prova=base.slice(0,i).concat([p],base.slice(i));const s2=simula(S,prova,ini,fine,IT.ritorno);if(s2.costo<sim.costo-.5){ord=prova;sim=s2;cambiato=true}}}
-    if(!cambiato)break}
-  // tolgo le tappe che non entrano e ricalcolo
-  let fuori=[];
-  for(let k=0;k<12&&sim.pen>0;k++){const ko=sim.out.find(x=>x.ko);fuori.push({p:ko.p,ko:ko.ko});ord=ord.filter(p=>p!==ko.p);sim=simula(S,ord,ini,fine,IT.ritorno)}
+  // 3) quello che resta chiuso esce dal giro, con il motivo
+  for(let k=0;k<30&&sim.pen>0;k++){const ko=sim.out.find(x=>x.ko);fuori.push({p:ko.p,ko:ko.ko});ord=ord.filter(p=>p!==ko.p);sim=simula(S,ord,ini,fine,IT.ritorno)}
   return{S,ini,fine,man:false,...sim,fuori};}
 // link di Google Maps: tratti a piedi con al massimo 3 tappe intermedie, ogni tratto coi mezzi a parte (i mezzi non accettano tappe)
 function linkGm(pl){
