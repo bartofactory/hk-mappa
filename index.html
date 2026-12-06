@@ -137,7 +137,8 @@ function list(ci){
   IT.forEach((p,i)=>{
     if(!on.has(p[4]))return;
     const prev=IT[i-1];
-    if(prev&&p[0]!=='rientro'&&p[0]!=='tram'){const d=dist(prev[1],prev[2],p[1],p[2]);h+=`<div class="leg">🚶 ${walk(d)} min · ${fmtD(d)}</div>`}
+    if(p[0]==='peak')h+=`<div class="leg">🚋 8 min di funicolare</div>`;
+    if(prev&&p[0]!=='rientro'&&p[0]!=='tram'&&p[0]!=='peak'){const d=dist(prev[1],prev[2],p[1],p[2]);h+=`<div class="leg">🚶 ${walk(d)} min · ${fmtD(d)}</div>`}
     if(p[0]==='tram')h+=`<div class="leg">🚶 20 min in salita o 🚕 5 min · <a target=_blank href="${gm(p[1],p[2],'walking')}">percorso</a></div>`;
     h+=item(p,i===ci,i+1);
   });
@@ -158,7 +159,7 @@ function item(p,cur,n){
   const d=me?dist(me[0],me[1],p[1],p[2]):null;
   return `<div class="s ${cur?'cur':''} ${vis.has(p[0])?'vis':''}" id="r_${p[0]}"><div class="n" style="background:${C[p[4]][0]}" onclick="pick('${p[0]}',true)">${vis.has(p[0])?'✓':n}</div><div class="c" onclick="pick('${p[0]}',true)">
   <b>${p[3]}</b> <span class="t">${p[5]?p[5]+'–'+p[6]:''}${d!=null?' · 📍 '+fmtD(d)+', '+walk(d)+' min':''}</span><br><span class="t">${p[7]}</span>
-  <div class="acts" onclick="event.stopPropagation()"><a target=_blank href="${gm(p[1],p[2])}">🚶 Vai</a><button class="${vis.has(p[0])?'ok':''}" onclick="toggleVis('${p[0]}')">${vis.has(p[0])?'✓ Visto':'Segna visto'}</button></div></div></div>`}
+  <div class="acts" onclick="event.stopPropagation()"><a target=_blank href="${p[0]==='rientro'&&hotel?gm(hotel[0],hotel[1],'driving'):gm(p[1],p[2])}">${p[0]==='rientro'?'🚕 Verso hotel':'🚶 Vai'}</a><button class="${vis.has(p[0])?'ok':''}" onclick="toggleVis('${p[0]}')">${vis.has(p[0])?'✓ Visto':'Segna visto'}</button></div></div></div>`}
 
 function pick(id,fly){selId=id;const p=P.find(x=>x[0]===id);if(fly&&mk[id]){map.flyTo([p[1],p[2]],17,{duration:.6});setTimeout(()=>mk[id].openPopup(),650)}
   document.querySelectorAll('.s.sel').forEach(e=>e.classList.remove('sel'));const e=$('r_'+id);if(e){e.classList.add('sel');e.scrollIntoView({block:'nearest',behavior:'smooth'})}}
