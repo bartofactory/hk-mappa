@@ -525,6 +525,10 @@ function pianifica(){const S=partenza();const ini=iniM(),fine=fineM();const sel=
       if(best){ord=best;sim=simula(S,ord,ini,fine,IT.ritorno);cambiato=true;break}}
     if(!cambiato)break}
   for(let k=0;k<40&&sim.pen>0;k++){const ko=sim.out.find(x=>x.ko);fuori.push({p:ko.p,ko:ko.ko});ord=ord.filter(p=>p!==ko.p);sim=simula(S,ord,ini,fine,IT.ritorno)}
+  // riempio il tempo che avanza: provo a rimettere i posti esclusi dove costano meno
+  for(const f of fuori.filter(f=>!f.chiuso).slice()){let best=null,bc=1e9;
+    for(let i=0;i<=ord.length;i++){const prova=ord.slice(0,i).concat([f.p],ord.slice(i));const s2=simula(S,prova,ini,fine,IT.ritorno);if(s2.pen===0&&!s2.out.some(x=>x.w>20)&&valuta(s2)<bc){bc=valuta(s2);best=prova}}
+    if(best){ord=best;sim=simula(S,ord,ini,fine,IT.ritorno);fuori=fuori.filter(x=>x!==f)}}
   return{S,ini,fine,man:false,...sim,fuori}}
 // link di Google Maps: tratti a piedi con al massimo 3 tappe intermedie, ogni tratto coi mezzi a parte (i mezzi non accettano tappe)
 function linkGm(pl){const nodi=[{q:pl.S.q,nome:pl.S.gps?"Da dove sei":pl.S.nome,gps:pl.S.gps}].concat(pl.out.filter(x=>!x.ko).map(x=>({q:x.p.gm,nome:x.p.nome,w:x.v.w})));
