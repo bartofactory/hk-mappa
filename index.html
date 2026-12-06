@@ -64,7 +64,7 @@ html,body{margin:0;height:100%;font-family:-apple-system,system-ui,sans-serif;fo
 .lnk{background:none;border:0;color:#1a73e8;font-size:15px;padding:12px 0;width:100%;font-family:inherit}
 </style></head><body>
 <div id="top">
-  <div id="now"><b id="clk">--:--</b><span id="stato"></span><span id="ver" onclick="hardReload()">v6 ↻</span></div>
+  <div id="now"><b id="clk">--:--</b><span id="stato"></span><span id="ver" onclick="hardReload()">v7 ↻</span></div>
   <div id="coach"></div>
   <div id="tl"></div>
   <div id="tlh"><span>15:00</span><span>16:00</span><span>17:00</span><span>18:00</span><span>19:00</span></div>
@@ -83,20 +83,21 @@ html,body{margin:0;height:100%;font-family:-apple-system,system-ui,sans-serif;fo
 <div id="sheet"><div id="grip"><i></i><span id="gtxt">Itinerario</span></div><div id="l"></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const VER='v6';
+const VER='v7';
 const C={vie:['#8e44ad','🏮 Vicoli'],tempio:['#c0392b','⛩ Tempio'],vista:['#2980b9','🌆 Panorama'],trasp:['#555','🚋 Trasporti'],extra:['#16a085','➕ Se avanza tempo']};
 // id, lat, lng, nome, cat, inizio, fine, nota, in itinerario
 const P=[
 ['graham',22.2837,114.1545,'Graham Street e Gage Street','vie','15:30','15:40','Il mercato di strada più vecchio di Hong Kong, tra palazzi stretti e insegne. Passa anche in Gage Street, il vicolo parallelo.',1],
 ['pottinger',22.2826,114.1566,'Pottinger Street','vie','15:40','15:50','La "scala di pietra": gradini di granito in salita con bancarelle di costumi, nastri e cianfrusaglie. Salila fino a Hollywood Road.',1],
-['escalator',22.2817,114.1530,'Mid-Levels Escalator e SoHo','vie','15:50','16:05','Sali un tratto della scala mobile coperta più lunga del mondo: sotto scorrono Staunton ed Elgin Street, vicoli di SoHo con murales e neon. Scendi dalle scalette laterali.',1],
-['hollywood',22.2836,114.1515,'Hollywood Road e PMQ','vie','16:05','16:15','La strada degli antiquari e delle gallerie. PMQ (ex alloggi della polizia) ha cortili e botteghe; nei vicoli laterali murales di street art.',1],
-['manmo',22.2840,114.1502,'Man Mo Temple','tempio','16:15','16:25','Tempio del 1847 con le grandi spirali d\'incenso appese al soffitto. Ingresso libero, si entra in silenzio.',1],
-['cat',22.2848,114.1502,'Ladder Street e Cat Street','vie','16:25','16:35','Scendi la Ladder Street, scalinata dell\'Ottocento, fino a Upper Lascar Row: bancarelle di monete, giada, poster di Bruce Lee e Mao.',1],
-['taiping',22.2853,114.1477,'Tai Ping Shan Street','vie','16:35','16:50','Il quartiere più antico, quasi un villaggio: piccoli templi (Pak Sing, Kwun Yam), botteghe e scalinate tranquille. Qui ci si perde davvero.',1],
-['wingleee',22.2841,114.1487,'Wing Lee Street','vie','16:50','17:00','Una fila di palazzine anni \'50 rimaste intatte, il vicolo più fotografato di Sheung Wan. Da qui sali a Caine Road.',1],
-['tram',22.2832,114.1490,'Taxi per il Peak da Caine Road','trasp','17:00','17:15','Prendi un taxi su Caine Road verso "The Peak Tower": 15 min circa. Di domenica la coda del Peak Tram a Garden Road può durare più di un\'ora, il taxi è più sicuro.',1],
-['peak',22.2712,114.1500,'Victoria Peak, Sky Terrace o Lugard Road','vista','17:15','17:55','Panorama sulla città e sulla baia. Tramonto alle 17:42: resta fino a quando si accendono le luci. Lugard Road è gratis e la vista è la stessa.',1],
+['escalator',22.2817,114.1530,'Mid-Levels Escalator e SoHo','vie','15:50','16:00','Sali un tratto della scala mobile coperta più lunga del mondo: sotto scorrono Staunton ed Elgin Street, vicoli di SoHo con murales e neon. Scendi dalle scalette laterali.',1],
+['hollywood',22.2836,114.1515,'Hollywood Road e PMQ','vie','16:00','16:10','La strada degli antiquari e delle gallerie. PMQ (ex alloggi della polizia) ha cortili e botteghe; nei vicoli laterali murales di street art.',1],
+['manmo',22.2840,114.1502,'Man Mo Temple','tempio','16:10','16:20','Tempio del 1847 con le grandi spirali d\'incenso appese al soffitto. Ingresso libero, si entra in silenzio.',1],
+['wingleee',22.2841,114.1487,'Wing Lee Street','vie','16:20','16:25','Una fila di palazzine anni \'50 rimaste intatte, il vicolo più fotografato di Sheung Wan. Due passi dal Man Mo.',1],
+['taiping',22.2853,114.1477,'Tai Ping Shan Street','vie','16:25','16:35','Il quartiere più antico, quasi un villaggio: piccoli templi (Pak Sing, Kwun Yam), botteghe e scalinate tranquille. Qui ci si perde davvero.',1],
+['cat',22.2848,114.1502,'Ladder Street e Cat Street','vie','16:35','16:45','Scendi la Ladder Street, scalinata dell\'Ottocento, fino a Upper Lascar Row: bancarelle di monete, giada, poster di Bruce Lee e Mao. Poi giù su Queen\'s Road e a piedi verso Central (15 min).',1],
+['central',22.2805,114.1593,'Grattacieli di Central','vista','17:00','17:15','Il distretto finanziario. Da Statue Square guardi in su: HSBC Building (passa sotto, nell\'atrio aperto), Bank of China Tower con i suoi triangoli, a nord Jardine House con gli oblò e l\'IFC sul lungomare. Se avanzano 5 min, Central Harbourfront per la vista sulla baia.',1],
+['tram',22.2793,114.1580,'Taxi per il Peak da Central','trasp','17:15','17:30','Prendi un taxi su Queen\'s Road Central, davanti all\'HSBC, verso "The Peak Tower": 15 min circa. Di domenica la coda del Peak Tram a Garden Road può durare più di un\'ora, il taxi è più sicuro.',1],
+['peak',22.2712,114.1500,'Victoria Peak, Sky Terrace o Lugard Road','vista','17:30','17:55','Panorama sulla città e sulla baia. Tramonto alle 17:42: resta fino a quando si accendono le luci. Lugard Road è gratis e la vista è la stessa.',1],
 ['rientro',22.2712,114.1500,'Rientro in hotel','trasp','17:55','18:40','Taxi dalla fermata del Peak Galleria verso l\'hotel (coda taxi al piano terra). Cena alle 19:00.',1],
 ['possession',22.2858,114.1497,'Possession Street','extra','','','Dove sbarcarono gli inglesi nel 1841; oggi una stradina di Sheung Wan con il Hollywood Road Park. 3 min da Cat Street.',0],
 ['dried',22.2870,114.1490,'Strade del pesce essiccato (Des Voeux Rd West)','extra','','','Negozi di pinne, abalone e funghi secchi: odori e colori della Hong Kong vecchia. Solo da guardare.',0],
@@ -166,7 +167,7 @@ function list(ci){
     const prev=IT[i-1];
     if(p[0]==='peak')h+=`<div class="leg">🚕 15 min di taxi fino in cima</div>`;
     if(prev&&p[0]!=='rientro'&&p[0]!=='tram'&&p[0]!=='peak'){const d=dist(prev[1],prev[2],p[1],p[2]);h+=`<div class="leg">🚶 ${walk(d)} min · ${fmtD(d)}</div>`}
-    if(p[0]==='tram')h+=`<div class="leg">🚶 2 min a piedi fino a Caine Road</div>`;
+    if(p[0]==='tram')h+=`<div class="leg">🚶 3 min a piedi fino a Queen\'s Road Central</div>`;
     h+=item(p,i===ci,i+1);
   });
   // hotel
@@ -208,7 +209,7 @@ function fromPt(i){const p=IT[i],prev=IT[i-1],d=dest(p);
 function segPts(){if(si==null||si>=IT.length)return[];const a=fromPt(si);return a?[a,dest(IT[si])]:[]}
 function legTxt(i){const p=IT[i];
   if(p[0]==='peak')return '🚕 15 min di taxi fino al Peak';
-  if(p[0]==='tram')return '🚶 2 min a piedi fino a Caine Road';
+  if(p[0]==='tram')return '🚶 3 min a piedi fino a Queen\'s Road Central';
   if(p[0]==='rientro')return hotel?'🚕 circa '+Math.round(dist(22.2712,114.1500,hotel[0],hotel[1])/1000*3+12)+' min di taxi':'🚕 taxi o MTR verso l\'hotel';
   const a=fromPt(i);if(!a)return me?'':'📍 Attiva la posizione per i minuti da dove sei';
   const d=dist(a[0],a[1],p[1],p[2]);return `🚶 ${walk(d)} min a piedi · ${fmtD(d)}${a===me?' da dove sei':' dalla tappa prima'}`}
