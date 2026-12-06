@@ -299,14 +299,15 @@ function initMappa(){
     mk.bindPopup(()=>popHtml(p),{maxWidth:250,minWidth:250,autoPanPaddingTopLeft:[10,10],autoPanPaddingBottomRight:[10,10]});markers[p.id]=mk});
   mappa.on("popupclose",()=>{popAperto=null});
   mappa.on("popupopen",e=>{const el=e.popup.getElement();const im=el.querySelector("img");if(im&&!im.complete)im.onload=()=>e.popup.update();
-    const b=el.querySelector("[data-c]");popAperto=b?b.dataset.c:null;if(popAperto&&io)setTimeout(()=>inquadra(popAperto),60);if(b)b.onclick=()=>{const id=b.dataset.c;const p=P.find(x=>x.id===id);if(filtro!=="tutte"&&p.s!==filtro){filtro=p.s;chips();render()}setVista("card");setTimeout(()=>{vaiCard(id);mini(id)},120)}});
+    const b=el.querySelector("[data-c]");popAperto=b?b.dataset.c:null;if(popAperto&&io)setTimeout(()=>{if(popAperto)inquadra(popAperto)},450);if(b)b.onclick=()=>{const id=b.dataset.c;const p=P.find(x=>x.id===id);if(filtro!=="tutte"&&p.s!==filtro){filtro=p.s;chips();render()}setVista("card");setTimeout(()=>{vaiCard(id);mini(id)},120)}});
   if(io)mettiIo();
 }
 function popHtml(p){
   const img=p.foto?`<img src="img/${p.foto[0]}.jpg?v=2" alt="">`:"";
   return `<div class="pop">${img}<div class="pc"><div class="pora">${P.indexOf(p)+1} · ${SEZ[p.s]} · ${esc(p.ora)}</div><div class="pn">${esc(p.nome)}</div><div class="pb">${esc(breve(p))}</div><span class="pd" data-d="${p.id}">${distTxt(p)}</span><a class="gmb" href="${gmUrl(p)}" target="_blank" rel="noopener">Apri in Google Maps</a><button class="apri" data-c="${p.id}">Apri la card</button></div></div>`}
 function inquadra(id){if(!mappa||!io)return;const p=P.find(x=>x.id===id);const h=mappa.getSize().y;
-  mappa.fitBounds([[p.lat,p.lng],[io.lat,io.lng]],{paddingTopLeft:[30,Math.min(380,h*.6)],paddingBottomRight:[30,40],maxZoom:17,animate:true})}
+  const pe=document.querySelector(".leaflet-popup");const ph=pe?pe.offsetHeight+20:300;
+  mappa.fitBounds([[p.lat,p.lng],[io.lat,io.lng]],{paddingTopLeft:[30,Math.min(ph,h-140)],paddingBottomRight:[30,50],maxZoom:17,animate:false})}
 function aggiornaMappa(fit){if(!mappa)return;P.forEach(p=>{const mk=markers[p.id];if(!mk)return;const on=filtro==="tutte"||p.s===filtro;if(on&&!mappa.hasLayer(mk))mk.addTo(mappa);if(!on&&mappa.hasLayer(mk))mappa.removeLayer(mk)});
   if(fit){const pts=lista().filter(p=>p.id!=="rientro").map(p=>[p.lat,p.lng]);if(pts.length)mappa.fitBounds(pts,{padding:[40,40],maxZoom:16})}}
 function apriMappa(id){setVista("mappa");aggiornaMappa(false);const p=P.find(x=>x.id===id);setTimeout(()=>{mappa.setView([p.lat,p.lng],16);const mk=markers[id];if(mk)mk.openPopup();else L.popup().setLatLng([p.lat,p.lng]).setContent("<b>"+esc(p.nome)+"</b>").openOn(mappa)},80)}
