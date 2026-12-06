@@ -1,4 +1,6 @@
 <!doctype html><html lang="it"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hong Kong · 6 dicembre</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -42,13 +44,23 @@ html,body{margin:0;height:100%;font-family:-apple-system,system-ui,sans-serif;fo
 @keyframes pul{0%{box-shadow:0 0 0 0 #d33a}100%{box-shadow:0 0 0 14px #d330}}
 .pin.vis{filter:grayscale(1);opacity:.6}
 .hb{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.acts a,.acts button,.f{min-height:36px;display:inline-flex;align-items:center}
+#ver{font-size:11px;color:#888;border:1px solid #ddd;border-radius:10px;padding:3px 8px;white-space:nowrap}
+#coach{font-size:13px;padding:4px 2px 0;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#coach .f{min-height:30px;padding:3px 9px}
+.ok2{color:#1e8449;font-weight:600}.ko{color:#d00;font-weight:600}
+#upd{display:none;background:#1a73e8;color:#fff;text-align:center;padding:8px;font-weight:600;margin:4px -8px -4px}
+#toast{position:absolute;left:12px;right:12px;top:40%;z-index:2000;background:#222;color:#fff;padding:14px;border-radius:12px;text-align:center;font-size:15px;display:none;box-shadow:0 4px 16px #0006}
 </style></head><body>
 <div id="top">
-  <div id="now"><b id="clk">--:--</b><span id="stato"></span></div>
+  <div id="now"><b id="clk">--:--</b><span id="stato"></span><span id="ver" onclick="hardReload()">v4 ↻</span></div>
+  <div id="coach"></div>
   <div id="tl"></div>
   <div id="tlh"><span>14:00</span><span>15:00</span><span>16:00</span><span>17:00</span><span>18:00</span><span>19:00</span></div>
   <div id="chips"></div>
+  <div id="upd" onclick="hardReload()">Nuova versione della mappa: tocca per aggiornare</div>
 </div>
+<div id="toast"></div>
 <div id="m"></div>
 <div id="fab">
   <button id="bGps" title="Dove sono">📍</button>
@@ -60,6 +72,7 @@ html,body{margin:0;height:100%;font-family:-apple-system,system-ui,sans-serif;fo
 <div id="sheet"><div id="grip"><i></i><span id="gtxt">Itinerario</span></div><div id="l"></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
+const VER='v4';
 const C={food:['#e67e22','🥟 Street food'],vie:['#8e44ad','🏮 Vicoli'],tempio:['#c0392b','⛩ Tempio'],vista:['#2980b9','🌆 Panorama'],trasp:['#555','🚋 Trasporti'],extra:['#16a085','➕ Se avanza tempo']};
 // id, lat, lng, nome, cat, inizio, fine, nota, in itinerario
 const P=[
@@ -98,7 +111,7 @@ const mk={};
 P.forEach(p=>{if(p[0]==='rientro')return;mk[p[0]]=L.marker([p[1],p[2]]).on('click',()=>pick(p[0],false))});
 const route=L.polyline([],{color:'#d33',weight:4,opacity:.7,dashArray:'8 8'}).addTo(map);
 const done=L.polyline([],{color:'#999',weight:4,opacity:.6}).addTo(map);
-let hm=null,meM=null,meC=null;
+let hm=null,meM=null,meC=null,watchId=null;const alerted=new Set();
 
 function curIdx(){const t=min(hkNow());let c=-1;IT.forEach((p,i)=>{if(t>=min(p[5]))c=i});if(t<min(IT[0][5]))return -1;if(t>=min('19:00'))return IT.length;return c}
 function num(p){return IT.indexOf(p)+1||'+'}
@@ -115,7 +128,7 @@ function draw(){
   if(hotel)pts.push(hotel);
   const k=Math.max(0,Math.min(ci,pts.length-1));
   done.setLatLngs(ci>0?pts.slice(0,k+1):[]);route.setLatLngs(ci>0?pts.slice(k):pts);
-  timeline(ci);list(ci);
+  timeline(ci);list(ci);coach();alerts(ci);
 }
 
 function timeline(ci){
@@ -178,14 +191,48 @@ Object.entries(C).forEach(([k,v])=>{const b=document.createElement('button');b.c
 // posizione
 function gps(){if(!navigator.geolocation){alert('Posizione non disponibile');return}
   follow=!follow;$('bGps').classList.toggle('on',follow);
-  if(follow){navigator.geolocation.watchPosition(pos=>{me=[pos.coords.latitude,pos.coords.longitude];
+  if(!follow){if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null}return}
+  if(watchId==null){watchId=navigator.geolocation.watchPosition(pos=>{me=[pos.coords.latitude,pos.coords.longitude];
     if(!meM){meM=L.circleMarker(me,{radius:8,color:'#fff',weight:3,fillColor:'#1a73e8',fillOpacity:1}).addTo(map);meC=L.circle(me,{radius:pos.coords.accuracy,color:'#1a73e8',weight:1,fillOpacity:.1}).addTo(map);map.flyTo(me,16)}
     else{meM.setLatLng(me);meC.setLatLng(me).setRadius(pos.coords.accuracy);if(follow)map.panTo(me)}
-    draw()},()=>alert('Non riesco a leggere la posizione: controlla i permessi del browser.'),{enableHighAccuracy:true,maximumAge:10000})}}
+    draw()},()=>{alert('Non riesco a leggere la posizione: controlla i permessi del browser (in Telegram apri la mappa in Chrome).');follow=false;watchId=null;$('bGps').classList.remove('on')},{enableHighAccuracy:true,maximumAge:10000})}}
 $('bGps').onclick=gps;
 $('bIn').onclick=()=>map.zoomIn();$('bOut').onclick=()=>map.zoomOut();
 $('bNext').onclick=()=>{const ci=curIdx();const nx=IT.find((p,i)=>i>=Math.max(ci,0)&&!vis.has(p[0])&&mk[p[0]])||IT[0];pick(nx[0],true)};
 $('bAll').onclick=()=>map.fitBounds(L.latLngBounds(P.filter(p=>p[8]).map(p=>[p[1],p[2]]).concat(hotel?[hotel]:[])),{padding:[30,30]});
+
+// consigli in base a posizione e orario
+function coach(){
+  const el=$('coach');
+  if(!me){el.innerHTML='<button class="f" onclick="gps()">📍 Attiva la posizione: ti dico se sei in orario</button>';return}
+  const t=min(hkNow()),stops=IT.filter(p=>p[0]!=='rientro');
+  let near=null,nd=1e9;stops.forEach(p=>{const d=dist(me[0],me[1],p[1],p[2]);if(d<nd){nd=d;near=p}});
+  const tgt=stops.find(p=>!vis.has(p[0]));
+  if(!tgt){el.innerHTML=hotel?`Giro finito · <a target=_blank href="${gm(hotel[0],hotel[1],'driving')}">🚕 verso l'hotel</a>`:'Giro finito, cena alle 19:00';return}
+  let h,st;
+  if(nd<70&&!vis.has(near[0])){
+    const left=min(near[6])-t;
+    h=`Sei a <b>${near[3]}</b> <button class="f" onclick="toggleVis('${near[0]}')">✓ Visto</button>`;
+    st=left>=0?`<span class="ok2">hai ancora ${left} min qui</span>`:`<span class="ko">sei oltre di ${-left} min, vai avanti</span>`;
+  }else{
+    const w=walk(dist(me[0],me[1],tgt[1],tgt[2])),late=t+w-min(tgt[5]);
+    h=`Prossima: <b>${tgt[3]}</b> · 🚶 ${w} min <a class="f" target=_blank href="${gm(tgt[1],tgt[2])}">Vai</a>`;
+    st=late>10?`<span class="ko">in ritardo di ${late} min</span>`:late<-10?`<span class="ok2">in anticipo di ${-late} min</span>`:'<span class="ok2">in orario</span>';
+  }
+  el.innerHTML=h+' · '+st;
+}
+// avviso 5 minuti prima di cambiare tappa (solo con la pagina aperta)
+function alerts(ci){
+  if(ci<0||ci>=IT.length)return;const p=IT[ci],left=min(p[6])-min(hkNow());
+  if(left<=5&&left>=0&&!alerted.has(p[0])){alerted.add(p[0]);const nx=IT[ci+1];
+    toast(`Tra ${left} min si va: ${nx?nx[3]+' alle '+nx[5]:'cena alle 19:00'}`);navigator.vibrate&&navigator.vibrate([200,100,200])}
+}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',6000);e.onclick=()=>e.style.display='none'}
+// versione e aggiornamenti (Telegram e GitHub Pages tengono la cache)
+function hardReload(){location.replace(location.pathname+'?v='+Date.now())}
+async function checkVer(){try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const VER='([^']+)'/);
+  if(m&&m[1]!==VER)$('upd').style.display='block',layout()}catch(e){}}
+checkVer();setInterval(checkVer,120000);
 
 // pannello
 let big=false;
