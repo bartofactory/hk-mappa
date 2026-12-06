@@ -868,18 +868,18 @@ $(".range").addEventListener("pointerdown",e=>{const r=$(".range").getBoundingCl
 // riordino trascinando la maniglia (col dito): il sheet va in alto, le righe si compattano, auto-scroll ai bordi
 let dg=null,dgRaf=null;
 $("#iTappe").addEventListener("pointerdown",e=>{const hd=e.target.closest("[data-drag]");if(!hd||!ultimoPiano)return;e.preventDefault();fermaInerzia();
-  if(shStato!=="alto")vai("alto",false);
-  const ol=$("#iTappe");const li0=hd.closest("li");const y0el=li0.getBoundingClientRect().top;
+  // il sheet resta dov'è (sotto il dito non si sposta niente); lo scroll automatico funziona anche a metà altezza
+  const ol=$("#iTappe");const li=hd.closest("li");const y0el=li.getBoundingClientRect().top;
   ol.classList.add("riordino");
-  const lis=[...ol.querySelectorAll("li.tp")];const li=li0;
-  // tengo la riga sotto il dito dopo che la lista si è compattata
-  const dy0=li.getBoundingClientRect().top-y0el;if(Math.abs(dy0)>1&&shStato==="alto")body.scrollTop+=dy0;
-  dg={li,lis,da:lis.indexOf(li),a:lis.indexOf(li),y0:e.clientY,yl:e.clientY,mids:lis.map(x=>{const r=x.getBoundingClientRect();return r.top+r.height/2}),h:li.getBoundingClientRect().height+8,id:e.pointerId,s0:body.scrollTop};
+  const lis=[...ol.querySelectorAll("li.tp")];
+  // la lista si compatta: sposto la riga in modo che resti sotto il dito
+  const off=y0el-li.getBoundingClientRect().top;
+  dg={li,lis,off,da:lis.indexOf(li),a:lis.indexOf(li),y0:e.clientY,yl:e.clientY,mids:lis.map(x=>{const r=x.getBoundingClientRect();return r.top+r.height/2}),h:li.getBoundingClientRect().height+8,id:e.pointerId,s0:body.scrollTop};
   try{hd.setPointerCapture(e.pointerId)}catch(x){}li.classList.add("trascino");lis.forEach(x=>{if(x!==li)x.classList.add("sposta")});
   const loop=()=>{if(!dg)return;const br=body.getBoundingClientRect();const bot=Math.min(br.bottom,altoSchermo())-20;
     if(dg.yl<br.top+60)body.scrollTop-=7;else if(dg.yl>bot-60)body.scrollTop+=7;dgPosiziona();dgRaf=requestAnimationFrame(loop)};
   dgRaf=requestAnimationFrame(loop)});
-function dgPosiziona(){const dy=dg.yl-dg.y0+(body.scrollTop-dg.s0);dg.li.style.transform=`translateY(${dy}px)`;const cy=dg.mids[dg.da]+dy;
+function dgPosiziona(){const dy=dg.yl-dg.y0+(body.scrollTop-dg.s0)+dg.off;dg.li.style.transform=`translateY(${dy}px)`;const cy=dg.mids[dg.da]+dy;
   let a=0;dg.mids.forEach((m,j)=>{if(j!==dg.da&&m<cy)a++});dg.a=a;
   dg.lis.forEach((x,j)=>{if(x===dg.li)return;let t=0;if(j>dg.da&&j<=a)t=-dg.h;else if(j<dg.da&&j>=a)t=dg.h;x.style.transform=t?`translateY(${t}px)`:""})}
 addEventListener("pointermove",e=>{if(!dg||e.pointerId!==dg.id)return;e.preventDefault();dg.yl=e.clientY;dgPosiziona()},{passive:false});
