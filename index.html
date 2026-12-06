@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hong Kong oggi</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>html,body{margin:0;height:100%;font-family:-apple-system,sans-serif}#m{height:68%}#l{height:32%;overflow:auto;padding:8px 12px;box-sizing:border-box}
+.s{margin:6px 0}.s b{display:inline-block;background:#d33;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;margin-right:6px}</style></head>
+<body><div id="m"></div><div id="l"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const P=[
+[22.2841,114.1500,"Man Mo Temple","14:30 · Tempio storico tra i grattacieli, 20 min"],
+[22.2815,114.1537,"Tai Kwun","15:15 · Ex prigione e caserma, cortili e caffè. PMQ a due passi"],
+[22.2873,114.1620,"Star Ferry (Central Pier 7)","17:00 · Traghetto per Tsim Sha Tsui, 10 min, vista skyline"],
+[22.2930,114.1744,"Tsim Sha Tsui Promenade","17:30 · Tramonto sulla baia. Alle 20:00 Symphony of Lights"]];
+const m=L.map('m').setView([22.289,114.158],14);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);
+L.polyline(P.map(p=>[p[0],p[1]]),{color:'#d33',dashArray:'6 6'}).addTo(m);
+let h='';P.forEach((p,i)=>{
+L.marker([p[0],p[1]],{icon:L.divIcon({html:'<div style="background:#d33;color:#fff;border-radius:50%;width:26px;height:26px;line-height:26px;text-align:center;font-weight:bold;border:2px solid #fff">'+(i+1)+'</div>',iconSize:[26,26],className:''})}).addTo(m).bindPopup('<b>'+p[2]+'</b><br>'+p[3]+'<br><a target=_blank href="https://www.google.com/maps/dir/?api=1&destination='+p[0]+','+p[1]+'&travelmode=transit">Indicazioni</a>');
+h+='<div class="s"><b>'+(i+1)+'</b><strong>'+p[2]+'</strong><br>'+p[3]+'</div>'});
+h+='<div class="s">🍽 Cena con gli amici: aggiungi il posto e lo segno.</div>';
+document.getElementById('l').innerHTML=h;
+</script></body></html>
