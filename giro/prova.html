@@ -53,7 +53,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .tabs button{flex:1;border:0;background:none;font-size:17px;font-weight:700;padding:11px 6px;min-height:46px;border-radius:11px;color:#555}
 .tabs button.on{background:#111;color:#fff}
 .tabs button span{display:inline-block;min-width:22px;padding:1px 6px;margin-left:4px;border-radius:11px;background:#ffd400;color:#111;font-size:13px}
-#shBody{flex:1;overflow-y:hidden;overscroll-behavior:contain;padding:10px 0 0;touch-action:pan-y}
+#shBody{flex:1;overflow-y:hidden;overscroll-behavior:contain;overscroll-behavior-y:none;padding:10px 0 0;touch-action:pan-y}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 14px 8px;touch-action:pan-x pan-y}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1.5px solid #ccc;background:#fff;border-radius:22px;padding:10px 14px;min-height:44px;font-size:15px;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:6px}
@@ -209,7 +209,7 @@ li.ko .tora{color:#9b1111}
 li.ko .tw{color:#9b1111}
 .drag{flex:none;width:46px;height:54px;display:flex;align-items:center;justify-content:center;touch-action:none;color:#777;cursor:grab;user-select:none;-webkit-user-select:none}
 .drag svg{width:24px;height:24px}
-#iTappe.riordino li.sg,#iTappe.riordino .tw,#iTappe.riordino .wx,#iTappe.riordino .wxn,#iTappe.riordino li.sotto,#iTappe.riordino li.via,#iTappe.riordino li.tl-e{display:none}
+#iTappe.riordino li.sg,#iTappe.riordino .tw,#iTappe.riordino .wx,#iTappe.riordino .wxn,#iTappe.riordino li.sotto,#iTappe.riordino li.via,#iTappe.riordino li.tl-e,#iTappe.riordino li.ko:not(.tp){display:none}
 #iTappe.riordino li.tp{margin-bottom:8px}
 li.trascino{z-index:5}
 li.trascino .tcard{box-shadow:0 10px 28px rgba(0,0,0,.35);border-color:#111;transform:scale(1.02)}
@@ -336,7 +336,8 @@ function viaggio(a,b){const w=aPiedi(a,b);const porto=a.id!=="cheungchau"&&b.id!
   return{min:coiMezzi(a,b),modo:(a.id==="cheungchau"||b.id==="cheungchau")?"in traghetto":"coi mezzi",w:false,d:w.d}}
 // mezzo da mostrare sul segmento (stima): tram sulla fascia nord dell'isola, campo "mezzo" dei dati, altrimenti MTR
 function sulTram(p){return isola(p)&&p.lat>=22.274&&p.lat<=22.292&&p.lng>=114.127&&p.lng<=114.229}
-function mezzo(a,b,v){if(v.w)return{t:"a piedi",ic:"piedi"};const dest=b.p||b;
+function mezzo(a,b,v,t){if(v.w)return{t:"a piedi",ic:"piedi"};const dest=b.p||b;if(t==null)t=adesso();
+  if(t>=1485&&t<1800&&dest.id!=="cheungchau")return{t:"taxi (MTR chiusa)",ic:"taxi"};
   if(a.id==="cheungchau"||dest.id==="cheungchau")return{t:"traghetto",ic:"nave"};
   if(dest.mezzo&&dest.id!==a.id)return{t:dest.mezzo,ic:/bus/.test(dest.mezzo)?"bus":/taxi/.test(dest.mezzo)?"taxi":/traghetto/.test(dest.mezzo)?"nave":"mtr"};
   if(sulTram(a)&&sulTram(b)&&v.d<3.5)return{t:"tram o MTR",ic:"tram"};
@@ -353,7 +354,7 @@ function zona(){if(!io)return{n:"Hong Kong",s:gpsNegato?"posizione bloccata":"po
   let b=null,bd=1e9;for(const z of ZONE){const d=km(io,{lat:z[1],lng:z[2]});if(d<bd){bd=d;b=z}}
   const area=bd<6?AREE[b[3]]:"Hong Kong";
   if(io.acc>500)return{n:bd<2.5?b[0]:area,s:area+" · posizione imprecisa ("+kmTxt(io.acc/1000)+")"};
-  if(bd>2.5)return{n:area,s:"Hong Kong"};
+  if(bd>2.5)return{n:area,s:bd<6?"Hong Kong":"fuori dalle zone della mappa"};
   return{n:b[0],s:area}}
 function renderZona(){const z=zona();$("#zNome").textContent=z.n;let s=z.s;const w=meteoOra();if(w)s+=" · "+w;$("#zSub").textContent=s}
 
@@ -378,9 +379,11 @@ async function caricaMeteo(forza){
     const pts={};ks.forEach((k,i)=>{const h=j[i].hourly;const idx={};h.time.forEach((t,n)=>idx[t]=n);pts[k]={h,idx}});
     WX={ts:Date.now(),pts};WXerr=false;LSS("hkgiro7-wx",WX)}catch(e){if(c){WX=c}else{WX=null;WXerr=true}}}
 async function caricaHKO(){try{const r=await fetch("https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=warnsum&lang=en",{cache:"no-store"});if(!r.ok)return;HKO=await r.json()}catch(e){}renderHKO()}
-function renderHKO(){const b=$("#hko");const ks=HKO?Object.keys(HKO):[];const att=ks.filter(k=>HKO[k]&&HKO[k].actionCode!=="CANCEL");
+const HKOK=["WTCSGNL","WRAIN","WTS","WMSGNL","WCOLD","WHOT","WL","WTMW"];
+function hkoAttivi(){return HKO?Object.keys(HKO).filter(k=>HKOK.includes(k)&&HKO[k]&&HKO[k].actionCode!=="CANCEL"):[]}
+function renderHKO(){const b=$("#hko");const att=hkoAttivi();
   if(!att.length){b.hidden=true;return}
-  const nomi=att.map(k=>HKO[k].name||k);const grave=att.some(k=>/TC8|TC9|TC10/.test(HKO[k].code||"")||/BLACK|RED/.test(HKO[k].code||"")||k==="WTS");
+  const nomi=att.map(k=>HKO[k].name||k);const grave=att.some(k=>/TC8|TC9|TC10|WRAINR|WRAINB/.test(HKO[k].code||""));
   b.textContent="Avviso ufficiale HKO: "+nomi.join(", ")+(grave?". Traghetti, musei e parchi possono chiudere: controlla prima di andare.":".");b.hidden=false;
   if(shStato==="basso")posiziona(altezze().basso,false)}
 // ora "AAAA-MM-GGTHH:00" della giornata logica per un minuto della giornata (5:00-5:00, +1440 se domani)
@@ -403,10 +406,12 @@ function peggiore(lst){return lst.slice().sort((a,b)=>b.lvl-a.lvl||PRI.indexOf(a
 function wxTxt(w){let s=Math.round(w.T)+"°, umidità "+Math.round(w.RH)+"%";if(w.AT>=w.T+3||w.AT>=31)s+=", percepiti "+Math.round(w.AT)+"°";if(w.PP>=30)s+=", pioggia "+Math.round(w.PP)+"%"+(w.PR>=.1?" ("+String(Math.round(w.PR*10)/10).replace(".",",")+" mm)":"");if(w.WG>=40)s+=", raffiche "+Math.round(w.WG)+" km/h";return s}
 function offDom(){return domani()?1440:0}
 // alert su una tappa per tutto l'intervallo di visita
-function alertTappa(p,ini,fine,conAlt){if(!WX)return null;const off=offDom();let peg=null,wpeg=null,mpeg=null,piov=false;
+function alertTappa(p,ini,fine,conAlt,offF){if(!WX)return null;const off=offF==null?offDom():offF;let peg=null,wpeg=null,mpeg=null,piov=false;
   for(let m=Math.floor(ini/60)*60;m<fine;m+=60){const w=wxIn(p,m+off);if(!w)continue;if(w.WC>=51&&w.WC<=55&&w.PP>=40)piov=true;const pr=problemi(p,w);if(!pr.length)continue;const pg=peggiore(pr);
     if(!peg||pg.lvl>peg.lvl||(pg.lvl===peg.lvl&&PRI.indexOf(pg.tipo)<PRI.indexOf(peg.tipo))){peg=pg;wpeg=w;mpeg=m}}
-  if(!peg)return piov&&p.ar!=="dentro"?{nota:"Pioviggine possibile: un ombrellino basta."}:null;
+  const hk=hkoAttivi().filter(k=>k==="WTS"||k==="WRAIN");
+  if(hk.length&&!domani()&&p.ar!=="dentro"&&ini<adesso()+180)return{tipo:"temporale",lvl:3,ic:hk.includes("WTS")?"fulmine":"pioggia",nome:"Avviso HKO",testo:"Avviso ufficiale: "+hk.map(k=>HKO[k].name||k).join(", ")+".",alt:conAlt?alternativa(p,{tipo:"temporale"},ini,fine):""};
+  if(!peg)return piov&&p.ar!=="dentro"?{nota:"pioviggine"}:null;
   const r={...peg,testo:peg.nome+" alle "+m2hm(mpeg)+": "+wxTxt(wpeg)+"."};
   if(conAlt)r.alt=alternativa(p,peg,ini,fine);
   return r}
@@ -418,9 +423,9 @@ function alternativa(p,peg,ini,fine){const off=offDom(),fm=fineM();
   const dentro=P.filter(x=>x.ar==="dentro"&&x.id!==p.id&&x.h&&!visti[x.id]&&!giaNelGiro.has(x.id)&&hx(x).some(([a,c])=>a<=ini&&ini+30<=c)&&km(p,x)<4).sort((a,b)=>km(p,a)-km(p,b))[0];
   return dentro?"Oppure al coperto: "+dentro.nome+" ("+kmTxt(km(p,dentro))+")."
     :(peg.tipo==="pioggia"||peg.tipo==="temporale"?"Porta un ombrello o spostala a un'altra ora.":"")}
-function wxHtml(a,breve){if(!a)return"";if(a.nota)return`<div class="wxn">${esc(a.nota)}</div>`;
+function wxHtml(a,breve){if(!a||a.nota)return"";
   return`<div class="wx l${a.lvl}">${IC[a.ic]}<div><b>${esc(a.testo)}</b>${a.alt&&!breve?" "+esc(a.alt):""}</div></div>`}
-function meteoOra(){if(!WX)return WXerr?"meteo non disponibile":"";const pt=io?io:HOTEL;const T=adesso(),off=0;const w=wxIn(pt,T+off);if(!w)return"";
+function meteoOra(){if(!WX)return WXerr?"meteo non disponibile":"";const pt=io?io:HOTEL;const T=adesso(),off=0;const w=wxIn(pt,T+off);if(!w)return"meteo non disponibile";
   let s=Math.round(w.T)+"°";if(w.AT>=31)s+=", percepiti "+Math.round(w.AT)+"°";
   const piove=m=>{const x=wxIn({...pt,ar:"fuori"},m);return x&&problemi({...pt,ar:"fuori"},x).some(z=>z.tipo==="pioggia"||z.tipo==="temporale")};
   if(piove(T))s+=", piove adesso";else{for(let m=Math.ceil(T/60)*60;m<=T+180;m+=60)if(piove(m)){s+=", pioggia dalle "+m2hm(m);break}}
@@ -445,7 +450,7 @@ function giudizio(p){
 }
 function punteggio(p,g){let s=g.r*1000+(g.v?g.v.min:500);if(g.k==="chiude")s-=10;if(visti[p.id])s+=20000;return s}
 function ordinati(lst){const G=new Map(lst.map(p=>[p.id,giudizio(p)]));return{lst:lst.slice().sort((a,b)=>punteggio(a,G.get(a.id))-punteggio(b,G.get(b.id))),G}}
-function tempoTxt(g){if(!g.v)return"";return fmtMin(g.v.min)+" "+g.v.modo+" "+daTxt()}
+function tempoTxt(g){if(!g.v||g.k==="lontano")return"";return fmtMin(g.v.min)+" "+g.v.modo+" "+daTxt()}
 
 // ===== mappa =====
 const mappa=L.map("map",{zoomControl:false,zoomSnap:.5,tap:true}).setView([22.30,114.17],12);
@@ -467,7 +472,7 @@ function inquadra(pts,maxZoom){if(!pts.length)return;ultimaVista=[pts,maxZoom];c
 
 // ===== bottom sheet: basso (chiuso), metà, alto =====
 const sh=$("#sheet"),body=$("#shBody");
-let shStato=LSG("hkgiro6-sheet","basso"),shH=0;
+let shStato="basso",shH=0;
 function altoSchermo(){return window.visualViewport?Math.round(visualViewport.height):innerHeight}
 function altezze(){const H=altoSchermo();const top=($("#topbar").offsetHeight||50)+8;const head=$("#shHead").offsetHeight+4;
   return{basso:Math.min(head+6,H*.45),meta:Math.round(H*.52),alto:H-top}}
@@ -516,7 +521,8 @@ let bt=null;
 body.addEventListener("touchstart",e=>{fermaInerzia();if(e.touches.length!==1||e.target.closest(".drag,.range,input,select,textarea")){bt=null;return}
   bt={y:e.touches[0].clientY,x:e.touches[0].clientX,dec:null}},{passive:true});
 body.addEventListener("touchmove",e=>{if(!bt||dg)return;const y=e.touches[0].clientY,dy=y-bt.y,dx=e.touches[0].clientX-bt.x;
-  if(bt.dec===null){if(Math.abs(dy)<6&&Math.abs(dx)<6)return;if(Math.abs(dx)>Math.abs(dy)||!e.cancelable){bt.dec=false;return}
+  if(bt.dec===null){if(Math.abs(dy)<2&&Math.abs(dx)<2)return;if(!e.cancelable){bt.dec=false;return}
+    if(Math.abs(dx)>Math.abs(dy)){if(Math.abs(dx)>=6)bt.dec=false;return}
     bt.dec=(shStato!=="alto")||(dy>0&&body.scrollTop<=0);if(bt.dec)trInizio(y,false)}
   if(bt.dec&&tr){e.preventDefault();trMuovi(y)}},{passive:false});
 function btFine(){if(bt&&bt.dec&&tr){trFine();body._noclick=performance.now()}bt=null}
@@ -558,20 +564,20 @@ function vistaSezione(){const pts=lista().filter(p=>p.id!=="rientro").map(p=>[p.
 // aggiungi o togli dalla coda, con animazione e toast con Annulla
 function toggleCoda(id,btn){const p=P.find(x=>x.id===id);const prima=JSON.stringify(IT);const si=!inGiro(p);metti(id,si);
   if(si&&IT.manuale)inserisciMeglio(p);itiSalva();invalida();
-  if(btn){btn.classList.add("pop");setTimeout(()=>btn.classList.remove("pop"),180)}
   const s=statoCoda(p);toast(si?(s==="giro"?"Aggiunto al giro: ":"In coda, ma oggi non entra: ")+p.nome:"Tolto dall'itinerario: "+p.nome,()=>{IT=JSON.parse(prima);itiSalva();invalida();aggiornaViste()});
-  aggiornaViste()}
+  aggiornaViste();
+  requestAnimationFrame(()=>{const b=document.querySelector(`#lista [data-q="${id}"]`);if(b){b.classList.add("pop");setTimeout(()=>b.classList.remove("pop"),200)}})}
 function aggiornaViste(){if(tab==="posti")renderLista();else if(tab==="dett")renderDett();else if(tab==="iti")itiRender(false);aggiornaTabN();renderSugg()}
 let toastT=null,toastU=null;
-function toast(t,undo){$("#toastT").textContent=t;toastU=undo;$("#toastU").hidden=!undo;posToast();$("#toast").classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>{$("#toast").classList.remove("on");toastU=null},3800)}
-function posToast(){$("#toast").style.bottom=`calc(${Math.min(visibile(),altoSchermo()*.8)+10}px)`}
+function toast(t,undo){$("#toastT").textContent=t;toastU=undo;$("#toastU").hidden=!undo;posToast();$("#toast").classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>{$("#toast").classList.remove("on");toastU=null},6000)}
+function posToast(){const v=visibile();$("#toast").style.bottom=v>altoSchermo()*.7?"calc(16px + env(safe-area-inset-bottom))":(v+10)+"px"}
 $("#toastU").onclick=()=>{const u=toastU;toastU=null;$("#toast").classList.remove("on");if(u)u()};
 
 // ===== card in cima ai Luoghi: prossima tappa del giro, o cosa conviene adesso =====
 function renderSugg(){const s=$("#sugg");if(!P.length)return;
   const pl=piano(),nx=pl?prossima(pl):null;
   if(nx&&!domani()){const v=nx.qui?null:viaggio(origine(),nx.x.ent||nx.p);s.className="";
-    s.innerHTML=`<div class="st">${nx.qui?"Sei qui":"Prossima tappa del giro"}</div><button class="sn" data-apri="${nx.p.id}">${esc(nx.p.nome)}<small>${nx.qui?"Quando hai finito tocca Fatto: passo alla successiva.":esc(fmtMin(v.min)+" "+mezzo(origine(),nx.x.ent||nx.p,v).t+" "+daTxt()+", arrivo verso le "+m2hm(arrivo(nx,v)))}</small></button>`+
+    s.innerHTML=`<div class="st">${nx.qui?"Sei qui":"Prossima tappa del giro"}</div><button class="sn" data-apri="${nx.p.id}">${esc(nx.p.nome)}<small>${nx.qui?"Quando hai finito tocca Fatto: passo alla successiva.":esc(proxTxt(nx))}</small></button>`+
       (nx.qui?`<button class="big nero" data-fatto="${nx.p.id}">Fatto, prossima tappa</button>`:`<a class="big giallo" data-nav href="${navUrl(nx)}" target="_blank" rel="noopener">Naviga in Google Maps</a>`);return}
   const cand=P.filter(p=>p.h&&!visti[p.id]);const{lst,G}=ordinati(cand);const b=lst.find(p=>["ok","chiude"].includes(G.get(p.id).k));
   if(b){const g=G.get(b.id);s.className="";
@@ -603,7 +609,7 @@ function renderDett(){const d=$("#tDett");const id=dettId;if(!id)return;
   const giro=s===null?(visti[p.id]?`<button class="big grigio" disabled>Visto: non entra nel giro</button>`:""):`<button class="big ${s?"grigio":"nero"}" data-giro="${p.id}">${s?"Togli dall'itinerario":"Aggiungi all'itinerario"}</button>`;
   // meteo: all'ora del giro se è una tappa, altrimenti adesso
   const pl=piano();const x=pl&&pl.out.find(x=>!x.ko&&x.p.id===p.id);let met="";
-  if(WX&&p.h){const ini=x?x.ini:adesso(),fi=x?x.fine:adesso()+p.dur;const a=alertTappa(p,ini,fi,true);const w0=wxIn(p,Math.floor(ini/60)*60+(x?offDom():0));
+  if(WX&&p.h){const ini=x?x.ini:adesso(),fi=x?x.fine:adesso()+p.dur;const a=alertTappa(p,ini,fi,true,x?offDom():0);const w0=wxIn(p,Math.floor(ini/60)*60+(x?offDom():0));
     met=`<div class="dmeteo"><b>Meteo ${x?"alle "+m2hm(ini)+" (quando ci arrivi)":"adesso"}:</b> ${w0?esc(wxTxt(w0)):"non disponibile"}.${p.ar==="dentro"?" Posto al coperto.":p.ar==="misto"?" In parte al coperto.":""}</div>`+wxHtml(a,false)}
   else if(WXerr)met=`<div class="dmeteo">Meteo non disponibile.</div>`;
   d.innerHTML=back+`<div class="dsez" style="margin-top:2px"><i style="background:${SEZC[p.s]}"></i>${SEZ[p.s]}${p.dur?" · visita "+fmtMin(p.dur):""}${s==="giro"&&x?" · nel giro alle "+m2hm(x.ini):""}</div><h2>${esc(p.nome)}</h2>
@@ -663,11 +669,15 @@ let IT=Object.assign({sez:["stasera","citta","alt"],off:{},inc:{},part:{tipo:"gp
 function itiSalva(){LSS(IK,IT)}
 let ultimoPiano=null,pianoValido=false,ultimoGpsCalc=null,chiusiAperti=false;
 function invalida(){pianoValido=false}
-function piano(){if(!P.length)return null;if(!pianoValido||!ultimoPiano){ultimoPiano=pianifica();pianoValido=true}return ultimoPiano}
+function piano(){if(!P.length)return null;if(!pianoValido||!ultimoPiano){controllaGiorno();ultimoPiano=pianifica();pianoValido=true}return ultimoPiano}
 function tappeTutte(){return P.filter(p=>p.tappa!==false&&p.h)}
 function selezionati(){return tappeTutte().filter(inGiro)}
-function iniM(){return IT.ini==null?Math.ceil(adesso()/5)*5:IT.ini}
-function domani(){return IT.ini!=null&&IT.ini<adesso()-30}
+function iniM(){const ora=Math.ceil(adesso()/5)*5;if(IT.ini==null)return ora;return domani()?IT.ini:Math.max(IT.ini,ora)}
+function piuUno(d){const[y,m,g]=d.split("-").map(Number);return new Date(Date.UTC(y,m-1,g+1)).toISOString().slice(0,10)}
+// il giorno del giro si fissa quando scegli l'orario: un giro di oggi resta di oggi anche dopo l'inizio
+function fissaGiorno(){IT.giorno=IT.ini==null?null:(IT.ini<adesso()-30?piuUno(dataLogica()):dataLogica())}
+function controllaGiorno(){if(IT.ini!=null&&!IT.giorno)fissaGiorno();if(IT.giorno&&IT.giorno<dataLogica()){IT.ini=null;IT.fine=null;IT.giorno=null;IT.manuale=null;itiSalva()}}
+function domani(){return IT.ini!=null&&!!IT.giorno&&IT.giorno>dataLogica()}
 function fineDef(){const a=Math.ceil(adesso()/5)*5;return a+90<=1380?1380:Math.min(1740,Math.max(a+180,1440))}
 function fineM(){let f=IT.fine==null?fineDef():IT.fine;const i=iniM();if(f<i+60)f=Math.min(1740,i+60);return f}
 function partenza(){const pt=IT.part||{tipo:"gps"};
@@ -737,16 +747,19 @@ function inserisciMeglio(p){const pl=piano();if(!pl)return;const ids=pl.out.filt
   let best=null,bc=1e9;for(let i=0;i<=ids.length;i++){const prova=ids.slice(0,i).concat([p.id],ids.slice(i));const ord=prova.map(id=>P.find(x=>x.id===id));const s=simula(S,ord,iniM(),fineM(),IT.ritorno);if(s.costo<bc){bc=s.costo;best=prova}}
   if(best)IT.manuale=best}
 // la prossima tappa: la prima del giro; "Sei qui" se sei entro 100 m
-function arrivo(nx,v){const pl=piano();return pl&&pl.S.gps&&pl.out.find(x=>!x.ko)===nx.x?nx.x.arr:adesso()+v.min}
-function prossima(pl){const ok=pl.out.filter(x=>!x.ko);if(!ok.length)return null;const x=ok[0];const qui=!!io&&km(io,x.ent||x.p)<.1;return{x,p:x.p,qui}}
-function fatto(id){visti[id]=true;LSS("hkgiro-visto",visti);if(IT.manuale)IT.manuale=IT.manuale.filter(x=>x!==id);itiSalva();invalida();aggiornaPin();toast("Fatto: "+P.find(x=>x.id===id).nome,()=>{delete visti[id];LSS("hkgiro-visto",visti);invalida();aggiornaPin();aggiornaViste()});aggiornaViste()}
+function arrivo(nx,v){const pl=piano();return nx.tardi?nx.x.arr:pl&&pl.S.gps&&pl.out.find(x=>!x.ko)===nx.x?nx.x.arr:adesso()+v.min}
+function proxTxt(nx){const v=viaggio(origine(),nx.x.ent||nx.p);const pl=piano();
+  if(nx.tardi)return"Il giro parte alle "+m2hm(pl.ini)+": arrivo verso le "+m2hm(nx.x.arr);
+  return fmtMin(v.min)+" "+mezzo(origine(),nx.x.ent||nx.p,v).t+" "+daTxt()+", arrivo verso le "+m2hm(arrivo(nx,v))}
+function prossima(pl){const ok=pl.out.filter(x=>!x.ko);if(!ok.length)return null;const x=ok[0];const qui=!!io&&!domani()&&adesso()>=pl.ini-15&&km(io,x.ent||x.p)<.1;return{x,p:x.p,qui,tardi:!domani()&&pl.ini>adesso()+15}}
+function fatto(id){const prima=JSON.stringify(IT);visti[id]=true;LSS("hkgiro-visto",visti);if(IT.manuale)IT.manuale=IT.manuale.filter(x=>x!==id);itiSalva();invalida();aggiornaPin();toast("Fatto: "+P.find(x=>x.id===id).nome,()=>{delete visti[id];LSS("hkgiro-visto",visti);IT=JSON.parse(prima);itiSalva();invalida();aggiornaPin();aggiornaViste()});aggiornaViste()}
 // al primo "Naviga" l'ordine si ferma: il GPS aggiorna orari e tempi, non l'ordine
 function fissaOrdine(){const pl=piano();if(!pl||IT.manuale)return;IT.manuale=pl.out.filter(x=>!x.ko).map(x=>x.p.id);IT.manEsclusi=pl.fuori.map(f=>f.p.id);itiSalva();invalida();setTimeout(aggiornaViste,300)}
 function navUrl(nx){const dest=nx.x.ent||nx.p;const v=viaggio(origine(),dest);
   return"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(q(dest))+"&travelmode="+(v.w?"walking":"transit")+"&dir_action=navigate"}
 // link di Google Maps a tratte: a piedi fino a 3 tappe intermedie (limite dei browser mobili), coi mezzi una tratta per spostamento;
 // la traversata dello Star Ferry è una tappa, non un link
-function linkGm(pl){const nodi=[{q:q(pl.S),nome:pl.S.gps?"da dove sei":pl.S.nome,lat:pl.S.lat,lng:pl.S.lng,gps:pl.S.gps,hotel:pl.S.hotel}];
+function linkGm(pl){const nodi=[{q:q(pl.S),nome:pl.S.gps?"la tua posizione":pl.S.nome,lat:pl.S.lat,lng:pl.S.lng,gps:pl.S.gps,hotel:pl.S.hotel}];
   pl.out.filter(x=>!x.ko).forEach(x=>{if(x.p.altro){nodi.push({q:q(x.ent),nome:"Star Ferry, "+x.ent.nome,lat:x.ent.lat,lng:x.ent.lng,w:x.v.w});nodi.push({q:q(x.usc),nome:x.usc.nome,lat:x.usc.lat,lng:x.usc.lng,salto:true})}
     else nodi.push({q:q(x.p),nome:x.p.nome,lat:x.p.lat,lng:x.p.lng,w:x.v.w})});
   if(pl.rit)nodi.push({q:q(HOTEL),nome:"Hotel",lat:HOTEL.lat,lng:HOTEL.lng,w:pl.rit.v.w});
@@ -755,18 +768,18 @@ function linkGm(pl){const nodi=[{q:q(pl.S),nome:pl.S.gps?"da dove sei":pl.S.nome
     if(!nx.w){tr.push({modo:"transit",n:[nodi[i],nx]});i++;continue}
     let j=i+1;while(j+1<nodi.length&&nodi[j+1].w&&!nodi[j+1].salto&&j-i<4)j++;tr.push({modo:"walking",n:nodi.slice(i,j+1)});i=j}
   return tr.map(t=>{const o=t.n[0],d=t.n[t.n.length-1],wp=t.n.slice(1,-1);
-    const vicino=io&&km(io,o)<.3;const senzaOrig=o.gps||vicino;
-    let u="https://www.google.com/maps/dir/?api=1"+(senzaOrig?"":"&origin="+encodeURIComponent(o.q))+"&destination="+encodeURIComponent(d.q)+"&travelmode="+t.modo+"&dir_action=navigate";
+    const dom=domani();const vicino=io&&km(io,o)<.3;const senzaOrig=!dom&&(o.gps||vicino);
+    let u="https://www.google.com/maps/dir/?api=1"+(senzaOrig?"":"&origin="+encodeURIComponent(o.q))+"&destination="+encodeURIComponent(d.q)+"&travelmode="+t.modo+(dom?"":"&dir_action=navigate");
     if(wp.length)u+="&waypoints="+encodeURIComponent(wp.map(x=>x.q).join("|"));
     return{u,modo:t.modo==="walking"?"a piedi":"coi mezzi",da:o.nome,a:d.nome,tappe:wp.length,anteprima:!senzaOrig,giro:t.n.map(x=>x.nome).join(" → ")}})}
 const GRIP='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/></svg>';
 // segmento di spostamento nella timeline
-function segHtml(a,b,v,parti){const mz=mezzo(a,b,v);const d=v.w?v.d*1.3:v.d;let pio="";
+function segHtml(a,b,v,parti){const mz=mezzo(a,b,v,parti);const d=v.w?v.d*1.3:v.d;let pio="";
   if(v.w&&v.min>=10&&WX){const w=wxIn({...a,ar:"fuori"},Math.floor(parti/60)*60+offDom());if(w&&problemi({...a,ar:"fuori"},w).some(z=>z.tipo==="pioggia"||z.tipo==="temporale"))pio="<small>Pioggia: meglio coi mezzi o in taxi</small>"}
   return`<li class="sg${v.w?"":" mezzi"}"><span class="ln"><i></i></span><span class="ic">${IC[mz.ic]}</span><span class="tx"><b>${fmtMin(v.min)}</b> ${esc(mz.t)} · ${v.w?"":"circa "}${kmTxt(d)}${pio}</span></li>`}
 let impAperto=false,gmAperto=false;
 function itiRender(fit){
-  if(!P.length)return;
+  if(!P.length)return;controllaGiorno();
   invalida();const pl=piano();
   const i0=iniM(),f0=fineM();if(!rAttivo){$("#rIni").value=Math.max(300,Math.min(1740,Math.round(i0/15)*15));$("#rFine").value=f0}$("#tIni").textContent=m2hm(i0);$("#tFine").textContent=m2hm(f0);$("#tDom").hidden=!domani();if(impAperto)fill();
   document.querySelectorAll("#preset .chip").forEach(b=>b.classList.toggle("on",presetAttivo()===b.dataset.p));
@@ -782,13 +795,14 @@ function itiRender(fit){
   // in cima: prossima tappa con Naviga, riepilogo, meteo
   const nx=prossima(pl);let top="";
   if(nx&&!domani()){const v=nx.qui?null:viaggio(origine(),nx.x.ent||nx.p);
-    top+=`<div class="prox"><div class="pt">${nx.qui?"Sei qui":"Prossima tappa"}</div><div class="pn">${esc(nx.p.nome)}</div><div class="pd">${nx.qui?"Quando hai finito tocca Fatto.":esc(fmtMin(v.min)+" "+mezzo(origine(),nx.x.ent||nx.p,v).t+" "+daTxt()+", arrivo verso le "+m2hm(arrivo(nx,v)))}</div>`+
+    top+=`<div class="prox"><div class="pt">${nx.qui?"Sei qui":"Prossima tappa"}</div><div class="pn">${esc(nx.p.nome)}</div><div class="pd">${nx.qui?"Quando hai finito tocca Fatto.":esc(proxTxt(nx))}</div>`+
       (nx.qui?`<button class="big giallo" data-fatto="${nx.p.id}">Fatto, prossima tappa</button>`:`<a class="big giallo" data-nav href="${navUrl(nx)}" target="_blank" rel="noopener">Naviga in Google Maps</a>`)+`</div>`}
   else if(nx&&domani())top+=`<div class="nota0">Il giro è per domani: la navigazione si apre domani. Intanto puoi vedere le tratte in fondo.</div>`;
   top+=`<div id="iRiep">${ok.length?`<b>${ok.length} ${ok.length===1?"tappa":"tappe"}</b> ${domani()?"domani ":""}dalle ${m2hm(pl.ini)}, ${pl.rit?"in hotel alle "+m2hm(pl.fineT):"finisci alle "+m2hm(pl.fineT)}.${nk?` ${nk} in coda non ${nk===1?"entra":"entrano"}.`:""}${nc?` ${nc} ${nc===1?"è chiuso":"sono chiusi"} a quest'ora.`:""}${pl.man?" Ordine fissato da te.":""}`:"Con questi orari non entra nessuna tappa: allarga l'orario o aggiungi posti dai Luoghi."}</div>`;
   if(WXerr&&!WX)top+=`<div class="nota0">Meteo non disponibile: gli alert sulle tappe non ci sono.</div>`;
-  const al=ok.map(x=>({x,a:alertTappa(x.p,x.ini,x.fine,true)})).filter(z=>z.a&&!z.a.nota);
+  const alTutti=ok.map(x=>({x,a:alertTappa(x.p,x.ini,x.fine,true)}));const al=alTutti.filter(z=>z.a&&!z.a.nota);const npio=alTutti.filter(z=>z.a&&z.a.nota).length;
   if(al.length){const per={};al.forEach(z=>{(per[z.a.nome]=per[z.a.nome]||[]).push(z.x)});top+=`<div class="wxsum">Meteo: ${Object.entries(per).map(([n,xs])=>n.toLowerCase()+" su "+xs.length+" "+(xs.length===1?"tappa":"tappe")+" ("+xs.map(x=>m2hm(x.ini)).join(", ")+")").join("; ")}. Dettagli sulle tappe.</div>`}
+  if(npio)top+=`<div class="nota0">Pioviggine possibile su ${npio} ${npio===1?"tappa":"tappe"} all'aperto: un ombrellino basta.</div>`;
   if(dataLogica()!=="2026-12-07"||domani())top+=`<div class="nota0">Orari controllati per lunedì 7/12: ${domani()?"domani":"oggi"} possono essere diversi, verifica su Google Maps prima di andare.</div>`;
   $("#iTop").innerHTML=top;
   $("#iRicalcola").hidden=!pl.man;
@@ -806,6 +820,9 @@ function itiRender(fit){
   const rigaF=(f,cl)=>{const p=f.p;return`<li class="${cl}" data-id="${p.id}"><div class="tcard">${foto(p)}<button class="ti" data-apri="${p.id}"><div class="tn">${esc(p.nome)}</div><div class="tw">${esc(f.ko)}</div></button><label class="tck"><input type="checkbox" checked data-tog="${p.id}" aria-label="Tieni in coda"></label></div></li>`};
   if(fk.length){h+=`<li class="sotto">In coda ma non entrano: tempo o orari</li>`;fk.forEach(f=>h+=rigaF(f,"ko"))}
   if(fc.length){h+=`<li class="sotto"><button class="ib larga" id="vediChiusi">${fc.length} in coda ma chiusi in questo orario ${chiusiAperti?"(nascondi)":"(mostra)"}</button></li>`;if(chiusiAperti)fc.forEach(f=>h+=rigaF(f,"via"))}
+  const tolti=tappeTutte().filter(p=>!inGiro(p)&&!visti[p.id]&&(IT.sez.includes(p.s)||IT.off[p.id]));
+  if(tolti.length){h+=`<li class="sotto">Tolti da te: spunta per rimetterli</li>`;tolti.forEach(p=>{
+    h+=`<li class="via" data-id="${p.id}"><div class="tcard">${foto(p)}<button class="ti" data-apri="${p.id}"><div class="tn">${esc(p.nome)}</div><div class="tw" style="color:#666">${esc(SEZ[p.s])}</div></button><label class="tck"><input type="checkbox" data-tog="${p.id}" aria-label="Rimetti nel giro"></label></div></li>`})}
   $("#iTappe").innerHTML=h;
   // tratte di tutto il giro
   const L1=ok.length?linkGm(pl):[];
@@ -851,14 +868,14 @@ const PRESET=[["ora","Adesso"],["mattina","Mattina",540,780],["pome","Pomeriggio
 $("#preset").innerHTML=PRESET.map(p=>`<button class="chip" data-p="${p[0]}">${p[1]}</button>`).join("");
 function presetAttivo(){if(IT.ini==null)return"ora";const p=PRESET.find(p=>p[2]===IT.ini&&p[3]===IT.fine);return p?p[0]:""}
 $("#preset").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;const p=PRESET.find(x=>x[0]===b.dataset.p);
-  if(p[0]==="ora"){IT.ini=null;if(IT.fine!=null&&IT.fine<adesso()+60)IT.fine=null}else{IT.ini=p[2];IT.fine=p[3]}IT.manuale=null;itiSalva();itiRender(true)});
+  if(p[0]==="ora"){IT.ini=null;if(IT.fine!=null&&IT.fine<adesso()+60)IT.fine=null}else{IT.ini=p[2];IT.fine=p[3]}fissaGiorno();IT.manuale=null;itiSalva();itiRender(true)});
 $("#tick").innerHTML=[[360,"6"],[720,"12"],[1080,"18"],[1440,"24"],[1680,"4"]].map(([m,t])=>`<span style="left:${(m-300)/1440*100}%">${t}</span>`).join("");
 function fill(){const a=+$("#rIni").value,b=+$("#rFine").value;const f=$("#rFill");const W=$(".range").clientWidth-36;if(W<=0)return;f.style.left=(18+(a-300)/1440*W)+"px";f.style.width=Math.max(0,(b-a)/1440*W)+"px"}
 let rT=null,rAttivo=false;
 function rangeInput(chi){rAttivo=true;let a=+$("#rIni").value,b=+$("#rFine").value;
   if(b-a<60){if(chi==="i"){a=Math.min(a,1680);b=a+60;$("#rFine").value=b}else{b=Math.max(b,360);a=b-60;$("#rIni").value=a}}
   const ora=Math.ceil(adesso()/5)*5;
-  IT.ini=(chi==="i"||IT.ini!=null)?a:IT.ini;if(chi==="i"&&Math.abs(a-ora)<15)IT.ini=null;IT.fine=b;IT.manuale=null;
+  IT.ini=(chi==="i"||IT.ini!=null)?a:IT.ini;if(chi==="i"&&Math.abs(a-ora)<15)IT.ini=null;IT.fine=b;IT.manuale=null;fissaGiorno();
   $("#tIni").textContent=m2hm(IT.ini==null?ora:a);$("#tFine").textContent=m2hm(b);$("#tDom").hidden=!domani();fill();
   clearTimeout(rT);rT=setTimeout(()=>{itiSalva();itiRender(false)},180)}
 $("#rIni").addEventListener("input",()=>rangeInput("i"));$("#rFine").addEventListener("input",()=>rangeInput("f"));
@@ -869,8 +886,9 @@ $(".range").addEventListener("pointerdown",e=>{const r=$(".range").getBoundingCl
 // riordino trascinando la maniglia (col dito): il sheet va in alto, le righe si compattano, auto-scroll ai bordi
 let dg=null,dgRaf=null;
 $("#iTappe").addEventListener("pointerdown",e=>{const hd=e.target.closest("[data-drag]");if(!hd||!ultimoPiano)return;e.preventDefault();fermaInerzia();
-  // il sheet resta dov'è (sotto il dito non si sposta niente); lo scroll automatico funziona anche a metà altezza
+  // il sheet va in alto e la lista si compatta: la riga trascinata viene rimessa sotto il dito con "off"
   const ol=$("#iTappe");const li=hd.closest("li");const y0el=li.getBoundingClientRect().top;
+  if(shStato!=="alto")vai("alto",false);
   ol.classList.add("riordino");
   const lis=[...ol.querySelectorAll("li.tp")];
   // la lista si compatta: sposto la riga in modo che resti sotto il dito
@@ -891,12 +909,14 @@ addEventListener("pointerup",dgFine);addEventListener("pointercancel",dgFine);
 $("#iTappe").addEventListener("touchmove",e=>{if(dg&&e.cancelable)e.preventDefault()},{passive:false});
 
 // ===== aggiornamenti =====
+let ultimoQui=false;
 function aggiornaTutto(primo){if(dg)return;invalida();renderZona();renderSugg();if(tab==="posti")renderLista();if(tab==="dett")renderDett();
-  if(IT.part.tipo==="gps"&&(!ultimoGpsCalc||!io||km(ultimoGpsCalc,io)>.15)){ultimoGpsCalc=io?{lat:io.lat,lng:io.lng}:null;if(tab==="iti")itiRender(false)}
+  const pl=piano(),nx=pl&&prossima(pl),qui=!!(nx&&nx.qui);const cambioQui=qui!==ultimoQui;ultimoQui=qui;
+  if((IT.part.tipo==="gps"&&(!ultimoGpsCalc||!io||km(ultimoGpsCalc,io)>.15))||cambioQui){ultimoGpsCalc=io?{lat:io.lat,lng:io.lng}:null;if(tab==="iti")itiRender(false)}
   aggiornaTabN();
   if(primo&&io&&tab==="posti"&&!dettId&&km(io,HOTEL)<25)inquadra([[io.lat,io.lng]],15)}
 function orologio(){const t=oraHK();$("#orologio").textContent="· "+t.hour+":"+t.minute}
-setInterval(()=>{orologio();if(dg)return;invalida();renderZona();renderSugg();if(tab==="posti")renderLista();if(tab==="dett")renderDett();if(tab==="iti"&&IT.ini==null)itiRender(false)},60000);
+setInterval(()=>{orologio();if(dg)return;invalida();renderZona();renderSugg();if(tab==="posti")renderLista();if(tab==="dett")renderDett();if(tab==="iti")itiRender(false)},60000);
 $("#fonti").innerHTML='Orari controllati il 6/12/2026 su <a href="https://www.amo.gov.hk" target="_blank" rel="noopener">Antiquities and Monuments Office</a>, Time Out Hong Kong, Guida Michelin, Lonely Planet, Discover Hong Kong, SCMP. Possono cambiare: in caso di dubbio guarda Google Maps. Tempi stimati in linea d\'aria. Meteo <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, avvisi <a href="https://www.hko.gov.hk" target="_blank" rel="noopener">Hong Kong Observatory</a>. Mappe &copy; OpenStreetMap. Foto da Wikimedia Commons, autori e licenze sulle foto.';
 $("#ver").textContent="v"+VER;
 function ricarica(v){location.replace(location.pathname+"?_="+(v||Date.now())+location.hash)}
