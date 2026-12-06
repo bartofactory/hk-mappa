@@ -555,7 +555,14 @@
 ]
 ],
 "dur": 30,
-"cons": "Lo spettacolo di luci Symphony of Lights non c'è più: è finito il 18 novembre 2026. Fino al 5 gennaio sul lungomare di Tsim Sha Tsui c'è il Winter Wonderland con le luci di Natale. Fonte: The Standard, SCMP."
+"cons": "Lo spettacolo di luci Symphony of Lights non c'è più: è finito il 18 novembre 2026. Fino al 5 gennaio sul lungomare di Tsim Sha Tsui c'è il Winter Wonderland con le luci di Natale. Fonte: The Standard, SCMP.",
+"altro": {
+"lat": 22.2935,
+"lng": 114.168,
+"q": "Star Ferry Pier Tsim Sha Tsui",
+"nome": "molo di Tsim Sha Tsui"
+},
+"molo": "molo di Central"
 },
 {
 "id": "taikwun",
@@ -987,7 +994,7 @@
 "h": [
 [
 "16:30",
-"23:00"
+"18:15"
 ]
 ],
 "dur": 30,
