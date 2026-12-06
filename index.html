@@ -92,7 +92,7 @@ const IT=P.filter(p=>p[8]);
 
 // mappa
 const map=L.map('m',{zoomControl:false,maxZoom:20,tapTolerance:20,zoomSnap:.5,bounceAtZoomLimits:false}).setView([22.281,114.153],15);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'© OpenStreetMap © CARTO'}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,maxNativeZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
 const icon=(p,txt,cls='')=>L.divIcon({html:`<div class="pin ${cls}" style="background:${C[p[4]][0]};width:30px;height:30px;line-height:26px">${txt}</div>`,iconSize:[30,30],iconAnchor:[15,15],className:''});
 const mk={};
 P.forEach(p=>{if(p[0]==='rientro')return;mk[p[0]]=L.marker([p[1],p[2]]).on('click',()=>pick(p[0],false))});
