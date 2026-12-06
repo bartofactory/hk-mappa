@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Hong Kong a card</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#111;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+#top{position:sticky;top:0;z-index:1000;background:#111;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;border-bottom:1px solid #333}
+.riga{display:flex;gap:8px;align-items:center}
+h1{font-size:18px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ver{font-size:12px;color:#999;border:1px solid #444;border-radius:8px;padding:4px 6px;flex:none;background:none;color:#aaa}
+.switch{display:flex;background:#222;border-radius:12px;padding:3px;margin-top:8px}
+.switch button{flex:1;border:0;background:none;color:#ccc;font-size:17px;font-weight:700;padding:10px;border-radius:10px}
+.switch button.on{background:#ffd400;color:#111}
+.chips{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid #555;background:#1b1b1b;color:#eee;border-radius:20px;padding:8px 14px;font-size:15px;white-space:nowrap}
+.chip.on{background:#fff;color:#111;border-color:#fff;font-weight:700}
+#gps{border:1px solid #2a9d8f;background:#123;color:#9ef;border-radius:20px;padding:8px 10px;font-size:14px;white-space:nowrap}
+#gps.on{background:#2a9d8f;color:#fff}
+#gps.pulsa{animation:pulsa 1.6s ease-in-out infinite}
+@keyframes pulsa{0%,100%{box-shadow:0 0 0 0 rgba(42,157,143,.8)}50%{box-shadow:0 0 0 7px rgba(42,157,143,0)}}
+#stato{font-size:14px;color:#bbb;margin-top:6px;min-height:18px}
+#vcard{padding:12px 0 24px}
+#car{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 10vw;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#car::-webkit-scrollbar{display:none}
+.card{flex:0 0 80vw;max-width:520px;scroll-snap-align:center;background:#1c1c1c;border-radius:18px;overflow:hidden;border:1px solid #333;position:relative}
+.card.visto{opacity:.7}
+.foto{position:relative;height:30vh;min-height:170px;background:#333 center/cover no-repeat}
+.foto .cred{position:absolute;right:0;bottom:0;font-size:10px;background:rgba(0,0,0,.6);color:#ddd;padding:2px 6px;border-top-left-radius:6px;text-decoration:none;max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foto .num{position:absolute;left:10px;top:10px;background:#ffd400;color:#111;font-weight:800;font-size:18px;border-radius:10px;padding:4px 10px}
+.foto .badge{position:absolute;right:10px;top:10px;background:#2a9d8f;color:#fff;font-weight:700;font-size:14px;border-radius:10px;padding:4px 10px;display:none}
+.card.visto .badge{display:block}
+.corpo{padding:12px 14px 14px}
+.ora{font-size:16px;color:#ffd400;font-weight:700}
+.card h2{font-size:24px;line-height:1.15;margin:4px 0 8px}
+.info{font-size:17px;line-height:1.4;margin:0 0 8px;color:#eee}
+.come{font-size:16px;line-height:1.35;color:#cfe;margin:0 0 8px}
+.come b{color:#fff}
+.cons{font-size:14px;line-height:1.35;color:#bbb;border-left:3px solid #ffd400;padding-left:8px;margin:0 0 10px}
+.dist{font-size:15px;color:#9ef;font-weight:700;min-height:0;margin-bottom:6px}
+.mini{height:130px;border-radius:12px;overflow:hidden;position:relative;border:1px solid #444;margin-bottom:10px}
+.mini .leaflet-container{height:100%;width:100%;background:#ddd}
+.mini .tocca{position:absolute;inset:0;z-index:500;display:flex;align-items:flex-end;justify-content:flex-end;padding:6px;background:transparent;border:0}
+.mini .tocca span{background:rgba(0,0,0,.75);color:#fff;font-size:13px;padding:4px 8px;border-radius:8px}
+.bott{display:flex;gap:8px}
+.bott a,.bott button{flex:1;text-align:center;text-decoration:none;font-size:17px;font-weight:700;padding:14px 8px;border-radius:12px;border:0}
+.vai{background:#ffd400;color:#111}
+.seg{background:#333;color:#fff}
+.card.visto .seg{background:#2a9d8f}
+#nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px}
+#nav button{background:#222;border:1px solid #444;color:#fff;font-size:22px;width:56px;height:48px;border-radius:12px}
+#pos{font-size:17px;color:#ccc;min-width:70px;text-align:center}
+#vmappa{display:none;position:relative}
+#mappa{height:calc(100vh - 150px);height:calc(100dvh - 150px);width:100%}
+.pin{background:#ffd400;color:#111;font-weight:800;border:2px solid #111;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 1px 4px rgba(0,0,0,.6)}
+.pin.domani{background:#e76f51;color:#fff}
+.pin.alt{background:#8ecae6}
+.pin.visto{opacity:.5}
+.pin.hotel{background:#111;color:#fff;border-color:#fff}
+.io{width:18px;height:18px;border-radius:50%;background:#1e90ff;border:3px solid #fff;box-shadow:0 0 0 6px rgba(30,144,255,.3)}
+.leaflet-popup-content{font-size:16px;margin:0;width:250px!important}
+.leaflet-container a.leaflet-popup-close-button{background:#fff;border-radius:50%;width:28px;height:28px;font-size:22px;line-height:26px;top:6px;right:6px;color:#111;box-shadow:0 1px 4px rgba(0,0,0,.5);z-index:2}
+.leaflet-popup-content-wrapper{padding:0;overflow:hidden;border-radius:14px}
+.pop img{display:block;width:100%;height:120px;object-fit:cover;background:#ccc}
+.pop .pc{padding:10px 12px 12px}
+.pop .pora{font-size:13px;color:#666;margin-bottom:2px}
+.pop .pn{font-size:18px;font-weight:800;line-height:1.2;color:#111}
+.pop .pb{font-size:15px;line-height:1.35;color:#333;margin:6px 0 4px}
+.pop .pd{display:block;font-size:14px;color:#0a6;font-weight:700;margin:4px 0 2px}
+.pop .gmb{display:block;margin-top:8px;background:#ffd400;color:#111!important;text-align:center;text-decoration:none;border-radius:10px;padding:13px 8px;font-size:17px;font-weight:800}
+#sheet{display:none;position:absolute;left:8px;right:8px;bottom:8px;z-index:1100;background:#fff;color:#111;border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.5);max-height:62%;overflow-y:auto}
+#sheet .x{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:#111;font-size:24px;line-height:30px;box-shadow:0 1px 4px rgba(0,0,0,.5);z-index:2}
+#sheet img{display:block;width:100%;height:110px;object-fit:cover;background:#ccc}
+#sheet .pc{padding:10px 12px 12px}
+#sheet .pora{font-size:13px;color:#666;margin-bottom:2px}
+#sheet .pn{font-size:19px;font-weight:800;line-height:1.2}
+#sheet .pb{font-size:15px;line-height:1.35;color:#333;margin:5px 0 4px}
+#sheet .pd{display:block;font-size:14px;color:#0a6;font-weight:700;margin:2px 0 4px}
+#sheet .bb{display:flex;gap:8px;margin-top:6px}
+#sheet .gmb,#sheet .apri{flex:1;margin:0;text-align:center;text-decoration:none;border-radius:10px;padding:13px 6px;font-size:16px;font-weight:800;border:0}
+#sheet .gmb{background:#ffd400;color:#111}
+#sheet .apri{background:#111;color:#fff;width:auto}
+#avviso{display:none;margin-top:6px;background:#5a1d1d;border:1px solid #c44;color:#fff;border-radius:10px;padding:10px 36px 10px 12px;font-size:15px;line-height:1.35;position:relative}
+#avviso button{position:absolute;right:4px;top:4px;background:none;border:0;color:#fff;font-size:22px;width:30px;height:30px}
+#centro{position:absolute;right:10px;bottom:28px;z-index:900;background:#fff;color:#111;border:2px solid rgba(0,0,0,.3);border-radius:12px;font-size:15px;font-weight:700;padding:10px 12px;display:none}
+.apri{display:block;margin-top:6px;background:#111;color:#fff;border:0;border-radius:8px;padding:10px;font-size:16px;font-weight:700;width:100%}
+#leg{position:absolute;left:8px;bottom:22px;z-index:900;background:rgba(17,17,17,.85);border-radius:10px;padding:6px 10px;font-size:13px}
+#leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin:0 4px 0 8px;vertical-align:-1px}
+#fonti{font-size:12px;color:#888;padding:10px 16px 30px;line-height:1.5}
+#fonti a{color:#aaa}
+#nuova{display:none;position:fixed;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2000;background:#ffd400;color:#111;font-weight:800;text-align:center;padding:14px;border-radius:12px;font-size:17px;border:0}
+</style>
+</head>
+<body>
+<div id="top">
+  <div class="riga"><h1>Hong Kong a card</h1><button id="gps">Dove sono</button><button id="ver"></button></div>
+  <div class="switch"><button id="bCard" class="on">Card</button><button id="bMappa">Mappa</button></div>
+  <div class="chips" id="chips"></div>
+  <div id="stato"></div>
+  <div id="avviso"><span id="avvisoT"></span><button id="avvisoX" aria-label="Chiudi">&times;</button></div>
+</div>
+<div id="vcard">
+  <div id="car"></div>
+  <div id="nav"><button id="prev" aria-label="Precedente">&lsaquo;</button><span id="pos"></span><button id="next" aria-label="Successiva">&rsaquo;</button></div>
+  <div id="fonti"></div>
+</div>
+<div id="vmappa"><div id="mappa"></div><div id="leg"><i style="background:#ffd400"></i>Stasera<i style="background:#e76f51"></i>Domani<i style="background:#8ecae6"></i>Alternative</div><button id="centro">Centra su di me</button><div id="sheet"></div></div>
+<button id="nuova">Nuova versione: tocca per aggiornare</button>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const VER=3;
+// link pulito: tolgo dalla barra ogni ?v= o ?_= (i vecchi link funzionano ancora)
+if(location.search)history.replaceState(null,"",location.pathname+location.hash);
+const HOTEL={lat:22.3000,lng:114.1700,nome:"Hotel: Hotel, [indirizzo dell'hotel]"};
+const SEZ={stasera:"Stasera",domani:"Domani lun 7/12",alt:"Alternative"};
+// foto: [file, autore, licenza, pagina commons]
+const P=[
+{id:"fayuen",s:"stasera",ora:"21:15, 15 min",nome:"Fa Yuen Street Market",lat:22.3240,lng:114.1713,
+ info:"Il mercato di strada dei residenti di Mong Kok: bancarelle di vestiti, frutta e snack sotto i palazzi. Più autentico del Ladies' Market, qui fanno la spesa gli abitanti.",
+ come:"<b>Ci sei già.</b> Cammina verso sud su Fa Yuen Street.",
+ gm:"Fa Yuen Street Market Mong Kok",modo:"walking",
+ foto:["fayuen","Jonashtand","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:202311_Market_stalls_in_Fa_Yuen_Street,_Mong_Kok.jpg"]},
+{id:"sneakers",s:"stasera",ora:"21:30, 20 min",nome:"Sneakers Street",lat:22.3185,lng:114.1722,
+ info:"Il tratto sud di Fa Yuen Street, tra Argyle Street e Dundas Street: decine di negozi di scarpe da ginnastica uno dopo l'altro, con modelli ed edizioni asiatiche che in Europa non arrivano.",
+ come:"<b>5 minuti a piedi</b> verso sud, sempre su Fa Yuen Street.",
+ cons:"Se non ti interessa, saltala. I negozi chiudono verso le 23.",
+ gm:"Sneakers Street Fa Yuen Street Mong Kok",modo:"walking",
+ foto:["sneakers","ThomasMomas","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Fa_Yuen_Street,_Mong_Kok,_Hongkong.jpg"]},
+{id:"ladies",s:"stasera",ora:"21:50, 30 min",nome:"Ladies' Market, Tung Choi Street",lat:22.3170,lng:114.1710,
+ info:"Circa un chilometro di bancarelle su Tung Choi Street, la via parallela a Fa Yuen Street: vestiti, gadget, souvenir. Il nome viene dai vestiti da donna che si vendevano qui una volta.",
+ come:"<b>2 minuti a piedi:</b> una via a ovest di Fa Yuen Street.",
+ cons:"Si contratta: parti da metà del prezzo. Le bancarelle chiudono verso le 23 e alcune iniziano a smontare prima.",
+ gm:"Ladies Market Tung Choi Street Mong Kok",modo:"walking",
+ foto:["ladies","TonySKTO","CC BY-SA 2.5","https://commons.wikimedia.org/wiki/File:Kowloon_Tung_Choi_Street.jpg"]},
+{id:"tinhau",s:"stasera",ora:"22:20, 10 min",nome:"Tin Hau Temple e gli indovini",lat:22.3099,lng:114.1707,
+ info:"Complesso di templi dell'Ottocento dedicato a Tin Hau, la dea del mare dei pescatori: è il tempio che dà il nome a Temple Street. Di sera, nella piazza davanti, ci sono gli indovini e a volte cantanti di opera cantonese.",
+ come:"<b>15 minuti a piedi</b> verso sud lungo Nathan Road, oppure MTR da Mong Kok a Yau Ma Tei, 1 fermata.",
+ cons:"Il tempio chiude nel pomeriggio, ma la piazza (Public Square Street) di sera è il posto degli indovini.",
+ gm:"Yau Ma Tei Tin Hau Temple",modo:"walking",
+ foto:["tinhau","Underwaterbuffalo","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Tin_Hau_Temple_Complex,_Yau_Ma_Tei_09.jpg"]},
+{id:"temple",s:"stasera",ora:"22:30, 30-40 min",nome:"Temple Street Night Market",lat:22.3065,lng:114.1700,
+ info:"Il mercato notturno più famoso di Hong Kong: bancarelle sotto le luci, dai gadget all'elettronica, e i tavolini all'aperto dei piatti di strada. Percorrilo da nord verso sud, fino a Jordan.",
+ come:"<b>Comincia</b> subito a sud del Tin Hau Temple.",
+ cons:"Le bancarelle del cibo stanno tra Jordan Road e Nanking Street e chiudono alle 23. Fonte: Time Out Hong Kong.",
+ gm:"Temple Street Night Market",modo:"walking",
+ foto:["temple","Daniel Case","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Temple_Street_Night_Market,_Kowloon,_Hong_Kong_3.jpg"]},
+{id:"hingkee",s:"stasera",ora:"Se avete fame, fino a mezzanotte",nome:"Hing Kee, claypot rice",lat:22.3109,lng:114.1712,
+ info:"Il riso cotto nella pentola di terracotta sul fuoco, con la crosta croccante sul fondo: lap cheong (salsiccia cantonese), pollo o costine. Famosa anche la frittata di ostriche.",
+ come:"<b>Accanto al Tin Hau Temple</b>, all'angolo con Wing Sing Lane.",
+ cons:"Sulla stessa via ci sono imitazioni: cerca l'insegna 興記. Aperto la sera fino a mezzanotte circa. Fonte: Zoy to the World, Autoreserve.",
+ gm:"Hing Kee Restaurant Temple Street Yau Ma Tei",modo:"walking",
+ foto:["hingkee","Ceeseven","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Spare_Rib_%26_Chicken_Feet_Claypot_Rice.jpg"]},
+{id:"mtr",s:"stasera",ora:"23:00, 20 min",nome:"MTR da Jordan a Central, uscita D2",lat:22.3049,lng:114.1717,
+ info:"Linea rossa Tsuen Wan da Jordan fino a Central, circa 10 minuti, 5 fermate. Esci dalla D2: Lan Kwai Fong è a 5 minuti a piedi.",
+ come:"<b>Jordan, uscita A o B</b> su Nathan Road, poi direzione Central. A Central prendi l'uscita D2.",
+ cons:"Gli ultimi MTR partono verso le 00:30: se resti a Central oltre quell'ora il ritorno è in taxi.",
+ gm:"Central MTR Station Exit D2 Hong Kong",modo:"transit",foto:null},
+{id:"lkf",s:"stasera",ora:"23:20, fino a mezzanotte",nome:"Lan Kwai Fong",lat:22.2811,lng:114.1556,
+ info:"Una stradina in salita a forma di L, piena di bar e locali, con la gente che beve in strada. Il posto più vivo di Central a notte fonda, fino a tardi.",
+ come:"<b>5 minuti a piedi</b> dalla uscita D2 di Central, in salita su D'Aguilar Street.",
+ cons:"Il venerdì e il sabato è pienissimo, la domenica è più tranquillo.",
+ gm:"Lan Kwai Fong Hong Kong",modo:"walking",
+ foto:["lkf","SOJackieHO","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:HK_Central_Lan_Kwai_Fong_Bar_nite_a.jpg"]},
+{id:"soho",s:"stasera",ora:"00:00-01:00",nome:"SoHo: Wyndham, Elgin e Staunton",lat:22.2819,lng:114.1531,
+ info:"Sopra Lan Kwai Fong, il quartiere dei cocktail bar e dei locali più tranquilli: Wyndham Street, Elgin Street e Staunton Street, una dietro l'altra, a piedi.",
+ come:"<b>10 minuti a piedi</b> da Lan Kwai Fong, in salita su Wyndham Street, poi Elgin Street e Staunton Street.",
+ cons:"Il rientro verso l'hotel è tutto in discesa: taxi da qui, circa 15 minuti.",
+ gm:"Elgin Street SoHo Hong Kong",modo:"walking",
+ foto:["soho","Casvenemac","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:HK_Soho_night_Central_Elgin_Street_Rick%27s.JPG"]},
+{id:"barsyp",s:"stasera",ora:"Se resti sveglio, vicino all'hotel",nome:"Bar a Sai Ying Pun: Second e Third Street",lat:22.2860,lng:114.1424,
+ info:"Second Street e Third Street sono le due vie con i bar, i caffè e i ristoranti nuovi di Sai Ying Pun, a pochi minuti a piedi dall'albergo.",
+ come:"<b>Dall'hotel</b>, circa 10 minuti a piedi verso est, a Second Street e Third Street.",
+ gm:"Second Street Sai Ying Pun Hong Kong",modo:"walking",
+ foto:["syp","DAISVC ssP roeskd","CC0","https://commons.wikimedia.org/wiki/File:HK_SYP_Sai_Ying_Pun_Second_Street_July_2024_R12S_002.jpg"]},
+{id:"rientro",s:"stasera",ora:"Dopo l'1:00, in taxi",nome:"Rientro in hotel",lat:22.3000,lng:114.1700,
+ info:"Hotel: Hotel, [indirizzo dell'hotel]. Da SoHo o Lan Kwai Fong è circa un quarto d'ora in taxi.",
+ come:"<b>Taxi rosso</b> dalla fermata dei taxi: dì \"[indirizzo dell'hotel]\" o mostra l'indirizzo.",
+ cons:"Gli ultimi MTR partono verso le 00:30. Dopo, solo taxi: tieni l'indirizzo pronto sul telefono.",
+ gm:"[indirizzo dell'hotel]",modo:"driving",foto:null},
+{id:"tsui",s:"domani",ora:"9:30, 30 min",nome:"Tsui Sing Lau, la pagoda",lat:22.4493,lng:114.0061,
+ info:"L'unica pagoda antica rimasta a Hong Kong, costruita dal clan Tang verso la fine del Trecento. In origine aveva sette piani, oggi tre: gli altri li hanno portati via i tifoni. Dentro c'è il dio degli esami.",
+ come:"<b>Parti dall'hotel alle 8:15:</b> MTR fino ad Admiralty, linea rossa fino a Mei Foo, poi linea Tuen Ma fino a Tin Shui Wai. Circa 1 ora. Dalla stazione 5 minuti a piedi.",
+ cons:"Lunedì aperta 9-13 e 14-17, chiusa il martedì. Fonte: Antiquities and Monuments Office.",
+ gm:"Tsui Sing Lau Pagoda",modo:"transit",
+ foto:["tsui","Nick-D","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Tsui_Sing_Lau_Pagoda_January_2026.jpg"]},
+{id:"tang",s:"domani",ora:"10:15, 1 ora e mezza",nome:"Ping Shan Heritage Trail e Tang Ancestral Hall",lat:22.4451,lng:114.0082,
+ info:"Un chilometro a piedi tra i villaggi del clan Tang, che vive qui dal XII secolo: pozzi antichi, santuari, sale di studio. Il cuore è la Tang Ancestral Hall, tre sale e due cortili, ancora usata per le cerimonie del clan, con accanto la Yu Kiu Ancestral Hall.",
+ come:"<b>A piedi dalla pagoda</b>, seguendo i cartelli del sentiero.",
+ cons:"Le due sale sono aperte ogni giorno 9-13 e 14-17. Fonte: Antiquities and Monuments Office.",
+ gm:"Tang Ancestral Hall Ping Shan",modo:"walking",
+ foto:["tang","Underwaterbuffalo","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Tang_Ancestral_Hall,_Ping_Shan_01.jpg"]},
+{id:"taiwingwah",s:"domani",ora:"12:15, pranzo",nome:"Tai Wing Wah, Yuen Long",lat:22.4461,lng:114.0285,
+ info:"Ristorante cantonese storico, segnalato come Bib Gourmand dalla Michelin, che cucina i piatti dei villaggi murati: il pollo ai cinque sapori, l'anatra arrosto con pasta di soia, il pesce con limone salato. A mezzogiorno anche dim sum.",
+ come:"<b>MTR Tuen Ma</b> da Tin Shui Wai a Yuen Long, 2 fermate, poi 5 minuti a piedi. Indirizzo: 2/F, 2-6 On Ning Road.",
+ cons:"Aperto ogni giorno 7-22. Fonte: Guida Michelin.",
+ gm:"Tai Wing Wah Restaurant Yuen Long On Ning Road",modo:"transit",
+ foto:["taiwingwah","Peachyeung316","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:The_Tai_Wing_Wah_Chinese_Restaurtant_in_Yuen_Long.jpg"]},
+{id:"kathing",s:"domani",ora:"13:45, 45 min",nome:"Kat Hing Wai, villaggio murato",lat:22.4396,lng:114.0640,
+ info:"Villaggio del clan Tang circondato da mura di mattoni, torri d'angolo e un fossato, ancora abitato. Nel 1899 il clan resistette agli inglesi; le porte di ferro furono portate in Irlanda e restituite nel 1925.",
+ come:"<b>MTR Tuen Ma</b> da Yuen Long a Kam Sheung Road, 1 fermata, poi 10 minuti a piedi.",
+ cons:"È un villaggio abitato: si lascia una piccola offerta all'ingresso e non si fotografa dentro le case. Fonte: Trip.com, Visit Our China.",
+ gm:"Kat Hing Wai Kam Tin",modo:"transit",
+ foto:["kathing","Chong Fat","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:HK_KamTin_KatHingWai_2014_(brighter_version).jpg"]},
+{id:"taifutai",s:"domani",ora:"15:00, 45 min",nome:"Tai Fu Tai Mansion, San Tin",lat:22.4997,lng:114.0764,
+ info:"Residenza costruita nel 1865 per Man Chung-luen, un mandarino del clan Man. È una delle case storiche più decorate di Hong Kong: intagli in legno, ceramiche e stucchi colorati, con dettagli occidentali.",
+ come:"<b>Taxi verde dei New Territories</b> da Kam Tin, circa 15 minuti. I taxi verdi girano solo qui e costano meno di quelli rossi.",
+ cons:"Lunedì aperta 8-13 e 14-18. Fonte: Antiquities and Monuments Office.",
+ gm:"Tai Fu Tai Mansion San Tin",modo:"driving",
+ foto:["taifutai","Pedist","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Tai_Fu_Tai_Mansion.jpg"]},
+{id:"ssp",s:"domani",ora:"Cena dalle 18:30",nome:"Cena a Sham Shui Po",lat:22.3302,lng:114.1625,
+ info:"Il quartiere più popolare e autentico di Kowloon: mercati di stoffe, di elettronica usata su Apliu Street e piccoli locali di quartiere. Qui ci vengono gli abitanti, non i turisti.",
+ come:"<b>Da Tai Fu Tai</b> taxi fino a Sheung Shui, 15 minuti. Poi East Rail fino a Kowloon Tong, linea verde fino a Prince Edward e linea rossa fino a Sham Shui Po. Circa 1 ora.",
+ cons:"Su Pei Ho Street c'è Kung Wo Beancurd Factory, il tofu fatto a mano. Controlla gli orari su Google Maps prima di andare.",
+ gm:"Sham Shui Po MTR Station",modo:"transit",
+ foto:["ssp","姒姓賢寧","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Ki_Lung_Street,_Sham_Shui_Po_in_April_2022.jpg"]},
+
+{id:"linheung",s:"alt",ora:"Colazione, 1 ora",nome:"Lin Heung Lau, dim sum coi carrelli",lat:22.2866,lng:114.1516,
+ info:"Storica sala da tè cantonese, aperta in città dagli anni '20: i dim sum passano sui carrelli e ognuno prende quello che vuole. Rumorosa, si divide il tavolo con gli sconosciuti. Nel 2026 si è spostata a Sheung Wan.",
+ come:"<b>10 minuti dall'hotel:</b> 249-253 Des Voeux Road Central.",
+ cons:"Aperta 9-23. Fonte: Time Out Hong Kong. Dall'hotel è comoda prima di partire: se domani mattina vuoi passarci, parti più tardi.",
+ gm:"Lin Heung Lau 249 Des Voeux Road Central Sheung Wan",modo:"walking",
+ foto:["linheung","Xuthoria","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Hong_Kong_2026_-_Lin_Heung_Lau_01.jpg"]},
+{id:"wts",s:"alt",ora:"1 ora",nome:"Wong Tai Sin Temple",lat:22.3428,lng:114.1936,
+ info:"Il tempio taoista più frequentato di Hong Kong. La gente scuote i bastoncini della fortuna (kau cim) finché ne cade uno, e poi se lo fa interpretare.",
+ come:"<b>MTR</b> fino a Wong Tai Sin, uscita B2, poi 2 minuti a piedi.",
+ cons:"Aperto ogni giorno dalle 7 alle 17:30 circa. Fonte: Time Out Hong Kong.",
+ gm:"Wong Tai Sin Temple",modo:"transit",
+ foto:["wts","CEphoto, Uwe Aranas","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Hong_Kong_China_Wong-Tai-Sin-Temple-01.jpg"]},
+{id:"apliu",s:"alt",ora:"1-2 ore",nome:"Apliu Street, Sham Shui Po",lat:22.3299,lng:114.1623,
+ info:"Il mercato delle pulci dell'elettronica: telefoni usati, cavi, radio vecchie e pezzi di ricambio sulle bancarelle. Tutto intorno ci sono le vie delle stoffe e dei bottoni.",
+ come:"<b>MTR Sham Shui Po</b>, uscita A2.",
+ gm:"Apliu Street Sham Shui Po",modo:"transit",
+ foto:["apliu","Wing1990hk","CC BY 3.0","https://commons.wikimedia.org/wiki/File:Apliu_Street_201506.jpg"]},
+{id:"tram",s:"alt",ora:"1 ora",nome:"Tram a due piani (Ding Ding)",lat:22.2873,lng:114.1504,
+ info:"I tram dell'isola girano dal 1904. Sali sul piano di sopra, in prima fila, e attraversi Sheung Wan, Central, Wan Chai e Causeway Bay in mezzo al traffico e ai palazzi.",
+ come:"<b>Fermate lungo la costa nord dell'isola</b>. Si paga all'uscita, con la carta Octopus o in contanti.",
+ gm:"Western Market Tram Stop",modo:"walking",
+ foto:["tram","Ank Kumar","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Hong_Kong_Tramways_Double_Decker_Tram_(Ank_Kumar)_01.jpg"]},
+{id:"starferry",s:"alt",ora:"Sera, 10 min di traversata",nome:"Star Ferry e Symphony of Lights",lat:22.2935,lng:114.1680,
+ info:"Il traghetto che attraversa il porto dal 1888, da Central a Tsim Sha Tsui: il modo più bello di vedere lo skyline. Alle 20 sul lungomare di Tsim Sha Tsui c'è lo spettacolo di luci sui grattacieli.",
+ come:"<b>Central Pier 7</b>, a Central. Costa pochi dollari.",
+ gm:"Star Ferry Tsim Sha Tsui Pier",modo:"transit",
+ foto:["starferry","Alexkom000","CC BY 4.0","https://commons.wikimedia.org/wiki/File:2024-12-27_A_Star_Ferry_crosses_Victoria_Harbour_1.jpg"]},
+{id:"cheungchau",s:"alt",ora:"Mezza giornata",nome:"Isola di Cheung Chau",lat:22.2086,lng:114.0283,
+ info:"Isola di pescatori senza auto: porto pieno di barche, tempietti, polpette di pesce in strada e un sentiero sulla costa fino alla grotta del pirata Cheung Po Tsai.",
+ come:"<b>Traghetto da Central Pier 5</b>, 35-55 minuti a seconda della corsa.",
+ gm:"Cheung Chau Ferry Pier",modo:"transit",
+ foto:["cheungchau","Clément Bucco-Lechat","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Boat_in_Cheung_Chau_Wan_harbour.JPG"]}
+];
+
+const $=s=>document.querySelector(s);
+const LS="hkgiro-visto";
+let visti=JSON.parse(localStorage.getItem(LS)||"{}");
+let filtro=null, io=null, mappa=null, markers={}, ioMarker=null, ioCerchio=null, minis={}, minisIo={}, gpsWatch=null, vista="card", popAperto=null;
+function oraHK(){return new Intl.DateTimeFormat("it-IT",{timeZone:"Asia/Hong_Kong",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()).reduce((a,p)=>(a[p.type]=p.value,a),{})}
+function filtroDefault(){const t=oraHK();const d=+t.day,m=+t.month,h=+t.hour;if(m===12&&d===6)return"stasera";if(m===12&&d===7&&h<4)return"stasera";if(m===12&&d===7)return"domani";return"tutte"}
+filtro=localStorage.getItem("hkgiro-filtro-"+filtroDefault())||filtroDefault();
+function lista(){return filtro==="tutte"?P:P.filter(p=>p.s===filtro)}
+function breve(p){const m=p.info.match(/^.*?[.!?](\s|$)/);let t=m?m[0].trim():p.info;if(t.length>150)t=t.slice(0,147).replace(/\s\S*$/,"")+"...";return t}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function gmUrl(p){return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(p.gm)+"&travelmode="+p.modo}
+function km(a,b){const R=6371,r=x=>x*Math.PI/180;const dl=r(b.lat-a.lat),dg=r(b.lng-a.lng);const h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function distTxt(p){if(!io)return"";const d=km(io,p);if(d<2.5){const m=Math.round(d*1.3/5*60);return(d<1?Math.round(d*1000)+" m":d.toFixed(1).replace(".",",")+" km")+" da te, circa "+Math.max(1,m)+" min a piedi"}return d.toFixed(0)+" km da te in linea d'aria"}
+
+function chips(){
+  const c=$("#chips");c.innerHTML="";
+  [["stasera","Stasera"],["domani","Domani"],["alt","Alternative"],["tutte","Tutte"]].forEach(([k,t])=>{
+    const n=k==="tutte"?P.length:P.filter(p=>p.s===k).length;
+    const b=document.createElement("button");b.className="chip"+(filtro===k?" on":"");b.textContent=t+" "+n;
+    b.onclick=()=>{chiudiSheet();filtro=k;localStorage.setItem("hkgiro-filtro-"+filtroDefault(),k);chips();render();aggiornaMappa(true)};c.appendChild(b)});
+}
+function render(){
+  Object.values(minis).forEach(m=>m.remove());minis={};minisIo={};
+  const car=$("#car");car.innerHTML="";
+  lista().forEach((p,i)=>{
+    const n=P.indexOf(p)+1;
+    const d=document.createElement("article");d.className="card"+(visti[p.id]?" visto":"");d.id="c-"+p.id;d.dataset.id=p.id;
+    const f=p.foto?`<div class="foto" style="background-image:url('img/${p.foto[0]}.jpg?v=${VER}')"><span class="num">${n}</span><span class="badge">Visto</span><a class="cred" href="${p.foto[3]}" target="_blank" rel="noopener">Foto ${esc(p.foto[1])}, ${p.foto[2]}, Wikimedia Commons</a></div>`
+      :`<div class="foto" style="background:linear-gradient(135deg,#264653,#2a9d8f)"><span class="num">${n}</span><span class="badge">Visto</span></div>`;
+    d.innerHTML=f+`<div class="corpo"><div class="ora">${SEZ[p.s]} · ${esc(p.ora)}</div><h2>${esc(p.nome)}</h2>
+      <p class="info">${esc(p.info)}</p><p class="come">${p.come}</p>${p.cons?`<p class="cons">${esc(p.cons)}</p>`:""}
+      <div class="dist" data-d="${p.id}">${distTxt(p)}</div>
+      <div class="mini"><div class="mm" id="mm-${p.id}"></div><button class="tocca" data-m="${p.id}" aria-label="Apri la mappa"><span>Tocca per la mappa grande</span></button></div>
+      <div class="bott"><a class="vai" href="${gmUrl(p)}" target="_blank" rel="noopener">Google Maps</a><button class="seg" data-v="${p.id}">${visti[p.id]?"Visto ✓":"Segna visto"}</button></div></div>`;
+    car.appendChild(d);
+  });
+  car.scrollLeft=0;
+  // prima card non vista
+  const prima=lista().find(p=>!visti[p.id]);
+  if(prima)setTimeout(()=>vaiCard(prima.id,false),50);
+  osserva();posizione();
+}
+function osserva(){
+  const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mini(e.target.dataset.id)}),{root:$("#car"),rootMargin:"0px 100% 0px 100%"});
+  document.querySelectorAll(".card").forEach(c=>ob.observe(c));
+}
+function mini(id){
+  if(minis[id])return;const p=P.find(x=>x.id===id);const el=document.getElementById("mm-"+id);if(!el)return;
+  el.style.height="100%";
+  const m=L.map(el,{zoomControl:false,attributionControl:false,dragging:false,touchZoom:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,tap:false}).setView([p.lat,p.lng],p.s==="domani"?13:15);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19}).addTo(m);
+  L.marker([p.lat,p.lng],{icon:pin(p),interactive:false}).addTo(m);
+  if(io&&km(io,p)<4){minisIo[id]=L.marker([io.lat,io.lng],{icon:L.divIcon({className:"",html:'<div class="io"></div>',iconSize:[18,18]}),interactive:false}).addTo(m);m.fitBounds([[p.lat,p.lng],[io.lat,io.lng]],{padding:[25,25],maxZoom:16})}
+  minis[id]=m;
+}
+function pin(p){const n=P.indexOf(p)+1;const cl=p.s==="domani"?"domani":p.s==="alt"?"alt":"";return L.divIcon({className:"",html:`<div class="pin ${cl}${visti[p.id]?" visto":""}">${n}</div>`,iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-14]})}
+function vaiCard(id,smooth=true){const c=document.getElementById("c-"+id);if(!c)return;const car=$("#car");car.scrollTo({left:c.offsetLeft-(car.clientWidth-c.clientWidth)/2,behavior:smooth?"smooth":"auto"})}
+function corrente(){const car=$("#car");const mid=car.scrollLeft+car.clientWidth/2;let best=null,bd=1e9;document.querySelectorAll(".card").forEach(c=>{const d=Math.abs(c.offsetLeft+c.clientWidth/2-mid);if(d<bd){bd=d;best=c}});return best}
+function posizione(){const cs=[...document.querySelectorAll(".card")];const c=corrente();$("#pos").textContent=cs.length?(cs.indexOf(c)+1)+" / "+cs.length:""}
+$("#car").addEventListener("scroll",()=>{clearTimeout(window._st);window._st=setTimeout(posizione,80)});
+$("#prev").onclick=()=>{const cs=[...document.querySelectorAll(".card")];const i=cs.indexOf(corrente());if(i>0)vaiCard(cs[i-1].dataset.id)};
+$("#next").onclick=()=>{const cs=[...document.querySelectorAll(".card")];const i=cs.indexOf(corrente());if(i<cs.length-1)vaiCard(cs[i+1].dataset.id)};
+$("#car").addEventListener("click",e=>{
+  const v=e.target.closest("[data-v]");if(v){const id=v.dataset.v;visti[id]=!visti[id];if(!visti[id])delete visti[id];localStorage.setItem(LS,JSON.stringify(visti));
+    const c=document.getElementById("c-"+id);c.classList.toggle("visto",!!visti[id]);v.textContent=visti[id]?"Visto ✓":"Segna visto";if(markers[id])markers[id].setIcon(pin(P.find(p=>p.id===id)));stato();return}
+  const m=e.target.closest("[data-m]");if(m){apriMappa(m.dataset.m)}
+});
+function altezzaMappa(){$("#mappa").style.height=Math.max(300,innerHeight-$("#top").offsetHeight)+"px";if(mappa)mappa.invalidateSize()}
+addEventListener("resize",()=>{if(vista==="mappa")altezzaMappa()});
+function setVista(v){vista=v;$("#bCard").classList.toggle("on",v==="card");$("#bMappa").classList.toggle("on",v==="mappa");$("#vcard").style.display=v==="card"?"block":"none";$("#vmappa").style.display=v==="mappa"?"block":"none";
+  if(v==="mappa"){altezzaMappa();initMappa();setTimeout(()=>mappa.invalidateSize(),50)}else{setTimeout(()=>{Object.values(minis).forEach(m=>m.invalidateSize())},50)}}
+$("#bCard").onclick=()=>setVista("card");$("#bMappa").onclick=()=>{setVista("mappa");aggiornaMappa(true)};
+function initMappa(){
+  if(mappa)return;
+  mappa=L.map("mappa",{zoomSnap:.5,tap:true}).setView([22.38,114.12],11);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxNativeZoom:19,maxZoom:20,attribution:'&copy; OpenStreetMap'}).addTo(mappa);
+  L.marker([HOTEL.lat,HOTEL.lng],{icon:L.divIcon({className:"",html:'<div class="pin hotel">H</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(mappa).bindPopup("<b>"+esc(HOTEL.nome)+"</b>");
+  P.forEach(p=>{if(p.id==="rientro")return;const mk=L.marker([p.lat,p.lng],{icon:pin(p)}).addTo(mappa);
+    mk.on("click",()=>apriSheet(p.id));markers[p.id]=mk});
+  mappa.on("click",()=>chiudiSheet());
+  if(io)mettiIo();
+}
+function apriSheet(id){
+  const p=P.find(x=>x.id===id);popAperto=id;const sh=$("#sheet");
+  const img=p.foto?`<img src="img/${p.foto[0]}.jpg?v=${VER}" alt="">`:"";
+  sh.innerHTML=`<button class="x" aria-label="Chiudi">&times;</button>${img}<div class="pc"><div class="pora">${P.indexOf(p)+1} · ${SEZ[p.s]} · ${esc(p.ora)}</div><div class="pn">${esc(p.nome)}</div><div class="pb">${esc(breve(p))}</div><span class="pd" data-d="${p.id}">${distTxt(p)}</span><div class="bb"><a class="gmb" href="${gmUrl(p)}" target="_blank" rel="noopener">Apri in Google Maps</a><button class="apri" data-c="${p.id}">Apri la card</button></div></div>`;
+  sh.style.display="block";sh.scrollTop=0;
+  sh.querySelector(".x").onclick=e=>{e.stopPropagation();chiudiSheet()};
+  sh.querySelector("[data-c]").onclick=()=>{chiudiSheet();if(filtro!=="tutte"&&p.s!==filtro){filtro=p.s;chips();render()}setVista("card");setTimeout(()=>{vaiCard(id);mini(id)},120)};
+  const im=sh.querySelector("img");
+  inquadra(id);if(im&&!im.complete)im.onload=()=>{if(popAperto===id)inquadra(id)};
+}
+function chiudiSheet(){popAperto=null;$("#sheet").style.display="none"}
+function inquadra(id){if(!mappa)return;const p=P.find(x=>x.id===id);const h=mappa.getSize().y;
+  const sh=$("#sheet");const sb=sh.style.display==="block"?sh.offsetHeight+24:40;
+  const pts=io?[[p.lat,p.lng],[io.lat,io.lng]]:[[p.lat,p.lng]];
+  mappa.fitBounds(pts,{paddingTopLeft:[40,40],paddingBottomRight:[40,Math.min(sb,h-120)],maxZoom:io?17:16,animate:true})}
+function aggiornaMappa(fit){if(!mappa)return;P.forEach(p=>{const mk=markers[p.id];if(!mk)return;const on=filtro==="tutte"||p.s===filtro;if(on&&!mappa.hasLayer(mk))mk.addTo(mappa);if(!on&&mappa.hasLayer(mk))mappa.removeLayer(mk)});
+  if(fit){const pts=lista().filter(p=>p.id!=="rientro").map(p=>[p.lat,p.lng]);if(pts.length)mappa.fitBounds(pts,{padding:[40,40],maxZoom:16})}}
+function apriMappa(id){setVista("mappa");aggiornaMappa(false);const p=P.find(x=>x.id===id);setTimeout(()=>{mappa.setView([p.lat,p.lng],16);apriSheet(id)},80)}
+function mettiIo(){Object.values(minisIo).forEach(m=>m.setLatLng([io.lat,io.lng]));if(!mappa||!io)return;$("#centro").style.display="block";const ic=L.divIcon({className:"",html:'<div class="io"></div>',iconSize:[18,18]});
+  if(ioMarker){ioMarker.setLatLng([io.lat,io.lng]);ioCerchio.setLatLng([io.lat,io.lng]).setRadius(io.acc)}
+  else{ioCerchio=L.circle([io.lat,io.lng],{radius:io.acc,color:"#1e90ff",weight:1,fillColor:"#1e90ff",fillOpacity:.15,interactive:false}).addTo(mappa);ioMarker=L.marker([io.lat,io.lng],{icon:ic,zIndexOffset:1000}).addTo(mappa).bindPopup(()=>"<div class='pc'><b>Sei qui</b><br>Precisione circa "+Math.round(io.acc)+" m</div>")}}
+function avviso(t){$("#avvisoT").textContent=t||"";$("#avviso").style.display=t?"block":"none";if(vista==="mappa")altezzaMappa()}
+$("#avvisoX").onclick=()=>avviso("");
+const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent), inTG=/Telegram/i.test(navigator.userAgent)||typeof window.TelegramWebviewProxy!=="undefined";
+function msgNegato(){
+  if(inTG)return "La posizione è bloccata nel browser di Telegram. Apri il link in Chrome: tre puntini in alto, Apri in Chrome.";
+  if(iOS&&/CriOS/.test(navigator.userAgent))return "Posizione bloccata. Su iPhone: Impostazioni > Chrome > Posizione > Mentre usi l'app. Poi in Chrome ricarica la pagina e tocca Consenti.";
+  if(iOS)return "Posizione bloccata. Su iPhone: Impostazioni > Privacy e sicurezza > Localizzazione: attiva, e per Safari scegli Mentre usi l'app. Poi ricarica la pagina.";
+  return "Posizione bloccata. In Chrome tocca l'icona a sinistra dell'indirizzo > Autorizzazioni > Posizione > Consenti, poi ricarica la pagina.";
+}
+function gpsOff(){if(gpsWatch!==null)navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null;$("#gps").classList.remove("on");$("#gps").textContent="Dove sono"}
+function gpsOn(daUtente){
+  if(!window.isSecureContext||!navigator.geolocation){avviso("Questo browser non dà la posizione. Apri la pagina in Chrome.");return}
+  if(gpsWatch!==null)return;
+  $("#gps").textContent="Cerco...";$("#gps").classList.remove("pulsa");
+  gpsWatch=navigator.geolocation.watchPosition(pos=>{
+    const primo=!io;io={lat:pos.coords.latitude,lng:pos.coords.longitude,acc:pos.coords.accuracy||30};
+    $("#gps").classList.add("on");$("#gps").textContent="Ti vedo";avviso("");
+    document.querySelectorAll("[data-d]").forEach(el=>{const p=P.find(x=>x.id===el.dataset.d);el.textContent=distTxt(p)});mettiIo();
+    if(primo){Object.keys(minis).forEach(id=>{minis[id].remove();delete minis[id];delete minisIo[id]});document.querySelectorAll(".card").forEach(c=>{const r=c.getBoundingClientRect();if(r.right>0&&r.left<innerWidth)mini(c.dataset.id)});
+      if(mappa&&vista==="mappa"){if(popAperto)inquadra(popAperto);else if(daUtente)mappa.setView([io.lat,io.lng],16)}}
+    stato()},
+    err=>{
+      if(err.code===1){gpsOff();if(daUtente)avviso(msgNegato())}
+      else if(!io){$("#gps").textContent="Cerco...";avviso(err.code===3?"Il GPS ci mette un po': resta all'aperto, continuo a cercare.":"Il telefono non trova la posizione: controlla che la Localizzazione sia attiva. Continuo a cercare.")}
+    },{enableHighAccuracy:true,maximumAge:10000,timeout:25000});
+}
+$("#gps").onclick=()=>{
+  if(io&&gpsWatch!==null){if(vista!=="mappa"){setVista("mappa");aggiornaMappa(false)}setTimeout(()=>mappa.setView([io.lat,io.lng],16),80);return}
+  gpsOn(true);
+};
+$("#centro").onclick=()=>{if(io&&mappa)mappa.setView([io.lat,io.lng],16)};
+// accende il GPS da solo, salvo se è già bloccato
+// Chrome blocca la richiesta senza un tocco: la accendo da solo solo se il permesso c'è già
+(async()=>{let st="prompt";try{if(navigator.permissions)st=(await navigator.permissions.query({name:"geolocation"})).state}catch(e){}
+  if(st==="granted")gpsOn(false);else{$("#gps").classList.add("pulsa");stato("Tocca Dove sono e poi Consenti: vedi dove sei sulla mappa")}})();
+let suggerimento="";
+function stato(msg){if(msg){suggerimento=gpsWatch===null?msg:"";$("#stato").textContent=msg;return}if(suggerimento&&gpsWatch===null){$("#stato").textContent=suggerimento;return}suggerimento="";const t=oraHK();const l=lista();const v=l.filter(p=>visti[p.id]).length;$("#stato").textContent=`Ora a Hong Kong ${t.hour}:${t.minute} · visti ${v} su ${l.length}`}
+$("#fonti").innerHTML='Orari controllati il 6/12/2026 su <a href="https://www.amo.gov.hk" target="_blank" rel="noopener">Antiquities and Monuments Office</a>, Time Out Hong Kong, Guida Michelin, Lonely Planet, Discover Hong Kong. Possono cambiare: in caso di dubbio guarda Google Maps. Mappe &copy; OpenStreetMap. Foto da Wikimedia Commons, autori e licenze sulle foto.';
+$("#ver").textContent="v"+VER+" ↻";
+// ricarica saltando la cache (GitHub Pages tiene le pagine 10 minuti); la barra torna pulita all'avvio
+function ricarica(v){location.replace(location.pathname+"?_="+(v||Date.now())+location.hash)}
+$("#ver").onclick=()=>ricarica();
+// all'avvio e quando si torna sulla scheda: se version.json dice una versione più nuova, ricarico da solo una volta sola
+async function checkVer(){try{const r=await fetch("version.json?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json();const v=+j.v;if(!(v>VER))return;
+  const k="ricaricato-"+v;if(sessionStorage.getItem(k)){$("#nuova").style.display="block";return}sessionStorage.setItem(k,"1");ricarica(v)}catch(e){}}
+$("#nuova").onclick=()=>ricarica();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkVer()});
+checkVer();
+setInterval(checkVer,120000);setInterval(()=>stato(),30000);
+chips();render();stato();
+</script>
+</body>
+</html>
