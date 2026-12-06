@@ -74,6 +74,18 @@ h1{font-size:18px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overfl
 .pop .pb{font-size:15px;line-height:1.35;color:#333;margin:6px 0 4px}
 .pop .pd{display:block;font-size:14px;color:#0a6;font-weight:700;margin:4px 0 2px}
 .pop .gmb{display:block;margin-top:8px;background:#ffd400;color:#111!important;text-align:center;text-decoration:none;border-radius:10px;padding:13px 8px;font-size:17px;font-weight:800}
+#sheet{display:none;position:absolute;left:8px;right:8px;bottom:8px;z-index:1100;background:#fff;color:#111;border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.5);max-height:62%;overflow-y:auto}
+#sheet .x{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:#111;font-size:24px;line-height:30px;box-shadow:0 1px 4px rgba(0,0,0,.5);z-index:2}
+#sheet img{display:block;width:100%;height:110px;object-fit:cover;background:#ccc}
+#sheet .pc{padding:10px 12px 12px}
+#sheet .pora{font-size:13px;color:#666;margin-bottom:2px}
+#sheet .pn{font-size:19px;font-weight:800;line-height:1.2}
+#sheet .pb{font-size:15px;line-height:1.35;color:#333;margin:5px 0 4px}
+#sheet .pd{display:block;font-size:14px;color:#0a6;font-weight:700;margin:2px 0 4px}
+#sheet .bb{display:flex;gap:8px;margin-top:6px}
+#sheet .gmb,#sheet .apri{flex:1;margin:0;text-align:center;text-decoration:none;border-radius:10px;padding:13px 6px;font-size:16px;font-weight:800;border:0}
+#sheet .gmb{background:#ffd400;color:#111}
+#sheet .apri{background:#111;color:#fff;width:auto}
 #avviso{display:none;margin-top:6px;background:#5a1d1d;border:1px solid #c44;color:#fff;border-radius:10px;padding:10px 36px 10px 12px;font-size:15px;line-height:1.35;position:relative}
 #avviso button{position:absolute;right:4px;top:4px;background:none;border:0;color:#fff;font-size:22px;width:30px;height:30px}
 #centro{position:absolute;right:10px;bottom:28px;z-index:900;background:#fff;color:#111;border:2px solid rgba(0,0,0,.3);border-radius:12px;font-size:15px;font-weight:700;padding:10px 12px;display:none}
@@ -98,7 +110,7 @@ h1{font-size:18px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overfl
   <div id="nav"><button id="prev" aria-label="Precedente">&lsaquo;</button><span id="pos"></span><button id="next" aria-label="Successiva">&rsaquo;</button></div>
   <div id="fonti"></div>
 </div>
-<div id="vmappa"><div id="mappa"></div><div id="leg"><i style="background:#ffd400"></i>Stasera<i style="background:#e76f51"></i>Domani<i style="background:#8ecae6"></i>Alternative</div><button id="centro">Centra su di me</button></div>
+<div id="vmappa"><div id="mappa"></div><div id="leg"><i style="background:#ffd400"></i>Stasera<i style="background:#e76f51"></i>Domani<i style="background:#8ecae6"></i>Alternative</div><button id="centro">Centra su di me</button><div id="sheet"></div></div>
 <button id="nuova">Nuova versione: tocca per aggiornare</button>
 <script>(function(){const m=location.search.match(/finto=([\d.]+),([\d.]+)/);if(!m)return;const g={watchPosition(ok){setTimeout(()=>ok({coords:{latitude:+m[1],longitude:+m[2],accuracy:35}}),300);return 1},clearWatch(){},getCurrentPosition(ok){this.watchPosition(ok)}};Object.defineProperty(navigator,"geolocation",{value:g});Object.defineProperty(navigator,"permissions",{value:{query:async()=>({state:"granted"})}})})()</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -239,7 +251,7 @@ function chips(){
   [["stasera","Stasera"],["domani","Domani"],["alt","Alternative"],["tutte","Tutte"]].forEach(([k,t])=>{
     const n=k==="tutte"?P.length:P.filter(p=>p.s===k).length;
     const b=document.createElement("button");b.className="chip"+(filtro===k?" on":"");b.textContent=t+" "+n;
-    b.onclick=()=>{filtro=k;localStorage.setItem("hkgiro-filtro-"+filtroDefault(),k);chips();render();aggiornaMappa(true)};c.appendChild(b)});
+    b.onclick=()=>{chiudiSheet();filtro=k;localStorage.setItem("hkgiro-filtro-"+filtroDefault(),k);chips();render();aggiornaMappa(true)};c.appendChild(b)});
 }
 function render(){
   Object.values(minis).forEach(m=>m.remove());minis={};minisIo={};
@@ -296,21 +308,28 @@ function initMappa(){
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxNativeZoom:19,maxZoom:20,attribution:'&copy; OpenStreetMap'}).addTo(mappa);
   L.marker([HOTEL.lat,HOTEL.lng],{icon:L.divIcon({className:"",html:'<div class="pin hotel">H</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(mappa).bindPopup("<b>"+esc(HOTEL.nome)+"</b>");
   P.forEach(p=>{if(p.id==="rientro")return;const mk=L.marker([p.lat,p.lng],{icon:pin(p)}).addTo(mappa);
-    mk.bindPopup(()=>popHtml(p),{maxWidth:250,minWidth:250,autoPanPaddingTopLeft:[10,10],autoPanPaddingBottomRight:[10,10]});markers[p.id]=mk});
-  mappa.on("popupclose",()=>{popAperto=null});
-  mappa.on("popupopen",e=>{const el=e.popup.getElement();const im=el.querySelector("img");if(im&&!im.complete)im.onload=()=>e.popup.update();
-    const b=el.querySelector("[data-c]");popAperto=b?b.dataset.c:null;if(popAperto&&io)setTimeout(()=>{if(popAperto)inquadra(popAperto)},450);if(b)b.onclick=()=>{const id=b.dataset.c;const p=P.find(x=>x.id===id);if(filtro!=="tutte"&&p.s!==filtro){filtro=p.s;chips();render()}setVista("card");setTimeout(()=>{vaiCard(id);mini(id)},120)}});
+    mk.on("click",()=>apriSheet(p.id));markers[p.id]=mk});
+  mappa.on("click",()=>chiudiSheet());
   if(io)mettiIo();
 }
-function popHtml(p){
+function apriSheet(id){
+  const p=P.find(x=>x.id===id);popAperto=id;const sh=$("#sheet");
   const img=p.foto?`<img src="img/${p.foto[0]}.jpg?v=2" alt="">`:"";
-  return `<div class="pop">${img}<div class="pc"><div class="pora">${P.indexOf(p)+1} · ${SEZ[p.s]} · ${esc(p.ora)}</div><div class="pn">${esc(p.nome)}</div><div class="pb">${esc(breve(p))}</div><span class="pd" data-d="${p.id}">${distTxt(p)}</span><a class="gmb" href="${gmUrl(p)}" target="_blank" rel="noopener">Apri in Google Maps</a><button class="apri" data-c="${p.id}">Apri la card</button></div></div>`}
-function inquadra(id){if(!mappa||!io)return;const p=P.find(x=>x.id===id);const h=mappa.getSize().y;
-  const pe=document.querySelector(".leaflet-popup");const ph=pe?pe.offsetHeight+20:300;
-  mappa.fitBounds([[p.lat,p.lng],[io.lat,io.lng]],{paddingTopLeft:[30,Math.min(ph,h-140)],paddingBottomRight:[30,50],maxZoom:17,animate:false})}
+  sh.innerHTML=`<button class="x" aria-label="Chiudi">&times;</button>${img}<div class="pc"><div class="pora">${P.indexOf(p)+1} · ${SEZ[p.s]} · ${esc(p.ora)}</div><div class="pn">${esc(p.nome)}</div><div class="pb">${esc(breve(p))}</div><span class="pd" data-d="${p.id}">${distTxt(p)}</span><div class="bb"><a class="gmb" href="${gmUrl(p)}" target="_blank" rel="noopener">Apri in Google Maps</a><button class="apri" data-c="${p.id}">Apri la card</button></div></div>`;
+  sh.style.display="block";sh.scrollTop=0;
+  sh.querySelector(".x").onclick=e=>{e.stopPropagation();chiudiSheet()};
+  sh.querySelector("[data-c]").onclick=()=>{chiudiSheet();if(filtro!=="tutte"&&p.s!==filtro){filtro=p.s;chips();render()}setVista("card");setTimeout(()=>{vaiCard(id);mini(id)},120)};
+  const im=sh.querySelector("img");
+  inquadra(id);if(im&&!im.complete)im.onload=()=>{if(popAperto===id)inquadra(id)};
+}
+function chiudiSheet(){popAperto=null;$("#sheet").style.display="none"}
+function inquadra(id){if(!mappa)return;const p=P.find(x=>x.id===id);const h=mappa.getSize().y;
+  const sh=$("#sheet");const sb=sh.style.display==="block"?sh.offsetHeight+24:40;
+  const pts=io?[[p.lat,p.lng],[io.lat,io.lng]]:[[p.lat,p.lng]];
+  mappa.fitBounds(pts,{paddingTopLeft:[40,40],paddingBottomRight:[40,Math.min(sb,h-120)],maxZoom:io?17:16,animate:true})}
 function aggiornaMappa(fit){if(!mappa)return;P.forEach(p=>{const mk=markers[p.id];if(!mk)return;const on=filtro==="tutte"||p.s===filtro;if(on&&!mappa.hasLayer(mk))mk.addTo(mappa);if(!on&&mappa.hasLayer(mk))mappa.removeLayer(mk)});
   if(fit){const pts=lista().filter(p=>p.id!=="rientro").map(p=>[p.lat,p.lng]);if(pts.length)mappa.fitBounds(pts,{padding:[40,40],maxZoom:16})}}
-function apriMappa(id){setVista("mappa");aggiornaMappa(false);const p=P.find(x=>x.id===id);setTimeout(()=>{mappa.setView([p.lat,p.lng],16);const mk=markers[id];if(mk)mk.openPopup();else L.popup().setLatLng([p.lat,p.lng]).setContent("<b>"+esc(p.nome)+"</b>").openOn(mappa)},80)}
+function apriMappa(id){setVista("mappa");aggiornaMappa(false);const p=P.find(x=>x.id===id);setTimeout(()=>{mappa.setView([p.lat,p.lng],16);apriSheet(id)},80)}
 function mettiIo(){Object.values(minisIo).forEach(m=>m.setLatLng([io.lat,io.lng]));if(!mappa||!io)return;$("#centro").style.display="block";const ic=L.divIcon({className:"",html:'<div class="io"></div>',iconSize:[18,18]});
   if(ioMarker){ioMarker.setLatLng([io.lat,io.lng]);ioCerchio.setLatLng([io.lat,io.lng]).setRadius(io.acc)}
   else{ioCerchio=L.circle([io.lat,io.lng],{radius:io.acc,color:"#1e90ff",weight:1,fillColor:"#1e90ff",fillOpacity:.15,interactive:false}).addTo(mappa);ioMarker=L.marker([io.lat,io.lng],{icon:ic,zIndexOffset:1000}).addTo(mappa).bindPopup(()=>"<div class='pc'><b>Sei qui</b><br>Precisione circa "+Math.round(io.acc)+" m</div>")}}
