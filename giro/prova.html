@@ -299,8 +299,10 @@ $("#car").addEventListener("click",e=>{
     const c=document.getElementById("c-"+id);c.classList.toggle("visto",!!visti[id]);v.textContent=visti[id]?"Visto ✓":"Segna visto";if(markers[id])markers[id].setIcon(pin(P.find(p=>p.id===id)));stato();return}
   const m=e.target.closest("[data-m]");if(m){apriMappa(m.dataset.m)}
 });
+function altezzaMappa(){$("#mappa").style.height=Math.max(300,innerHeight-$("#top").offsetHeight)+"px";if(mappa)mappa.invalidateSize()}
+addEventListener("resize",()=>{if(vista==="mappa")altezzaMappa()});
 function setVista(v){vista=v;$("#bCard").classList.toggle("on",v==="card");$("#bMappa").classList.toggle("on",v==="mappa");$("#vcard").style.display=v==="card"?"block":"none";$("#vmappa").style.display=v==="mappa"?"block":"none";
-  if(v==="mappa"){initMappa();setTimeout(()=>mappa.invalidateSize(),50)}else{setTimeout(()=>{Object.values(minis).forEach(m=>m.invalidateSize())},50)}}
+  if(v==="mappa"){altezzaMappa();initMappa();setTimeout(()=>mappa.invalidateSize(),50)}else{setTimeout(()=>{Object.values(minis).forEach(m=>m.invalidateSize())},50)}}
 $("#bCard").onclick=()=>setVista("card");$("#bMappa").onclick=()=>{setVista("mappa");aggiornaMappa(true)};
 function initMappa(){
   if(mappa)return;
@@ -333,7 +335,7 @@ function apriMappa(id){setVista("mappa");aggiornaMappa(false);const p=P.find(x=>
 function mettiIo(){Object.values(minisIo).forEach(m=>m.setLatLng([io.lat,io.lng]));if(!mappa||!io)return;$("#centro").style.display="block";const ic=L.divIcon({className:"",html:'<div class="io"></div>',iconSize:[18,18]});
   if(ioMarker){ioMarker.setLatLng([io.lat,io.lng]);ioCerchio.setLatLng([io.lat,io.lng]).setRadius(io.acc)}
   else{ioCerchio=L.circle([io.lat,io.lng],{radius:io.acc,color:"#1e90ff",weight:1,fillColor:"#1e90ff",fillOpacity:.15,interactive:false}).addTo(mappa);ioMarker=L.marker([io.lat,io.lng],{icon:ic,zIndexOffset:1000}).addTo(mappa).bindPopup(()=>"<div class='pc'><b>Sei qui</b><br>Precisione circa "+Math.round(io.acc)+" m</div>")}}
-function avviso(t){$("#avvisoT").textContent=t||"";$("#avviso").style.display=t?"block":"none"}
+function avviso(t){$("#avvisoT").textContent=t||"";$("#avviso").style.display=t?"block":"none";if(vista==="mappa")altezzaMappa()}
 $("#avvisoX").onclick=()=>avviso("");
 const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent), inTG=/Telegram/i.test(navigator.userAgent)||typeof window.TelegramWebviewProxy!=="undefined";
 function msgNegato(){
