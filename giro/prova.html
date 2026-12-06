@@ -375,7 +375,7 @@ function finestra(p,arr){ // primo orario utile: [inizio visita, fine visita] o 
     const ini=Math.max(arr,o);if(ini+need<=cl){const w=ini-arr;if(w>60){attesa=attesa||{o};continue}return{ini,fine:Math.min(ini+p.dur,cl),w}}}
   const ul=p.h[p.h.length-1];
   if(attesa)return{ko:"apre alle "+m2hm(attesa.o)+": troppo da aspettare a quell'ora"};
-  return{ko:arr<hm2m(p.h[0][0])?"apre alle "+p.h[0][0]:"a quell'ora è chiuso (chiude alle "+m2hm(hm2m(ul[1]))+")"};}
+  return{ko:arr<hm2m(p.h[0][0])?"apre alle "+p.h[0][0]:"con le tappe prima ci arriveresti alle "+m2hm(arr)+", quando è già chiuso o sta per chiudere (chiude alle "+m2hm(hm2m(ul[1]))+")"};}
 function simula(S,ord,ini,fine,ritorno){
   let t=ini,prev=S,out=[],pen=0;
   for(const p of ord){const v=viaggio(prev,p);const arr=t+v.min;const f=finestra(p,arr);
@@ -440,7 +440,7 @@ function itiRender(){
     pi.textContent=IT.part.tipo==="gps"?"Cerco la tua posizione: tocca Dove sono in alto e poi Consenti.":"";if(iLayer)iLayer.clearLayers();return}
   pi.textContent=IT.part.tipo==="gps"&&io?"Parto da dove sei (precisione circa "+Math.round(io.acc)+" m).":IT.part.tipo==="coord"?"Parto da "+pl.S.nome+".":"";
   const ok=pl.out.filter(x=>!x.ko);
-  $("#iRiep").innerHTML=ok.length?`<b>${ok.length} tappe</b>, dalle ${m2hm(pl.ini)} alle ${m2hm(pl.fineT)}${pl.rit?" con il rientro in hotel":""}.${pl.man?" Ordine scelto a mano: tocca Ricalcola per il giro migliore.":""}`:"Nessuna tappa entra con questi orari: cambia l'ora di partenza o i posti.";
+  $("#iRiep").innerHTML=ok.length?`<b>${ok.length} tappe</b>, dalle ${m2hm(pl.ini)} alle ${m2hm(pl.fineT)}${pl.rit?" con il rientro in hotel":""}.${pl.fuori.length?" "+pl.fuori.length+" posti non entrano (sono in fondo): se ci tieni, togli dalla lista quelli che ti interessano meno.":""}${pl.man?" Ordine scelto a mano: tocca Ricalcola per il giro migliore.":""}`:"Nessuna tappa entra con questi orari: cambia l'ora di partenza o i posti.";
   $("#iGm").innerHTML=ok.length?linkGm(pl).map(l=>`<a href="${l.u}" target="_blank" rel="noopener">${esc(l.tit)}<small>${esc(l.giro)}</small></a>`).join(""):"";
   let h="",n=0;
   pl.out.forEach((x,i)=>{const p=x.p;const img=p.foto?`<img src="img/${p.foto[0]}.jpg?v=${VER}" alt="" loading="lazy">`:`<img alt="" style="background:linear-gradient(135deg,#264653,#2a9d8f)">`;
