@@ -267,7 +267,10 @@ function hx(p){if(_hx[p.id])return _hx[p.id];let a=p.h.map(([o,c])=>[hm2m(o),hm2
 function km(a,b){const R=6371,r=x=>x*Math.PI/180;const dl=r(b.lat-a.lat),dg=r(b.lng-a.lng);const h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 function aPiedi(a,b){const d=km(a,b);let min=Math.max(1,Math.round(d*1.3/4.5*60));if(a.id!=="cheungchau"&&b.id!=="cheungchau"&&isola(a)!==isola(b))min+=999;return{min,d}}
 function coiMezzi(a,b){const d=km(a,b);let t=12+d*1.3*2.4;if(a.id==="cheungchau"||b.id==="cheungchau")t+=25;return Math.round(t/5)*5}
-function isola(p){return p.lat<22.2905&&p.lng<114.25}
+function isola(p){if(p.lng>=114.225)return p.lat<22.2815;if(p.lng>=114.185)return p.lat<22.2985;return p.lat<22.2905}
+// Star Ferry: si entra dal molo della sponda da cui arrivi e si esce dall'altra
+function estremi(p,prev){if(!p.altro)return{ent:p,usc:p};const C={id:p.id+"-c",lat:p.lat,lng:p.lng,q:p.gm,nome:p.molo||p.nome},T={id:p.id+"-t",lat:p.altro.lat,lng:p.altro.lng,q:p.altro.q,nome:p.altro.nome};
+  return isola(prev)?{ent:C,usc:T}:{ent:T,usc:C}}
 function viaggio(a,b){const w=aPiedi(a,b);const porto=a.id!=="cheungchau"&&b.id!=="cheungchau"&&isola(a)!==isola(b);if(w.min<=20&&!porto)return{min:Math.max(2,w.min),modo:"a piedi",w:true,d:w.d};
   return{min:coiMezzi(a,b),modo:(a.id==="cheungchau"||b.id==="cheungchau")?"in traghetto":"coi mezzi",w:false,d:w.d}}
 function origine(){return io||HOTEL}
@@ -476,11 +479,11 @@ function finestra(p,arr){const need=Math.min(p.dur,Math.max(20,p.dur*.6));let at
   const ap=hx(p).find(([a,c])=>a<=arr&&arr<c);
   return{ko:ap?"ci arriveresti alle "+m2hm(arr)+", troppo vicino alla chiusura delle "+m2hm(ap[1]):"ci arriveresti alle "+m2hm(arr)+", quando è chiuso"}}
 function simula(S,ord,ini,fine,ritorno){let t=ini,prev=S,out=[],pen=0;
-  for(const p of ord){const v=viaggio(prev,p);const arr=t+v.min;const f=finestra(p,arr);
+  for(const p of ord){const E=estremi(p,prev);const v=viaggio(prev,E.ent);const arr=t+v.min;const f=finestra(p,arr);
     if(f.ko){out.push({p,v,arr,ko:f.ko});pen+=1000;continue}
     if(f.fine>fine){out.push({p,v,arr,ko:"non entra nell'orario che hai scelto (finiresti alle "+m2hm(f.fine)+")"});pen+=1000;continue}
-    if(ritorno&&f.fine+viaggio(p,HOTEL).min>fine+10){out.push({p,v,arr,ko:"poi non torni in hotel entro le "+m2hm(fine)});pen+=1000;continue}
-    out.push({p,v,arr,ini:f.ini,fine:f.fine,w:f.w});t=f.fine;prev=p}
+    if(ritorno&&f.fine+viaggio(E.usc,HOTEL).min>fine+10){out.push({p,v,arr,ko:"poi non torni in hotel entro le "+m2hm(fine)});pen+=1000;continue}
+    out.push({p,v,arr,ini:f.ini,fine:f.fine,w:f.w,ent:E.ent,usc:E.usc});t=f.fine;prev=E.usc}
   let rit=null;if(ritorno){const v=viaggio(prev,HOTEL);rit={v,arr:t+v.min,da:prev}}
   return{out,pen,fineT:rit?rit.arr:t,rit,costo:pen+(rit?rit.arr:t)}}
 function ordinaDistanza(S,pts,ritorno){const n=pts.length;if(n<2)return pts.slice();
@@ -498,8 +501,8 @@ function ordinaDistanza(S,pts,ritorno){const n=pts.length;if(n<2)return pts.slic
   return r.filter(i=>i>0&&i<=n).map(i=>pts[i-1])}
 function ordinaTempo(S,pts,ini){const lib=pts.slice(),r=[];let t=ini,pr=S;
   while(lib.length){let b=null,bc=1e9,bf=null;
-    for(const p of lib){const v=viaggio(pr,p);const f=finestra(p,t+v.min);const c=f.ko?5000+v.min:v.min+f.w*1.2;if(c<bc){bc=c;b=p;bf=f}}
-    r.push(b);lib.splice(lib.indexOf(b),1);if(!bf.ko){t=bf.fine;pr=b}}
+    for(const p of lib){const v=viaggio(pr,estremi(p,pr).ent);const f=finestra(p,t+v.min);const c=f.ko?5000+v.min:v.min+f.w*1.2;if(c<bc){bc=c;b=p;bf=f}}
+    r.push(b);lib.splice(lib.indexOf(b),1);if(!bf.ko){t=bf.fine;pr=estremi(b,pr).usc}}
   return r}
 function pianifica(){const S=partenza();const ini=iniM(),fine=fineM();const sel=selezionati().filter(p=>p.id!==S.id);
   const fin=IT.ritorno?HOTEL:null;
@@ -513,7 +516,7 @@ function pianifica(){const S=partenza();const ini=iniM(),fine=fineM();const sel=
     return{S,ini,fine,man:true,...simula(S,ordM,ini,fine,IT.ritorno),fuori}}
   let ord=ordinaDistanza(S,rest,IT.ritorno);
   while(ord.length&&ini+durata(ord)>fine){let best=null,bs=-1;
-    ord.forEach((p,i)=>{const pr=i?ord[i-1]:S,nx=i<ord.length-1?ord[i+1]:fin;const sv=viaggio(pr,p).min+(nx?viaggio(p,nx).min-viaggio(pr,nx).min:0)+p.dur*.3;if(sv>bs){bs=sv;best=p}});
+    ord.forEach((p,i)=>{const pr=i?ord[i-1]:S,nx=i<ord.length-1?ord[i+1]:fin;let sv=viaggio(pr,p).min+(nx?viaggio(p,nx).min-viaggio(pr,nx).min:0)+p.dur*.3;if(p.s==="stasera")sv*=.35;if(sv>bs){bs=sv;best=p}});
     fuori.push({p:best,ko:"il tempo non basta, ed è la tappa più fuori strada"});rest=rest.filter(p=>p!==best);ord=ordinaDistanza(S,rest,IT.ritorno)}
   // alternativa: vicino più vicino che conta anche l'attesa all'apertura; tengo la migliore
   const ordT=ordinaTempo(S,ord,ini);const attesa=sm=>sm.out.reduce((t,x)=>t+(x.w||0),0);
@@ -526,12 +529,12 @@ function pianifica(){const S=partenza();const ini=iniM(),fine=fineM();const sel=
     if(!cambiato)break}
   for(let k=0;k<40&&sim.pen>0;k++){const ko=sim.out.find(x=>x.ko);fuori.push({p:ko.p,ko:ko.ko});ord=ord.filter(p=>p!==ko.p);sim=simula(S,ord,ini,fine,IT.ritorno)}
   // riempio il tempo che avanza: provo a rimettere i posti esclusi dove costano meno
-  for(const f of fuori.filter(f=>!f.chiuso).slice()){let best=null,bc=1e9;
+  for(const f of fuori.filter(f=>!f.chiuso).sort((a,b)=>(b.p.s==="stasera")-(a.p.s==="stasera"))){let best=null,bc=1e9;
     for(let i=0;i<=ord.length;i++){const prova=ord.slice(0,i).concat([f.p],ord.slice(i));const s2=simula(S,prova,ini,fine,IT.ritorno);if(s2.pen===0&&!s2.out.some(x=>x.w>20)&&valuta(s2)<bc){bc=valuta(s2);best=prova}}
     if(best){ord=best;sim=simula(S,ord,ini,fine,IT.ritorno);fuori=fuori.filter(x=>x!==f)}}
   return{S,ini,fine,man:false,...sim,fuori}}
 // link di Google Maps: tratti a piedi con al massimo 3 tappe intermedie, ogni tratto coi mezzi a parte (i mezzi non accettano tappe)
-function linkGm(pl){const nodi=[{q:pl.S.q,nome:pl.S.gps?"Da dove sei":pl.S.nome,gps:pl.S.gps}].concat(pl.out.filter(x=>!x.ko).map(x=>({q:x.p.gm,nome:x.p.nome,w:x.v.w})));
+function linkGm(pl){const nodi=[{q:pl.S.q,nome:pl.S.gps?"Da dove sei":pl.S.nome,gps:pl.S.gps}].concat(pl.out.filter(x=>!x.ko).flatMap(x=>x.p.altro?[{q:x.ent.q,nome:"Star Ferry, "+x.ent.nome,w:x.v.w},{q:x.usc.q,nome:x.usc.nome,w:false}]:[{q:x.p.gm,nome:x.p.nome,w:x.v.w}]));
   if(pl.rit)nodi.push({q:HOTEL.q,nome:"Hotel",w:pl.rit.v.w});
   const tr=[];let i=0;
   while(i<nodi.length-1){if(!nodi[i+1].w){tr.push({modo:"transit",n:[nodi[i],nodi[i+1]]});i++;continue}
@@ -579,10 +582,12 @@ function itiRender(fit){
 function itiMappa(pl,fit){lIti.clearLayers();const pts=[[pl.S.lat,pl.S.lng]];
   if(!pl.S.gps)L.marker([pl.S.lat,pl.S.lng],{icon:L.divIcon({className:"",html:pl.S.hotel?'<div class="pin hotel">H</div>':'<div class="npin" style="background:#111;color:#fff;border-color:#fff">P</div>',iconSize:[28,28],iconAnchor:[14,14]})}).addTo(lIti);
   let prev=pl.S,n=0;
-  pl.out.filter(x=>!x.ko).forEach(x=>{n++;const p=x.p;
+  pl.out.filter(x=>!x.ko).forEach(x=>{n++;const p=x.ent||x.p;
     L.polyline([[prev.lat,prev.lng],[p.lat,p.lng]],{color:x.v.w?"#1e74ff":"#e63946",weight:5,opacity:.85,dashArray:x.v.w?null:"9 9"}).addTo(lIti);
-    const mk=L.marker([p.lat,p.lng],{icon:L.divIcon({className:"",html:`<div class="npin" style="background:${SEZC[p.s]}">${n}</div>`,iconSize:[28,28],iconAnchor:[14,14]}),zIndexOffset:100+n}).addTo(lIti);
-    mk.on("click",()=>apriDett(p.id));pts.push([p.lat,p.lng]);prev=p});
+    const mk=L.marker([p.lat,p.lng],{icon:L.divIcon({className:"",html:`<div class="npin" style="background:${SEZC[x.p.s]}">${n}</div>`,iconSize:[28,28],iconAnchor:[14,14]}),zIndexOffset:100+n}).addTo(lIti);
+    mk.on("click",()=>apriDett(x.p.id));pts.push([p.lat,p.lng]);
+    if(x.usc&&x.usc!==x.ent){L.polyline([[p.lat,p.lng],[x.usc.lat,x.usc.lng]],{color:"#0a8f6a",weight:5,opacity:.9,dashArray:"2 8"}).addTo(lIti);pts.push([x.usc.lat,x.usc.lng])}
+    prev=x.usc||p});
   if(pl.rit){L.polyline([[prev.lat,prev.lng],[HOTEL.lat,HOTEL.lng]],{color:pl.rit.v.w?"#1e74ff":"#e63946",weight:5,opacity:.8,dashArray:pl.rit.v.w?null:"10 8"}).addTo(lIti);
     if(!pl.S.hotel)L.marker([HOTEL.lat,HOTEL.lng],{icon:L.divIcon({className:"",html:'<div class="pin hotel">H</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(lIti).on("click",()=>apriDett("hotel"));pts.push([HOTEL.lat,HOTEL.lng])}
   if(fit&&tab==="iti")inquadra(pts,16)}
@@ -630,6 +635,7 @@ function rangeInput(chi){rAttivo=true;let a=+$("#rIni").value,b=+$("#rFine").val
 $("#rIni").addEventListener("input",()=>rangeInput("i"));$("#rFine").addEventListener("input",()=>rangeInput("f"));
 $("#rIni").addEventListener("change",()=>{rAttivo=false;clearTimeout(rT);itiSalva();itiRender(true)});$("#rFine").addEventListener("change",()=>{rAttivo=false;clearTimeout(rT);itiSalva();itiRender(true)});
 // il cursore più vicino al dito si prende il tocco (i due input sono uno sopra l'altro)
+["pointerup","touchend","pointercancel"].forEach(ev=>$(".range").addEventListener(ev,()=>setTimeout(()=>{if(rAttivo){rAttivo=false;itiSalva();itiRender(false)}},250)));
 $(".range").addEventListener("pointerdown",e=>{const r=$(".range").getBoundingClientRect();const W=r.width-32;const v=300+(e.clientX-r.left-16)/W*1440;
   const a=+$("#rIni").value,b=+$("#rFine").value;const ini=Math.abs(v-a)<=Math.abs(v-b);$("#rIni").style.zIndex=ini?3:2;$("#rFine").style.zIndex=ini?2:3},true);
 // riordino trascinando la maniglia
