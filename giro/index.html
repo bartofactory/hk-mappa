@@ -114,12 +114,12 @@ h1{font-size:18px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overfl
 <button id="nuova">Nuova versione: tocca per aggiornare</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const VER=2;
+const VER=3;
 const HOTEL={lat:22.3000,lng:114.1700,nome:"Hotel: Hotel, [indirizzo dell'hotel]"};
 const SEZ={stasera:"Stasera",domani:"Domani lun 7/12",alt:"Alternative"};
 // foto: [file, autore, licenza, pagina commons]
 const P=[
-{id:"fayuen",s:"stasera",ora:"Adesso, 15 min",nome:"Fa Yuen Street Market",lat:22.3240,lng:114.1713,
+{id:"fayuen",s:"stasera",ora:"21:15, 15 min",nome:"Fa Yuen Street Market",lat:22.3240,lng:114.1713,
  info:"Il mercato di strada dei residenti di Mong Kok: bancarelle di vestiti, frutta e snack sotto i palazzi. Più autentico del Ladies' Market, qui fanno la spesa gli abitanti.",
  come:"<b>Ci sei già.</b> Cammina verso sud su Fa Yuen Street.",
  gm:"Fa Yuen Street Market Mong Kok",modo:"walking",
@@ -127,7 +127,7 @@ const P=[
 {id:"sneakers",s:"stasera",ora:"21:30, 20 min",nome:"Sneakers Street",lat:22.3185,lng:114.1722,
  info:"Il tratto sud di Fa Yuen Street, tra Argyle Street e Dundas Street: decine di negozi di scarpe da ginnastica uno dopo l'altro, con modelli ed edizioni asiatiche che in Europa non arrivano.",
  come:"<b>5 minuti a piedi</b> verso sud, sempre su Fa Yuen Street.",
- cons:"I negozi chiudono verso le 23: se vuoi comprare, vai prima qui.",
+ cons:"Se non ti interessa, saltala. I negozi chiudono verso le 23.",
  gm:"Sneakers Street Fa Yuen Street Mong Kok",modo:"walking",
  foto:["sneakers","ThomasMomas","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Fa_Yuen_Street,_Mong_Kok,_Hongkong.jpg"]},
 {id:"ladies",s:"stasera",ora:"21:50, 30 min",nome:"Ladies' Market, Tung Choi Street",lat:22.3170,lng:114.1710,
@@ -154,12 +154,33 @@ const P=[
  cons:"Sulla stessa via ci sono imitazioni: cerca l'insegna 興記. Aperto la sera fino a mezzanotte circa. Fonte: Zoy to the World, Autoreserve.",
  gm:"Hing Kee Restaurant Temple Street Yau Ma Tei",modo:"walking",
  foto:["hingkee","Ceeseven","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Spare_Rib_%26_Chicken_Feet_Claypot_Rice.jpg"]},
-{id:"rientro",s:"stasera",ora:"Entro le 00:15",nome:"Rientro in hotel",lat:22.3000,lng:114.1700,
- info:"MTR da Jordan o da Yau Ma Tei (linea rossa Tsuen Wan) fino ad Admiralty, poi linea blu Island fino a HKU o Sai Ying Pun. Circa 35 minuti.",
- come:"<b>Hotel:</b> Hotel, [indirizzo dell'hotel].",
- cons:"Gli ultimi treni partono verso mezzanotte e mezza: non andare oltre le 00:15. Dopo, taxi rosso dalla fermata dei taxi.",
- gm:"[indirizzo dell'hotel]",modo:"transit",foto:null},
-
+{id:"mtr",s:"stasera",ora:"23:00, 20 min",nome:"MTR da Jordan a Central, uscita D2",lat:22.3049,lng:114.1717,
+ info:"Linea rossa Tsuen Wan da Jordan fino a Central, circa 10 minuti, 5 fermate. Esci dalla D2: Lan Kwai Fong è a 5 minuti a piedi.",
+ come:"<b>Jordan, uscita A o B</b> su Nathan Road, poi direzione Central. A Central prendi l'uscita D2.",
+ cons:"Gli ultimi MTR partono verso le 00:30: se resti a Central oltre quell'ora il ritorno è in taxi.",
+ gm:"Central MTR Station Exit D2 Hong Kong",modo:"transit",foto:null},
+{id:"lkf",s:"stasera",ora:"23:20, fino a mezzanotte",nome:"Lan Kwai Fong",lat:22.2811,lng:114.1556,
+ info:"Una stradina in salita a forma di L, piena di bar e locali, con la gente che beve in strada. Il posto più vivo di Central a notte fonda, fino a tardi.",
+ come:"<b>5 minuti a piedi</b> dalla uscita D2 di Central, in salita su D'Aguilar Street.",
+ cons:"Il venerdì e il sabato è pienissimo, la domenica è più tranquillo.",
+ gm:"Lan Kwai Fong Hong Kong",modo:"walking",
+ foto:["lkf","SOJackieHO","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:HK_Central_Lan_Kwai_Fong_Bar_nite_a.jpg"]},
+{id:"soho",s:"stasera",ora:"00:00-01:00",nome:"SoHo: Wyndham, Elgin e Staunton",lat:22.2819,lng:114.1531,
+ info:"Sopra Lan Kwai Fong, il quartiere dei cocktail bar e dei locali più tranquilli: Wyndham Street, Elgin Street e Staunton Street, una dietro l'altra, a piedi.",
+ come:"<b>10 minuti a piedi</b> da Lan Kwai Fong, in salita su Wyndham Street, poi Elgin Street e Staunton Street.",
+ cons:"Il rientro verso l'hotel è tutto in discesa: taxi da qui, circa 15 minuti.",
+ gm:"Elgin Street SoHo Hong Kong",modo:"walking",
+ foto:["soho","Casvenemac","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:HK_Soho_night_Central_Elgin_Street_Rick%27s.JPG"]},
+{id:"barsyp",s:"stasera",ora:"Se resti sveglio, vicino all'hotel",nome:"Bar a Sai Ying Pun: Second e Third Street",lat:22.2860,lng:114.1424,
+ info:"Second Street e Third Street sono le due vie con i bar, i caffè e i ristoranti nuovi di Sai Ying Pun, a pochi minuti a piedi dall'albergo.",
+ come:"<b>Dall'hotel</b>, circa 10 minuti a piedi verso est, a Second Street e Third Street.",
+ gm:"Second Street Sai Ying Pun Hong Kong",modo:"walking",
+ foto:["syp","DAISVC ssP roeskd","CC0","https://commons.wikimedia.org/wiki/File:HK_SYP_Sai_Ying_Pun_Second_Street_July_2024_R12S_002.jpg"]},
+{id:"rientro",s:"stasera",ora:"Dopo l'1:00, in taxi",nome:"Rientro in hotel",lat:22.3000,lng:114.1700,
+ info:"Hotel: Hotel, [indirizzo dell'hotel]. Da SoHo o Lan Kwai Fong è circa un quarto d'ora in taxi.",
+ come:"<b>Taxi rosso</b> dalla fermata dei taxi: dì \"[indirizzo dell'hotel]\" o mostra l'indirizzo.",
+ cons:"Gli ultimi MTR partono verso le 00:30. Dopo, solo taxi: tieni l'indirizzo pronto sul telefono.",
+ gm:"[indirizzo dell'hotel]",modo:"driving",foto:null},
 {id:"tsui",s:"domani",ora:"9:30, 30 min",nome:"Tsui Sing Lau, la pagoda",lat:22.4493,lng:114.0061,
  info:"L'unica pagoda antica rimasta a Hong Kong, costruita dal clan Tang verso la fine del Trecento. In origine aveva sette piani, oggi tre: gli altri li hanno portati via i tifoni. Dentro c'è il dio degli esami.",
  come:"<b>Parti dall'hotel alle 8:15:</b> MTR fino ad Admiralty, linea rossa fino a Mei Foo, poi linea Tuen Ma fino a Tin Shui Wai. Circa 1 ora. Dalla stazione 5 minuti a piedi.",
@@ -258,7 +279,7 @@ function render(){
   lista().forEach((p,i)=>{
     const n=P.indexOf(p)+1;
     const d=document.createElement("article");d.className="card"+(visti[p.id]?" visto":"");d.id="c-"+p.id;d.dataset.id=p.id;
-    const f=p.foto?`<div class="foto" style="background-image:url('img/${p.foto[0]}.jpg?v=2')"><span class="num">${n}</span><span class="badge">Visto</span><a class="cred" href="${p.foto[3]}" target="_blank" rel="noopener">Foto ${esc(p.foto[1])}, ${p.foto[2]}, Wikimedia Commons</a></div>`
+    const f=p.foto?`<div class="foto" style="background-image:url('img/${p.foto[0]}.jpg?v=3')"><span class="num">${n}</span><span class="badge">Visto</span><a class="cred" href="${p.foto[3]}" target="_blank" rel="noopener">Foto ${esc(p.foto[1])}, ${p.foto[2]}, Wikimedia Commons</a></div>`
       :`<div class="foto" style="background:linear-gradient(135deg,#264653,#2a9d8f)"><span class="num">${n}</span><span class="badge">Visto</span></div>`;
     d.innerHTML=f+`<div class="corpo"><div class="ora">${SEZ[p.s]} · ${esc(p.ora)}</div><h2>${esc(p.nome)}</h2>
       <p class="info">${esc(p.info)}</p><p class="come">${p.come}</p>${p.cons?`<p class="cons">${esc(p.cons)}</p>`:""}
@@ -315,7 +336,7 @@ function initMappa(){
 }
 function apriSheet(id){
   const p=P.find(x=>x.id===id);popAperto=id;const sh=$("#sheet");
-  const img=p.foto?`<img src="img/${p.foto[0]}.jpg?v=2" alt="">`:"";
+  const img=p.foto?`<img src="img/${p.foto[0]}.jpg?v=3" alt="">`:"";
   sh.innerHTML=`<button class="x" aria-label="Chiudi">&times;</button>${img}<div class="pc"><div class="pora">${P.indexOf(p)+1} · ${SEZ[p.s]} · ${esc(p.ora)}</div><div class="pn">${esc(p.nome)}</div><div class="pb">${esc(breve(p))}</div><span class="pd" data-d="${p.id}">${distTxt(p)}</span><div class="bb"><a class="gmb" href="${gmUrl(p)}" target="_blank" rel="noopener">Apri in Google Maps</a><button class="apri" data-c="${p.id}">Apri la card</button></div></div>`;
   sh.style.display="block";sh.scrollTop=0;
   sh.querySelector(".x").onclick=e=>{e.stopPropagation();chiudiSheet()};
