@@ -230,6 +230,7 @@ if(f){const[la,ln]=f.split(",").map(Number);const fake={coords:{latitude:la,long
  Object.defineProperty(navigator,"geolocation",{value:g,configurable:true});
  if(navigator.permissions){const pq=navigator.permissions.query.bind(navigator.permissions);navigator.permissions.query=d=>d&&d.name==="geolocation"?Promise.resolve({state:"granted"}):pq(d)}}
 if(q.get("nega")){Object.defineProperty(navigator,"geolocation",{value:{watchPosition:(ok,err)=>{setTimeout(()=>err({code:1}),400);return 1},clearWatch(){}},configurable:true})}
+window.addEventListener("error",e=>console.error("ERR",e.message,e.lineno));setTimeout(()=>console.log("DEBUG paths",document.querySelectorAll(".leaflet-overlay-pane path").length,"svg",document.querySelectorAll(".leaflet-overlay-pane svg").length,JSON.stringify((document.querySelector(".leaflet-overlay-pane svg")||{}).getBoundingClientRect&&document.querySelector(".leaflet-overlay-pane svg").getBoundingClientRect())),6000);
 })();
 </script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -366,7 +367,7 @@ function renderLista(){const{lst,G}=ordinati(lista());
   $("#lista").innerHTML=lst.map(p=>{const g=G.get(p.id);return`<button class="riga${visti[p.id]?" visto":""}" data-id="${p.id}">${foto(p)}<div class="rc"><div class="rn">${esc(p.nome)}</div>
     <div class="rl">${visti[p.id]?'<span class="lab k-visto">Visto</span>':`<span class="lab k-${g.k}">${esc(g.t)}</span>`}<span class="rd">${esc(tempoTxt(g))}</span></div><div class="rb">${esc(breve(p))}</div></div></button>`}).join("")}
 $("#lista").addEventListener("click",e=>{const r=e.target.closest("[data-id]");if(r)apriDett(r.dataset.id)});
-function vistaTutti(){const pts=P.filter(p=>p.s!=="domani"&&p.id!=="rientro").map(p=>[p.lat,p.lng]);if(io&&km(io,HOTEL)<25)pts.push([io.lat,io.lng]);inquadra(pts,15)}
+function vistaTutti(){const{lst,G}=ordinati(P.filter(p=>p.h&&!visti[p.id]));const pts=lst.filter(p=>G.get(p.id).r<=2).slice(0,10).map(p=>[p.lat,p.lng]);if(pts.length<3)lst.slice(0,8).forEach(p=>pts.push([p.lat,p.lng]));if(io&&km(io,HOTEL)<25)pts.push([io.lat,io.lng]);inquadra(pts,15)}
 function vistaSezione(){const pts=lista().filter(p=>p.id!=="rientro").map(p=>[p.lat,p.lng]);inquadra(pts,15)}
 
 // ===== suggerimento in testa =====
@@ -398,11 +399,12 @@ function renderDett(){const d=$("#tDett");const id=dettId;if(!id)return;
   const fotoH=p.foto?`<div class="dfoto" style="background-image:url('img/${p.foto[0]}.jpg?v=${VER}')"><a href="${p.foto[3]}" target="_blank" rel="noopener">Foto ${esc(p.foto[1])}, ${esc(p.foto[2])}, Wikimedia Commons</a></div>`:`<div class="dfoto noimg"></div>`;
   const orari=p.h?p.h.map(([a,c])=>a.replace(/^0/,"")+"-"+m2hm(hm2m(c))).join(", "):"";
   const giro=p.h&&p.tappa!==false?(visti[p.id]?`<button class="big grigio" disabled>Visto: non entra nel giro</button>`:`<button class="big ${inGiro(p)?"grigio":"nero"}" data-giro="${p.id}">${inGiro(p)?"Togli dal giro":"Aggiungi al giro"}</button>`):"";
-  d.innerHTML=back+fotoH+`<div class="dsez"><i style="background:${SEZC[p.s]}"></i>${SEZ[p.s]} · ${esc(p.ora)}</div><h2>${esc(p.nome)}</h2>
+  d.innerHTML=back+`<div class="dsez" style="margin-top:2px"><i style="background:${SEZC[p.s]}"></i>${SEZ[p.s]} · ${esc(p.ora)}</div><h2>${esc(p.nome)}</h2>
    ${visti[p.id]?'<span class="lab k-visto">Visto</span> ':""}<span class="lab k-${g.k}">${esc(g.t)}</span>
    <div class="ddist"><div><b>${fmtMin(w.min)}</b>a piedi ${daTxt()}, ${kmTxt(w.d)}</div><div><b>${w.min<=8?"Non serve":"circa "+fmtMin(m)}</b>coi mezzi${w.min<=8?": vai a piedi":""}</div></div>
    <a class="big giallo" href="${gmUrl(p)}" target="_blank" rel="noopener">Apri in Google Maps</a>
    <div class="due">${giro}<button class="big ${visti[p.id]?"verde":"grigio"}" data-visto="${p.id}">${visti[p.id]?"Visto":"Segna visto"}</button></div>
+   <div style="margin-top:14px">${fotoH}</div>
    <div class="dinfo">${esc(p.info)}</div><div class="dcome">${p.come||""}</div>${p.cons?`<div class="dcons">${esc(p.cons)}</div>`:""}
    ${orari?`<div class="dorari"><b>Orari lunedì 7/12:</b> ${esc(orari)}. Visita consigliata: ${fmtMin(p.dur)}.</div>`:""}`}
 function gmUrl(p){const w=io?aPiedi(io,p).min<=20:true;const modo=p.modo==="driving"?"driving":(io?(w?"walking":"transit"):p.modo);
@@ -453,7 +455,7 @@ $("#loc").onclick=()=>{if(io){inquadra([[io.lat,io.lng]],16);return}gpsNegato=fa
 const IK="hkgiro6-iti";
 let IT=Object.assign({sez:["stasera","citta","alt"],off:{},inc:{},part:{tipo:"gps"},ini:null,fine:null,ritorno:true,manuale:null},LSG(IK,{}));
 function itiSalva(){LSS(IK,IT)}
-let ultimoPiano=null,ultimoGpsCalc=null;
+let ultimoPiano=null,ultimoGpsCalc=null,chiusiAperti=false;
 function tappeTutte(){return P.filter(p=>p.tappa!==false&&p.h)}
 function selezionati(){return tappeTutte().filter(inGiro)}
 function iniM(){return IT.ini==null?Math.ceil(adesso()/5)*5:IT.ini}
@@ -498,7 +500,7 @@ function pianifica(){const S=partenza();const ini=iniM(),fine=fineM();const sel=
   const durata=o=>geo(o)+o.reduce((s,p)=>s+p.dur,0);
   // prima tolgo i posti chiusi per tutta la finestra scelta
   let fuori=[],rest=[];
-  for(const p of sel){const ap=hx(p).some(([a,c])=>a<fine&&c>ini+20);if(ap)rest.push(p);else fuori.push({p,ko:"è chiuso nell'orario che hai scelto ("+p.h.map(([a,c])=>a.replace(/^0/,"")+"-"+m2hm(hm2m(c))).join(", ")+")"})}
+  for(const p of sel){const ap=hx(p).some(([a,c])=>a<fine&&c>ini+20);if(ap)rest.push(p);else fuori.push({p,chiuso:true,ko:"chiuso in questo orario ("+p.h.map(([a,c])=>a.replace(/^0/,"")+"-"+m2hm(hm2m(c))).join(", ")+")"})}
   let ord=ordinaDistanza(S,rest,IT.ritorno);
   while(ord.length&&ini+durata(ord)>fine){let best=null,bs=-1;
     ord.forEach((p,i)=>{const pr=i?ord[i-1]:S,nx=i<ord.length-1?ord[i+1]:fin;const sv=viaggio(pr,p).min+(nx?viaggio(p,nx).min-viaggio(pr,nx).min:0)+p.dur*.3;if(sv>bs){bs=sv;best=p}});
@@ -534,7 +536,8 @@ function itiRender(fit){
   $("#partInfo").textContent=IT.part.tipo==="gps"?(io?"Parto da dove sei (precisione circa "+Math.round(io.acc)+" m) e mi aggiorno quando ti muovi.":gpsNegato?"La posizione è bloccata: parto dall'hotel.":"Non ho ancora la tua posizione: intanto parto dall'hotel."):IT.part.tipo==="coord"&&IT.part.lat!=null?"Parto da "+pl.S.nome+".":IT.part.tipo==="altro"?"Scegli un posto o incolla le coordinate. Intanto parto dall'hotel.":"";
   $("#ritorno").checked=!!IT.ritorno;
   const ok=pl.out.filter(x=>!x.ko);
-  $("#iRiep").innerHTML=ok.length?`<b>${ok.length} ${ok.length===1?"tappa":"tappe"}</b> dalle ${m2hm(pl.ini)} alle ${m2hm(pl.fineT)}${pl.rit?", poi in hotel":""}${domani()?" (domani)":""}.${pl.fuori.length?` ${pl.fuori.length} non entrano: sono in fondo, in rosso.`:""}${pl.man?" Ordine scelto da te.":""}`:"Con questi orari non entra nessuna tappa: allarga l'orario o scegli altri posti.";
+  const nk=pl.fuori.filter(f=>!f.chiuso).length,nc=pl.fuori.filter(f=>f.chiuso).length;
+  $("#iRiep").innerHTML=ok.length?`<b>${ok.length} ${ok.length===1?"tappa":"tappe"}</b> dalle ${m2hm(pl.ini)} alle ${m2hm(pl.fineT)}${pl.rit?", poi in hotel":""}${domani()?" (domani)":""}.${nk?` ${nk} non ${nk===1?"entra":"entrano"} per il tempo.`:""}${nc?` ${nc} sono chiusi a quest'ora.`:""}${pl.man?" Ordine scelto da te.":""}`:"Con questi orari non entra nessuna tappa: allarga l'orario o scegli altri posti.";
   const L1=ok.length?linkGm(pl):[];
   $("#iGm").innerHTML=!L1.length?"":L1.length===1?`<a class="big giallo" href="${L1[0].u}" target="_blank" rel="noopener"><span class="n">1</span><span>Apri l'itinerario in Google Maps<small>${esc(L1[0].modo)}: ${esc(L1[0].giro)}</small></span></a>`:
     `<div class="tit">In Google Maps il giro si apre in ${L1.length} tratte: aprile in ordine, una alla volta.</div>`+L1.map((l,k)=>`<a class="big ${k===0?"giallo":"grigio"}" href="${l.u}" target="_blank" rel="noopener"><span class="n">${k+1}</span><span>Tratta ${k+1}, ${esc(l.modo)}<small>${esc(l.giro)}</small></span></a>`).join("");
@@ -547,8 +550,10 @@ function itiRender(fit){
      <button class="ti" data-apri="${p.id}"><div class="tora">${x.ko?"Non entra":n+" · "+m2hm(x.ini)+"-"+m2hm(x.fine)}</div><div class="tn">${esc(p.nome)}</div>${x.w>5?`<div class="tw">Aspetti ${Math.round(x.w)} min: apre alle ${m2hm(x.ini)}</div>`:""}${x.ko?`<div class="tw">${esc(x.ko)}</div>`:""}</button>
      <div class="drag" data-drag aria-label="Trascina per spostare">${GRIP}</div></div></li>`});
   if(pl.rit)h+=`<li><div class="conn${pl.rit.v.w?"":" mezzi"}"><span>${pl.rit.v.min} min ${esc(pl.rit.v.modo)}</span></div><div class="tfix"><span class="np">H</span><span><b>${m2hm(pl.rit.arr)}</b> · Rientro in hotel</span></div></li>`;
-  if(pl.fuori.length){h+=`<li class="sotto">Non entrano oggi</li>`;pl.fuori.forEach(f=>{const p=f.p;
-    h+=`<li class="ko" data-id="${p.id}"><div class="tcard"><label class="tck"><input type="checkbox" checked data-tog="${p.id}" aria-label="Tieni nel giro"></label>${foto(p)}<button class="ti" data-apri="${p.id}"><div class="tn">${esc(p.nome)}</div><div class="tw">${esc(f.ko)}</div></button></div></li>`})}
+  const fk=pl.fuori.filter(f=>!f.chiuso),fc=pl.fuori.filter(f=>f.chiuso);
+  const rigaF=(f,cl)=>{const p=f.p;return`<li class="${cl}" data-id="${p.id}"><div class="tcard"><label class="tck"><input type="checkbox" checked data-tog="${p.id}" aria-label="Tieni nel giro"></label>${foto(p)}<button class="ti" data-apri="${p.id}"><div class="tn">${esc(p.nome)}</div><div class="tw">${esc(f.ko)}</div></button></div></li>`};
+  if(fk.length){h+=`<li class="sotto">Non entrano: aperti, ma il tempo non basta</li>`;fk.forEach(f=>h+=rigaF(f,"ko"))}
+  if(fc.length){h+=`<li class="sotto"><button class="ib larga" id="vediChiusi">${fc.length} chiusi in questo orario ${chiusiAperti?"(nascondi)":"(mostra)"}</button></li>`;if(chiusiAperti)fc.forEach(f=>h+=rigaF(f,"via"))}
   const tolti=tappeTutte().filter(p=>!inGiro(p)&&!visti[p.id]&&(IT.sez.includes(p.s)||IT.off[p.id]));
   if(tolti.length){h+=`<li class="sotto">Tolti da te: spunta per rimetterli</li>`;tolti.forEach(p=>{
     h+=`<li class="via" data-id="${p.id}"><div class="tcard"><label class="tck"><input type="checkbox" data-tog="${p.id}" aria-label="Rimetti nel giro"></label>${foto(p)}<button class="ti" data-apri="${p.id}"><div class="tn">${esc(p.nome)}</div><div class="tw" style="color:#666">${esc(SEZ[p.s])}</div></button></div></li>`})}
@@ -575,7 +580,7 @@ $("#iScegli").onclick=()=>{$("#iLista").hidden=!$("#iLista").hidden;if(!$("#iLis
 $("#iLista").addEventListener("change",e=>{const id=e.target.dataset.sel;if(!id)return;metti(id,e.target.checked);itiSalva();itiRender(false)});
 $("#iLista").addEventListener("click",e=>{const t=e.target.dataset.tutti;if(t===undefined)return;tappeTutte().filter(p=>IT.sez.includes(p.s)||IT.inc[p.id]).forEach(p=>metti(p.id,t==="1"));itiSalva();itiLista();itiRender(true)});
 $("#iTappe").addEventListener("change",e=>{const id=e.target.dataset.tog;if(!id)return;metti(id,e.target.checked);itiSalva();itiRender(false);if(!$("#iLista").hidden)itiLista()});
-$("#iTappe").addEventListener("click",e=>{const a=e.target.closest("[data-apri]");if(a)apriDett(a.dataset.apri)});
+$("#iTappe").addEventListener("click",e=>{if(e.target.closest("#vediChiusi")){chiusiAperti=!chiusiAperti;itiRender(false);return}const a=e.target.closest("[data-apri]");if(a)apriDett(a.dataset.apri)});
 $("#iRicalcola").onclick=()=>{IT.manuale=null;itiSalva();itiRender(true)};
 $("#ritorno").onchange=e=>{IT.ritorno=e.target.checked;itiSalva();itiRender(true)};
 // partenza
