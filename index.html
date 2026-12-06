@@ -64,10 +64,10 @@ html,body{margin:0;height:100%;font-family:-apple-system,system-ui,sans-serif;fo
 .lnk{background:none;border:0;color:#1a73e8;font-size:15px;padding:12px 0;width:100%;font-family:inherit}
 </style></head><body>
 <div id="top">
-  <div id="now"><b id="clk">--:--</b><span id="stato"></span><span id="ver" onclick="hardReload()">v5 ↻</span></div>
+  <div id="now"><b id="clk">--:--</b><span id="stato"></span><span id="ver" onclick="hardReload()">v6 ↻</span></div>
   <div id="coach"></div>
   <div id="tl"></div>
-  <div id="tlh"><span>14:00</span><span>15:00</span><span>16:00</span><span>17:00</span><span>18:00</span><span>19:00</span></div>
+  <div id="tlh"><span>15:00</span><span>16:00</span><span>17:00</span><span>18:00</span><span>19:00</span></div>
   <div id="chips"></div>
   <div id="upd" onclick="hardReload()">Nuova versione della mappa: tocca per aggiornare</div>
 </div>
@@ -83,29 +83,29 @@ html,body{margin:0;height:100%;font-family:-apple-system,system-ui,sans-serif;fo
 <div id="sheet"><div id="grip"><i></i><span id="gtxt">Itinerario</span></div><div id="l"></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const VER='v5';
-const C={food:['#e67e22','🥟 Street food'],vie:['#8e44ad','🏮 Vicoli'],tempio:['#c0392b','⛩ Tempio'],vista:['#2980b9','🌆 Panorama'],trasp:['#555','🚋 Trasporti'],extra:['#16a085','➕ Se avanza tempo']};
+const VER='v6';
+const C={vie:['#8e44ad','🏮 Vicoli'],tempio:['#c0392b','⛩ Tempio'],vista:['#2980b9','🌆 Panorama'],trasp:['#555','🚋 Trasporti'],extra:['#16a085','➕ Se avanza tempo']};
 // id, lat, lng, nome, cat, inizio, fine, nota, in itinerario
 const P=[
-['graham',22.2837,114.1545,'Graham Street Market','food','14:30','14:50','Mercato all\'aperto tra i palazzi: frutta, pesce essiccato, banchi di quartiere. Si entra da Queen\'s Road Central.',1],
-['singheung',22.2841,114.1528,'Sing Heung Yuen','food','14:50','15:05','Dai pai dong storico in Mee Lun Street: tè al latte, toast al burro e latte condensato, noodles al pomodoro. Si mangia in strada.',1],
-['taicheong',22.2833,114.1537,'Tai Cheong Bakery','food','15:05','15:15','Le egg tart più famose di Hong Kong, calde. Lyndhurst Terrace.',1],
-['escalator',22.2826,114.1543,'Mid-Levels Escalator','vie','15:15','15:30','La scala mobile coperta più lunga del mondo: sali tra SoHo, vicoli e insegne al neon. Scendi a Hollywood Road.',1],
-['hollywood',22.2836,114.1515,'Hollywood Road','vie','15:30','15:45','La strada del vecchio Central: antiquari, gallerie, murales nei vicoli laterali.',1],
-['cat',22.2848,114.1502,'Cat Street','vie','15:45','15:55','Upper Lascar Row: bancarelle di monete, giada, poster vintage.',1],
-['manmo',22.2840,114.1502,'Man Mo Temple','tempio','15:55','16:10','Tempio del 1847 con le spirali d\'incenso appese. Ingresso libero.',1],
-['tram',22.2781,114.1593,'Peak Tram, Garden Road','trasp','16:30','16:50','Funicolare per il Peak. Domenica può esserci coda: compra il biglietto online o paga con Octopus. Da Man Mo 20 min a piedi o 5 in taxi.',1],
-['peak',22.2712,114.1500,'Victoria Peak, Sky Terrace','vista','16:50','17:55','Panorama sulla città e sulla baia. Tramonto 17:42: resta fino alle luci. Gratis il giro di Lugard Road (vista uguale, senza biglietto).',1],
-['rientro',22.2781,114.1593,'Discesa e rientro in hotel','trasp','17:55','18:40','Peak Tram giù (o taxi dal Peak Galleria) e poi taxi o MTR verso l\'hotel. Cena alle 19:00.',1],
-['wingleee',22.2841,114.1487,'Wing Lee Street','extra','','','Vicolo di case anni \'50, il più fotografato di Sheung Wan. 4 min da Man Mo.',0],
-['pottinger',22.2826,114.1566,'Pottinger Street','extra','','','Scalinata di pietra con bancarelle, tipica di Central.',0],
-['lkf',22.2809,114.1555,'Lan Kwai Fong','extra','','','Stradine in discesa piene di locali, per un drink prima o dopo cena.',0],
-['temple',22.3066,114.1706,'Temple Street Night Market','extra','','','Mercato notturno a Kowloon con street food, apre verso le 18. Per un\'altra sera.',0]
+['graham',22.2837,114.1545,'Graham Street e Gage Street','vie','15:30','15:40','Il mercato di strada più vecchio di Hong Kong, tra palazzi stretti e insegne. Passa anche in Gage Street, il vicolo parallelo.',1],
+['pottinger',22.2826,114.1566,'Pottinger Street','vie','15:40','15:50','La "scala di pietra": gradini di granito in salita con bancarelle di costumi, nastri e cianfrusaglie. Salila fino a Hollywood Road.',1],
+['escalator',22.2817,114.1530,'Mid-Levels Escalator e SoHo','vie','15:50','16:05','Sali un tratto della scala mobile coperta più lunga del mondo: sotto scorrono Staunton ed Elgin Street, vicoli di SoHo con murales e neon. Scendi dalle scalette laterali.',1],
+['hollywood',22.2836,114.1515,'Hollywood Road e PMQ','vie','16:05','16:15','La strada degli antiquari e delle gallerie. PMQ (ex alloggi della polizia) ha cortili e botteghe; nei vicoli laterali murales di street art.',1],
+['manmo',22.2840,114.1502,'Man Mo Temple','tempio','16:15','16:25','Tempio del 1847 con le grandi spirali d\'incenso appese al soffitto. Ingresso libero, si entra in silenzio.',1],
+['cat',22.2848,114.1502,'Ladder Street e Cat Street','vie','16:25','16:35','Scendi la Ladder Street, scalinata dell\'Ottocento, fino a Upper Lascar Row: bancarelle di monete, giada, poster di Bruce Lee e Mao.',1],
+['taiping',22.2853,114.1477,'Tai Ping Shan Street','vie','16:35','16:50','Il quartiere più antico, quasi un villaggio: piccoli templi (Pak Sing, Kwun Yam), botteghe e scalinate tranquille. Qui ci si perde davvero.',1],
+['wingleee',22.2841,114.1487,'Wing Lee Street','vie','16:50','17:00','Una fila di palazzine anni \'50 rimaste intatte, il vicolo più fotografato di Sheung Wan. Da qui sali a Caine Road.',1],
+['tram',22.2832,114.1490,'Taxi per il Peak da Caine Road','trasp','17:00','17:15','Prendi un taxi su Caine Road verso "The Peak Tower": 15 min circa. Di domenica la coda del Peak Tram a Garden Road può durare più di un\'ora, il taxi è più sicuro.',1],
+['peak',22.2712,114.1500,'Victoria Peak, Sky Terrace o Lugard Road','vista','17:15','17:55','Panorama sulla città e sulla baia. Tramonto alle 17:42: resta fino a quando si accendono le luci. Lugard Road è gratis e la vista è la stessa.',1],
+['rientro',22.2712,114.1500,'Rientro in hotel','trasp','17:55','18:40','Taxi dalla fermata del Peak Galleria verso l\'hotel (coda taxi al piano terra). Cena alle 19:00.',1],
+['possession',22.2858,114.1497,'Possession Street','extra','','','Dove sbarcarono gli inglesi nel 1841; oggi una stradina di Sheung Wan con il Hollywood Road Park. 3 min da Cat Street.',0],
+['dried',22.2870,114.1490,'Strade del pesce essiccato (Des Voeux Rd West)','extra','','','Negozi di pinne, abalone e funghi secchi: odori e colori della Hong Kong vecchia. Solo da guardare.',0],
+['lkf',22.2809,114.1555,'Lan Kwai Fong','extra','','','Stradine in discesa piene di locali, per un drink dopo cena.',0]
 ];
 const HOTELS=[['Hotel',22.3000,114.1700],['Hotel (Tai Kok Tsui)',22.3213,114.1628]];
 const $=id=>document.getElementById(id);
-const store={get:(k,d)=>{try{return JSON.parse(localStorage['hk_'+k])??d}catch(e){return d}},set:(k,v)=>localStorage['hk_'+k]=JSON.stringify(v)};
-let vis=new Set(store.get('vis',[])),on=new Set(Object.keys(C)),hotel=store.get('hotel',null),me=null,follow=false,selId=null;
+const store={get:(k,d)=>{try{return JSON.parse(localStorage['hk2_'+k])??d}catch(e){return d}},set:(k,v)=>localStorage['hk2_'+k]=JSON.stringify(v)};
+let vis=new Set(store.get('vis',[])),on=new Set(Object.keys(C)),hotel=store.get('hotel',null)||(()=>{try{return JSON.parse(localStorage['hk_hotel'])}catch(e){return null}})(),me=null,follow=false,selId=null;
 const min=s=>{const[a,b]=s.split(':');return+a*60+ +b};
 const hkNow=()=>{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Asia/Hong_Kong',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());return p};
 const dist=(a,b,c,d)=>{const R=6371e3,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
@@ -113,7 +113,7 @@ const walk=m=>Math.max(1,Math.round(m*1.3/75)); // minuti a piedi, con le curve
 const fmtD=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1)+' km';
 const gm=(a,b,mode='walking')=>`https://www.google.com/maps/dir/?api=1&destination=${a},${b}&travelmode=${mode}`;
 const IT=P.filter(p=>p[8]);
-let stepMode=localStorage['hk_mode']!=='"all"',si=null;
+let stepMode=localStorage['hk2_mode']!=='"all"',si=null;
 
 // mappa
 const map=L.map('m',{zoomControl:false,maxZoom:20,tapTolerance:20,zoomSnap:.5,bounceAtZoomLimits:false}).setView([22.281,114.153],15);
@@ -145,13 +145,13 @@ function draw(){
 }
 
 function timeline(ci){
-  const a=min('14:00'),b=min('19:00'),W=b-a,pc=x=>((x-a)/W*100)+'%';
+  const a=min('15:00'),b=min('19:00'),W=b-a,pc=x=>((x-a)/W*100)+'%';
   let h='';IT.forEach((p,i)=>{const s=min(p[5]),e=min(p[6]);h+=`<div class="seg ${vis.has(p[0])||i<ci?'done':''}" style="left:${pc(s)};width:calc(${pc(e)} - ${pc(s)} - 1px);background:${C[p[4]][0]}" onclick="pick('${p[0]}',true)" title="${p[3]}"></div>`});
   const t=min(hkNow());if(t>=a&&t<=b)h+=`<div class="ora" style="left:${pc(t)}"></div>`;
   $('tl').innerHTML=h;
   $('clk').textContent=hkNow();
   const t2=min(hkNow());let s;
-  if(ci<0)s=`Si parte alle 14:30 da ${IT[0][3]}`;
+  if(ci<0)s=`Si parte alle ${IT[0][5]} da ${IT[0][3]}`;
   else if(ci>=IT.length)s='Ora di cena 🍽';
   else{const p=IT[ci],nx=IT[ci+1],late=t2-min(p[6]);
     s=`Ora: <b>${p[3]}</b>`+(nx?` · poi ${nx[3]} alle ${nx[5]}`:' · cena alle 19:00')+(late>0?` · <span style="color:#d00">${late} min di ritardo</span>`:'')}
@@ -164,13 +164,13 @@ function list(ci){
   IT.forEach((p,i)=>{
     if(!on.has(p[4]))return;
     const prev=IT[i-1];
-    if(p[0]==='peak')h+=`<div class="leg">🚋 8 min di funicolare</div>`;
+    if(p[0]==='peak')h+=`<div class="leg">🚕 15 min di taxi fino in cima</div>`;
     if(prev&&p[0]!=='rientro'&&p[0]!=='tram'&&p[0]!=='peak'){const d=dist(prev[1],prev[2],p[1],p[2]);h+=`<div class="leg">🚶 ${walk(d)} min · ${fmtD(d)}</div>`}
-    if(p[0]==='tram')h+=`<div class="leg">🚶 20 min in salita o 🚕 5 min · <a target=_blank href="${gm(p[1],p[2],'walking')}">percorso</a></div>`;
+    if(p[0]==='tram')h+=`<div class="leg">🚶 2 min a piedi fino a Caine Road</div>`;
     h+=item(p,i===ci,i+1);
   });
   // hotel
-  h+=`<div class="leg">🚕 ${hotel?'circa '+Math.round(dist(22.2781,114.1593,hotel[0],hotel[1])/1000*3+8)+' min':'?'} dal Peak Tram all'hotel</div>`;
+  h+=`<div class="leg">🚕 ${hotel?'circa '+Math.round(dist(22.2712,114.1500,hotel[0],hotel[1])/1000*3+12)+' min':'?'} dal Peak all'hotel</div>`;
   h+=`<div class="s" id="r_hotel"><div class="n" style="background:#27ae60">H</div><div class="c"><b>Hotel ${hotel?'':'(Hotel)'}</b> <span class="t">18:40</span><br><span class="t">${hotel?'Posizione salvata':'Quale dei due? Scegli o tieni premuto sulla mappa'}</span>
   <div class="hb">${hotel?`<a class="f" target=_blank href="${gm(hotel[0],hotel[1],'driving')}">🚕 Indicazioni</a><button class="f" onclick="clearHotel()">Cambia</button>`:HOTELS.map((x,j)=>`<button class="f" onclick="setHotel([${x[1]},${x[2]}])">${x[0]}</button>`).join('')+`<button class="f" onclick="hotelQui()">📍 Sono in hotel</button>`}</div></div></div>`;
   h+=`<div class="s"><div class="n" style="background:#222">🍽</div><div class="c"><b>Cena con gli amici</b> <span class="t">19:00</span></div></div>`;
@@ -194,22 +194,22 @@ function toggleVis(id){vis.has(id)?vis.delete(id):vis.add(id);store.set('vis',[.
 function setHotel(ll){hotel=ll;store.set('hotel',ll);if(hm)map.removeLayer(hm);
   hm=L.marker(ll,{icon:L.divIcon({html:'<div class="pin" style="background:#27ae60;width:32px;height:32px;line-height:28px">H</div>',iconSize:[32,32],iconAnchor:[16,16],className:''})}).addTo(map)
   .bindPopup(`<b>Hotel</b><br><a target=_blank href="${gm(ll[0],ll[1],'driving')}">🚕 Indicazioni</a> · <a href="#" onclick="clearHotel();return false">Cambia</a>`);draw()}
-function clearHotel(){hotel=null;localStorage.removeItem('hk_hotel');if(hm)map.removeLayer(hm);hm=null;draw()}
+function clearHotel(){hotel=null;localStorage.removeItem('hk_hotel');localStorage.removeItem('hk2_hotel');if(hm)map.removeLayer(hm);hm=null;draw()}
 function hotelQui(){if(me)setHotel(me);else{alert('Attivo la posizione: quando compare il punto blu tocca di nuovo «Sono in hotel».');gps()}}
 map.on('contextmenu',e=>{if(confirm('Metto qui l\'hotel?'))setHotel([e.latlng.lat,e.latlng.lng])});
 
 // passo passo
 function dest(p){return p[0]==='rientro'?(hotel||[p[1],p[2]]):[p[1],p[2]]}
-function tmode(p){return p[0]==='rientro'?'driving':p[0]==='peak'?'transit':'walking'}
+function tmode(p){return p[0]==='rientro'?'driving':p[0]==='peak'?'driving':'walking'}
 function stepUrl(p){const d=dest(p);return gm(d[0],d[1],tmode(p))}
 function fromPt(i){const p=IT[i],prev=IT[i-1],d=dest(p);
   if(me&&!vis.has(p[0])&&dist(me[0],me[1],d[0],d[1])<4000)return me;
   return prev?dest(prev):null}
 function segPts(){if(si==null||si>=IT.length)return[];const a=fromPt(si);return a?[a,dest(IT[si])]:[]}
 function legTxt(i){const p=IT[i];
-  if(p[0]==='peak')return '🚋 8 min di Peak Tram fino in cima';
-  if(p[0]==='tram')return '🚶 20 min in salita o 🚕 5 min di taxi';
-  if(p[0]==='rientro')return hotel?'🚕 circa '+Math.round(dist(22.2781,114.1593,hotel[0],hotel[1])/1000*3+8)+' min di taxi':'🚕 taxi o MTR verso l\'hotel';
+  if(p[0]==='peak')return '🚕 15 min di taxi fino al Peak';
+  if(p[0]==='tram')return '🚶 2 min a piedi fino a Caine Road';
+  if(p[0]==='rientro')return hotel?'🚕 circa '+Math.round(dist(22.2712,114.1500,hotel[0],hotel[1])/1000*3+12)+' min di taxi':'🚕 taxi o MTR verso l\'hotel';
   const a=fromPt(i);if(!a)return me?'':'📍 Attiva la posizione per i minuti da dove sei';
   const d=dist(a[0],a[1],p[1],p[2]);return `🚶 ${walk(d)} min a piedi · ${fmtD(d)}${a===me?' da dove sei':' dalla tappa prima'}`}
 function stepCard(){
