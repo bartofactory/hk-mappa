@@ -571,7 +571,7 @@ $("#toastU").onclick=()=>{const u=toastU;toastU=null;$("#toast").classList.remov
 function renderSugg(){const s=$("#sugg");if(!P.length)return;
   const pl=piano(),nx=pl?prossima(pl):null;
   if(nx&&!domani()){const v=nx.qui?null:viaggio(origine(),nx.x.ent||nx.p);s.className="";
-    s.innerHTML=`<div class="st">${nx.qui?"Sei qui":"Prossima tappa del giro"}</div><button class="sn" data-apri="${nx.p.id}">${esc(nx.p.nome)}<small>${nx.qui?"Quando hai finito tocca Fatto: passo alla successiva.":esc(fmtMin(v.min)+" "+mezzo(origine(),nx.x.ent||nx.p,v).t+" "+daTxt()+", arrivo verso le "+m2hm(adesso()+v.min))}</small></button>`+
+    s.innerHTML=`<div class="st">${nx.qui?"Sei qui":"Prossima tappa del giro"}</div><button class="sn" data-apri="${nx.p.id}">${esc(nx.p.nome)}<small>${nx.qui?"Quando hai finito tocca Fatto: passo alla successiva.":esc(fmtMin(v.min)+" "+mezzo(origine(),nx.x.ent||nx.p,v).t+" "+daTxt()+", arrivo verso le "+m2hm(arrivo(nx,v)))}</small></button>`+
       (nx.qui?`<button class="big nero" data-fatto="${nx.p.id}">Fatto, prossima tappa</button>`:`<a class="big giallo" data-nav href="${navUrl(nx)}" target="_blank" rel="noopener">Naviga in Google Maps</a>`);return}
   const cand=P.filter(p=>p.h&&!visti[p.id]);const{lst,G}=ordinati(cand);const b=lst.find(p=>["ok","chiude"].includes(G.get(p.id).k));
   if(b){const g=G.get(b.id);s.className="";
@@ -737,6 +737,7 @@ function inserisciMeglio(p){const pl=piano();if(!pl)return;const ids=pl.out.filt
   let best=null,bc=1e9;for(let i=0;i<=ids.length;i++){const prova=ids.slice(0,i).concat([p.id],ids.slice(i));const ord=prova.map(id=>P.find(x=>x.id===id));const s=simula(S,ord,iniM(),fineM(),IT.ritorno);if(s.costo<bc){bc=s.costo;best=prova}}
   if(best)IT.manuale=best}
 // la prossima tappa: la prima del giro; "Sei qui" se sei entro 100 m
+function arrivo(nx,v){const pl=piano();return pl&&pl.S.gps&&pl.out.find(x=>!x.ko)===nx.x?nx.x.arr:adesso()+v.min}
 function prossima(pl){const ok=pl.out.filter(x=>!x.ko);if(!ok.length)return null;const x=ok[0];const qui=!!io&&km(io,x.ent||x.p)<.1;return{x,p:x.p,qui}}
 function fatto(id){visti[id]=true;LSS("hkgiro-visto",visti);if(IT.manuale)IT.manuale=IT.manuale.filter(x=>x!==id);itiSalva();invalida();aggiornaPin();toast("Fatto: "+P.find(x=>x.id===id).nome,()=>{delete visti[id];LSS("hkgiro-visto",visti);invalida();aggiornaPin();aggiornaViste()});aggiornaViste()}
 // al primo "Naviga" l'ordine si ferma: il GPS aggiorna orari e tempi, non l'ordine
@@ -781,7 +782,7 @@ function itiRender(fit){
   // in cima: prossima tappa con Naviga, riepilogo, meteo
   const nx=prossima(pl);let top="";
   if(nx&&!domani()){const v=nx.qui?null:viaggio(origine(),nx.x.ent||nx.p);
-    top+=`<div class="prox"><div class="pt">${nx.qui?"Sei qui":"Prossima tappa"}</div><div class="pn">${esc(nx.p.nome)}</div><div class="pd">${nx.qui?"Quando hai finito tocca Fatto.":esc(fmtMin(v.min)+" "+mezzo(origine(),nx.x.ent||nx.p,v).t+" "+daTxt()+", arrivo verso le "+m2hm(adesso()+v.min))}</div>`+
+    top+=`<div class="prox"><div class="pt">${nx.qui?"Sei qui":"Prossima tappa"}</div><div class="pn">${esc(nx.p.nome)}</div><div class="pd">${nx.qui?"Quando hai finito tocca Fatto.":esc(fmtMin(v.min)+" "+mezzo(origine(),nx.x.ent||nx.p,v).t+" "+daTxt()+", arrivo verso le "+m2hm(arrivo(nx,v)))}</div>`+
       (nx.qui?`<button class="big giallo" data-fatto="${nx.p.id}">Fatto, prossima tappa</button>`:`<a class="big giallo" data-nav href="${navUrl(nx)}" target="_blank" rel="noopener">Naviga in Google Maps</a>`)+`</div>`}
   else if(nx&&domani())top+=`<div class="nota0">Il giro è per domani: la navigazione si apre domani. Intanto puoi vedere le tratte in fondo.</div>`;
   top+=`<div id="iRiep">${ok.length?`<b>${ok.length} ${ok.length===1?"tappa":"tappe"}</b> ${domani()?"domani ":""}dalle ${m2hm(pl.ini)}, ${pl.rit?"in hotel alle "+m2hm(pl.fineT):"finisci alle "+m2hm(pl.fineT)}.${nk?` ${nk} in coda non ${nk===1?"entra":"entrano"}.`:""}${nc?` ${nc} ${nc===1?"è chiuso":"sono chiusi"} a quest'ora.`:""}${pl.man?" Ordine fissato da te.":""}`:"Con questi orari non entra nessuna tappa: allarga l'orario o aggiungi posti dai Luoghi."}</div>`;
