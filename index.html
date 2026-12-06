@@ -51,9 +51,20 @@ html,body{margin:0;height:100%;font-family:-apple-system,system-ui,sans-serif;fo
 .ok2{color:#1e8449;font-weight:600}.ko{color:#d00;font-weight:600}
 #upd{display:none;background:#1a73e8;color:#fff;text-align:center;padding:8px;font-weight:600;margin:4px -8px -4px}
 #toast{position:absolute;left:12px;right:12px;top:40%;z-index:2000;background:#222;color:#fff;padding:14px;border-radius:12px;text-align:center;font-size:15px;display:none;box-shadow:0 4px 16px #0006}
+.st{padding:2px 4px 10px}
+.stn{font-size:12px;color:#666;margin-bottom:4px}
+.sth{font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:4px;line-height:1.2}
+.sth .n{flex:0 0 32px;height:32px;line-height:32px;font-size:16px}
+.stt,.stl{font-size:15px;margin:4px 0}
+.stx{font-size:14px;color:#333;margin:6px 0 8px;line-height:1.4}
+.big{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;font-size:17px;font-weight:600;border:0;text-decoration:none;width:100%;margin:6px 0;font-family:inherit}
+.go{background:#1a73e8;color:#fff}.nxt{background:#27ae60;color:#fff}.sec{background:#eee;color:#222}
+.big:disabled{opacity:.35}
+.row{display:flex;gap:8px}.row .big{flex:1}.row .sec{flex:0 0 34%}
+.lnk{background:none;border:0;color:#1a73e8;font-size:15px;padding:12px 0;width:100%;font-family:inherit}
 </style></head><body>
 <div id="top">
-  <div id="now"><b id="clk">--:--</b><span id="stato"></span><span id="ver" onclick="hardReload()">v4 ↻</span></div>
+  <div id="now"><b id="clk">--:--</b><span id="stato"></span><span id="ver" onclick="hardReload()">v5 ↻</span></div>
   <div id="coach"></div>
   <div id="tl"></div>
   <div id="tlh"><span>14:00</span><span>15:00</span><span>16:00</span><span>17:00</span><span>18:00</span><span>19:00</span></div>
@@ -72,7 +83,7 @@ html,body{margin:0;height:100%;font-family:-apple-system,system-ui,sans-serif;fo
 <div id="sheet"><div id="grip"><i></i><span id="gtxt">Itinerario</span></div><div id="l"></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const VER='v4';
+const VER='v5';
 const C={food:['#e67e22','🥟 Street food'],vie:['#8e44ad','🏮 Vicoli'],tempio:['#c0392b','⛩ Tempio'],vista:['#2980b9','🌆 Panorama'],trasp:['#555','🚋 Trasporti'],extra:['#16a085','➕ Se avanza tempo']};
 // id, lat, lng, nome, cat, inizio, fine, nota, in itinerario
 const P=[
@@ -102,6 +113,7 @@ const walk=m=>Math.max(1,Math.round(m*1.3/75)); // minuti a piedi, con le curve
 const fmtD=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1)+' km';
 const gm=(a,b,mode='walking')=>`https://www.google.com/maps/dir/?api=1&destination=${a},${b}&travelmode=${mode}`;
 const IT=P.filter(p=>p[8]);
+let stepMode=localStorage['hk_mode']!=='"all"',si=null;
 
 // mappa
 const map=L.map('m',{zoomControl:false,maxZoom:20,tapTolerance:20,zoomSnap:.5,bounceAtZoomLimits:false}).setView([22.281,114.153],15);
@@ -111,6 +123,7 @@ const mk={};
 P.forEach(p=>{if(p[0]==='rientro')return;mk[p[0]]=L.marker([p[1],p[2]]).on('click',()=>pick(p[0],false))});
 const route=L.polyline([],{color:'#d33',weight:4,opacity:.7,dashArray:'8 8'}).addTo(map);
 const done=L.polyline([],{color:'#999',weight:4,opacity:.6}).addTo(map);
+const seg=L.polyline([],{color:'#1a73e8',weight:7,opacity:.9}).addTo(map);
 let hm=null,meM=null,meC=null,watchId=null;const alerted=new Set();
 
 function curIdx(){const t=min(hkNow());let c=-1;IT.forEach((p,i)=>{if(t>=min(p[5]))c=i});if(t<min(IT[0][5]))return -1;if(t>=min('19:00'))return IT.length;return c}
@@ -122,13 +135,13 @@ return `<b>${p[3]}</b><br><span class="t">${p[5]?p[5]+'–'+p[6]:'Facoltativo'}$
 function draw(){
   const ci=curIdx();
   P.forEach(p=>{const m=mk[p[0]];if(!m)return;const i=IT.indexOf(p);
-    m.setIcon(icon(p,num(p),(vis.has(p[0])?'vis ':'')+(i===ci?'cur':'')));m.bindPopup(popup(p),{maxWidth:260});
+    m.setIcon(icon(p,num(p),(vis.has(p[0])?'vis ':'')+(i===(stepMode?si:ci)?'cur':'')));m.bindPopup(popup(p),{maxWidth:260});
     on.has(p[4])?m.addTo(map):map.removeLayer(m)});
   const pts=IT.filter(p=>p[0]!=='rientro').map(p=>[p[1],p[2]]);
   if(hotel)pts.push(hotel);
   const k=Math.max(0,Math.min(ci,pts.length-1));
   done.setLatLngs(ci>0?pts.slice(0,k+1):[]);route.setLatLngs(ci>0?pts.slice(k):pts);
-  timeline(ci);list(ci);coach();alerts(ci);
+  seg.setLatLngs(stepMode?segPts():[]);timeline(ci);list(ci);coach();alerts(ci);
 }
 
 function timeline(ci){
@@ -146,7 +159,8 @@ function timeline(ci){
 }
 
 function list(ci){
-  let h='<div class="h">Giro di oggi, fino alla cena delle 19:00</div>';
+  if(stepMode){stepCard();return}
+  let h=`<button class="big nxt" style="margin-top:4px" onclick="stepStart()">▶ Passo passo${si>0&&si<IT.length?' (riprendi dal '+(si+1)+')':''}</button><div class="h">Giro di oggi, fino alla cena delle 19:00</div>`;
   IT.forEach((p,i)=>{
     if(!on.has(p[4]))return;
     const prev=IT[i-1];
@@ -184,6 +198,55 @@ function clearHotel(){hotel=null;localStorage.removeItem('hk_hotel');if(hm)map.r
 function hotelQui(){if(me)setHotel(me);else{alert('Attivo la posizione: quando compare il punto blu tocca di nuovo «Sono in hotel».');gps()}}
 map.on('contextmenu',e=>{if(confirm('Metto qui l\'hotel?'))setHotel([e.latlng.lat,e.latlng.lng])});
 
+// passo passo
+function dest(p){return p[0]==='rientro'?(hotel||[p[1],p[2]]):[p[1],p[2]]}
+function tmode(p){return p[0]==='rientro'?'driving':p[0]==='peak'?'transit':'walking'}
+function stepUrl(p){const d=dest(p);return gm(d[0],d[1],tmode(p))}
+function fromPt(i){const p=IT[i],prev=IT[i-1],d=dest(p);
+  if(me&&!vis.has(p[0])&&dist(me[0],me[1],d[0],d[1])<4000)return me;
+  return prev?dest(prev):null}
+function segPts(){if(si==null||si>=IT.length)return[];const a=fromPt(si);return a?[a,dest(IT[si])]:[]}
+function legTxt(i){const p=IT[i];
+  if(p[0]==='peak')return '🚋 8 min di Peak Tram fino in cima';
+  if(p[0]==='tram')return '🚶 20 min in salita o 🚕 5 min di taxi';
+  if(p[0]==='rientro')return hotel?'🚕 circa '+Math.round(dist(22.2781,114.1593,hotel[0],hotel[1])/1000*3+8)+' min di taxi':'🚕 taxi o MTR verso l\'hotel';
+  const a=fromPt(i);if(!a)return me?'':'📍 Attiva la posizione per i minuti da dove sei';
+  const d=dist(a[0],a[1],p[1],p[2]);return `🚶 ${walk(d)} min a piedi · ${fmtD(d)}${a===me?' da dove sei':' dalla tappa prima'}`}
+function stepCard(){
+  const n=IT.length;
+  if(si>=n){
+    $('l').innerHTML=`<div class="st"><div class="sth">Giro finito 🎉</div><div class="stx">Cena con gli amici alle 19:00.</div>${hotel?`<a class="big go" target="_blank" rel="noopener" href="${gm(hotel[0],hotel[1],'driving')}">🧭 Google Maps verso l'hotel</a>`:''}<div class="row"><button class="big sec" onclick="stepGo(-1)">◀ Indietro</button><button class="big sec" onclick="overview()">🗺 Tutte</button></div></div>`;
+    $('gtxt').textContent='Fine del giro';return}
+  const p=IT[si],col=C[p[4]][0],t=min(hkNow()),late=t-min(p[6]),nx=IT[si+1];
+  let h=`<div class="st"><div class="stn">Passo ${si+1} di ${n} · <span style="color:${col}">${C[p[4]][1]}</span></div>
+  <div class="sth"><span class="n" style="background:${col}">${si+1}</span><span>${p[3]}</span></div>
+  <div class="stt">🕒 ${p[5]}–${p[6]}${late>0&&t<min('19:00')?` · <span class="ko">${late} min di ritardo</span>`:''}</div>
+  <div class="stl">${legTxt(si)}</div>
+  <div class="stx">${p[7]}</div>`;
+  if(p[0]==='rientro'&&!hotel)h+=`<div class="hb">${HOTELS.map(x=>`<button class="f" onclick="setHotel([${x[1]},${x[2]}]);focusStep()">🏨 ${x[0]}</button>`).join('')}</div>`;
+  h+=`<a class="big go" target="_blank" rel="noopener" href="${stepUrl(p)}">🧭 Apri Google Maps</a>
+  <div class="row"><button class="big sec" onclick="stepGo(-1)" ${si===0?'disabled':''}>◀ Indietro</button><button class="big nxt" onclick="stepGo(1)">${nx?'Prossimo passo ▶':'Fine giro ✓'}</button></div>
+  <div class="t">${nx?'Prossimo passo: segna questa tappa come vista e apre Google Maps verso '+nx[3]+' ('+nx[5]+').':'Ultima tappa: poi cena alle 19:00.'}</div>
+  <button class="lnk" onclick="overview()">🗺 Vedi tutte le tappe</button></div>`;
+  $('l').innerHTML=h;$('l').scrollTop=0;
+  $('gtxt').textContent=`Passo ${si+1} di ${n} · tocca per ${big?'ridurre':'espandere'}`;
+}
+function focusStep(){if(!stepMode)return;
+  if(si>=IT.length){fitAll();return}
+  const pts=segPts(),d=dest(IT[si]);
+  if(pts.length>1)map.flyToBounds(L.latLngBounds(pts),{padding:[50,50],maxZoom:18,duration:.7});else map.flyTo(d,17,{duration:.7});
+}
+function stepGo(k){
+  if(k>0&&si<IT.length){vis.add(IT[si][0])}
+  si=Math.max(0,Math.min(IT.length,si+k));
+  if(k<0&&si<IT.length)vis.delete(IT[si][0]);
+  store.set('vis',[...vis]);store.set('step',si);
+  if(k>0&&si<IT.length)window.open(stepUrl(IT[si]),'_blank'); // nel tocco: non lo blocca il popup blocker
+  map.closePopup();draw();focusStep()}
+function stepStart(){stepMode=true;store.set('mode','step');layout();draw();focusStep()}
+function overview(){stepMode=false;store.set('mode','all');map.closePopup();layout();draw();fitAll()}
+function fitAll(){map.fitBounds(L.latLngBounds(P.filter(p=>p[8]).map(p=>[p[1],p[2]]).concat(hotel?[hotel]:[])),{padding:[30,30]})}
+
 // filtri
 Object.entries(C).forEach(([k,v])=>{const b=document.createElement('button');b.className='f on';b.style.background=v[0];b.textContent=v[1];
   b.onclick=()=>{on.has(k)?on.delete(k):on.add(k);const o=on.has(k);b.classList.toggle('on',o);b.style.background=o?v[0]:'#fff';draw()};$('chips').appendChild(b)});
@@ -198,8 +261,8 @@ function gps(){if(!navigator.geolocation){alert('Posizione non disponibile');ret
     draw()},()=>{alert('Non riesco a leggere la posizione: controlla i permessi del browser (in Telegram apri la mappa in Chrome).');follow=false;watchId=null;$('bGps').classList.remove('on')},{enableHighAccuracy:true,maximumAge:10000})}}
 $('bGps').onclick=gps;
 $('bIn').onclick=()=>map.zoomIn();$('bOut').onclick=()=>map.zoomOut();
-$('bNext').onclick=()=>{const ci=curIdx();const nx=IT.find((p,i)=>i>=Math.max(ci,0)&&!vis.has(p[0])&&mk[p[0]])||IT[0];pick(nx[0],true)};
-$('bAll').onclick=()=>map.fitBounds(L.latLngBounds(P.filter(p=>p[8]).map(p=>[p[1],p[2]]).concat(hotel?[hotel]:[])),{padding:[30,30]});
+$('bNext').onclick=()=>{if(stepMode){focusStep();return}const ci=curIdx();const nx=IT.find((p,i)=>i>=Math.max(ci,0)&&!vis.has(p[0])&&mk[p[0]])||IT[0];pick(nx[0],true)};
+$('bAll').onclick=()=>{if(stepMode)overview();else fitAll()};
 
 // consigli in base a posizione e orario
 function coach(){
@@ -236,13 +299,14 @@ checkVer();setInterval(checkVer,120000);
 
 // pannello
 let big=false;
-function layout(){const th=$('top').offsetHeight,H=innerHeight,sh=big?Math.round(H*.7):Math.round(H*.38);
+function layout(){const th=$('top').offsetHeight,H=innerHeight,sh=big?Math.round(H*.7):Math.round(H*(stepMode?.47:.38));
   $('m').style.top=th+'px';$('m').style.bottom=sh-12+'px';$('sheet').style.height=sh+'px';$('fab').style.bottom=(sh+10)+'px';map.invalidateSize()}
 $('grip').onclick=()=>{big=!big;layout();draw()};
 addEventListener('resize',layout);
 
+si=store.get('step',null);if(si==null)si=Math.max(0,Math.min(curIdx(),IT.length-1));
 if(hotel)setHotel(hotel);
 layout();draw();
 setInterval(draw,30000);
-setTimeout(()=>{const ci=curIdx();if(ci>=0&&ci<IT.length&&mk[IT[ci][0]])pick(IT[ci][0],true)},500);
+setTimeout(()=>{if(stepMode){focusStep();return}const ci=curIdx();if(ci>=0&&ci<IT.length&&mk[IT[ci][0]])pick(IT[ci][0],true)},500);
 </script></body></html>
