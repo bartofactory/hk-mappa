@@ -404,7 +404,7 @@ function wxTxt(w){let s=Math.round(w.T)+"°, umidità "+Math.round(w.RH)+"%";if(
 function offDom(){return domani()?1440:0}
 // alert su una tappa per tutto l'intervallo di visita
 function alertTappa(p,ini,fine,conAlt){if(!WX)return null;const off=offDom();let peg=null,wpeg=null,mpeg=null,piov=false;
-  for(let m=Math.floor(ini/60)*60;m<fine;m+=60){const w=wxIn(p,m+off);if(!w)continue;if(w.WC>=51&&w.WC<=55)piov=true;const pr=problemi(p,w);if(!pr.length)continue;const pg=peggiore(pr);
+  for(let m=Math.floor(ini/60)*60;m<fine;m+=60){const w=wxIn(p,m+off);if(!w)continue;if(w.WC>=51&&w.WC<=55&&w.PP>=40)piov=true;const pr=problemi(p,w);if(!pr.length)continue;const pg=peggiore(pr);
     if(!peg||pg.lvl>peg.lvl||(pg.lvl===peg.lvl&&PRI.indexOf(pg.tipo)<PRI.indexOf(peg.tipo))){peg=pg;wpeg=w;mpeg=m}}
   if(!peg)return piov&&p.ar!=="dentro"?{nota:"Pioviggine possibile: un ombrellino basta."}:null;
   const r={...peg,testo:peg.nome+" alle "+m2hm(mpeg)+": "+wxTxt(wpeg)+"."};
@@ -414,7 +414,8 @@ function alertTappa(p,ini,fine,conAlt){if(!WX)return null;const off=offDom();let
 function alternativa(p,peg,ini,fine){const off=offDom(),fm=fineM();
   if(peg.tipo!=="temporale"){for(let m=Math.ceil(fine/60)*60;m+Math.min(p.dur,60)<=fm;m+=60){const f=hx(p).find(([a,c])=>a<=m&&m+Math.min(p.dur,60)<=c);if(!f)continue;
     let ok=true;for(let k=m;k<m+p.dur;k+=60)if(problemi(p,wxIn(p,k+off)||{}).some(x=>x.lvl>=2)){ok=false;break}if(ok)return"Meglio dalle "+m2hm(m)+"."}}
-  const dentro=P.filter(x=>x.ar==="dentro"&&x.id!==p.id&&inGiro(x)&&hx(x).some(([a,c])=>a<=ini&&ini+30<=c)).sort((a,b)=>km(p,a)-km(p,b))[0];
+  const giaNelGiro=new Set((ultimoPiano?ultimoPiano.out:[]).filter(x=>!x.ko).map(x=>x.p.id));
+  const dentro=P.filter(x=>x.ar==="dentro"&&x.id!==p.id&&x.h&&!visti[x.id]&&!giaNelGiro.has(x.id)&&hx(x).some(([a,c])=>a<=ini&&ini+30<=c)&&km(p,x)<4).sort((a,b)=>km(p,a)-km(p,b))[0];
   return dentro?"Oppure al coperto: "+dentro.nome+" ("+kmTxt(km(p,dentro))+")."
     :(peg.tipo==="pioggia"||peg.tipo==="temporale"?"Porta un ombrello o spostala a un'altra ora.":"")}
 function wxHtml(a,breve){if(!a)return"";if(a.nota)return`<div class="wxn">${esc(a.nota)}</div>`;
