@@ -62,9 +62,10 @@ html,body{margin:0;height:100%;font-family:-apple-system,system-ui,sans-serif;fo
 .big:disabled{opacity:.35}
 .row{display:flex;gap:8px}.row .big{flex:1}.row .sec{flex:0 0 34%}
 .lnk{background:none;border:0;color:#1a73e8;font-size:15px;padding:12px 0;width:100%;font-family:inherit}
+a.lnk{display:block;text-align:center;text-decoration:none}
 </style></head><body>
 <div id="top">
-  <div id="now"><b id="clk">--:--</b><span id="stato"></span><span id="ver" onclick="hardReload()">v7 ↻</span></div>
+  <div id="now"><b id="clk">--:--</b><span id="stato"></span><span id="ver" onclick="hardReload()">v8 ↻</span></div>
   <div id="coach"></div>
   <div id="tl"></div>
   <div id="tlh"><span>15:00</span><span>16:00</span><span>17:00</span><span>18:00</span><span>19:00</span></div>
@@ -83,18 +84,18 @@ html,body{margin:0;height:100%;font-family:-apple-system,system-ui,sans-serif;fo
 <div id="sheet"><div id="grip"><i></i><span id="gtxt">Itinerario</span></div><div id="l"></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const VER='v7';
+const VER='v8';
 const C={vie:['#8e44ad','🏮 Vicoli'],tempio:['#c0392b','⛩ Tempio'],vista:['#2980b9','🌆 Panorama'],trasp:['#555','🚋 Trasporti'],extra:['#16a085','➕ Se avanza tempo']};
 // id, lat, lng, nome, cat, inizio, fine, nota, in itinerario
 const P=[
 ['graham',22.2837,114.1545,'Graham Street e Gage Street','vie','15:30','15:40','Il mercato di strada più vecchio di Hong Kong, tra palazzi stretti e insegne. Passa anche in Gage Street, il vicolo parallelo.',1],
-['pottinger',22.2826,114.1566,'Pottinger Street','vie','15:40','15:50','La "scala di pietra": gradini di granito in salita con bancarelle di costumi, nastri e cianfrusaglie. Salila fino a Hollywood Road.',1],
-['escalator',22.2817,114.1530,'Mid-Levels Escalator e SoHo','vie','15:50','16:00','Sali un tratto della scala mobile coperta più lunga del mondo: sotto scorrono Staunton ed Elgin Street, vicoli di SoHo con murales e neon. Scendi dalle scalette laterali.',1],
+['pottinger',22.2826,114.1566,'Pottinger Street','vie','15:40','15:50','La "scala di pietra": gradini di granito tra Queen\'s Road e Hollywood Road, con bancarelle di costumi, nastri e cianfrusaglie.',1],
+['escalator',22.2817,114.1530,'Mid-Levels Escalator e SoHo','vie','15:50','16:00','Un tratto della scala mobile coperta più lunga del mondo (il pomeriggio sale): sotto scorrono Staunton ed Elgin Street, vicoli di SoHo con murales e neon. Per scendere usa le scalette laterali.',1],
 ['hollywood',22.2836,114.1515,'Hollywood Road e PMQ','vie','16:00','16:10','La strada degli antiquari e delle gallerie. PMQ (ex alloggi della polizia) ha cortili e botteghe; nei vicoli laterali murales di street art.',1],
 ['manmo',22.2840,114.1502,'Man Mo Temple','tempio','16:10','16:20','Tempio del 1847 con le grandi spirali d\'incenso appese al soffitto. Ingresso libero, si entra in silenzio.',1],
 ['wingleee',22.2841,114.1487,'Wing Lee Street','vie','16:20','16:25','Una fila di palazzine anni \'50 rimaste intatte, il vicolo più fotografato di Sheung Wan. Due passi dal Man Mo.',1],
 ['taiping',22.2853,114.1477,'Tai Ping Shan Street','vie','16:25','16:35','Il quartiere più antico, quasi un villaggio: piccoli templi (Pak Sing, Kwun Yam), botteghe e scalinate tranquille. Qui ci si perde davvero.',1],
-['cat',22.2848,114.1502,'Ladder Street e Cat Street','vie','16:35','16:45','Scendi la Ladder Street, scalinata dell\'Ottocento, fino a Upper Lascar Row: bancarelle di monete, giada, poster di Bruce Lee e Mao. Poi giù su Queen\'s Road e a piedi verso Central (15 min).',1],
+['cat',22.2848,114.1502,'Ladder Street e Cat Street','vie','16:35','16:45','Ladder Street, scalinata dell\'Ottocento, e in fondo Upper Lascar Row: bancarelle di monete, giada, poster di Bruce Lee e Mao.',1],
 ['central',22.2805,114.1593,'Grattacieli di Central','vista','17:00','17:15','Il distretto finanziario. Da Statue Square guardi in su: HSBC Building (passa sotto, nell\'atrio aperto), Bank of China Tower con i suoi triangoli, a nord Jardine House con gli oblò e l\'IFC sul lungomare. Se avanzano 5 min, Central Harbourfront per la vista sulla baia.',1],
 ['tram',22.2793,114.1580,'Taxi per il Peak da Central','trasp','17:15','17:30','Prendi un taxi su Queen\'s Road Central, davanti all\'HSBC, verso "The Peak Tower": 15 min circa. Di domenica la coda del Peak Tram a Garden Road può durare più di un\'ora, il taxi è più sicuro.',1],
 ['peak',22.2712,114.1500,'Victoria Peak, Sky Terrace o Lugard Road','vista','17:30','17:55','Panorama sulla città e sulla baia. Tramonto alle 17:42: resta fino a quando si accendono le luci. Lugard Road è gratis e la vista è la stessa.',1],
@@ -113,8 +114,41 @@ const dist=(a,b,c,d)=>{const R=6371e3,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Mat
 const walk=m=>Math.max(1,Math.round(m*1.3/75)); // minuti a piedi, con le curve
 const fmtD=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1)+' km';
 const gm=(a,b,mode='walking')=>`https://www.google.com/maps/dir/?api=1&destination=${a},${b}&travelmode=${mode}`;
-const IT=P.filter(p=>p[8]);
+let IT=[];
 let stepMode=localStorage['hk2_mode']!=='"all"',si=null;
+// ordine del giro: i vicoli si possono invertire, Central, taxi, Peak e rientro restano in fondo
+const ALLEY=['graham','pottinger','escalator','hollywood','manmo','wingleee','taiping','cat'];
+const TAIL=['central','tram','peak','rientro'];
+const DUR={graham:10,pottinger:10,escalator:10,hollywood:10,manmo:10,wingleee:5,taiping:10,cat:10};
+const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const byId=id=>P.find(p=>p[0]===id);
+let plan=store.get('plan',null);
+function newPlan(rev,auto){plan={rev,start:Math.max(Math.ceil(min(hkNow())/5)*5,min('15:30')),auto:!!auto,ver:'v8'};store.set('plan',plan);si=0;store.set('step',0)}
+function buildPlan(){
+  const al=(plan.rev?[...ALLEY].reverse():ALLEY).map(byId),cen=byId('central');
+  const w=al.map((p,i)=>i?walk(dist(al[i-1][1],al[i-1][2],p[1],p[2])):0);
+  const wc=walk(dist(al.at(-1)[1],al.at(-1)[2],cen[1],cen[2]));
+  const stay=al.reduce((s,p)=>s+DUR[p[0]],0),walks=w.reduce((a,b)=>a+b,0)+wc;
+  const avail=min('17:05')-plan.start-walks,k=avail<stay?Math.max(avail,0)/stay:1; // il Peak al tramonto (17:42) non si sposta
+  let t=plan.start;
+  al.forEach((p,i)=>{t+=w[i];p[5]=fmt(t);t+=Math.max(4,Math.round(DUR[p[0]]*k));p[6]=fmt(t)});
+  t+=wc;cen[5]=fmt(t);t+=10;cen[6]=fmt(t);
+  const tr=byId('tram');tr[5]=fmt(t);t+=15;tr[6]=fmt(t);
+  const pk=byId('peak');pk[5]=fmt(t);t=Math.max(t+25,min('17:55'));pk[6]=fmt(t);
+  const re=byId('rientro');re[5]=fmt(t);re[6]=fmt(t+45);
+  IT=[...al,...TAIL.map(byId)];
+}
+function invertGiro(){newPlan(!plan.rev,true);buildPlan();draw();focusStep();toast('Giro invertito: si parte da '+IT[0][3]+' alle '+IT[0][5])}
+function ricalcola(){newPlan(plan.rev,true);buildPlan();draw();focusStep();toast('Orari ricalcolati da adesso')}
+// col GPS, una volta sola: parte dal capo del giro più vicino
+function autoDir(){if(!me||plan.auto)return;
+  const f=byId(ALLEY[0]),r=byId(ALLEY.at(-1)),df=dist(me[0],me[1],f[1],f[2]),dr=dist(me[0],me[1],r[1],r[2]);
+  plan.auto=true;store.set('plan',plan);if(Math.min(df,dr)>3000)return;
+  if((dr<df)!==plan.rev){newPlan(dr<df,true);buildPlan();draw();focusStep();toast('Il giro ora parte da '+IT[0][3]+', la tappa più vicina a te')}}
+function gmAll(){const al=IT.filter(p=>ALLEY.includes(p[0])&&!vis.has(p[0])),c=byId('central');
+  return 'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+c[1]+','+c[2]+(al.length?'&waypoints='+al.map(p=>p[1]+','+p[2]).join('%7C'):'')}
+if(!plan||plan.ver!=='v8')newPlan(true,false);
+buildPlan();
 
 // mappa
 const map=L.map('m',{zoomControl:false,maxZoom:20,tapTolerance:20,zoomSnap:.5,bounceAtZoomLimits:false}).setView([22.281,114.153],15);
@@ -161,7 +195,7 @@ function timeline(ci){
 
 function list(ci){
   if(stepMode){stepCard();return}
-  let h=`<button class="big nxt" style="margin-top:4px" onclick="stepStart()">▶ Passo passo${si>0&&si<IT.length?' (riprendi dal '+(si+1)+')':''}</button><div class="h">Giro di oggi, fino alla cena delle 19:00</div>`;
+  let h=`<button class="big nxt" style="margin-top:4px" onclick="stepStart()">▶ Passo passo${si>0&&si<IT.length?' (riprendi dal '+(si+1)+')':''}</button><div class="row"><button class="big sec" onclick="invertGiro()">🔄 Inverti giro</button><a class="big go" style="margin:0" target="_blank" rel="noopener" href="${gmAll()}">🗺 Giro su Google Maps</a></div><div class="h">Giro di oggi, da ${IT[0][3]} · <a href="#" onclick="ricalcola();return false">orari da adesso</a></div>`;
   IT.forEach((p,i)=>{
     if(!on.has(p[4]))return;
     const prev=IT[i-1];
@@ -228,7 +262,7 @@ function stepCard(){
   h+=`<a class="big go" target="_blank" rel="noopener" href="${stepUrl(p)}">🧭 Apri Google Maps</a>
   <div class="row"><button class="big sec" onclick="stepGo(-1)" ${si===0?'disabled':''}>◀ Indietro</button><button class="big nxt" onclick="stepGo(1)">${nx?'Prossimo passo ▶':'Fine giro ✓'}</button></div>
   <div class="t">${nx?'Prossimo passo: segna questa tappa come vista e apre Google Maps verso '+nx[3]+' ('+nx[5]+').':'Ultima tappa: poi cena alle 19:00.'}</div>
-  <button class="lnk" onclick="overview()">🗺 Vedi tutte le tappe</button></div>`;
+  <button class="lnk" onclick="overview()">🗺 Vedi tutte le tappe</button> <button class="lnk" onclick="invertGiro()">🔄 Inverti giro</button> <button class="lnk" onclick="ricalcola()">⏱ Orari da adesso</button> <a class="lnk" target="_blank" rel="noopener" href="${gmAll()}">Giro intero su Google Maps</a></div>`;
   $('l').innerHTML=h;$('l').scrollTop=0;
   $('gtxt').textContent=`Passo ${si+1} di ${n} · tocca per ${big?'ridurre':'espandere'}`;
 }
@@ -259,7 +293,7 @@ function gps(){if(!navigator.geolocation){alert('Posizione non disponibile');ret
   if(watchId==null){watchId=navigator.geolocation.watchPosition(pos=>{me=[pos.coords.latitude,pos.coords.longitude];
     if(!meM){meM=L.circleMarker(me,{radius:8,color:'#fff',weight:3,fillColor:'#1a73e8',fillOpacity:1}).addTo(map);meC=L.circle(me,{radius:pos.coords.accuracy,color:'#1a73e8',weight:1,fillOpacity:.1}).addTo(map);map.flyTo(me,16)}
     else{meM.setLatLng(me);meC.setLatLng(me).setRadius(pos.coords.accuracy);if(follow)map.panTo(me)}
-    draw()},()=>{alert('Non riesco a leggere la posizione: controlla i permessi del browser (in Telegram apri la mappa in Chrome).');follow=false;watchId=null;$('bGps').classList.remove('on')},{enableHighAccuracy:true,maximumAge:10000})}}
+    autoDir();draw()},()=>{alert('Non riesco a leggere la posizione: controlla i permessi del browser (in Telegram apri la mappa in Chrome).');follow=false;watchId=null;$('bGps').classList.remove('on')},{enableHighAccuracy:true,maximumAge:10000})}}
 $('bGps').onclick=gps;
 $('bIn').onclick=()=>map.zoomIn();$('bOut').onclick=()=>map.zoomOut();
 $('bNext').onclick=()=>{if(stepMode){focusStep();return}const ci=curIdx();const nx=IT.find((p,i)=>i>=Math.max(ci,0)&&!vis.has(p[0])&&mk[p[0]])||IT[0];pick(nx[0],true)};
