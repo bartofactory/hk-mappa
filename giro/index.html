@@ -276,7 +276,7 @@ li.ko,li.via{margin-bottom:8px}
 <button id="nuova">Nuova versione: tocca per aggiornare</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const VER=7;
+const VER=8;
 // link pulito: tolgo dalla barra ogni ?v= o ?_= (i vecchi link funzionano ancora)
 if(location.search)history.replaceState(null,"",location.pathname+location.hash);
 const HOTEL={id:"hotel",lat:22.3000,lng:114.1700,nome:"Hotel Hotel",q:"[indirizzo dell'hotel]"};
@@ -675,7 +675,7 @@ function iniM(){const ora=Math.ceil(adesso()/5)*5;if(IT.ini==null)return ora;ret
 function piuUno(d){const[y,m,g]=d.split("-").map(Number);return new Date(Date.UTC(y,m-1,g+1)).toISOString().slice(0,10)}
 // il giorno del giro si fissa quando scegli l'orario: un giro di oggi resta di oggi anche dopo l'inizio
 function fissaGiorno(){IT.giorno=IT.ini==null?null:(IT.ini<adesso()-30?piuUno(dataLogica()):dataLogica())}
-function controllaGiorno(){if(IT.ini!=null&&!IT.giorno)fissaGiorno();if(IT.giorno&&IT.giorno<dataLogica()){IT.ini=null;IT.fine=null;IT.giorno=null;IT.manuale=null;itiSalva()}}
+function controllaGiorno(){if(IT.ini!=null&&!IT.giorno)fissaGiorno();if((IT.giorno&&IT.giorno<dataLogica())||(IT.ini!=null&&!domani()&&IT.fine!=null&&IT.fine<adesso()+30)){IT.ini=null;IT.fine=null;IT.giorno=null;IT.manuale=null;itiSalva()}}
 function domani(){return IT.ini!=null&&!!IT.giorno&&IT.giorno>dataLogica()}
 function fineDef(){const a=Math.ceil(adesso()/5)*5;return a+90<=1380?1380:Math.min(1740,Math.max(a+180,1440))}
 function fineM(){let f=IT.fine==null?fineDef():IT.fine;const i=iniM();if(f<i+60)f=Math.min(1740,i+60);return f}
