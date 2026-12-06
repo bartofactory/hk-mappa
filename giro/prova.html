@@ -319,7 +319,7 @@ function altezze(){const H=innerHeight;const top=($("#topbar").offsetHeight||50)
   return{basso:Math.min(head+6,H*.4),meta:Math.round(H*.52),alto:H-top}}
 function visibile(){return shH||altezze()[shStato]}
 function posiziona(h,anim){const A=altezze();shH=h;sh.style.height=A.alto+"px";sh.classList.toggle("anima",!!anim);sh.style.transform=`translateY(${A.alto-h}px)`;
-  body.style.paddingBottom=(A.alto-h+20)+"px";$("#loc").style.bottom=(h+14)+"px"}
+  body.style.paddingBottom=(A.alto-h+20)+"px";$("#loc").style.bottom=(h+14)+"px";$("#loc").style.display=h>innerHeight*.7?"none":"flex"}
 function vai(stato,anim=true){shStato=stato;LSS("hkgiro6-sheet",stato);posiziona(altezze()[stato],anim)}
 addEventListener("resize",()=>{posiziona(altezze()[shStato],false);mappa.invalidateSize()});
 let tr=null;
@@ -493,14 +493,14 @@ function ordinaDistanza(S,pts,ritorno){const n=pts.length;if(n<2)return pts.slic
       if(dopo<prima-.01){r=r.slice(0,i).concat(r.slice(i,k+1).reverse(),r.slice(k+1));meglio=true}}}
   return r.filter(i=>i>0&&i<=n).map(i=>pts[i-1])}
 function pianifica(){const S=partenza();const ini=iniM(),fine=fineM();const sel=selezionati().filter(p=>p.id!==S.id);
-  if(IT.manuale){const ord=IT.manuale.map(id=>sel.find(p=>p.id===id)).filter(Boolean).concat(sel.filter(p=>!IT.manuale.includes(p.id)));
-    return{S,ini,fine,man:true,...simula(S,ord,ini,fine,IT.ritorno),fuori:[]}}
   const fin=IT.ritorno?HOTEL:null;
   const geo=o=>{let t=0,pr=S;for(const p of o){t+=viaggio(pr,p).min;pr=p}if(fin)t+=viaggio(pr,fin).min;return t};
   const durata=o=>geo(o)+o.reduce((s,p)=>s+p.dur,0);
   // prima tolgo i posti chiusi per tutta la finestra scelta
   let fuori=[],rest=[];
   for(const p of sel){const ap=hx(p).some(([a,c])=>a<fine&&c>ini+20);if(ap)rest.push(p);else fuori.push({p,chiuso:true,ko:"chiuso in questo orario ("+p.h.map(([a,c])=>a.replace(/^0/,"")+"-"+m2hm(hm2m(c))).join(", ")+")"})}
+  if(IT.manuale){const ordM=IT.manuale.map(id=>rest.find(p=>p.id===id)).filter(Boolean).concat(rest.filter(p=>!IT.manuale.includes(p.id)));
+    return{S,ini,fine,man:true,...simula(S,ordM,ini,fine,IT.ritorno),fuori}}
   let ord=ordinaDistanza(S,rest,IT.ritorno);
   while(ord.length&&ini+durata(ord)>fine){let best=null,bs=-1;
     ord.forEach((p,i)=>{const pr=i?ord[i-1]:S,nx=i<ord.length-1?ord[i+1]:fin;const sv=viaggio(pr,p).min+(nx?viaggio(p,nx).min-viaggio(pr,nx).min:0)+p.dur*.3;if(sv>bs){bs=sv;best=p}});
