@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>Hong Kong a card</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -114,7 +117,9 @@ h1{font-size:18px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overfl
 <button id="nuova">Nuova versione: tocca per aggiornare</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const VER=3;
+const VER=4;
+// link pulito: tolgo dalla barra ogni ?v= o ?_= (i vecchi link funzionano ancora)
+if(location.search)history.replaceState(null,"",location.pathname+location.hash);
 const HOTEL={lat:22.3000,lng:114.1700,nome:"Hotel: Hotel, [indirizzo dell'hotel]"};
 const SEZ={stasera:"Stasera",domani:"Domani lun 7/12",alt:"Alternative"};
 // foto: [file, autore, licenza, pagina commons]
@@ -279,7 +284,7 @@ function render(){
   lista().forEach((p,i)=>{
     const n=P.indexOf(p)+1;
     const d=document.createElement("article");d.className="card"+(visti[p.id]?" visto":"");d.id="c-"+p.id;d.dataset.id=p.id;
-    const f=p.foto?`<div class="foto" style="background-image:url('img/${p.foto[0]}.jpg?v=3')"><span class="num">${n}</span><span class="badge">Visto</span><a class="cred" href="${p.foto[3]}" target="_blank" rel="noopener">Foto ${esc(p.foto[1])}, ${p.foto[2]}, Wikimedia Commons</a></div>`
+    const f=p.foto?`<div class="foto" style="background-image:url('img/${p.foto[0]}.jpg?v=${VER}')"><span class="num">${n}</span><span class="badge">Visto</span><a class="cred" href="${p.foto[3]}" target="_blank" rel="noopener">Foto ${esc(p.foto[1])}, ${p.foto[2]}, Wikimedia Commons</a></div>`
       :`<div class="foto" style="background:linear-gradient(135deg,#264653,#2a9d8f)"><span class="num">${n}</span><span class="badge">Visto</span></div>`;
     d.innerHTML=f+`<div class="corpo"><div class="ora">${SEZ[p.s]} · ${esc(p.ora)}</div><h2>${esc(p.nome)}</h2>
       <p class="info">${esc(p.info)}</p><p class="come">${p.come}</p>${p.cons?`<p class="cons">${esc(p.cons)}</p>`:""}
@@ -336,7 +341,7 @@ function initMappa(){
 }
 function apriSheet(id){
   const p=P.find(x=>x.id===id);popAperto=id;const sh=$("#sheet");
-  const img=p.foto?`<img src="img/${p.foto[0]}.jpg?v=3" alt="">`:"";
+  const img=p.foto?`<img src="img/${p.foto[0]}.jpg?v=${VER}" alt="">`:"";
   sh.innerHTML=`<button class="x" aria-label="Chiudi">&times;</button>${img}<div class="pc"><div class="pora">${P.indexOf(p)+1} · ${SEZ[p.s]} · ${esc(p.ora)}</div><div class="pn">${esc(p.nome)}</div><div class="pb">${esc(breve(p))}</div><span class="pd" data-d="${p.id}">${distTxt(p)}</span><div class="bb"><a class="gmb" href="${gmUrl(p)}" target="_blank" rel="noopener">Apri in Google Maps</a><button class="apri" data-c="${p.id}">Apri la card</button></div></div>`;
   sh.style.display="block";sh.scrollTop=0;
   sh.querySelector(".x").onclick=e=>{e.stopPropagation();chiudiSheet()};
@@ -393,9 +398,16 @@ $("#centro").onclick=()=>{if(io&&mappa)mappa.setView([io.lat,io.lng],16)};
 let suggerimento="";
 function stato(msg){if(msg){suggerimento=gpsWatch===null?msg:"";$("#stato").textContent=msg;return}if(suggerimento&&gpsWatch===null){$("#stato").textContent=suggerimento;return}suggerimento="";const t=oraHK();const l=lista();const v=l.filter(p=>visti[p.id]).length;$("#stato").textContent=`Ora a Hong Kong ${t.hour}:${t.minute} · visti ${v} su ${l.length}`}
 $("#fonti").innerHTML='Orari controllati il 6/12/2026 su <a href="https://www.amo.gov.hk" target="_blank" rel="noopener">Antiquities and Monuments Office</a>, Time Out Hong Kong, Guida Michelin, Lonely Planet, Discover Hong Kong. Possono cambiare: in caso di dubbio guarda Google Maps. Mappe &copy; OpenStreetMap. Foto da Wikimedia Commons, autori e licenze sulle foto.';
-$("#ver").textContent="v"+VER+" ↻";$("#ver").onclick=()=>{location.href=location.pathname+"?v="+Date.now()};
-async function checkVer(){try{const r=await fetch(location.pathname+"?c="+Date.now(),{cache:"no-store"});const t=await r.text();const m=t.match(/const VER=(\d+);/);if(m&&+m[1]>VER)$("#nuova").style.display="block"}catch(e){}}
-$("#nuova").onclick=()=>{location.href=location.pathname+"?v="+Date.now()};
+$("#ver").textContent="v"+VER+" ↻";
+// ricarica saltando la cache (GitHub Pages tiene le pagine 10 minuti); la barra torna pulita all'avvio
+function ricarica(v){location.replace(location.pathname+"?_="+(v||Date.now())+location.hash)}
+$("#ver").onclick=()=>ricarica();
+// all'avvio e quando si torna sulla scheda: se version.json dice una versione più nuova, ricarico da solo una volta sola
+async function checkVer(){try{const r=await fetch("version.json?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json();const v=+j.v;if(!(v>VER))return;
+  const k="ricaricato-"+v;if(sessionStorage.getItem(k)){$("#nuova").style.display="block";return}sessionStorage.setItem(k,"1");ricarica(v)}catch(e){}}
+$("#nuova").onclick=()=>ricarica();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkVer()});
+checkVer();
 setInterval(checkVer,120000);setInterval(()=>stato(),30000);
 chips();render();stato();
 </script>
