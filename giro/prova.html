@@ -23,6 +23,8 @@ h1{font-size:18px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overfl
 .chip.on{background:#fff;color:#111;border-color:#fff;font-weight:700}
 #gps{border:1px solid #2a9d8f;background:#123;color:#9ef;border-radius:20px;padding:8px 10px;font-size:14px;white-space:nowrap}
 #gps.on{background:#2a9d8f;color:#fff}
+#gps.pulsa{animation:pulsa 1.6s ease-in-out infinite}
+@keyframes pulsa{0%,100%{box-shadow:0 0 0 0 rgba(42,157,143,.8)}50%{box-shadow:0 0 0 7px rgba(42,157,143,0)}}
 #stato{font-size:14px;color:#bbb;margin-top:6px;min-height:18px}
 #vcard{padding:12px 0 24px}
 #car{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 10vw;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -322,7 +324,7 @@ function gpsOff(){if(gpsWatch!==null)navigator.geolocation.clearWatch(gpsWatch);
 function gpsOn(daUtente){
   if(!window.isSecureContext||!navigator.geolocation){avviso("Questo browser non dà la posizione. Apri la pagina in Chrome.");return}
   if(gpsWatch!==null)return;
-  $("#gps").textContent="Cerco...";
+  $("#gps").textContent="Cerco...";$("#gps").classList.remove("pulsa");
   gpsWatch=navigator.geolocation.watchPosition(pos=>{
     const primo=!io;io={lat:pos.coords.latitude,lng:pos.coords.longitude,acc:pos.coords.accuracy||30};
     $("#gps").classList.add("on");$("#gps").textContent="Ti vedo";avviso("");
@@ -331,7 +333,7 @@ function gpsOn(daUtente){
       if(mappa&&vista==="mappa"){if(popAperto)inquadra(popAperto);else if(daUtente)mappa.setView([io.lat,io.lng],16)}}
     stato()},
     err=>{
-      if(err.code===1){gpsOff();avviso(msgNegato())}
+      if(err.code===1){gpsOff();if(daUtente)avviso(msgNegato())}
       else if(!io){$("#gps").textContent="Cerco...";avviso(err.code===3?"Il GPS ci mette un po': resta all'aperto, continuo a cercare.":"Il telefono non trova la posizione: controlla che la Localizzazione sia attiva. Continuo a cercare.")}
     },{enableHighAccuracy:true,maximumAge:10000,timeout:25000});
 }
@@ -341,8 +343,11 @@ $("#gps").onclick=()=>{
 };
 $("#centro").onclick=()=>{if(io&&mappa)mappa.setView([io.lat,io.lng],16)};
 // accende il GPS da solo, salvo se è già bloccato
-(async()=>{try{if(navigator.permissions){const st=await navigator.permissions.query({name:"geolocation"});if(st.state==="denied"){avviso(msgNegato());return}}}catch(e){}gpsOn(false)})();
-function stato(msg){if(msg){$("#stato").textContent=msg;return}const t=oraHK();const l=lista();const v=l.filter(p=>visti[p.id]).length;$("#stato").textContent=`Ora a Hong Kong ${t.hour}:${t.minute} · visti ${v} su ${l.length}`}
+// Chrome blocca la richiesta senza un tocco: la accendo da solo solo se il permesso c'è già
+(async()=>{let st="prompt";try{if(navigator.permissions)st=(await navigator.permissions.query({name:"geolocation"})).state}catch(e){}
+  if(st==="granted")gpsOn(false);else{$("#gps").classList.add("pulsa");stato("Tocca Dove sono e poi Consenti: vedi dove sei sulla mappa")}})();
+let suggerimento="";
+function stato(msg){if(msg){suggerimento=gpsWatch===null?msg:"";$("#stato").textContent=msg;return}if(suggerimento&&gpsWatch===null){$("#stato").textContent=suggerimento;return}suggerimento="";const t=oraHK();const l=lista();const v=l.filter(p=>visti[p.id]).length;$("#stato").textContent=`Ora a Hong Kong ${t.hour}:${t.minute} · visti ${v} su ${l.length}`}
 $("#fonti").innerHTML='Orari controllati il 6/12/2026 su <a href="https://www.amo.gov.hk" target="_blank" rel="noopener">Antiquities and Monuments Office</a>, Time Out Hong Kong, Guida Michelin, Lonely Planet, Discover Hong Kong. Possono cambiare: in caso di dubbio guarda Google Maps. Mappe &copy; OpenStreetMap. Foto da Wikimedia Commons, autori e licenze sulle foto.';
 $("#ver").textContent="v"+VER+" ↻";$("#ver").onclick=()=>{location.href=location.pathname+"?v="+Date.now()};
 async function checkVer(){try{const r=await fetch(location.pathname+"?c="+Date.now(),{cache:"no-store"});const t=await r.text();const m=t.match(/const VER=(\d+);/);if(m&&+m[1]>VER)$("#nuova").style.display="block"}catch(e){}}
