@@ -274,6 +274,7 @@ li.ko,li.via{margin-bottom:8px}
 </div>
 <div id="toast"><span id="toastT"></span><button id="toastU">Annulla</button></div>
 <button id="nuova">Nuova versione: tocca per aggiornare</button>
+<script>/* SOLO PROVA: #g=lat,lng finge il GPS, #t=minuti finge l'ora */(function(){const p=new URLSearchParams(location.hash.slice(1));if(p.get("t"))window.__ORA=+p.get("t");const g=p.get("g");if(g){const[a,b]=g.split(",").map(Number);const pos={coords:{latitude:a,longitude:b,accuracy:25}};navigator.geolocation.watchPosition=function(ok){setTimeout(()=>ok(pos),300);return 1};navigator.geolocation.clearWatch=function(){};if(navigator.permissions){const q0=navigator.permissions.query.bind(navigator.permissions);navigator.permissions.query=d=>d&&d.name==="geolocation"?Promise.resolve({state:"granted"}):q0(d)}}})();</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const VER=7;
