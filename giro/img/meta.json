@@ -1,0 +1,230 @@
+{
+ "fayuen": {
+  "file": "img/fayuen.jpg",
+  "lic": "CC BY-SA 4.0",
+  "autore": "Jonashtand",
+  "url": "https://commons.wikimedia.org/wiki/File:202311_Market_stalls_in_Fa_Yuen_Street,_Mong_Kok.jpg"
+ },
+ "ladies": {
+  "file": "img/ladies.jpg",
+  "lic": "CC BY-SA 2.5",
+  "autore": "Photo by TonySKTO",
+  "url": "https://commons.wikimedia.org/wiki/File:Kowloon_Tung_Choi_Street.jpg"
+ },
+ "sneakers": {
+  "file": "img/sneakers.jpg",
+  "lic": "CC BY-SA 4.0",
+  "autore": "ThomasMomas",
+  "url": "https://commons.wikimedia.org/wiki/File:Fa_Yuen_Street,_Mong_Kok,_Hongkong.jpg"
+ },
+ "temple": {
+  "file": "img/temple.jpg",
+  "lic": "CC BY-SA 3.0",
+  "autore": "Daniel Case",
+  "url": "https://commons.wikimedia.org/wiki/File:Temple_Street_Night_Market,_Kowloon,_Hong_Kong_3.jpg"
+ },
+ "tinhau": {
+  "file": "img/tinhau.jpg",
+  "lic": "CC BY-SA 4.0",
+  "autore": "Underwaterbuffalo",
+  "url": "https://commons.wikimedia.org/wiki/File:Tin_Hau_Temple_Complex,_Yau_Ma_Tei_09.jpg"
+ },
+ "hingkee": {
+  "file": "img/hingkee.jpg",
+  "lic": "CC BY-SA 4.0",
+  "autore": "Ceeseven",
+  "url": "https://commons.wikimedia.org/wiki/File:Spare_Rib_%26_Chicken_Feet_Claypot_Rice.jpg"
+ },
+ "tsui": {
+  "file": "img/tsui.jpg",
+  "lic": "CC BY-SA 4.0",
+  "autore": "Nick-D",
+  "url": "https://commons.wikimedia.org/wiki/File:Tsui_Sing_Lau_Pagoda_January_2026.jpg"
+ },
+ "tang": {
+  "file": "img/tang.jpg",
+  "lic": "CC BY-SA 4.0",
+  "autore": "Underwaterbuffalo",
+  "url": "https://commons.wikimedia.org/wiki/File:Tang_Ancestral_Hall,_Ping_Shan_01.jpg"
+ },
+ "taiwingwah": {
+  "file": "img/taiwingwah.jpg",
+  "lic": "CC BY-SA 4.0",
+  "autore": "Peachyeung316",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Tai_Wing_Wah_Chinese_Restaurtant_in_Yuen_Long.jpg"
+ },
+ "kathing": {
+  "file": "img/kathing.jpg",
+  "lic": "CC BY-SA 3.0",
+  "autore": "Chong Fat",
+  "url": "https://commons.wikimedia.org/wiki/File:HK_KamTin_KatHingWai_2014_(brighter_version).jpg"
+ },
+ "ssp": {
+  "file": "img/ssp.jpg",
+  "lic": "CC BY-SA 4.0",
+  "autore": "姒姓賢寧",
+  "url": "https://commons.wikimedia.org/wiki/File:Ki_Lung_Street,_Sham_Shui_Po_in_April_2022.jpg"
+ },
+ "apliu": {
+  "file": "img/apliu.jpg",
+  "lic": "CC BY 3.0",
+  "autore": "Wing1990hk",
+  "url": "https://commons.wikimedia.org/wiki/File:Apliu_Street_201506.jpg"
+ },
+ "linheung": {
+  "file": "img/linheung.jpg",
+  "lic": "CC BY-SA 4.0",
+  "autore": "Xuthoria",
+  "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_2026_-_Lin_Heung_Lau_01.jpg"
+ },
+ "wts": {
+  "file": "img/wts.jpg",
+  "lic": "CC BY-SA 3.0",
+  "autore": "CEphoto, Uwe Aranas",
+  "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_China_Wong-Tai-Sin-Temple-01.jpg"
+ },
+ "tram": {
+  "file": "img/tram.jpg",
+  "lic": "CC BY-SA 4.0",
+  "autore": "Ank Kumar",
+  "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Tramways_Double_Decker_Tram_(Ank_Kumar)_01.jpg"
+ },
+ "starferry": {
+  "file": "img/starferry.jpg",
+  "lic": "CC BY 4.0",
+  "autore": "Alexkom000",
+  "url": "https://commons.wikimedia.org/wiki/File:2024-12-27_A_Star_Ferry_crosses_Victoria_Harbour_1.jpg"
+ },
+ "cheungchau": {
+  "file": "img/cheungchau.jpg",
+  "lic": "CC BY-SA 3.0",
+  "autore": "Clément Bucco-Lechat",
+  "url": "https://commons.wikimedia.org/wiki/File:Boat_in_Cheung_Chau_Wan_harbour.JPG"
+ },
+ "taifutai": {
+  "file": "img/taifutai.jpg",
+  "lic": "CC BY-SA 3.0",
+  "autore": "Pedist",
+  "url": "https://commons.wikimedia.org/wiki/File:Tai_Fu_Tai_Mansion.jpg"
+ },
+ "lkf": {
+  "file": "img/lkf.jpg",
+  "lic": "CC BY-SA 3.0",
+  "autore": "SOJackieHO",
+  "url": "https://commons.wikimedia.org/wiki/File:HK_Central_Lan_Kwai_Fong_Bar_nite_a.jpg"
+ },
+ "soho": {
+  "file": "img/soho.jpg",
+  "lic": "CC BY-SA 3.0",
+  "autore": "Casvenemac",
+  "url": "https://commons.wikimedia.org/wiki/File:HK_Soho_night_Central_Elgin_Street_Rick%27s.JPG"
+ },
+ "syp": {
+  "file": "img/syp.jpg",
+  "lic": "CC0",
+  "autore": "DAISVC ssP roeskd",
+  "url": "https://commons.wikimedia.org/wiki/File:HK_SYP_Sai_Ying_Pun_Second_Street_July_2024_R12S_002.jpg"
+ },
+ "taikwun": {
+  "file": "img/taikwun.jpg",
+  "lic": "CC BY-SA 4.0",
+  "autore": "Wpcpey",
+  "url": "https://commons.wikimedia.org/wiki/File:Tai_Kwun_Police_Headquarters_Block_201806.jpg"
+ },
+ "pmq": {
+  "file": "img/pmq.jpg",
+  "lic": "CC BY-SA 3.0",
+  "autore": "EIaomelums",
+  "url": "https://commons.wikimedia.org/wiki/File:HK_Sheung_Wan_PMQ_mall_Hollywood_Road_night_shop_corridor_May-2014_S6_PMQ_Management_Office_001.JPG"
+ },
+ "graham": {
+  "file": "img/graham.jpg",
+  "lic": "CC BY-SA 4.0",
+  "autore": "Darifengm 092 Shtiah",
+  "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E5%98%89%E5%92%B8%E8%A1%97_Graham_Street_market_July_2022_Px3_03.jpg"
+ },
+ "seafood": {
+  "file": "img/seafood.jpg",
+  "lic": "CC BY-SA 3.0",
+  "autore": "Ewjsofsrao",
+  "url": "https://commons.wikimedia.org/wiki/File:HK_Sheung_Wan_Cleverly_Street_On_Kee_Dry_Seafood_Company_shop_white_sign_Nov-2012.JPG"
+ },
+ "hkpark": {
+  "file": "img/hkpark.jpg",
+  "lic": "CC BY-SA 3.0",
+  "autore": "No machine-readable author provided. Coooled~commonswiki ass",
+  "url": "https://commons.wikimedia.org/wiki/File:HK_Park_Cotton_Tree_Drive_10_Flagstaff_House_Museum_of_Tea_Ware.JPG"
+ },
+ "bluehouse": {
+  "file": "img/bluehouse.jpg",
+  "lic": "CC BY-SA 3.0",
+  "autore": "Bluehse",
+  "url": "https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_Stone_Nullah_Lane_Blue_House_Wooden_Stairs_1.JPG"
+ },
+ "storia": {
+  "file": "img/storia.jpg",
+  "lic": "CC BY 4.0",
+  "autore": "Wpcpey",
+  "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Museum_of_History_Entrance_1_2011.jpg"
+ },
+ "tstprom": {
+  "file": "img/tstprom.jpg",
+  "lic": "CC BY-SA 4.0",
+  "autore": "Iswzo",
+  "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Clock_Tower_Night_View_2013.jpg"
+ },
+ "kwcp": {
+  "file": "img/kwcp.jpg",
+  "lic": "CC BY-SA 3.0",
+  "autore": "CPJoseph",
+  "url": "https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Park_%E4%B9%9D%E9%BE%8D%E5%AF%A8%E5%9F%8E_01.jpg"
+ },
+ "chilin": {
+  "file": "img/chilin.jpg",
+  "lic": "CC BY-SA 4.0",
+  "autore": "Kroisenbrunner",
+  "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_-_Chi_Lin_Nunnery_main_building.jpg"
+ },
+ "uccelli": {
+  "file": "img/uccelli.jpg",
+  "lic": "CC BY 3.0",
+  "autore": "Wing1990hk",
+  "url": "https://commons.wikimedia.org/wiki/File:Yuen_Po_Street_Bird_Garden_View_2012.jpg"
+ },
+ "leiyuemun": {
+  "file": "img/leiyuemun.jpg",
+  "lic": "CC BY-SA 3.0",
+  "autore": "Masanchuen",
+  "url": "https://commons.wikimedia.org/wiki/File:HK_Lei_Yue_Mun_Village_Lei_Yue_Mun_Praya_Road_Seafood_Restaurant_H.JPG"
+ },
+ "palace": {
+  "file": "img/palace.jpg",
+  "lic": "CC BY 2.0",
+  "autore": "xiquinhosilva",
+  "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Palace_Museum_2022.jpg"
+ },
+ "stanley": {
+  "file": "img/stanley.jpg",
+  "lic": "CC BY 3.0",
+  "autore": "Hankt",
+  "url": "https://commons.wikimedia.org/wiki/File:Murray_House_Stanley_Hong_Kong.jpg"
+ },
+ "aberdeen": {
+  "file": "img/aberdeen.jpg",
+  "lic": "CC BY 2.0",
+  "autore": "shankar s.",
+  "url": "https://commons.wikimedia.org/wiki/File:Sampan_in_2002.jpg"
+ },
+ "dragon": {
+  "file": "img/dragon.jpg",
+  "lic": "CC BY-SA 2.0",
+  "autore": "ChInG_*",
+  "url": "https://commons.wikimedia.org/wiki/File:Dragon%27s_Back,_Hong_Kong_03.jpg"
+ },
+ "ktown": {
+  "file": "img/ktown.jpg",
+  "lic": "CC BY-SA 4.0",
+  "autore": "Smallpei",
+  "url": "https://commons.wikimedia.org/wiki/File:SAI_Wan_sunset_10.19_2.jpg"
+ }
+}
