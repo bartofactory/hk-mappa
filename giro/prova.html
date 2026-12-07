@@ -1101,7 +1101,7 @@ function renderDett(){const d=$("#tDett");const id=dettId;if(!id)return;
    ${fonti?`<div class="dfonti">Fonti: ${fonti}</div>`:""}`}
 function gmUrl(p){const w=io?aPiedi(io,p).min<=20:true;const modo=p.modo==="driving"?"driving":(io?(w?"walking":"transit"):p.modo);
   return"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(q(p))+"&travelmode="+modo+(io?"&dir_action=navigate":"")}
-function chiudiDett(){const t=dettDa;dettId=null;setTab(t);if(t==="iti")itiRender(true);else{renderLista();if(filtro==="tutte")vistaTutti();else vistaSezione()}body.scrollTop=apriDett.s||0;aggiornaPin()}
+function chiudiDett(){const t=dettDa;dettId=null;setTab(t);if(t==="iti")itiRender(true);else{renderLista();if(filtro==="tutte")vistaTutti();else vistaSezione()}if(apriDett.st&&apriDett.st!==shStato)vai(apriDett.st);const sc=apriDett.s||0;body.scrollTop=sc;requestAnimationFrame(()=>{body.scrollTop=sc});aggiornaPin()}
 function cercaAperta(){return!$("#cercaR").hidden||!!$("#cercaT").value}
 function puoTornare(){return tab==="dett"||(tab==="posti"&&cercaAperta())}
 function tornaIndietro(){if(tab==="dett"){if(dettHist&&history.state&&history.state.dett)history.back();else chiudiDett();return}if(cercaAperta()){chiudiCerca();renderZona()}}
