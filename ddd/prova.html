@@ -464,7 +464,7 @@ function vai(id,su){if(!TABS.some(t=>t[0]===id))id="decisioni";
 $("#tb").innerHTML=TABS.map(t=>`<button data-t="${t[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${t[2]}</svg><span>${t[1]}</span></button>`).join("");
 $("#tb").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)vai(b.dataset.t)});
 let rT;addEventListener("resize",()=>{clearTimeout(rT);rT=setTimeout(()=>{for(const k in VISTE)if(VISTE[k].f)VISTE[k].fit();if(FS)FS.pz.fit()},200)});
-addEventListener("hashchange",()=>{const h=(location.hash||"").slice(1);if(h&&!$("#t-"+h)?.classList.contains("on"))vai(h)});
+addEventListener("hashchange",()=>{const h=(location.hash||"").slice(1);const t=h&&$("#t-"+h);if(t&&!t.classList.contains("on"))vai(h)});
 vai((location.hash||"").slice(1)||"decisioni",false);
 </script>
 </body>
