@@ -170,7 +170,7 @@ li.xr.fk .tw{color:#777}
 .dazioni svg{width:24px;height:24px}
 .dazioni .gm{background:#ffd400}.dazioni .cd{background:#fff;box-shadow:inset 0 0 0 2px #111;border:0;outline:2px dashed #fff;outline-offset:-5px}.dazioni .on{background:#111;color:#ffd400}.dazioni .vs{background:#2a9d8f;color:#fff}
 .dtesto p{font-size:17px;line-height:1.5;margin:0 0 12px;color:#1a1a1a}
-.dtit{font-size:13px;font-weight:800;color:#666;text-transform:uppercase;letter-spacing:.5px;margin:18px 0 6px}
+.dtit,.dsx{font-size:19px;font-weight:700;color:#111;letter-spacing:-.2px;line-height:1.25;margin:24px 0 8px}.dtesto .dsx:first-child{margin-top:6px}.dtesto ul{margin:0 0 14px;padding-left:22px}.dtesto li{font-size:17px;line-height:1.45;margin:0 0 8px;color:#1a1a1a}.dtesto li::marker{color:#999}.dwlink{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:#111;text-decoration:none;border-bottom:1px solid #ccc;padding-bottom:1px;margin:2px 0 6px}.dwlink svg{width:16px;height:16px}
 .dfonti{font-size:12px;color:#888;margin-top:14px;line-height:1.5;word-break:break-word}.dfonti a{color:#666}
 .dcat{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.dcat button{width:44px;height:44px;border-radius:50%;border:2px solid transparent;display:flex;align-items:center;justify-content:center;color:#fff}.dcat button.on{border-color:#111;box-shadow:0 0 0 2px #fff inset}.dcat svg{width:20px;height:20px}
 .dsez i{width:11px;height:11px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.4)}
@@ -536,7 +536,7 @@ html,body{background:#fff}
 <button id="nuova">Nuova versione: tocca per aggiornare</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
-const VER=16;
+const VER=17;
 // link pulito: tolgo dalla barra ogni ?v= o ?_= (i vecchi link funzionano ancora)
 if(location.search)history.replaceState(null,"",location.pathname+location.hash);
 const HOTEL={id:"hotel",lat:22.3000,lng:114.1700,nome:"Hotel Hotel",q:"[indirizzo dell'hotel]"};
@@ -1078,9 +1078,8 @@ function renderDett(){const d=$("#tDett");const id=dettId;if(!id)return;
   const az=[`<a class="gm" href="${gmUrl(p)}" target="_blank" rel="noopener">${IC.mappa}Maps</a>`];
   if(s!==null)az.push(`<button class="${s==="giro"?"on":s==="coda"?"cd":""}" data-giro="${p.id}" aria-label="${s?"Togli dal giro":"Aggiungi al giro"}">${s?IC.spunta:IC.piu}${s==="giro"?"Nel giro":s==="coda"?"In coda":"Giro"}</button>`);
   az.push(`<button class="${visti[p.id]?"vs":""}" data-visto="${p.id}">${visti[p.id]?IC.spunta:IC.occhio}${visti[p.id]?"Visto":"Segna visto"}</button>`);
-  if(p.wiki)az.push(`<a href="${esc(p.wiki)}" target="_blank" rel="noopener">${IC.wiki}Wikipedia</a>`);
-  const testo=(p.scheda&&p.scheda.length?p.scheda:[p.info]).map(t=>`<p>${esc(t)}</p>`).join("");
-  const visto=new Set();const fonti=(p.fonti||(p.mio&&p.wiki?[p.wiki]:[])).map(u=>{let h=u;try{h=new URL(u).hostname.replace(/^www\./,"").replace(/^(en|it)\.m\./,"$1.")}catch(e){}if(visto.has(h))return"";visto.add(h);return`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(h)}</a>`}).filter(Boolean).join(", ");
+  const testo=schedaHtml(p)+(p.wiki?`<a class="dwlink" href="${esc(p.wiki)}" target="_blank" rel="noopener">${IC.wiki}Leggi su Wikipedia</a>`:"");
+  const visto=new Set();const fonti=(p.fonti||[]).map(u=>{let h=u;try{h=new URL(u).hostname.replace(/^www\./,"").replace(/^(en|it)\.m\./,"$1.")}catch(e){}if(visto.has(h))return"";visto.add(h);return`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(h)}</a>`}).filter(Boolean).join(", ");
   const mio=p.mio?`<div class="dtit">Categoria</div><div class="dcat">${CATO.map(k=>`<button class="${catOf(p)===k?"on":""}" style="background:${CAT[k][1]}" data-cat="${k}" aria-label="${CAT[k][0]}">${IC[k]}</button>`).join("")}</div><button class="big grigio" data-elimina="${p.id}" style="margin-top:14px">Elimina questo posto</button>`:"";
   d.innerHTML=back+fotoH+`<div class="dfatti" style="margin-top:12px">${fatti.join("")}</div><div class="dazioni" style="grid-template-columns:repeat(${az.length},1fr)">${az.join("")}</div>${met}
    <div class="dtesto" style="margin-top:12px">${testo}</div>
@@ -1089,6 +1088,14 @@ function renderDett(){const d=$("#tDett");const id=dettId;if(!id)return;
    ${p.cons?`<div class="dcons" style="margin-top:12px">${esc(p.cons)}</div>`:""}
    ${mio}
    ${fonti?`<div class="dfonti">Fonti: ${fonti}</div>`:""}`}
+// scheda: lista di sezioni {t,p:[...],l:[...]}; le schede vecchie (lista di stringhe) diventano una sezione "In breve"
+function schedaHtml(p){const s=p.scheda&&p.scheda.length?p.scheda:(p.info?[p.info]:[]);
+  const sez=s.every(x=>typeof x==="string")?(s.length?[{t:p.mio?"In breve":"",p:s}]:[]):s.filter(Boolean).map(x=>typeof x==="string"?{p:[x]}:x);
+  return sez.map(z=>(z.t?`<h3 class="dsx">${esc(z.t)}</h3>`:"")+[].concat(z.p||[]).map(t=>`<p>${esc(t)}</p>`).join("")
+    +([].concat(z.l||[]).length?`<ul>${[].concat(z.l).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:"")).join("")}
+// testo di Wikipedia in paragrafi di 2-3 frasi
+function paragrafi(t){const fr=String(t||"").replace(/\s+/g," ").trim().match(/.+?(?:[.!?]+["”’)]*(?=\s+[A-ZÀ-Ý"“(]|$)|$)\s*/g)||[];const out=[];let c="";
+  for(const x of fr){if(c&&(c.length+x.length>380))(out.push(c.trim()),c="");c+=x}if(c.trim())out.push(c.trim());return out}
 function gmUrl(p){const w=io?aPiedi(io,p).min<=20:true;const modo=p.modo==="driving"?"driving":(io?(w?"walking":"transit"):p.modo);
   return"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(q(p))+"&travelmode="+modo+(io?"&dir_action=navigate":"")}
 function chiudiDett(){const t=dettDa;dettId=null;setTab(t);if(t==="iti")itiRender(true);else renderLista();if(apriDett.st&&apriDett.st!==shStato)vai(apriDett.st);const sc=apriDett.s||0;body.scrollTop=sc;requestAnimationFrame(()=>{body.scrollTop=sc});aggiornaPin()}
@@ -1514,7 +1521,7 @@ async function arricchisci(p){let tags={};
   if(!w&&tags.wikipedia){const m=String(tags.wikipedia).match(/^(it|en):(.+)$/);if(m)w={l:m[1],t:m[2]}}
   if(!w){const j=await jget("https://en.wikipedia.org/w/api.php?action=query&list=geosearch&gscoord="+p.lat+"|"+p.lng+"&gsradius=250&gslimit=10&format=json&origin=*");const l=(j&&j.query&&j.query.geosearch)||[];const b=l.map(x=>({x,s:simile(x.title,p.nome)})).sort((a,b)=>b.s-a.s)[0];if(b&&b.s>=.67)w={l:"en",t:b.x.title}}
   if(w){const j=await jget("https://"+w.l+".wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(w.t.replace(/ /g,"_")));
-    if(j&&j.extract&&j.type!=="disambiguation"){p.scheda=[j.extract];p.wiki=(j.content_urls&&j.content_urls.mobile&&j.content_urls.mobile.page)||"https://"+w.l+".wikipedia.org/wiki/"+encodeURIComponent(w.t.replace(/ /g,"_"));if(j.thumbnail&&j.thumbnail.source)p.img=j.thumbnail.source}}
+    if(j&&j.extract&&j.type!=="disambiguation"){p.scheda=[{t:"In breve",p:paragrafi(j.extract)}];p.wiki=(j.content_urls&&j.content_urls.mobile&&j.content_urls.mobile.page)||"https://"+w.l+".wikipedia.org/wiki/"+encodeURIComponent(w.t.replace(/ /g,"_"));if(j.thumbnail&&j.thumbnail.source)p.img=j.thumbnail.source}}
   if(!P.includes(p))return;salvaMiei();invalida();disegnaPin();aggiornaViste()}
 $("#cerca .ci").innerHTML=IC.cerca;$("#cercaX").innerHTML=IC.x;
 $("#cercaT").addEventListener("input",cercaInput);
