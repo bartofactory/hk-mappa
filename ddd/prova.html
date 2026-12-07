@@ -29,8 +29,8 @@ code,.mono{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
 .pill{display:inline-block;border:1.5px solid #bbb;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700;color:#111;background:#fff}
 .pill.new{border-color:var(--g)}.pill.mod{border-color:var(--a)}.pill.del{border-color:var(--r)}
 .lbl{font-size:12px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.4px;margin-top:9px}
-.stat{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
-.stat div{border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:84px}
+.stat{display:flex;gap:8px;margin:10px 0 4px}
+.stat div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;flex:1;min-width:0}
 .stat b{display:block;font-size:22px;line-height:1.1}
 .stat span{font-size:12px;color:#666}
 ol.top{padding-left:0;list-style:none;margin:0;counter-reset:t}
@@ -293,7 +293,7 @@ function dettaglioER(er,id,nuovo){const e=er.ent.find(x=>x.id===id);if(!e)return
  h+=`</table><div class="lbl">Relazioni</div>`;
  for(const r of relDi(er,id)){const altro=r.a===id?r.b:r.a;const nomeA=(er.ent.find(x=>x.id===altro)||{}).nome||altro;
   const c=r.a===id?r.cb:r.ca;const verso=r.a===id?`ha ${CARD[c]||"legame con"}`:`dipende da ${CARD[c]||""}`;
-  h+=`<button class="rel" data-vai="${altro}">${esc(e.nome)} ${verso} <b>${esc(nomeA)}</b>${r.et?` <span class="muted">(${esc(r.et)})</span>`:""} <span class="cd">${r.id?"identificante":"non identificante"}</span>${r.d?` <span class="az ${r.d==="del"?"togli":r.d==="new"?"aggiungi":"modifica"}">${r.d==="del"?"via":r.d==="new"?"nuova":"cambia"}</span>`:""}</button>`}
+  h+=`<button class="rel" data-vai="${altro}">${esc(e.nome)} ${verso} <b>${esc(nomeA)}</b>${r.et?` <span class="muted">(${esc(r.et)})</span>`:""} <span class="cd">${r.id?"identificante":"non identificante"}${r.h?" · non disegnata nello schema intero":""}</span>${r.d?` <span class="az ${r.d==="del"?"togli":r.d==="new"?"aggiungi":"modifica"}">${r.d==="del"?"via":r.d==="new"?"nuova":"cambia"}</span>`:""}</button>`}
  if(nuovo&&e.agg&&AGGDI[e.agg]&&AGGDI[e.agg].radice.split(" ")[0].toUpperCase()===e.nome.split(" ")[0]){const a=AGGDI[e.agg];h+=`<div class="lbl">Regole dell'aggregato ${esc(a.n)}</div><ul class="inv">${a.inv.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`}
  else if(nuovo&&e.agg&&AGGDI[e.agg])h+=`<p class="small muted">Fa parte dell'aggregato ${esc(AGGDI[e.agg].n)}: le regole sono nella sezione Aggregati.</p>`;
  return h}
@@ -388,7 +388,7 @@ function evidCtx(D,id){const v=new Set([id]);for(const o of D.R)if(o.r[0]===id||
 // ---------------------------------------------------------------- sezioni
 function secDecisioni(s){const c=M.conta;
  const az=["aggiungi","modifica","togli","tieni"];
- let h=`<div class="kick">Giro HK · modello del dominio</div><h1>Come organizzare le entità</h1><div class="lead">${M.sintesi.righe.slice(0,2).map(r=>`<p>${esc(r)}</p>`).join("")}<p>La proposta: ${c.entita} entità in ${M.aggregati.length} aggregati e ${M.contesti.length} contesti. ${c.nuove} entità sono nuove, ${c.modificate} cambiano, e ci sono ${c.togli} cose da togliere.</p></div>
+ let h=`<div class="kick">Giro HK · modello del dominio</div><h1>Come organizzare le entità</h1><div class="lead">${M.sintesi.righe.slice(0,2).map(r=>`<p>${esc(r)}</p>`).join("")}<p>La proposta: ${c.entita} entità in ${M.aggregati.length} aggregati e ${M.contesti.filter(x=>!/^kernel/.test(x.tipo)).length} contesti, più un kernel condiviso. ${c.nuove} entità sono nuove, ${c.modificate} cambiano, e ci sono ${c.togli} cose da togliere.</p></div>
  <div class="stat"><div><b>${c.entita}</b><span>entità</span></div><div><b class="c-new">${c.nuove}</b><span>nuove</span></div><div><b class="c-mod">${c.modificate}</b><span>cambiano</span></div><div><b class="c-del">${c.togli}</b><span>da togliere</span></div></div>
  <h2>Le tre decisioni che contano</h2><ol class="top">${M.top3.map(t=>`<li><div class="az ${t[0]}">${AZW[t[0]]}</div><b>${esc(t[1])}</b><p class="small">${esc(t[2])}</p></li>`).join("")}</ol>
  <h2>Entità per entità</h2><div class="filtri" id="fDec"><button class="chip on" data-f="">Tutte</button>${az.map(a=>`<button class="chip" data-f="${a}">${AZW[a]} (${M.decisioni.filter(d=>d.az===a).length})</button>`).join("")}</div><div id="lDec"></div>
