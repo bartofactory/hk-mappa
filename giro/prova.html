@@ -1099,8 +1099,8 @@ function doveSono(pl){if(!io||!pl||domani()||adesso()<pl.ini-15)return null;cons
   return best&&best.d<.5?best:null}
 function mettiDot(){const ol=$("#iTappe");if(!ol||tab!=="iti"||dg)return;ol.querySelectorAll(".iodot").forEach(x=>x.remove());ol.querySelectorAll("li.iohere").forEach(x=>x.classList.remove("iohere"));
   const d=doveSono(ultimoPiano);if(!d||d.t==="start")return;
-  if(d.t==="tappa"){const li=[...ol.querySelectorAll("li.tp")].find(x=>x.dataset.id===d.id);if(li){li.classList.add("iohere");li.querySelector(".tcard").insertAdjacentHTML("beforeend",'<i class="iodot"></i>')}return}
-  const sg=[...ol.querySelectorAll("li.sg")].find(x=>x.dataset.seg===d.k);if(sg)sg.querySelector(".ln").insertAdjacentHTML("beforeend",`<i class="iodot" style="top:${(d.f*100).toFixed(1)}%"></i>`)}
+  if(d.t==="tappa"){const li=[...ol.querySelectorAll("li.tp")].find(x=>x.dataset.id===d.id);if(li){li.classList.add("iohere");li.querySelector(".tcard").insertAdjacentHTML("beforeend",'<b class="iodot"></b>')}return}
+  const sg=[...ol.querySelectorAll("li.sg")].find(x=>x.dataset.seg===d.k);if(sg)sg.querySelector(".ln").insertAdjacentHTML("beforeend",`<b class="iodot" style="top:${(d.f*100).toFixed(1)}%"></b>`)}
 
 // ===== Luoghi: scorri una riga a destra per metterla nel giro, a sinistra per toglierla =====
 let sw=null;
