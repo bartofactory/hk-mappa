@@ -911,10 +911,10 @@ const sh=$("#sheet"),body=$("#shBody");
 let shStato="basso",shH=0;
 const standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
 // nella PWA su iOS il viewport puo' essere piu' corto dello schermo (status bar black-translucent): si prende il massimo tra viewport, 100vh e schermo
-function altoSchermo(){let H=window.visualViewport?Math.round(visualViewport.height):innerHeight;
-  if(standalone&&!campoAttivo()){const v=$("#vhProbe").offsetHeight||0;const port=matchMedia("(orientation: portrait)").matches;const sc=port?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);
+function altoSchermo(){let H=window.visualViewport&&visualViewport.scale<1.05?Math.round(visualViewport.height):innerHeight;
+  if(navigator.standalone===true&&!campoAttivo()){const v=$("#vhProbe").offsetHeight||0;const port=matchMedia("(orientation: portrait)").matches;const sc=port?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);
     H=Math.max(H,v,innerHeight);if(sc&&sc>H&&sc-H<120)H=sc}
-  if(altoSchermo.u!==H){altoSchermo.u=H;document.documentElement.style.setProperty("--H",H+"px")}return H}
+  if(altoSchermo.u!==H&&!(window.visualViewport&&innerHeight-visualViewport.height>150)){altoSchermo.u=H;document.documentElement.style.setProperty("--H",H+"px")}return H}
 function tbH(){return $("#tabbar").offsetHeight||50}
 // dove finisce davvero bottom:0 (su iOS standalone puo' stare sopra il bordo dello schermo)
 function offB(){const r=$("#bProbe").getBoundingClientRect().top;return Math.max(0,altoSchermo()-r)}
@@ -988,9 +988,9 @@ body.addEventListener("touchend",btFine);body.addEventListener("touchcancel",btF
 body.addEventListener("click",e=>{if(body._noclick&&performance.now()-body._noclick<300){e.stopPropagation();e.preventDefault()}},true);
 
 // ===== tab =====
-let dettHist=false,ignoraPop=false;
+let dettHist=false,ignoraPop=0;
 function setTab(t){const prima=tab;tab=t;
-  if(prima==="dett"&&t!=="dett"&&dettHist){dettHist=false;if(history.state&&history.state.dett){ignoraPop=true;history.back()}}
+  if(prima==="dett"&&t!=="dett"&&dettHist){dettHist=false;if(history.state&&history.state.dett){ignoraPop++;history.back()}}
   document.querySelectorAll("#tabbar button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t||(t==="dett"&&b.dataset.tab===dettDa)));
   $("#tPosti").hidden=t!=="posti";$("#tIti").hidden=t!=="iti";$("#tDett").hidden=t!=="dett";
   const vIti=t==="iti"||(t==="dett"&&dettDa==="iti");
@@ -1101,12 +1101,12 @@ function renderDett(){const d=$("#tDett");const id=dettId;if(!id)return;
    ${fonti?`<div class="dfonti">Fonti: ${fonti}</div>`:""}`}
 function gmUrl(p){const w=io?aPiedi(io,p).min<=20:true;const modo=p.modo==="driving"?"driving":(io?(w?"walking":"transit"):p.modo);
   return"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(q(p))+"&travelmode="+modo+(io?"&dir_action=navigate":"")}
-function chiudiDett(){const t=dettDa;dettId=null;setTab(t);if(t==="iti")itiRender(true);else{renderLista();if(filtro==="tutte")vistaTutti();else vistaSezione()}if(apriDett.st&&apriDett.st!==shStato)vai(apriDett.st);const sc=apriDett.s||0;body.scrollTop=sc;requestAnimationFrame(()=>{body.scrollTop=sc});aggiornaPin()}
-function cercaAperta(){return!$("#cercaR").hidden||!!$("#cercaT").value}
+function chiudiDett(){const t=dettDa;dettId=null;setTab(t);if(t==="iti")itiRender(true);else renderLista();if(apriDett.st&&apriDett.st!==shStato)vai(apriDett.st);const sc=apriDett.s||0;body.scrollTop=sc;requestAnimationFrame(()=>{body.scrollTop=sc});aggiornaPin()}
+function cercaAperta(){return!$("#cercaR").hidden||!!$("#cercaT").value||document.activeElement===$("#cercaT")}
 function puoTornare(){return tab==="dett"||(tab==="posti"&&cercaAperta())}
 function tornaIndietro(){if(tab==="dett"){if(dettHist&&history.state&&history.state.dett)history.back();else chiudiDett();return}if(cercaAperta()){chiudiCerca();renderZona()}}
 $("#hBack").onclick=e=>{e.stopPropagation();tornaIndietro()};
-window.addEventListener("popstate",e=>{if(ignoraPop){ignoraPop=false;return}if(tab==="dett"&&!(e.state&&e.state.dett)&&$("#wxPan").hidden){dettHist=false;chiudiDett()}});
+window.addEventListener("popstate",e=>{if(ignoraPop>0){ignoraPop--;return}if(tab==="dett"&&!(e.state&&(e.state.dett||e.state.wx))&&$("#wxPan").hidden){dettHist=false;chiudiDett()}});
 $("#tDett").addEventListener("click",e=>{
   const v=e.target.closest("[data-visto]");if(v){const id=v.dataset.visto;if(visti[id])delete visti[id];else visti[id]=true;LSS("hkgiro-visto",visti);invalida();renderDett();aggiornaPin();renderSugg();aggiornaTabN();return}
   const g=e.target.closest("[data-giro]");if(g){toggleCoda(g.dataset.giro,null);return}
@@ -1377,7 +1377,7 @@ $("#iTappe").addEventListener("pointerdown",e=>{const hd=e.target.closest("[data
   const off=y0el-li.getBoundingClientRect().top;
   dg={li,lis,off,da:lis.indexOf(li),a:lis.indexOf(li),y0:e.clientY,yl:e.clientY,mids:lis.map(x=>{const r=x.getBoundingClientRect();return r.top+r.height/2}),h:li.getBoundingClientRect().height+8,id:e.pointerId,s0:body.scrollTop};
   try{hd.setPointerCapture(e.pointerId)}catch(x){}li.classList.add("trascino");lis.forEach(x=>{if(x!==li)x.classList.add("sposta")});
-  const loop=()=>{if(!dg)return;const br=body.getBoundingClientRect();const bot=Math.min(br.bottom,altoSchermo())-20;
+  const loop=()=>{if(!dg)return;const br=body.getBoundingClientRect();const bot=Math.min(br.bottom,altoSchermo()-tbH())-20;
     if(dg.yl<br.top+60)body.scrollTop-=7;else if(dg.yl>bot-60)body.scrollTop+=7;dgPosiziona();dgRaf=requestAnimationFrame(loop)};
   dgRaf=requestAnimationFrame(loop)});
 function dgPosiziona(){const dy=dg.yl-dg.y0+(body.scrollTop-dg.s0)+dg.off;dg.li.style.transform=`translateY(${dy}px)`;const cy=dg.mids[dg.da]+dy;
@@ -1529,7 +1529,7 @@ async function arricchisci(p){let tags={};
 $("#cerca .ci").innerHTML=IC.cerca;$("#cercaX").innerHTML=IC.x;
 $("#cercaT").addEventListener("input",cercaInput);
 $("#cercaT").addEventListener("paste",e=>{const t=e.clipboardData&&e.clipboardData.getData("text");if(!t||!/\n|https?:\/\//.test(t))return;e.preventDefault();$("#cercaT").value=t.replace(/\s+/g," ").trim();$("#cercaX").hidden=false;clearTimeout(cercaTo);incolla(t,++cercaN)});
-$("#cercaT").addEventListener("focus",()=>{if(shStato!=="alto")vai("alto");setTimeout(()=>{const c=$("#cerca");if(c.offsetTop<body.scrollTop)body.scrollTop=Math.max(0,c.offsetTop-8)},50)});
+$("#cercaT").addEventListener("focus",()=>{setTimeout(renderZona,0);if(shStato!=="alto")vai("alto");setTimeout(()=>{const c=$("#cerca");if(c.offsetTop<body.scrollTop)body.scrollTop=Math.max(0,c.offsetTop-8)},50)});
 $("#cercaT").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#cercaT").blur()}});
 $("#cercaX").onclick=chiudiCerca;
 $("#cercaR").addEventListener("click",e=>{const b=e.target.closest("[data-cr]");if(b){const x=cercaRis[+b.dataset.cr];if(x)aggiungi(x)}});
@@ -1552,6 +1552,8 @@ async function meteoAggiorna(forza){await caricaMeteo(forza);if(dg)return;render
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){checkVer();orologio();renderZona();renderSugg();meteoAggiorna(false);caricaHKO()}});
 checkVer();setInterval(checkVer,120000);setInterval(()=>{meteoAggiorna(true);caricaHKO()},30*60000);
 // avvio
+if(history.state&&history.state.dett)history.back();
+$("#cercaT").addEventListener("blur",()=>setTimeout(renderZona,150));
 orologio();renderZona();posiziona(altezze()[shStato],false);body.style.overflowY=shStato==="alto"?"auto":"hidden";
 (async()=>{
   try{const r=await fetch("punti.prova.json?v="+Date.now(),{cache:"no-store"});P=await r.json();P=P.concat(LSG(MK,[]).filter(p=>p&&p.id&&p.lat!=null&&!P.some(q=>q.id===p.id)))}catch(e){$("#sugg").innerHTML='<div class="st">Errore</div><button class="sn">Non riesco a caricare i posti: ricarica la pagina.</button>';return}
