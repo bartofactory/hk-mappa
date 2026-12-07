@@ -1,0 +1,552 @@
+{
+ "id": "hk",
+ "name": "Hong Kong",
+ "timeZone": "Asia/Hong_Kong",
+ "currency": "HKD",
+ "languages": [
+  "zh-Hant",
+  "en"
+ ],
+ "center": {
+  "lat": 22.3,
+  "lng": 114.17,
+  "zoom": 12
+ },
+ "bounds": {
+  "south": 22.15,
+  "west": 113.82,
+  "north": 22.57,
+  "east": 114.45
+ },
+ "boundary": [
+  [
+   [
+    22.2171,
+    113.8171
+   ],
+   [
+    22.1839,
+    113.8324
+   ],
+   [
+    22.1367,
+    113.9224
+   ],
+   [
+    22.1485,
+    113.9396
+   ],
+   [
+    22.1485,
+    114.5024
+   ],
+   [
+    22.3651,
+    114.5024
+   ],
+   [
+    22.4687,
+    114.4549
+   ],
+   [
+    22.545,
+    114.4551
+   ],
+   [
+    22.562,
+    114.434
+   ],
+   [
+    22.5683,
+    114.333
+   ],
+   [
+    22.5655,
+    114.276
+   ],
+   [
+    22.5437,
+    114.2336
+   ],
+   [
+    22.562,
+    114.1615
+   ],
+   [
+    22.5418,
+    114.1483
+   ],
+   [
+    22.5365,
+    114.089
+   ],
+   [
+    22.5026,
+    114.0527
+   ],
+   [
+    22.5102,
+    113.9952
+   ],
+   [
+    22.4288,
+    113.8691
+   ],
+   [
+    22.3333,
+    113.8691
+   ],
+   [
+    22.2171,
+    113.8171
+   ]
+  ]
+ ],
+ "areas": {
+  "I": "Hong Kong Island",
+  "K": "Kowloon",
+  "N": "New Territories",
+  "L": "Isole"
+ },
+ "zones": [
+  [
+   "Kennedy Town",
+   22.282,
+   114.1285,
+   "I"
+  ],
+  [
+   "Sai Ying Pun",
+   22.286,
+   114.1425,
+   "I"
+  ],
+  [
+   "Sheung Wan",
+   22.2866,
+   114.1505,
+   "I"
+  ],
+  [
+   "Central",
+   22.2815,
+   114.158,
+   "I"
+  ],
+  [
+   "Mid-Levels",
+   22.2775,
+   114.15,
+   "I"
+  ],
+  [
+   "The Peak",
+   22.271,
+   114.15,
+   "I"
+  ],
+  [
+   "Admiralty",
+   22.279,
+   114.165,
+   "I"
+  ],
+  [
+   "Wan Chai",
+   22.277,
+   114.173,
+   "I"
+  ],
+  [
+   "Causeway Bay",
+   22.28,
+   114.1845,
+   "I"
+  ],
+  [
+   "Happy Valley",
+   22.269,
+   114.183,
+   "I"
+  ],
+  [
+   "North Point",
+   22.291,
+   114.2,
+   "I"
+  ],
+  [
+   "Quarry Bay",
+   22.286,
+   114.213,
+   "I"
+  ],
+  [
+   "Shau Kei Wan",
+   22.279,
+   114.229,
+   "I"
+  ],
+  [
+   "Chai Wan",
+   22.265,
+   114.238,
+   "I"
+  ],
+  [
+   "Shek O",
+   22.231,
+   114.251,
+   "I"
+  ],
+  [
+   "Pok Fu Lam",
+   22.26,
+   114.135,
+   "I"
+  ],
+  [
+   "Aberdeen",
+   22.248,
+   114.154,
+   "I"
+  ],
+  [
+   "Wong Chuk Hang",
+   22.248,
+   114.168,
+   "I"
+  ],
+  [
+   "Repulse Bay",
+   22.236,
+   114.197,
+   "I"
+  ],
+  [
+   "Stanley",
+   22.219,
+   114.211,
+   "I"
+  ],
+  [
+   "Tsim Sha Tsui",
+   22.298,
+   114.172,
+   "K"
+  ],
+  [
+   "Jordan",
+   22.305,
+   114.171,
+   "K"
+  ],
+  [
+   "Yau Ma Tei",
+   22.3125,
+   114.1705,
+   "K"
+  ],
+  [
+   "Mong Kok",
+   22.319,
+   114.17,
+   "K"
+  ],
+  [
+   "Prince Edward",
+   22.3245,
+   114.1685,
+   "K"
+  ],
+  [
+   "Tai Kok Tsui",
+   22.321,
+   114.161,
+   "K"
+  ],
+  [
+   "Sham Shui Po",
+   22.3305,
+   114.1625,
+   "K"
+  ],
+  [
+   "Cheung Sha Wan",
+   22.3355,
+   114.156,
+   "K"
+  ],
+  [
+   "Mei Foo",
+   22.338,
+   114.139,
+   "K"
+  ],
+  [
+   "Ho Man Tin",
+   22.313,
+   114.182,
+   "K"
+  ],
+  [
+   "Hung Hom",
+   22.303,
+   114.185,
+   "K"
+  ],
+  [
+   "To Kwa Wan",
+   22.317,
+   114.19,
+   "K"
+  ],
+  [
+   "Kowloon City",
+   22.328,
+   114.191,
+   "K"
+  ],
+  [
+   "Kowloon Tong",
+   22.337,
+   114.176,
+   "K"
+  ],
+  [
+   "Wong Tai Sin",
+   22.342,
+   114.195,
+   "K"
+  ],
+  [
+   "Diamond Hill",
+   22.34,
+   114.201,
+   "K"
+  ],
+  [
+   "Kwun Tong",
+   22.312,
+   114.225,
+   "K"
+  ],
+  [
+   "Lei Yue Mun",
+   22.283,
+   114.238,
+   "K"
+  ],
+  [
+   "Kai Tak",
+   22.306,
+   114.2,
+   "K"
+  ],
+  [
+   "West Kowloon",
+   22.302,
+   114.159,
+   "K"
+  ],
+  [
+   "Tsuen Wan",
+   22.371,
+   114.114,
+   "N"
+  ],
+  [
+   "Kwai Chung",
+   22.36,
+   114.13,
+   "N"
+  ],
+  [
+   "Sha Tin",
+   22.382,
+   114.188,
+   "N"
+  ],
+  [
+   "Tai Po",
+   22.45,
+   114.168,
+   "N"
+  ],
+  [
+   "Sheung Shui",
+   22.501,
+   114.128,
+   "N"
+  ],
+  [
+   "San Tin",
+   22.499,
+   114.076,
+   "N"
+  ],
+  [
+   "Kam Tin",
+   22.44,
+   114.064,
+   "N"
+  ],
+  [
+   "Yuen Long",
+   22.445,
+   114.022,
+   "N"
+  ],
+  [
+   "Ping Shan",
+   22.446,
+   114.008,
+   "N"
+  ],
+  [
+   "Tin Shui Wai",
+   22.458,
+   114.004,
+   "N"
+  ],
+  [
+   "Tuen Mun",
+   22.391,
+   113.976,
+   "N"
+  ],
+  [
+   "Sai Kung",
+   22.381,
+   114.27,
+   "N"
+  ],
+  [
+   "Tung Chung",
+   22.289,
+   113.942,
+   "L"
+  ],
+  [
+   "Cheung Chau",
+   22.21,
+   114.028,
+   "L"
+  ]
+ ],
+ "divide": {
+  "steps": [
+   [
+    -180,
+    22.2905
+   ],
+   [
+    114.185,
+    22.2985
+   ],
+   [
+    114.225,
+    22.2815
+   ]
+  ],
+  "southSide": "i",
+  "northSide": "k"
+ },
+ "transit": {
+  "defaultMode": {
+   "label": "MTR",
+   "icon": "metro"
+  },
+  "closed": {
+   "from": 1485,
+   "to": 1800,
+   "mode": {
+    "label": "taxi (MTR chiusa)",
+    "icon": "taxi"
+   }
+  },
+  "corridors": [
+   {
+    "mode": {
+     "label": "tram o MTR",
+     "icon": "tram"
+    },
+    "side": "i",
+    "south": 22.274,
+    "north": 22.292,
+    "west": 114.127,
+    "east": 114.229,
+    "maxKm": 3.5
+   }
+  ],
+  "mixedHint": "MTR o tram",
+  "lastServiceHint": "Gli ultimi MTR partono verso le 00:30.",
+  "crossingHint": "ogni 8-20 minuti, si paga con la Octopus"
+ },
+ "weather": {
+  "points": {
+   "urb": [
+    22.3,
+    114.17
+   ],
+   "sud": [
+    22.22,
+    114.21
+   ],
+   "ntw": [
+    22.45,
+    114.03
+   ],
+   "cc": [
+    22.21,
+    114.03
+   ]
+  },
+  "pointAreas": [
+   {
+    "point": "cc",
+    "west": -180,
+    "east": 114.09,
+    "north": 22.3
+   },
+   {
+    "point": "ntw",
+    "south": 22.39
+   },
+   {
+    "point": "sud",
+    "north": 22.262
+   }
+  ],
+  "credit": "Open-Meteo e Osservatorio di Hong Kong",
+  "warnings": {
+   "feed": "hko",
+   "url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=warnsum&lang=en",
+   "source": "Osservatorio di Hong Kong",
+   "severeHint": "Traghetti, musei e parchi possono chiudere: controlla prima di andare."
+  }
+ },
+ "categoryLabels": {
+  "rides": "Tram e barche"
+ },
+ "onboarding": {
+  "mixedMobilityHint": "oltre i 20 minuti MTR o tram",
+  "treatHint": "pesce a Lei Yue Mun, SoHo",
+  "seen": [
+   "starferry",
+   "tram",
+   "temple",
+   "ladies",
+   "wts",
+   "tstprom",
+   "lkf",
+   "taikwun",
+   "linheung"
+  ]
+ },
+ "sourcesHtml": "Orari da <a href=\"https://www.amo.gov.hk\" target=\"_blank\" rel=\"noopener\">Antiquities and Monuments Office</a>, Time Out Hong Kong, Guida Michelin, Lonely Planet, Discover Hong Kong, SCMP. Possono cambiare: in caso di dubbio guarda Google Maps. Tempi stimati in linea d'aria. Meteo <a href=\"https://open-meteo.com\" target=\"_blank\" rel=\"noopener\">Open-Meteo</a>, avvisi <a href=\"https://www.hko.gov.hk\" target=\"_blank\" rel=\"noopener\">Hong Kong Observatory</a>. Mappe &copy; OpenStreetMap. Foto da Wikimedia Commons, autori e licenze sulle foto.",
+ "aliases": [
+  "Hong Kong",
+  "HK"
+ ]
+}

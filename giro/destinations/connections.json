@@ -1,0 +1,1249 @@
+[
+  {
+    "from": "hk",
+    "to": "macau",
+    "options": [
+      {
+        "id": "hk-macau-turbojet-outer-harbour",
+        "mode": "ferry",
+        "title": "TurboJET da Sheung Wan al Porto Esterno",
+        "fromPoint": {
+          "name": "Hong Kong-Macau Ferry Terminal (Shun Tak Centre, Sheung Wan)",
+          "lat": 22.28937,
+          "lng": 114.15215,
+          "mapsQuery": "Hong Kong-Macau Ferry Terminal, Shun Tak Centre, Sheung Wan"
+        },
+        "toPoint": {
+          "name": "Terminal Marittimo del Porto Esterno (Macao)",
+          "lat": 22.19708,
+          "lng": 113.55891,
+          "mapsQuery": "Terminal Marítimo do Porto Exterior, Macau"
+        },
+        "minutes": 60,
+        "frequency": "20 corse al giorno, circa ogni 30-60 minuti (alcune facoltative)",
+        "firstDeparture": "07:30",
+        "lastDeparture": "22:30",
+        "price": "economy circa HK$ 194-242: di più la sera e nel weekend (tariffe TurboJET 2026)",
+        "border": {
+          "name": "Uscita da Hong Kong a Sheung Wan, ingresso a Macao al Porto Esterno",
+          "notes": "Macao: cittadini UE fino a 90 giorni senza visto, nessuna carta d'arrivo; ricevi un foglietto d'ingresso. Possono chiederti un biglietto di proseguimento e mezzi per il soggiorno."
+        },
+        "booking": "https://www.turbojet.com.hk/",
+        "steps": [
+          "Compra il biglietto online su turbojet.com.hk oppure alle casse ufficiali TurboJET dentro lo Shun Tak Centre (MTR Sheung Wan, uscita D). Non comprare da chi ti ferma fuori dalle casse.",
+          "Arriva 45 minuti prima: l'imbarco va fatto almeno 30 minuti prima della partenza e prima c'è il controllo di uscita da Hong Kong.",
+          "La traversata dura circa un'ora; la valigia grande va al banco bagagli prima dell'imbarco.",
+          "A Macao passi l'immigrazione dentro il terminal: niente visto e niente moduli, ti danno un foglietto d'ingresso.",
+          "Per il centro storico prendi il bus 3 o 10 dalla fermata sulla strada a destra dell'uscita, un taxi dalla coda accanto, o una navetta gratuita dei casinò (a sinistra dell'uscita)."
+        ],
+        "pros": "Parte dal centro di Hong Kong, tante corse, arrivi a pochi minuti di bus dal centro storico di Macao.",
+        "cons": "Costa circa tre volte il bus sul ponte; con mare mosso la traversata balla; la sera e nel weekend il prezzo sale e le corse si riempiono.",
+        "recommended": true,
+        "recommendedReason": "Dal centro di Hong Kong (MTR Sheung Wan) al Porto Esterno, a un passo dal centro storico di Macao: un solo mezzo, molte corse, nessun cambio con la valigia.",
+        "sources": [
+          "https://www2.turbojet.com.hk/travel-with-us-sea-ferry/",
+          "https://en.wikivoyage.org/wiki/Macau",
+          "https://www.wikidata.org/wiki/Q3207485",
+          "https://www.wikidata.org/wiki/Q842280"
+        ],
+        "verifiedOn": "2026-12-08"
+      },
+      {
+        "id": "hk-macau-cotai-water-jet-taipa",
+        "mode": "ferry",
+        "title": "Cotai Water Jet da Sheung Wan a Taipa",
+        "fromPoint": {
+          "name": "Hong Kong-Macau Ferry Terminal (Shun Tak Centre, Sheung Wan)",
+          "lat": 22.28937,
+          "lng": 114.15215,
+          "mapsQuery": "Hong Kong-Macau Ferry Terminal, Shun Tak Centre, Sheung Wan"
+        },
+        "toPoint": {
+          "name": "Terminal Marittimo di Taipa (Macao)",
+          "lat": 22.16518,
+          "lng": 113.57699,
+          "mapsQuery": "Taipa Ferry Terminal, Macau"
+        },
+        "minutes": 60,
+        "frequency": "21 corse al giorno, ogni 30-60 minuti",
+        "firstDeparture": "07:30",
+        "lastDeparture": "22:30",
+        "price": "Cotai Class HK$ 192 nei feriali di giorno, HK$ 209 nel weekend, HK$ 242 la sera (da ottobre a gennaio la tariffa serale parte dalle 17:10)",
+        "border": {
+          "name": "Uscita da Hong Kong a Sheung Wan, ingresso a Macao al terminal di Taipa",
+          "notes": "Macao: cittadini UE fino a 90 giorni senza visto, nessuna carta d'arrivo; ricevi un foglietto d'ingresso. Possono chiederti un biglietto di proseguimento e mezzi per il soggiorno."
+        },
+        "booking": "https://www.cotaiwaterjet.com/",
+        "steps": [
+          "Compra il biglietto su cotaiwaterjet.com o alla cassa Cotai Water Jet nello Shun Tak Centre (MTR Sheung Wan, uscita D).",
+          "Arriva 30-45 minuti prima: chi arriva tardi non può più consegnare la valigia al banco bagagli.",
+          "Passa l'uscita da Hong Kong e imbarcati; la traversata dura circa un'ora.",
+          "A Taipa passi l'immigrazione di Macao: niente visto né moduli.",
+          "Dal terminal partono le navette gratuite per gli hotel di Cotai, la metropolitana leggera (fermata Terminal Marítimo da Taipa) e i bus per la penisola."
+        ],
+        "pros": "Comodo se dormi a Taipa o a Cotai: navette gratuite e metropolitana leggera davanti al terminal.",
+        "cons": "Taipa è lontana dal centro storico: per Largo do Senado servono un bus o un taxi in più.",
+        "sources": [
+          "https://www.cotaiwaterjet.com/ferry-schedule/hongkong-macau-taipa.html",
+          "https://www2.turbojet.com.hk/travel-with-us-sea-ferry/",
+          "https://en.wikivoyage.org/wiki/Macau",
+          "https://nominatim.openstreetmap.org/"
+        ],
+        "verifiedOn": "2026-12-08"
+      },
+      {
+        "id": "hk-macau-hzmb-shuttle-bus",
+        "mode": "bus",
+        "title": "Bus d'oro sul ponte Hong Kong-Zhuhai-Macao",
+        "fromPoint": {
+          "name": "Porto di Hong Kong del ponte HZMB (vicino a Tung Chung)",
+          "lat": 22.31808,
+          "lng": 113.95111,
+          "mapsQuery": "Hong Kong Port Passenger Clearance Building, Hong Kong-Zhuhai-Macao Bridge"
+        },
+        "toPoint": {
+          "name": "Porto di Macao del ponte HZMB (edificio di frontiera)",
+          "lat": 22.2017,
+          "lng": 113.57617,
+          "mapsQuery": "Macao Port Hong Kong-Zhuhai-Macao Bridge passenger clearance building"
+        },
+        "minutes": 45,
+        "frequency": "24 ore su 24: ogni 5-10 minuti dalle 9 a mezzanotte, ogni 15-30 minuti di notte",
+        "firstDeparture": "00:00",
+        "lastDeparture": "23:59",
+        "price": "HK$ 65 dalle 6:00 alle 23:59, HK$ 70 da mezzanotte alle 5:59",
+        "border": {
+          "name": "Uscita da Hong Kong al porto del ponte, ingresso a Macao al porto di Macao",
+          "notes": "Macao: cittadini UE fino a 90 giorni senza visto, nessuna carta d'arrivo; ricevi un foglietto d'ingresso. Possono chiederti un biglietto di proseguimento e mezzi per il soggiorno."
+        },
+        "booking": "https://www.hzmbus.com/en/",
+        "steps": [
+          "Raggiungi il porto di Hong Kong del ponte: dall'aeroporto bus B4, da Tung Chung (MTR) bus B6, da Sunny Bay (MTR) bus B5. Dalla città vanno bene i bus per l'aeroporto che passano dal porto, per esempio A21 da Hung Hom, Tsim Sha Tsui e Mong Kok, oppure A11 da Central e North Point.",
+          "Nel porto passi prima il controllo di uscita da Hong Kong.",
+          "Ai tornelli del bus d'oro paghi tappando la Octopus o con il QR di WeChat Pay o Alipay; alla cassa accettano anche Visa e Mastercard.",
+          "Il bus attraversa il ponte in circa 45 minuti; tieni la valigia vicino a te.",
+          "Al porto di Macao passi l'immigrazione, poi prendi il bus 101X per il centro storico, il 102X per Taipa, un taxi o una navetta gratuita dei resort."
+        ],
+        "pros": "Il più economico, parte ogni pochi minuti a qualsiasi ora e non dipende dal mare.",
+        "cons": "Il porto è vicino all'aeroporto, lontano dal centro: da Kowloon o da Central serve prima un altro bus. Con il segnale di tifone 8 il servizio si ferma.",
+        "sources": [
+          "https://www.hzmbus.com/en/",
+          "https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_hzmb_hong_kong_port/index.html",
+          "https://zh.wikipedia.org/wiki/港珠澳大橋穿梭巴士",
+          "https://en.wikipedia.org/wiki/List_of_bus_routes_in_Hong_Kong",
+          "https://en.wikivoyage.org/wiki/Hong_Kong",
+          "https://www.wikidata.org/wiki/Q57599408",
+          "https://nominatim.openstreetmap.org/"
+        ],
+        "verifiedOn": "2026-12-08"
+      }
+    ]
+  },
+  {
+    "from": "macau",
+    "to": "hk",
+    "options": [
+      {
+        "id": "macau-hk-turbojet-outer-harbour",
+        "mode": "ferry",
+        "title": "TurboJET dal Porto Esterno a Sheung Wan",
+        "fromPoint": {
+          "name": "Terminal Marittimo del Porto Esterno (Macao)",
+          "lat": 22.19708,
+          "lng": 113.55891,
+          "mapsQuery": "Terminal Marítimo do Porto Exterior, Macau"
+        },
+        "toPoint": {
+          "name": "Hong Kong-Macau Ferry Terminal (Shun Tak Centre, Sheung Wan)",
+          "lat": 22.28937,
+          "lng": 114.15215,
+          "mapsQuery": "Hong Kong-Macau Ferry Terminal, Shun Tak Centre, Sheung Wan"
+        },
+        "minutes": 60,
+        "frequency": "20 corse al giorno, circa ogni 30-60 minuti (alcune facoltative)",
+        "firstDeparture": "07:30",
+        "lastDeparture": "23:00",
+        "price": "economy circa HK$ 194-242: di più la sera e nel weekend (tariffe TurboJET 2026)",
+        "border": {
+          "name": "Uscita da Macao al Porto Esterno, ingresso a Hong Kong a Sheung Wan",
+          "notes": "Hong Kong: con passaporto italiano fino a 90 giorni senza visto, nessuna carta d'arrivo; all'ingresso ti danno un foglietto da tenere nel passaporto fino all'uscita."
+        },
+        "booking": "https://www.turbojet.com.hk/",
+        "steps": [
+          "Arriva al Porto Esterno con il bus 3 o 10 dal centro storico, in taxi o con una navetta gratuita dei casinò.",
+          "Compra il biglietto alle casse TurboJET del terminal o online; la sera e nel weekend prenota prima, le ultime corse si riempiono.",
+          "Sii al terminal 45 minuti prima: controllo di uscita da Macao e imbarco almeno 30 minuti prima della partenza.",
+          "A Sheung Wan passi l'immigrazione di Hong Kong: nessun modulo, ti danno il foglietto d'ingresso.",
+          "Dal terminal scendi direttamente alla MTR Sheung Wan (Island Line)."
+        ],
+        "pros": "Arrivi in centro a Hong Kong con la metropolitana sotto il terminal.",
+        "cons": "Più caro del bus sul ponte; le corse serali si riempiono presto.",
+        "recommended": true,
+        "recommendedReason": "Dal Porto Esterno, vicino al centro storico, arrivi in un'ora sopra la MTR Sheung Wan: il ritorno più semplice.",
+        "sources": [
+          "https://www2.turbojet.com.hk/travel-with-us-sea-ferry/",
+          "https://en.wikivoyage.org/wiki/Macau",
+          "https://www.wikidata.org/wiki/Q3207485",
+          "https://www.wikidata.org/wiki/Q842280"
+        ],
+        "verifiedOn": "2026-12-08"
+      },
+      {
+        "id": "macau-hk-cotai-water-jet-taipa",
+        "mode": "ferry",
+        "title": "Cotai Water Jet da Taipa a Sheung Wan",
+        "fromPoint": {
+          "name": "Terminal Marittimo di Taipa (Macao)",
+          "lat": 22.16518,
+          "lng": 113.57699,
+          "mapsQuery": "Taipa Ferry Terminal, Macau"
+        },
+        "toPoint": {
+          "name": "Hong Kong-Macau Ferry Terminal (Shun Tak Centre, Sheung Wan)",
+          "lat": 22.28937,
+          "lng": 114.15215,
+          "mapsQuery": "Hong Kong-Macau Ferry Terminal, Shun Tak Centre, Sheung Wan"
+        },
+        "minutes": 60,
+        "frequency": "circa 18 corse al giorno, ogni 30-60 minuti (più alcune solo in certe date di dicembre)",
+        "firstDeparture": "09:00",
+        "lastDeparture": "23:59",
+        "price": "Cotai Class MOP 192 nei feriali di giorno, MOP 209 nel weekend, MOP 242 la sera",
+        "border": {
+          "name": "Uscita da Macao a Taipa, ingresso a Hong Kong a Sheung Wan",
+          "notes": "Hong Kong: con passaporto italiano fino a 90 giorni senza visto, nessuna carta d'arrivo; all'ingresso ti danno un foglietto da tenere nel passaporto fino all'uscita."
+        },
+        "booking": "https://www.cotaiwaterjet.com/",
+        "steps": [
+          "Arriva al terminal di Taipa con la metropolitana leggera (fermata Terminal Marítimo da Taipa) o con una navetta gratuita degli hotel di Cotai.",
+          "Compra il biglietto alla cassa Cotai Water Jet o online.",
+          "Sii al terminal 30-45 minuti prima se hai una valigia da consegnare.",
+          "Passa l'uscita da Macao e imbarcati: circa un'ora di traversata.",
+          "A Sheung Wan, dopo l'immigrazione di Hong Kong, la MTR è sotto il terminal."
+        ],
+        "pros": "Comodo se dormi a Cotai o Taipa; ultima partenza a mezzanotte.",
+        "cons": "Lontano dal centro storico di Macao.",
+        "sources": [
+          "https://www.cotaiwaterjet.com/ferry-schedule/hongkong-macau-taipa.html",
+          "https://en.wikivoyage.org/wiki/Macau",
+          "https://nominatim.openstreetmap.org/"
+        ],
+        "verifiedOn": "2026-12-08"
+      },
+      {
+        "id": "macau-hk-hzmb-shuttle-bus",
+        "mode": "bus",
+        "title": "Bus d'oro sul ponte fino al porto di Hong Kong",
+        "fromPoint": {
+          "name": "Porto di Macao del ponte HZMB (edificio di frontiera)",
+          "lat": 22.2017,
+          "lng": 113.57617,
+          "mapsQuery": "Macao Port Hong Kong-Zhuhai-Macao Bridge passenger clearance building"
+        },
+        "toPoint": {
+          "name": "Porto di Hong Kong del ponte HZMB (vicino a Tung Chung)",
+          "lat": 22.31808,
+          "lng": 113.95111,
+          "mapsQuery": "Hong Kong Port Passenger Clearance Building, Hong Kong-Zhuhai-Macao Bridge"
+        },
+        "minutes": 45,
+        "frequency": "24 ore su 24: ogni 5-10 minuti dalle 8 a mezzanotte, ogni 20-30 minuti all'alba, ogni 30 minuti di notte",
+        "firstDeparture": "00:00",
+        "lastDeparture": "23:59",
+        "price": "MOP 65 di giorno, MOP 70 da mezzanotte alle 5:59",
+        "border": {
+          "name": "Uscita da Macao al porto del ponte, ingresso a Hong Kong al porto di Hong Kong",
+          "notes": "Hong Kong: con passaporto italiano fino a 90 giorni senza visto, nessuna carta d'arrivo; all'ingresso ti danno un foglietto da tenere nel passaporto fino all'uscita."
+        },
+        "booking": "https://www.hzmbus.com/en/",
+        "steps": [
+          "Raggiungi il porto di Macao del ponte in taxi, con il bus 101X dal centro o con una navetta gratuita dei resort.",
+          "Passa l'uscita da Macao, poi compra il biglietto alla cassa o alle macchinette del bus d'oro (contanti MOP o HK$, carte, Octopus).",
+          "Il bus attraversa il ponte in circa 45 minuti.",
+          "Al porto di Hong Kong passi l'immigrazione.",
+          "Per la città: bus A21 per Tsim Sha Tsui e Mong Kok, A11 per Central, oppure B6 fino alla MTR di Tung Chung, o B4 per l'aeroporto."
+        ],
+        "pros": "Economico e frequente, anche di notte.",
+        "cons": "Arrivi lontano dal centro di Hong Kong: altri 40-60 minuti di bus o MTR (stima). Si ferma con il segnale di tifone 8.",
+        "sources": [
+          "https://www.hzmbus.com/en/",
+          "https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_hzmb_hong_kong_port/index.html",
+          "https://zh.wikipedia.org/wiki/港珠澳大橋穿梭巴士",
+          "https://en.wikipedia.org/wiki/List_of_bus_routes_in_Hong_Kong",
+          "https://en.wikivoyage.org/wiki/Macau"
+        ],
+        "verifiedOn": "2026-12-08"
+      }
+    ]
+  },
+  {
+    "from": "macau",
+    "to": "shenzhen",
+    "options": [
+      {
+        "id": "macau-shenzhen-ferry-taipa-shekou",
+        "mode": "ferry",
+        "title": "Traghetto da Taipa a Shekou",
+        "fromPoint": {
+          "name": "Terminal Marittimo di Taipa (Macao)",
+          "lat": 22.16518,
+          "lng": 113.57699,
+          "mapsQuery": "Taipa Ferry Terminal, Macau"
+        },
+        "toPoint": {
+          "name": "Shekou Cruise Center (Shenzhen)",
+          "lat": 22.47189,
+          "lng": 113.90884,
+          "mapsQuery": "Shekou Cruise Center, Shenzhen"
+        },
+        "minutes": 70,
+        "frequency": "8 corse al giorno da Taipa (più 2 dal Porto Esterno)",
+        "firstDeparture": "09:30",
+        "lastDeparture": "21:00",
+        "price": "da circa CNY 183 in economy (Trip.com, 9 dicembre 2026)",
+        "border": {
+          "name": "Uscita da Macao a Taipa, ingresso in Cina al terminal di Shekou",
+          "notes": "Cina continentale: con passaporto italiano si entra senza visto fino a 30 giorni (turismo, affari, visite, transito); la misura è prorogata fino al 31 dicembre 2028. Serve la carta d'arrivo: compilala online prima di partire (sito dell'immigrazione cinese s.nia.gov.cn, app 12367 o mini programma WeChat/Alipay) oppure al confine con il QR o su carta. Al controllo prendono le impronte."
+        },
+        "booking": "https://m.ctrip.com/html5/ship/aomen-shenzhen",
+        "steps": [
+          "Compra il biglietto il giorno prima su Trip.com (Macao Taipa verso Shekou) con i dati del passaporto, o alla biglietteria del terminal di Taipa. Orari del 9 dicembre: 9:30, 11:30, 12:00, 14:30, 15:30, 17:30, 18:30, 21:00.",
+          "Compila online la carta d'arrivo cinese prima di partire (s.nia.gov.cn o app 12367).",
+          "Arriva al terminal di Taipa 45-60 minuti prima con il passaporto originale: ritiro del biglietto, check-in della valigia, uscita da Macao.",
+          "A Shekou passi l'immigrazione cinese (passaporto, impronte, carta d'arrivo) e poi la dogana.",
+          "Dal terminal cammina alla stazione Taiziwan della metro linea 12 (uscita A), cambia a Sea World sulla linea 2 per Futian e il centro; oppure prendi un taxi dalla coda ufficiale."
+        ],
+        "pros": "Un solo mezzo e un solo controllo per parte, la valigia resta con te, arrivi già dentro Shenzhen.",
+        "cons": "Poche corse, quindi va prenotato; con mare mosso balla. Shekou è nell'ovest di Shenzhen: per il centro servono circa 45-55 minuti di metro (stima).",
+        "recommended": true,
+        "recommendedReason": "È il più diretto: poco più di un'ora di nave da Taipa a Shenzhen, senza passare da Zhuhai o da Hong Kong e senza cambi con la valigia.",
+        "sources": [
+          "https://m.ctrip.com/html5/ship/aomen-shenzhen",
+          "https://www2.turbojet.com.hk/travel-with-us-sea-ferry/",
+          "https://en.wikivoyage.org/wiki/Macau",
+          "https://nominatim.openstreetmap.org/",
+          "http://it.china-embassy.gov.cn/ita/lstz/202612/t20261201_12071045.htm",
+          "http://it.china-embassy.gov.cn/ita/lstz/202512/t20251210_11769814.htm"
+        ],
+        "verifiedOn": "2026-12-08"
+      },
+      {
+        "id": "macau-shenzhen-ferry-outer-harbour-shekou",
+        "mode": "ferry",
+        "title": "Traghetto dal Porto Esterno a Shekou",
+        "fromPoint": {
+          "name": "Terminal Marittimo del Porto Esterno (Macao)",
+          "lat": 22.19708,
+          "lng": 113.55891,
+          "mapsQuery": "Terminal Marítimo do Porto Exterior, Macau"
+        },
+        "toPoint": {
+          "name": "Shekou Cruise Center (Shenzhen)",
+          "lat": 22.47189,
+          "lng": 113.90884,
+          "mapsQuery": "Shekou Cruise Center, Shenzhen"
+        },
+        "minutes": 60,
+        "frequency": "2 corse al giorno",
+        "firstDeparture": "12:30",
+        "lastDeparture": "18:00",
+        "price": "economy HK$ 215 nei feriali, HK$ 275 nel weekend (tariffe dal 3 settembre 2026)",
+        "border": {
+          "name": "Uscita da Macao al Porto Esterno, ingresso in Cina a Shekou",
+          "notes": "Cina continentale: con passaporto italiano si entra senza visto fino a 30 giorni (turismo, affari, visite, transito); la misura è prorogata fino al 31 dicembre 2028. Serve la carta d'arrivo: compilala online prima di partire (sito dell'immigrazione cinese s.nia.gov.cn, app 12367 o mini programma WeChat/Alipay) oppure al confine con il QR o su carta. Al controllo prendono le impronte."
+        },
+        "booking": "https://www.turbojet.com.hk/",
+        "steps": [
+          "Compra il biglietto online su turbojet.com.hk (accetta solo HK$) o alle casse del Porto Esterno, con il passaporto originale.",
+          "Compila online la carta d'arrivo cinese prima di partire.",
+          "Arriva al terminal 45-60 minuti prima: l'imbarco va fatto almeno 30 minuti prima.",
+          "A Shekou passi immigrazione e dogana cinesi.",
+          "Metro linea 12 dalla stazione Taiziwan, cambio a Sea World sulla linea 2 per il centro."
+        ],
+        "pros": "Parte vicino al centro storico di Macao.",
+        "cons": "Solo due corse al giorno, a orari fissi: se perdi quella delle 12:30 la prossima è alle 18:00.",
+        "sources": [
+          "https://www2.turbojet.com.hk/travel-with-us-sea-ferry/",
+          "https://m.ctrip.com/html5/ship/aomen-shenzhen",
+          "https://nominatim.openstreetmap.org/",
+          "http://it.china-embassy.gov.cn/ita/lstz/202612/t20261201_12071045.htm",
+          "http://it.china-embassy.gov.cn/ita/lstz/202512/t20251210_11769814.htm"
+        ],
+        "verifiedOn": "2026-12-08"
+      },
+      {
+        "id": "macau-shenzhen-ferry-taipa-airport",
+        "mode": "ferry",
+        "title": "Traghetto da Taipa all'aeroporto di Shenzhen",
+        "fromPoint": {
+          "name": "Terminal Marittimo di Taipa (Macao)",
+          "lat": 22.16518,
+          "lng": 113.57699,
+          "mapsQuery": "Taipa Ferry Terminal, Macau"
+        },
+        "toPoint": {
+          "name": "Terminal traghetti dell'aeroporto di Shenzhen (Fuyong)",
+          "lat": 22.60351,
+          "lng": 113.80958,
+          "mapsQuery": "Shenzhen Airport Ferry Terminal Fuyong"
+        },
+        "minutes": 80,
+        "frequency": "6 corse nei feriali (una in più venerdì, sabato e domenica)",
+        "firstDeparture": "12:00",
+        "lastDeparture": "20:00",
+        "price": "economy HK$ 259 (tariffe TurboJET dal 25 aprile 2026)",
+        "border": {
+          "name": "Uscita da Macao a Taipa, ingresso in Cina al terminal dell'aeroporto",
+          "notes": "Cina continentale: con passaporto italiano si entra senza visto fino a 30 giorni (turismo, affari, visite, transito); la misura è prorogata fino al 31 dicembre 2028. Serve la carta d'arrivo: compilala online prima di partire (sito dell'immigrazione cinese s.nia.gov.cn, app 12367 o mini programma WeChat/Alipay) oppure al confine con il QR o su carta. Al controllo prendono le impronte."
+        },
+        "booking": "https://www.turbojet.com.hk/",
+        "steps": [
+          "Compra il biglietto su turbojet.com.hk o al terminal di Taipa con il passaporto originale. Dal 15 giugno 2026 questa linea parte da Taipa, non più dal Porto Esterno.",
+          "Compila online la carta d'arrivo cinese.",
+          "Arriva 45 minuti prima: imbarco almeno 30 minuti prima della partenza.",
+          "All'arrivo passi l'immigrazione cinese, poi una navetta di circa 10 minuti porta all'aeroporto.",
+          "Dall'aeroporto la metro linea 11 va a Futian in circa mezz'ora."
+        ],
+        "pros": "Utile se dormi a Bao'an o se prendi un volo da Shenzhen.",
+        "cons": "Il più caro e il più lento per il centro; poche corse e solo dal pomeriggio nei feriali.",
+        "sources": [
+          "https://www2.turbojet.com.hk/travel-with-us-sea-ferry/",
+          "https://macaupostdaily.com/news/28510",
+          "https://m.ctrip.com/html5/ship/aomen-shenzhen",
+          "https://en.wikivoyage.org/wiki/Hong_Kong",
+          "https://nominatim.openstreetmap.org/",
+          "http://it.china-embassy.gov.cn/ita/lstz/202612/t20261201_12071045.htm",
+          "http://it.china-embassy.gov.cn/ita/lstz/202512/t20251210_11769814.htm"
+        ],
+        "verifiedOn": "2026-12-08"
+      },
+      {
+        "id": "macau-shenzhen-land-zhuhai-train",
+        "mode": "train",
+        "title": "A piedi a Gongbei e treno veloce da Zhuhai",
+        "fromPoint": {
+          "name": "Portas do Cerco, confine di Macao con Gongbei (Zhuhai)",
+          "lat": 22.21594,
+          "lng": 113.54921,
+          "mapsQuery": "Portas do Cerco Border Gate, Macau"
+        },
+        "toPoint": {
+          "name": "Stazione di Shenzhen Nord (Shenzhenbei)",
+          "lat": 22.61204,
+          "lng": 114.02395,
+          "mapsQuery": "Shenzhen North Railway Station"
+        },
+        "minutes": 110,
+        "frequency": "2-3 treni diretti al giorno (il 10 dicembre: G1022 alle 7:56 e G6340 alle 17:16); altrimenti cambio a Guangzhou Sud, con treni frequenti",
+        "firstDeparture": "07:56",
+        "lastDeparture": "17:16",
+        "price": "treno diretto da circa US$ 23 su Trip.com (in Cina si paga in CNY)",
+        "border": {
+          "name": "Uscita da Macao a Portas do Cerco, ingresso in Cina a Gongbei (a piedi)",
+          "notes": "Cina continentale: con passaporto italiano si entra senza visto fino a 30 giorni (turismo, affari, visite, transito); la misura è prorogata fino al 31 dicembre 2028. Serve la carta d'arrivo: compilala online prima di partire (sito dell'immigrazione cinese s.nia.gov.cn, app 12367 o mini programma WeChat/Alipay) oppure al confine con il QR o su carta. Al controllo prendono le impronte."
+        },
+        "booking": "https://www.12306.cn/en/index.html",
+        "steps": [
+          "Compra il treno su 12306 o Trip.com con il passaporto: controlla prima se un treno diretto Zhuhai-Shenzhen Nord va bene, altrimenti prendi Zhuhai-Guangzhou Sud e cambia.",
+          "Compila online la carta d'arrivo cinese.",
+          "Arriva a Portas do Cerco (bus AP1 o 3, oppure taxi) almeno un'ora e mezza prima del treno: la frontiera a piedi può avere code lunghe.",
+          "Passa l'uscita da Macao e l'ingresso in Cina a Gongbei, poi cammina circa 500 metri fino alla stazione di Zhuhai.",
+          "In stazione mostra il passaporto ai tornelli; a Shenzhen Nord prendi la metro linea 4 o 5 per il centro."
+        ],
+        "pros": "Non dipende dal mare; con il cambio a Guangzhou Sud ci sono treni quasi a ogni ora.",
+        "cons": "Pochissimi treni diretti, frontiera a piedi con la valigia, con il cambio si superano le due ore; Shenzhen Nord è lontana dal centro. Ci sono anche pullman da Gongbei per Shenzhen attraverso il nuovo tunnel Shenzhen-Zhongshan, ma orari e prezzi non sono verificati.",
+        "sources": [
+          "https://www.trip.com/trains/china/route/zhuhai-to-shenzhen/",
+          "https://www.klook.com/en-HK/china-high-speed-rail/19789-zhuhai/23301-shenzhen",
+          "https://en.wikivoyage.org/wiki/Macau",
+          "https://nominatim.openstreetmap.org/",
+          "http://it.china-embassy.gov.cn/ita/lstz/202612/t20261201_12071045.htm",
+          "http://it.china-embassy.gov.cn/ita/lstz/202512/t20251210_11769814.htm"
+        ],
+        "verifiedOn": "2026-12-08"
+      },
+      {
+        "id": "macau-shenzhen-via-hong-kong",
+        "mode": "mixed",
+        "title": "Ponte HZMB fino a Hong Kong, poi treno veloce per Futian",
+        "fromPoint": {
+          "name": "Porto di Macao del ponte HZMB (edificio di frontiera)",
+          "lat": 22.2017,
+          "lng": 113.57617,
+          "mapsQuery": "Macao Port Hong Kong-Zhuhai-Macao Bridge passenger clearance building"
+        },
+        "toPoint": {
+          "name": "Stazione di Futian (Shenzhen)",
+          "lat": 22.54229,
+          "lng": 114.04965,
+          "mapsQuery": "Futian Railway Station, Shenzhen"
+        },
+        "minutes": 180,
+        "frequency": "bus d'oro 24 ore su 24; treni da West Kowloon a Futian dalle 7:07 alle 23:00",
+        "firstDeparture": "00:00",
+        "lastDeparture": "23:59",
+        "price": "MOP 65 il bus sul ponte + bus e MTR a Hong Kong + HK$ 79 il treno per Futian",
+        "border": {
+          "name": "Tre controlli: uscita da Macao, ingresso e uscita da Hong Kong, ingresso in Cina a West Kowloon",
+          "notes": "Hong Kong: con passaporto italiano fino a 90 giorni senza visto, nessuna carta d'arrivo; all'ingresso ti danno un foglietto da tenere nel passaporto fino all'uscita. Cina continentale: con passaporto italiano si entra senza visto fino a 30 giorni (turismo, affari, visite, transito); la misura è prorogata fino al 31 dicembre 2028. Serve la carta d'arrivo: compilala online prima di partire (sito dell'immigrazione cinese s.nia.gov.cn, app 12367 o mini programma WeChat/Alipay) oppure al confine con il QR o su carta. Al controllo prendono le impronte."
+        },
+        "booking": "https://www.hzmbus.com/en/",
+        "steps": [
+          "Prendi il bus d'oro dal porto di Macao del ponte fino al porto di Hong Kong (circa 45 minuti).",
+          "Dopo l'immigrazione di Hong Kong prendi il bus B6 fino alla MTR di Tung Chung e la Tung Chung Line fino alla stazione Kowloon.",
+          "Dalla stazione Kowloon cammina fino a West Kowloon e fai i controlli almeno 45 minuti prima del treno.",
+          "Il treno veloce arriva a Futian, in centro a Shenzhen, in 14 minuti."
+        ],
+        "pros": "Funziona anche quando le navi sono ferme per il mare e a qualsiasi ora per il tratto sul ponte.",
+        "cons": "Il più lungo e faticoso: tre frontiere e tre cambi con la valigia, circa tre ore in tutto (stima).",
+        "sources": [
+          "https://www.hzmbus.com/en/",
+          "https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_hzmb_hong_kong_port/index.html",
+          "https://www.highspeed.mtr.com.hk/res/pdf/short-haul-train-timetable.pdf",
+          "https://www.highspeed.mtr.com.hk/res/pdf/hkd-implemented-fare-chart.pdf",
+          "https://en.wikipedia.org/wiki/List_of_bus_routes_in_Hong_Kong",
+          "http://it.china-embassy.gov.cn/ita/lstz/202612/t20261201_12071045.htm",
+          "http://it.china-embassy.gov.cn/ita/lstz/202512/t20251210_11769814.htm"
+        ],
+        "verifiedOn": "2026-12-08"
+      }
+    ]
+  },
+  {
+    "from": "shenzhen",
+    "to": "macau",
+    "options": [
+      {
+        "id": "shenzhen-macau-ferry-shekou-taipa",
+        "mode": "ferry",
+        "title": "Traghetto da Shekou a Taipa",
+        "fromPoint": {
+          "name": "Shekou Cruise Center (Shenzhen)",
+          "lat": 22.47189,
+          "lng": 113.90884,
+          "mapsQuery": "Shekou Cruise Center, Shenzhen"
+        },
+        "toPoint": {
+          "name": "Terminal Marittimo di Taipa (Macao)",
+          "lat": 22.16518,
+          "lng": 113.57699,
+          "mapsQuery": "Taipa Ferry Terminal, Macau"
+        },
+        "minutes": 70,
+        "frequency": "8 corse al giorno per Taipa (più 2 per il Porto Esterno)",
+        "firstDeparture": "08:00",
+        "lastDeparture": "19:30",
+        "price": "da circa CNY 188 in economy (Trip.com, 9 dicembre 2026)",
+        "border": {
+          "name": "Uscita dalla Cina a Shekou, ingresso a Macao a Taipa",
+          "notes": "Macao: cittadini UE fino a 90 giorni senza visto, nessuna carta d'arrivo; ricevi un foglietto d'ingresso. Possono chiederti un biglietto di proseguimento e mezzi per il soggiorno."
+        },
+        "booking": "https://m.ctrip.com/html5/ship/shenzhen-aomen",
+        "steps": [
+          "Compra il biglietto su Trip.com (Shekou verso Macao Taipa) o al terminal, con il passaporto. Orari del 9 dicembre: 8:00, 10:00, 10:30, 13:00, 14:00, 16:00, 17:00, 19:30.",
+          "Raggiungi lo Shekou Cruise Center con la metro (linea 2 fino a Sea World, poi linea 12 fino a Taiziwan, uscita A) o in taxi.",
+          "Sii al terminal 45-60 minuti prima: check-in, uscita dalla Cina, imbarco.",
+          "A Taipa passi l'immigrazione di Macao: niente visto, nessun modulo.",
+          "Dal terminal: navette gratuite per Cotai, metropolitana leggera o bus per la penisola."
+        ],
+        "pros": "Diretto, un solo mezzo, niente frontiere a piedi.",
+        "cons": "Poche corse e ultima partenza alle 19:30; Shekou è lontana dal centro di Shenzhen.",
+        "recommended": true,
+        "recommendedReason": "Un'ora di nave senza cambi né passaggi da Hong Kong: il ritorno più semplice con la valigia.",
+        "sources": [
+          "https://m.ctrip.com/html5/ship/shenzhen-aomen",
+          "https://www2.turbojet.com.hk/travel-with-us-sea-ferry/",
+          "https://nominatim.openstreetmap.org/"
+        ],
+        "verifiedOn": "2026-12-08"
+      },
+      {
+        "id": "shenzhen-macau-ferry-shekou-outer-harbour",
+        "mode": "ferry",
+        "title": "Traghetto da Shekou al Porto Esterno",
+        "fromPoint": {
+          "name": "Shekou Cruise Center (Shenzhen)",
+          "lat": 22.47189,
+          "lng": 113.90884,
+          "mapsQuery": "Shekou Cruise Center, Shenzhen"
+        },
+        "toPoint": {
+          "name": "Terminal Marittimo del Porto Esterno (Macao)",
+          "lat": 22.19708,
+          "lng": 113.55891,
+          "mapsQuery": "Terminal Marítimo do Porto Exterior, Macau"
+        },
+        "minutes": 60,
+        "frequency": "2 corse al giorno",
+        "firstDeparture": "11:00",
+        "lastDeparture": "16:30",
+        "price": "economy HK$ 215 nei feriali, HK$ 275 nel weekend (tariffe TurboJET dal 3 settembre 2026)",
+        "border": {
+          "name": "Uscita dalla Cina a Shekou, ingresso a Macao al Porto Esterno",
+          "notes": "Macao: cittadini UE fino a 90 giorni senza visto, nessuna carta d'arrivo; ricevi un foglietto d'ingresso. Possono chiederti un biglietto di proseguimento e mezzi per il soggiorno."
+        },
+        "booking": "https://www.turbojet.com.hk/",
+        "steps": [
+          "Compra il biglietto su turbojet.com.hk o Trip.com con il passaporto.",
+          "Metro linea 12 fino a Taiziwan (uscita A) per lo Shekou Cruise Center.",
+          "Sii al terminal 45-60 minuti prima.",
+          "Al Porto Esterno passi l'immigrazione di Macao; per il centro storico bus 3 o 10 o taxi."
+        ],
+        "pros": "Arrivi vicino al centro storico di Macao.",
+        "cons": "Solo due corse al giorno.",
+        "sources": [
+          "https://www2.turbojet.com.hk/travel-with-us-sea-ferry/",
+          "https://m.ctrip.com/html5/ship/shenzhen-aomen",
+          "https://nominatim.openstreetmap.org/"
+        ],
+        "verifiedOn": "2026-12-08"
+      },
+      {
+        "id": "shenzhen-macau-ferry-airport-taipa",
+        "mode": "ferry",
+        "title": "Traghetto dall'aeroporto di Shenzhen a Taipa",
+        "fromPoint": {
+          "name": "Terminal traghetti dell'aeroporto di Shenzhen (Fuyong)",
+          "lat": 22.60351,
+          "lng": 113.80958,
+          "mapsQuery": "Shenzhen Airport Ferry Terminal Fuyong"
+        },
+        "toPoint": {
+          "name": "Terminal Marittimo di Taipa (Macao)",
+          "lat": 22.16518,
+          "lng": 113.57699,
+          "mapsQuery": "Taipa Ferry Terminal, Macau"
+        },
+        "minutes": 80,
+        "frequency": "6 corse nei feriali (una in più venerdì, sabato e domenica)",
+        "firstDeparture": "10:30",
+        "lastDeparture": "18:30",
+        "price": "economy HK$ 259 (tariffe TurboJET dal 25 aprile 2026)",
+        "border": {
+          "name": "Uscita dalla Cina al terminal dell'aeroporto, ingresso a Macao a Taipa",
+          "notes": "Macao: cittadini UE fino a 90 giorni senza visto, nessuna carta d'arrivo; ricevi un foglietto d'ingresso. Possono chiederti un biglietto di proseguimento e mezzi per il soggiorno."
+        },
+        "booking": "https://www.turbojet.com.hk/",
+        "steps": [
+          "Compra il biglietto su turbojet.com.hk o al banco in aeroporto con il passaporto.",
+          "Dall'aeroporto una navetta di circa 10 minuti porta al terminal traghetti.",
+          "Sii al terminal 45 minuti prima: uscita dalla Cina e imbarco.",
+          "A Taipa passi l'immigrazione di Macao."
+        ],
+        "pros": "Comodo se atterri a Shenzhen.",
+        "cons": "Caro e lontano dal centro di Shenzhen.",
+        "sources": [
+          "https://www2.turbojet.com.hk/travel-with-us-sea-ferry/",
+          "https://macaupostdaily.com/news/28510",
+          "https://nominatim.openstreetmap.org/"
+        ],
+        "verifiedOn": "2026-12-08"
+      },
+      {
+        "id": "shenzhen-macau-train-zhuhai",
+        "mode": "train",
+        "title": "Treno veloce per Zhuhai e frontiera a piedi a Gongbei",
+        "fromPoint": {
+          "name": "Stazione di Shenzhen Nord (Shenzhenbei)",
+          "lat": 22.61204,
+          "lng": 114.02395,
+          "mapsQuery": "Shenzhen North Railway Station"
+        },
+        "toPoint": {
+          "name": "Portas do Cerco, confine di Macao con Gongbei (Zhuhai)",
+          "lat": 22.21594,
+          "lng": 113.54921,
+          "mapsQuery": "Portas do Cerco Border Gate, Macau"
+        },
+        "minutes": 110,
+        "frequency": "pochi treni diretti (il 9 dicembre: 9:50, 14:39, 18:18); altrimenti cambio a Guangzhou Sud",
+        "firstDeparture": "09:50",
+        "lastDeparture": "18:18",
+        "price": "treno diretto da circa US$ 23 su Trip.com (in Cina si paga in CNY)",
+        "border": {
+          "name": "Uscita dalla Cina a Gongbei, ingresso a Macao a Portas do Cerco (a piedi)",
+          "notes": "Macao: cittadini UE fino a 90 giorni senza visto, nessuna carta d'arrivo; ricevi un foglietto d'ingresso. Possono chiederti un biglietto di proseguimento e mezzi per il soggiorno."
+        },
+        "booking": "https://www.12306.cn/en/index.html",
+        "steps": [
+          "Compra il treno Shenzhen Nord-Zhuhai su 12306 o Trip.com con il passaporto.",
+          "Arriva a Shenzhen Nord 30-45 minuti prima: controllo bagagli e passaporto ai tornelli.",
+          "Da Zhuhai cammina circa 500 metri fino al valico di Gongbei.",
+          "Passa l'uscita dalla Cina e l'ingresso a Macao a Portas do Cerco.",
+          "Dal confine bus 3 o AP1 o taxi verso il centro di Macao."
+        ],
+        "pros": "Non dipende dal mare.",
+        "cons": "Pochi diretti, frontiera a piedi con la valigia e code a Gongbei nelle ore di punta.",
+        "sources": [
+          "https://www.klook.com/en-HK/china-high-speed-rail/19789-zhuhai/23301-shenzhen",
+          "https://www.trip.com/trains/china/route/zhuhai-to-shenzhen/",
+          "https://en.wikivoyage.org/wiki/Macau",
+          "https://nominatim.openstreetmap.org/"
+        ],
+        "verifiedOn": "2026-12-08"
+      },
+      {
+        "id": "shenzhen-macau-via-hong-kong",
+        "mode": "mixed",
+        "title": "Treno veloce per Hong Kong, poi bus sul ponte HZMB",
+        "fromPoint": {
+          "name": "Stazione di Futian (Shenzhen)",
+          "lat": 22.54229,
+          "lng": 114.04965,
+          "mapsQuery": "Futian Railway Station, Shenzhen"
+        },
+        "toPoint": {
+          "name": "Porto di Macao del ponte HZMB (edificio di frontiera)",
+          "lat": 22.2017,
+          "lng": 113.57617,
+          "mapsQuery": "Macao Port Hong Kong-Zhuhai-Macao Bridge passenger clearance building"
+        },
+        "minutes": 180,
+        "frequency": "treni da Futian dalle 6:45 alle 22:19; bus d'oro 24 ore su 24",
+        "firstDeparture": "06:45",
+        "lastDeparture": "22:19",
+        "price": "HK$ 79 il treno + bus e MTR a Hong Kong + HK$ 65 il bus sul ponte",
+        "border": {
+          "name": "Tre controlli: uscita dalla Cina e ingresso a Hong Kong a West Kowloon, uscita da Hong Kong al porto del ponte, ingresso a Macao",
+          "notes": "Hong Kong: con passaporto italiano fino a 90 giorni senza visto, nessuna carta d'arrivo; all'ingresso ti danno un foglietto da tenere nel passaporto fino all'uscita. Macao: cittadini UE fino a 90 giorni senza visto, nessuna carta d'arrivo; ricevi un foglietto d'ingresso. Possono chiederti un biglietto di proseguimento e mezzi per il soggiorno."
+        },
+        "booking": "https://www.highspeed.mtr.com.hk/en/main/index.html",
+        "steps": [
+          "Treno veloce da Futian a West Kowloon (14 minuti), controlli all'arrivo.",
+          "Cammina alla stazione Kowloon e prendi la Tung Chung Line fino a Tung Chung, poi il bus B6 fino al porto del ponte (oppure il bus A21 da Kowloon).",
+          "Passa l'uscita da Hong Kong e prendi il bus d'oro per Macao (circa 45 minuti).",
+          "Al porto di Macao passi l'immigrazione e prendi il 101X per il centro storico."
+        ],
+        "pros": "Funziona anche con il mare mosso.",
+        "cons": "Tre frontiere e tre cambi: circa tre ore in tutto (stima).",
+        "sources": [
+          "https://www.highspeed.mtr.com.hk/res/pdf/short-haul-train-timetable.pdf",
+          "https://www.highspeed.mtr.com.hk/res/pdf/hkd-implemented-fare-chart.pdf",
+          "https://www.hzmbus.com/en/",
+          "https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_hzmb_hong_kong_port/index.html"
+        ],
+        "verifiedOn": "2026-12-08"
+      }
+    ]
+  },
+  {
+    "from": "hk",
+    "to": "shenzhen",
+    "options": [
+      {
+        "id": "hk-shenzhen-hsr-futian",
+        "mode": "train",
+        "title": "Treno veloce da West Kowloon a Futian",
+        "fromPoint": {
+          "name": "Stazione Hong Kong West Kowloon",
+          "lat": 22.3036,
+          "lng": 114.165,
+          "mapsQuery": "Hong Kong West Kowloon Station"
+        },
+        "toPoint": {
+          "name": "Stazione di Futian (Shenzhen)",
+          "lat": 22.54229,
+          "lng": 114.04965,
+          "mapsQuery": "Futian Railway Station, Shenzhen"
+        },
+        "minutes": 14,
+        "frequency": "circa 2-3 treni l'ora per Futian",
+        "firstDeparture": "07:07",
+        "lastDeparture": "23:00",
+        "price": "HK$ 79 in seconda classe, HK$ 127 in prima (tariffe di dicembre 2026)",
+        "border": {
+          "name": "Uscita da Hong Kong e ingresso in Cina uno dopo l'altro a West Kowloon (piano B3)",
+          "notes": "Cina continentale: con passaporto italiano si entra senza visto fino a 30 giorni (turismo, affari, visite, transito); la misura è prorogata fino al 31 dicembre 2028. Serve la carta d'arrivo: compilala online prima di partire (sito dell'immigrazione cinese s.nia.gov.cn, app 12367 o mini programma WeChat/Alipay) oppure al confine con il QR o su carta. Al controllo prendono le impronte."
+        },
+        "booking": "https://www.highspeed.mtr.com.hk/en/main/index.html",
+        "steps": [
+          "Compra il biglietto con il passaporto sul sito o l'app 12306, dagli agenti indicati da MTR o alle biglietterie della stazione (piano B1): il biglietto è nominativo.",
+          "Compila online la carta d'arrivo cinese prima di andare in stazione.",
+          "Arriva 45-60 minuti prima: il controllo dei biglietti chiude 30 minuti prima della partenza e i varchi al binario 5 minuti prima.",
+          "Al piano B3 passi l'uscita da Hong Kong e subito dopo l'immigrazione cinese, nello stesso edificio.",
+          "A Futian scendi già in Cina, nel centro di Shenzhen: la stazione è collegata alle metro 2, 3 e 11."
+        ],
+        "pros": "Il più veloce: 14 minuti, controlli tutti a West Kowloon, arrivi in pieno centro.",
+        "cons": "Biglietto nominativo da comprare prima; nel weekend i treni si riempiono; serve arrivare con largo anticipo per un viaggio brevissimo.",
+        "recommended": true,
+        "recommendedReason": "Quattordici minuti di treno e le due frontiere nella stessa stazione: con la valigia è il modo più semplice per arrivare nel centro di Shenzhen.",
+        "sources": [
+          "https://www.highspeed.mtr.com.hk/res/pdf/short-haul-train-timetable.pdf",
+          "https://www.highspeed.mtr.com.hk/res/pdf/hkd-implemented-fare-chart.pdf",
+          "https://www.highspeed.mtr.com.hk/en/guide/process-departure.html",
+          "https://en.wikivoyage.org/wiki/Hong_Kong",
+          "https://www.wikidata.org/wiki/Q2130136",
+          "https://nominatim.openstreetmap.org/",
+          "http://it.china-embassy.gov.cn/ita/lstz/202612/t20261201_12071045.htm",
+          "http://it.china-embassy.gov.cn/ita/lstz/202512/t20251210_11769814.htm"
+        ],
+        "verifiedOn": "2026-12-08"
+      },
+      {
+        "id": "hk-shenzhen-hsr-shenzhen-north",
+        "mode": "train",
+        "title": "Treno veloce da West Kowloon a Shenzhen Nord",
+        "fromPoint": {
+          "name": "Stazione Hong Kong West Kowloon",
+          "lat": 22.3036,
+          "lng": 114.165,
+          "mapsQuery": "Hong Kong West Kowloon Station"
+        },
+        "toPoint": {
+          "name": "Stazione di Shenzhen Nord (Shenzhenbei)",
+          "lat": 22.61204,
+          "lng": 114.02395,
+          "mapsQuery": "Shenzhen North Railway Station"
+        },
+        "minutes": 18,
+        "frequency": "circa 3-4 treni l'ora",
+        "firstDeparture": "07:01",
+        "lastDeparture": "23:00",
+        "price": "HK$ 88 in seconda classe, HK$ 140 in prima (tariffe di dicembre 2026)",
+        "border": {
+          "name": "Uscita da Hong Kong e ingresso in Cina a West Kowloon (piano B3)",
+          "notes": "Cina continentale: con passaporto italiano si entra senza visto fino a 30 giorni (turismo, affari, visite, transito); la misura è prorogata fino al 31 dicembre 2028. Serve la carta d'arrivo: compilala online prima di partire (sito dell'immigrazione cinese s.nia.gov.cn, app 12367 o mini programma WeChat/Alipay) oppure al confine con il QR o su carta. Al controllo prendono le impronte."
+        },
+        "booking": "https://www.highspeed.mtr.com.hk/en/main/index.html",
+        "steps": [
+          "Compra il biglietto nominativo con il passaporto (12306 o biglietterie della stazione).",
+          "Compila online la carta d'arrivo cinese.",
+          "Arriva 45-60 minuti prima per i controlli al piano B3.",
+          "A Shenzhen Nord prendi la metro linea 4 o 5, o prosegui con un altro treno veloce."
+        ],
+        "pros": "Più treni che per Futian; comodo per proseguire verso altre città cinesi.",
+        "cons": "Shenzhen Nord è a nord del centro: per Futian o Luohu serve la metro.",
+        "sources": [
+          "https://www.highspeed.mtr.com.hk/res/pdf/short-haul-train-timetable.pdf",
+          "https://www.highspeed.mtr.com.hk/res/pdf/hkd-implemented-fare-chart.pdf",
+          "https://www.highspeed.mtr.com.hk/en/guide/process-departure.html",
+          "https://nominatim.openstreetmap.org/",
+          "http://it.china-embassy.gov.cn/ita/lstz/202612/t20261201_12071045.htm",
+          "http://it.china-embassy.gov.cn/ita/lstz/202512/t20251210_11769814.htm"
+        ],
+        "verifiedOn": "2026-12-08"
+      },
+      {
+        "id": "hk-shenzhen-east-rail-lok-ma-chau",
+        "mode": "train",
+        "title": "MTR East Rail fino a Lok Ma Chau e valico a piedi per Futian",
+        "fromPoint": {
+          "name": "Stazione MTR Admiralty (capolinea East Rail)",
+          "lat": 22.279,
+          "lng": 114.16452,
+          "mapsQuery": "Admiralty MTR Station, Hong Kong"
+        },
+        "toPoint": {
+          "name": "Futian Checkpoint, metro 4 e 10 (Shenzhen)",
+          "lat": 22.51829,
+          "lng": 114.06307,
+          "mapsQuery": "Futian Checkpoint Station, Shenzhen"
+        },
+        "minutes": 50,
+        "frequency": "treni ogni 9-14 minuti; il valico è aperto dalle 6:30 alle 22:30",
+        "firstDeparture": "06:30",
+        "lastDeparture": "22:30",
+        "price": "tariffa MTR a distanza pagata con Octopus o carta contactless, molto più bassa del treno veloce (verifica sull'app MTR Mobile)",
+        "border": {
+          "name": "Valico di Lok Ma Chau Spur Line (Hong Kong) e Futian (Cina), a piedi",
+          "notes": "Cina continentale: con passaporto italiano si entra senza visto fino a 30 giorni (turismo, affari, visite, transito); la misura è prorogata fino al 31 dicembre 2028. Serve la carta d'arrivo: compilala online prima di partire (sito dell'immigrazione cinese s.nia.gov.cn, app 12367 o mini programma WeChat/Alipay) oppure al confine con il QR o su carta. Al controllo prendono le impronte."
+        },
+        "booking": "https://www.mtr.com.hk/en/customer/main/index.html",
+        "steps": [
+          "Prendi la East Rail Line da Admiralty, Hung Hom o Mong Kok East verso Lok Ma Chau: controlla sul display che il treno vada a Lok Ma Chau e non a Lo Wu.",
+          "Compila online la carta d'arrivo cinese prima di arrivare.",
+          "A Lok Ma Chau passi l'uscita da Hong Kong, attraversi il ponte pedonale e fai l'ingresso in Cina a Futian.",
+          "Subito dopo c'è la stazione Futian Checkpoint delle metro 4 e 10."
+        ],
+        "pros": "Economico, niente biglietto da prenotare, meno affollato di Lo Wu, comodo per Futian e l'ovest di Shenzhen.",
+        "cons": "Circa un'ora più la frontiera a piedi con la valigia; chiude alle 22:30.",
+        "sources": [
+          "https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_lok_ma_chau_spur_line_control_point/index.html",
+          "https://en.wikivoyage.org/wiki/Hong_Kong",
+          "https://nominatim.openstreetmap.org/",
+          "http://it.china-embassy.gov.cn/ita/lstz/202612/t20261201_12071045.htm",
+          "http://it.china-embassy.gov.cn/ita/lstz/202512/t20251210_11769814.htm"
+        ],
+        "verifiedOn": "2026-12-08"
+      },
+      {
+        "id": "hk-shenzhen-east-rail-lo-wu",
+        "mode": "train",
+        "title": "MTR East Rail fino a Lo Wu e valico a piedi per Luohu",
+        "fromPoint": {
+          "name": "Stazione MTR Admiralty (capolinea East Rail)",
+          "lat": 22.279,
+          "lng": 114.16452,
+          "mapsQuery": "Admiralty MTR Station, Hong Kong"
+        },
+        "toPoint": {
+          "name": "Luohu, metro linea 1 (Shenzhen)",
+          "lat": 22.53359,
+          "lng": 114.11329,
+          "mapsQuery": "Luohu Station, Shenzhen"
+        },
+        "minutes": 45,
+        "frequency": "treni ogni 3-10 minuti; il valico è aperto dalle 6:30 a mezzanotte",
+        "firstDeparture": "06:30",
+        "lastDeparture": "23:59",
+        "price": "tariffa MTR a distanza pagata con Octopus o carta contactless (verifica sull'app MTR Mobile)",
+        "border": {
+          "name": "Valico di Lo Wu (Hong Kong) e Luohu (Cina), a piedi",
+          "notes": "Cina continentale: con passaporto italiano si entra senza visto fino a 30 giorni (turismo, affari, visite, transito); la misura è prorogata fino al 31 dicembre 2028. Serve la carta d'arrivo: compilala online prima di partire (sito dell'immigrazione cinese s.nia.gov.cn, app 12367 o mini programma WeChat/Alipay) oppure al confine con il QR o su carta. Al controllo prendono le impronte."
+        },
+        "booking": "https://www.mtr.com.hk/en/customer/main/index.html",
+        "steps": [
+          "Prendi la East Rail Line verso Lo Wu da Admiralty, Hung Hom o Sha Tin.",
+          "Compila online la carta d'arrivo cinese prima di arrivare.",
+          "A Lo Wu passi l'uscita da Hong Kong, attraversi il ponte e fai l'ingresso in Cina a Luohu.",
+          "All'uscita trovi la metro linea 1 (Luohu) e la stazione ferroviaria di Shenzhen."
+        ],
+        "pros": "Treni molto frequenti, aperto fino a mezzanotte, comodo per Luohu e la stazione di Shenzhen.",
+        "cons": "Il valico più affollato, soprattutto nel weekend; frontiera a piedi con la valigia.",
+        "sources": [
+          "https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_lo_wu_control_point/index.html",
+          "https://en.wikivoyage.org/wiki/Hong_Kong",
+          "https://nominatim.openstreetmap.org/",
+          "http://it.china-embassy.gov.cn/ita/lstz/202612/t20261201_12071045.htm",
+          "http://it.china-embassy.gov.cn/ita/lstz/202512/t20251210_11769814.htm"
+        ],
+        "verifiedOn": "2026-12-08"
+      },
+      {
+        "id": "hk-shenzhen-bay-port-bus",
+        "mode": "bus",
+        "title": "Bus B2 da Yuen Long al valico di Shenzhen Bay",
+        "fromPoint": {
+          "name": "Yuen Long Station, capolinea del bus B2",
+          "lat": 22.44605,
+          "lng": 114.03492,
+          "mapsQuery": "Yuen Long Station Public Transport Interchange"
+        },
+        "toPoint": {
+          "name": "Shenzhen Bay Port (controlli di Hong Kong e Cina nello stesso edificio)",
+          "lat": 22.50099,
+          "lng": 113.94565,
+          "mapsQuery": "Shenzhen Bay Port"
+        },
+        "minutes": 30,
+        "frequency": "ogni 20-30 minuti; il valico è aperto dalle 6:30 a mezzanotte",
+        "firstDeparture": "06:00",
+        "lastDeparture": "22:30",
+        "price": "HK$ 15,8 il bus B2",
+        "border": {
+          "name": "Shenzhen Bay Port: controlli di Hong Kong e Cina nello stesso edificio",
+          "notes": "Cina continentale: con passaporto italiano si entra senza visto fino a 30 giorni (turismo, affari, visite, transito); la misura è prorogata fino al 31 dicembre 2028. Serve la carta d'arrivo: compilala online prima di partire (sito dell'immigrazione cinese s.nia.gov.cn, app 12367 o mini programma WeChat/Alipay) oppure al confine con il QR o su carta. Al controllo prendono le impronte."
+        },
+        "booking": "https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_shenzhen_bay_port/index.html",
+        "steps": [
+          "Raggiungi la stazione MTR di Yuen Long (Tuen Ma Line) e prendi il bus B2 al terminal; in alternativa B3 o B3X da Tuen Mun.",
+          "Compila online la carta d'arrivo cinese.",
+          "Al valico fai uscita da Hong Kong e ingresso in Cina nello stesso edificio.",
+          "Dall'altra parte c'è la stazione Shenzhen Bay Checkpoint della metro linea 13, o taxi per Nanshan e Shekou."
+        ],
+        "pros": "Economico e poco affollato, comodo per Nanshan, Shekou e l'ovest di Shenzhen.",
+        "cons": "Prima devi arrivare a Yuen Long (circa un'ora dal centro); il tempo del bus è una stima.",
+        "sources": [
+          "https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_shenzhen_bay_port/index.html",
+          "https://en.wikipedia.org/wiki/List_of_bus_routes_in_Hong_Kong",
+          "https://en.wikivoyage.org/wiki/Hong_Kong",
+          "https://nominatim.openstreetmap.org/",
+          "http://it.china-embassy.gov.cn/ita/lstz/202612/t20261201_12071045.htm",
+          "http://it.china-embassy.gov.cn/ita/lstz/202512/t20251210_11769814.htm"
+        ],
+        "verifiedOn": "2026-12-08"
+      },
+      {
+        "id": "hk-shenzhen-ferry-sheung-wan-shekou",
+        "mode": "ferry",
+        "title": "Traghetto da Sheung Wan a Shekou",
+        "fromPoint": {
+          "name": "Hong Kong-Macau Ferry Terminal (Shun Tak Centre, Sheung Wan)",
+          "lat": 22.28937,
+          "lng": 114.15215,
+          "mapsQuery": "Hong Kong-Macau Ferry Terminal, Shun Tak Centre, Sheung Wan"
+        },
+        "toPoint": {
+          "name": "Shekou Cruise Center (Shenzhen)",
+          "lat": 22.47189,
+          "lng": 113.90884,
+          "mapsQuery": "Shekou Cruise Center, Shenzhen"
+        },
+        "minutes": 60,
+        "frequency": "4 corse al giorno (il 9 dicembre: 9:00, 11:30, 18:00, 20:45)",
+        "firstDeparture": "09:00",
+        "lastDeparture": "20:45",
+        "price": "da circa CNY 67 su Trip.com (prezzo del 9 dicembre 2026, da ricontrollare all'acquisto)",
+        "border": {
+          "name": "Uscita da Hong Kong a Sheung Wan, ingresso in Cina a Shekou",
+          "notes": "Cina continentale: con passaporto italiano si entra senza visto fino a 30 giorni (turismo, affari, visite, transito); la misura è prorogata fino al 31 dicembre 2028. Serve la carta d'arrivo: compilala online prima di partire (sito dell'immigrazione cinese s.nia.gov.cn, app 12367 o mini programma WeChat/Alipay) oppure al confine con il QR o su carta. Al controllo prendono le impronte."
+        },
+        "booking": "https://m.ctrip.com/html5/ship/xianggang-shenzhen",
+        "steps": [
+          "Compra il biglietto su Trip.com o al banco nello Shun Tak Centre con il passaporto.",
+          "Compila online la carta d'arrivo cinese.",
+          "Arriva 45 minuti prima: uscita da Hong Kong e imbarco.",
+          "A Shekou passi immigrazione e dogana, poi metro linea 12 da Taiziwan."
+        ],
+        "pros": "Dal centro di Hong Kong direttamente all'ovest di Shenzhen, senza frontiere a piedi.",
+        "cons": "Solo quattro corse al giorno; Shekou è lontana dal centro di Shenzhen.",
+        "sources": [
+          "https://m.ctrip.com/html5/ship/xianggang-shenzhen",
+          "https://nominatim.openstreetmap.org/",
+          "http://it.china-embassy.gov.cn/ita/lstz/202612/t20261201_12071045.htm",
+          "http://it.china-embassy.gov.cn/ita/lstz/202512/t20251210_11769814.htm"
+        ],
+        "verifiedOn": "2026-12-08"
+      }
+    ]
+  },
+  {
+    "from": "shenzhen",
+    "to": "hk",
+    "options": [
+      {
+        "id": "shenzhen-hk-hsr-futian",
+        "mode": "train",
+        "title": "Treno veloce da Futian a West Kowloon",
+        "fromPoint": {
+          "name": "Stazione di Futian (Shenzhen)",
+          "lat": 22.54229,
+          "lng": 114.04965,
+          "mapsQuery": "Futian Railway Station, Shenzhen"
+        },
+        "toPoint": {
+          "name": "Stazione Hong Kong West Kowloon",
+          "lat": 22.3036,
+          "lng": 114.165,
+          "mapsQuery": "Hong Kong West Kowloon Station"
+        },
+        "minutes": 14,
+        "frequency": "circa 2-3 treni l'ora da Futian",
+        "firstDeparture": "06:45",
+        "lastDeparture": "22:19",
+        "price": "HK$ 79 in seconda classe (comprato in Cina si paga in CNY)",
+        "border": {
+          "name": "Uscita dalla Cina a Futian, ingresso a Hong Kong a West Kowloon",
+          "notes": "Hong Kong: con passaporto italiano fino a 90 giorni senza visto, nessuna carta d'arrivo; all'ingresso ti danno un foglietto da tenere nel passaporto fino all'uscita."
+        },
+        "booking": "https://www.highspeed.mtr.com.hk/en/main/index.html",
+        "steps": [
+          "Compra il biglietto nominativo con il passaporto su 12306 o in stazione.",
+          "Arriva a Futian 45 minuti prima: l'uscita dalla Cina si fa in stazione prima del binario.",
+          "In 14 minuti sei a West Kowloon, dove passi l'immigrazione di Hong Kong (nessun modulo).",
+          "Da West Kowloon: MTR Austin (Tuen Ma Line) o Kowloon (Tung Chung Line e Airport Express)."
+        ],
+        "pros": "Il più veloce e comodo, arrivi in centro a Kowloon.",
+        "cons": "Biglietto da prenotare; ultimo treno da Futian alle 22:19.",
+        "recommended": true,
+        "recommendedReason": "Quattordici minuti dal centro di Shenzhen al centro di Kowloon, frontiera senza camminare con la valigia.",
+        "sources": [
+          "https://www.highspeed.mtr.com.hk/res/pdf/short-haul-train-timetable.pdf",
+          "https://www.highspeed.mtr.com.hk/res/pdf/hkd-implemented-fare-chart.pdf",
+          "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html",
+          "https://nominatim.openstreetmap.org/"
+        ],
+        "verifiedOn": "2026-12-08"
+      },
+      {
+        "id": "shenzhen-hk-hsr-shenzhen-north",
+        "mode": "train",
+        "title": "Treno veloce da Shenzhen Nord a West Kowloon",
+        "fromPoint": {
+          "name": "Stazione di Shenzhen Nord (Shenzhenbei)",
+          "lat": 22.61204,
+          "lng": 114.02395,
+          "mapsQuery": "Shenzhen North Railway Station"
+        },
+        "toPoint": {
+          "name": "Stazione Hong Kong West Kowloon",
+          "lat": 22.3036,
+          "lng": 114.165,
+          "mapsQuery": "Hong Kong West Kowloon Station"
+        },
+        "minutes": 18,
+        "frequency": "circa 3-4 treni l'ora",
+        "firstDeparture": "06:33",
+        "lastDeparture": "22:09",
+        "price": "HK$ 88 in seconda classe (comprato in Cina si paga in CNY)",
+        "border": {
+          "name": "Uscita dalla Cina a Shenzhen Nord, ingresso a Hong Kong a West Kowloon",
+          "notes": "Hong Kong: con passaporto italiano fino a 90 giorni senza visto, nessuna carta d'arrivo; all'ingresso ti danno un foglietto da tenere nel passaporto fino all'uscita."
+        },
+        "booking": "https://www.highspeed.mtr.com.hk/en/main/index.html",
+        "steps": [
+          "Compra il biglietto nominativo con il passaporto.",
+          "Arriva a Shenzhen Nord 45 minuti prima per i controlli.",
+          "A West Kowloon passi l'immigrazione di Hong Kong."
+        ],
+        "pros": "Molti treni.",
+        "cons": "Shenzhen Nord è lontana dal centro di Shenzhen.",
+        "sources": [
+          "https://www.highspeed.mtr.com.hk/res/pdf/short-haul-train-timetable.pdf",
+          "https://www.highspeed.mtr.com.hk/res/pdf/hkd-implemented-fare-chart.pdf",
+          "https://nominatim.openstreetmap.org/"
+        ],
+        "verifiedOn": "2026-12-08"
+      },
+      {
+        "id": "shenzhen-hk-futian-lok-ma-chau",
+        "mode": "train",
+        "title": "Valico a piedi Futian-Lok Ma Chau e MTR East Rail",
+        "fromPoint": {
+          "name": "Futian Checkpoint, metro 4 e 10 (Shenzhen)",
+          "lat": 22.51829,
+          "lng": 114.06307,
+          "mapsQuery": "Futian Checkpoint Station, Shenzhen"
+        },
+        "toPoint": {
+          "name": "Stazione MTR Admiralty (capolinea East Rail)",
+          "lat": 22.279,
+          "lng": 114.16452,
+          "mapsQuery": "Admiralty MTR Station, Hong Kong"
+        },
+        "minutes": 50,
+        "frequency": "treni ogni 9-14 minuti; il valico è aperto dalle 6:30 alle 22:30",
+        "firstDeparture": "06:30",
+        "lastDeparture": "22:30",
+        "price": "tariffa MTR a distanza pagata con Octopus o carta contactless (verifica sull'app MTR Mobile)",
+        "border": {
+          "name": "Valico di Futian (Cina) e Lok Ma Chau Spur Line (Hong Kong), a piedi",
+          "notes": "Hong Kong: con passaporto italiano fino a 90 giorni senza visto, nessuna carta d'arrivo; all'ingresso ti danno un foglietto da tenere nel passaporto fino all'uscita."
+        },
+        "booking": "https://www.mtr.com.hk/en/customer/main/index.html",
+        "steps": [
+          "Arriva con la metro 4 o 10 alla stazione Futian Checkpoint.",
+          "Passa l'uscita dalla Cina, il ponte pedonale e l'immigrazione di Hong Kong.",
+          "Prendi la East Rail Line da Lok Ma Chau verso Admiralty; tappa la Octopus o la carta ai tornelli."
+        ],
+        "pros": "Economico e senza prenotazione.",
+        "cons": "Frontiera a piedi; chiude alle 22:30.",
+        "sources": [
+          "https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_lok_ma_chau_spur_line_control_point/index.html",
+          "https://en.wikivoyage.org/wiki/Hong_Kong",
+          "https://nominatim.openstreetmap.org/"
+        ],
+        "verifiedOn": "2026-12-08"
+      },
+      {
+        "id": "shenzhen-hk-luohu-lo-wu",
+        "mode": "train",
+        "title": "Valico a piedi Luohu-Lo Wu e MTR East Rail",
+        "fromPoint": {
+          "name": "Luohu, metro linea 1 (Shenzhen)",
+          "lat": 22.53359,
+          "lng": 114.11329,
+          "mapsQuery": "Luohu Station, Shenzhen"
+        },
+        "toPoint": {
+          "name": "Stazione MTR Admiralty (capolinea East Rail)",
+          "lat": 22.279,
+          "lng": 114.16452,
+          "mapsQuery": "Admiralty MTR Station, Hong Kong"
+        },
+        "minutes": 45,
+        "frequency": "treni ogni 3-10 minuti; il valico è aperto dalle 6:30 a mezzanotte",
+        "firstDeparture": "06:30",
+        "lastDeparture": "23:59",
+        "price": "tariffa MTR a distanza pagata con Octopus o carta contactless (verifica sull'app MTR Mobile)",
+        "border": {
+          "name": "Valico di Luohu (Cina) e Lo Wu (Hong Kong), a piedi",
+          "notes": "Hong Kong: con passaporto italiano fino a 90 giorni senza visto, nessuna carta d'arrivo; all'ingresso ti danno un foglietto da tenere nel passaporto fino all'uscita."
+        },
+        "booking": "https://www.mtr.com.hk/en/customer/main/index.html",
+        "steps": [
+          "Arriva con la metro linea 1 a Luohu, accanto alla stazione ferroviaria di Shenzhen.",
+          "Passa l'uscita dalla Cina, il ponte e l'immigrazione di Hong Kong.",
+          "Prendi la East Rail Line da Lo Wu verso Admiralty."
+        ],
+        "pros": "Treni frequenti fino a tardi.",
+        "cons": "Il valico più affollato.",
+        "sources": [
+          "https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_lo_wu_control_point/index.html",
+          "https://en.wikivoyage.org/wiki/Hong_Kong",
+          "https://nominatim.openstreetmap.org/"
+        ],
+        "verifiedOn": "2026-12-08"
+      },
+      {
+        "id": "shenzhen-hk-bay-port-bus",
+        "mode": "bus",
+        "title": "Valico di Shenzhen Bay e bus B2 per Yuen Long",
+        "fromPoint": {
+          "name": "Shenzhen Bay Port (controlli di Hong Kong e Cina nello stesso edificio)",
+          "lat": 22.50099,
+          "lng": 113.94565,
+          "mapsQuery": "Shenzhen Bay Port"
+        },
+        "toPoint": {
+          "name": "Yuen Long Station, capolinea del bus B2",
+          "lat": 22.44605,
+          "lng": 114.03492,
+          "mapsQuery": "Yuen Long Station Public Transport Interchange"
+        },
+        "minutes": 30,
+        "frequency": "ogni 20-30 minuti",
+        "firstDeparture": "06:45",
+        "lastDeparture": "00:20",
+        "price": "HK$ 15,8 il bus B2",
+        "border": {
+          "name": "Shenzhen Bay Port: controlli di Cina e Hong Kong nello stesso edificio",
+          "notes": "Hong Kong: con passaporto italiano fino a 90 giorni senza visto, nessuna carta d'arrivo; all'ingresso ti danno un foglietto da tenere nel passaporto fino all'uscita."
+        },
+        "booking": "https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_shenzhen_bay_port/index.html",
+        "steps": [
+          "Arriva con la metro linea 13 alla stazione Shenzhen Bay Checkpoint.",
+          "Fai uscita dalla Cina e ingresso a Hong Kong nello stesso edificio.",
+          "Prendi il bus B2 per Yuen Long (o B3 per Tuen Mun) e da lì la MTR Tuen Ma Line."
+        ],
+        "pros": "Economico e tranquillo, comodo se sei a Nanshan o Shekou.",
+        "cons": "Da Yuen Long al centro di Hong Kong serve ancora circa un'ora; tempo del bus stimato.",
+        "sources": [
+          "https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_shenzhen_bay_port/index.html",
+          "https://en.wikipedia.org/wiki/List_of_bus_routes_in_Hong_Kong",
+          "https://nominatim.openstreetmap.org/"
+        ],
+        "verifiedOn": "2026-12-08"
+      },
+      {
+        "id": "shenzhen-hk-ferry-shekou-sheung-wan",
+        "mode": "ferry",
+        "title": "Traghetto da Shekou a Sheung Wan",
+        "fromPoint": {
+          "name": "Shekou Cruise Center (Shenzhen)",
+          "lat": 22.47189,
+          "lng": 113.90884,
+          "mapsQuery": "Shekou Cruise Center, Shenzhen"
+        },
+        "toPoint": {
+          "name": "Hong Kong-Macau Ferry Terminal (Shun Tak Centre, Sheung Wan)",
+          "lat": 22.28937,
+          "lng": 114.15215,
+          "mapsQuery": "Hong Kong-Macau Ferry Terminal, Shun Tak Centre, Sheung Wan"
+        },
+        "minutes": 60,
+        "frequency": "4 corse al giorno (il 9 dicembre: 7:30, 10:15, 16:45, 19:15)",
+        "firstDeparture": "07:30",
+        "lastDeparture": "19:15",
+        "price": "da circa CNY 67 su Trip.com (prezzo del 9 dicembre 2026, da ricontrollare all'acquisto)",
+        "border": {
+          "name": "Uscita dalla Cina a Shekou, ingresso a Hong Kong a Sheung Wan",
+          "notes": "Hong Kong: con passaporto italiano fino a 90 giorni senza visto, nessuna carta d'arrivo; all'ingresso ti danno un foglietto da tenere nel passaporto fino all'uscita."
+        },
+        "booking": "https://m.ctrip.com/html5/ship/shenzhen-xianggang",
+        "steps": [
+          "Compra il biglietto su Trip.com o al terminal con il passaporto.",
+          "Raggiungi lo Shekou Cruise Center (metro 12, Taiziwan uscita A) 45 minuti prima.",
+          "A Sheung Wan passi l'immigrazione di Hong Kong, la MTR è sotto il terminal."
+        ],
+        "pros": "Arrivi nel centro di Hong Kong senza frontiere a piedi.",
+        "cons": "Solo quattro corse; le altre partenze da Shekou vanno all'aeroporto di Hong Kong e servono solo a chi ha un volo.",
+        "sources": [
+          "https://m.ctrip.com/html5/ship/shenzhen-xianggang",
+          "https://nominatim.openstreetmap.org/"
+        ],
+        "verifiedOn": "2026-12-08"
+      }
+    ]
+  }
+]

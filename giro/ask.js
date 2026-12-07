@@ -99,10 +99,15 @@ function askLocale(q) {
 async function askChiedi(q) {
   q = String(q || "").replace(/\s+/g, " ").trim().slice(0, 500);
   if (!q || AK.busy) return;
-  AK.busy = true; AK.err = ""; AK.aperta = null; askRender();
+  const diretta = window.ATLANTIS_ASK_INTENTS ? window.ATLANTIS_ASK_INTENTS(q) : null;
+  if (diretta) { askMostra({q, r: diretta.text, l: [], html: diretta.html}); return; }
+  AK.busy = true; AK.err = ""; AK.aperta = null;
   let e = null;
+  const provvisoria = askAttivo() ? Object.assign(askLocale(q), {q, attesa: true}) : null;
+  if (provvisoria) AK.storia.unshift(provvisoria);
+  askRender();
   if (askAttivo()) {
-    const ctl = new AbortController(); AK.ctrl = ctl; const to = setTimeout(() => ctl.abort(), 75000);
+    const ctl = new AbortController(); AK.ctrl = ctl; const to = setTimeout(() => ctl.abort(), 40000);
     try {
       const r = await fetch(AK.cfg.url + "/ask", {method: "POST", signal: ctl.signal,
         headers: {"Content-Type": "application/json", "Authorization": "Bearer " + AK.cfg.k},
@@ -111,10 +116,11 @@ async function askChiedi(q) {
       if (r.ok && j && Array.isArray(j.luoghi)) e = {q, r: String(j.risposta || ""), l: j.luoghi.filter(x => x && x.nome)};
       else AK.err = (j && j.errore) || "Il servizio non ha risposto bene.";
     } catch (err) {
-      AK.err = ctl.signal.aborted && AK.ctrl === null ? "" : "Il servizio Ask non risponde: ti rispondo con i tuoi luoghi.";
+      AK.err = ctl.signal.aborted && AK.ctrl === null ? "" : "L'AI non ha risposto in tempo: ti rispondo con i tuoi luoghi.";
     } finally { clearTimeout(to); }
     AK.ctrl = null;
-    if (!e && AK.err === "") { AK.busy = false; askRender(); return; } // fermata a mano
+    AK.storia = AK.storia.filter(x => x !== provvisoria);
+    if (!e && AK.err === "") { AK.busy = false; askRender(); return; }
   }
   if (!e) { e = askLocale(q); e.q = q; }
   askMostra(e);
@@ -125,7 +131,7 @@ function askMostra(e) {
   AK.busy = false; askRender();
   const b = $("#shBody"), a = $("#akR0"); if (a && b) b.scrollTop = Math.max(0, a.offsetTop - 70);
   const pts = e.l.map(x => askPosto(x)).filter(Boolean).map(p => [p.lat, p.lng]);
-  if (pts.length) { if (io && km(io, HOTEL) < 25) pts.push([io.lat, io.lng]); inquadra(pts, 16); }
+  if (pts.length) { if (io && km(io, STAY) < 25) pts.push([io.lat, io.lng]); inquadra(pts, 16); }
 }
 function askFerma() { if (AK.ctrl) { const c = AK.ctrl; AK.ctrl = null; c.abort(); } }
 
@@ -158,12 +164,12 @@ function askAggiungi(x) {
     info: x.perche || [x.zona, CAT[cat][0]].filter(Boolean).join(", "), scheda: sch,
     h: x.orari && x.orari.length ? x.orari : d0.h, hStim: !(x.orari && x.orari.length), dur: x.durata_min || d0.dur, ar: d0.ar, modo: "walking"};
   if (x.wikipedia) p.wiki = x.wikipedia;
-  const prima = JSON.stringify(IT);
+  const prima = istantanea();
   P.push(p); salvaMiei(); metti(p.id, true); if (IT.manuale) inserisciMeglio(p); itiSalva(); invalida();
   disegnaPin(); renderChips(); aggiornaViste();
   x.pid = p.id; askSalva(); askRender();
   const st = statoCoda(p);
-  toast((st === "giro" ? "Aggiunto al giro: " : "Aggiunto, in coda: ") + x.nome, () => { eliminaMio(p.id, true); IT = JSON.parse(prima); itiSalva(); invalida(); delete x.pid; askSalva(); aggiornaViste(); askRender(); });
+  toast((st === "giro" ? "Aggiunto al giro: " : "Aggiunto, in coda: ") + x.nome, () => { eliminaMio(p.id, true); ripristina(prima); itiSalva(); invalida(); delete x.pid; askSalva(); aggiornaViste(); askRender(); });
   if (x.wikipedia) askWiki(p, x.wikipedia);
 }
 // foto e riassunto da Wikipedia, in coda ai testi della risposta
@@ -210,10 +216,10 @@ function askRender() {
     + (AK.busy ? `<button id="akGo" class="stop" aria-label="Ferma">${AKI.ferma}</button>` : mic ? `<button id="akMic" aria-label="Tieni premuto e parla">${AKI.mic}</button>` : `<button id="akGo" aria-label="Chiedi"${val.trim() ? "" : " disabled"}>${AKI.invia}</button>`) + `</div>`;
   h += `<button class="aks" id="akS" aria-expanded="${AK.pan}"><i class="${att ? (AK.ok === false ? "ko" : "on") : ""}"></i>${att ? (AK.ok === false ? "Servizio Ask non raggiungibile" : "AI locale" + (AK.voce ? ", anche a voce" : "")) : "Senza AI: cerco tra i tuoi luoghi"}</button>`;
   if (AK.pan) {
-    h += `<div class="akpan"><label>Indirizzo del servizio<input id="akU" type="url" inputmode="url" autocomplete="off" placeholder="https://…trycloudflare.com" value="${esc(AK.cfg.url)}"></label>`
+    h += `<div class="akpan"><label>Indirizzo del servizio<input id="akU" type="url" inputmode="url" autocomplete="off" placeholder="Incolla qui il link di Ask" value="${esc(AK.cfg.url)}"></label>`
       + `<label>Token<input id="akK" type="password" autocomplete="off" value="${esc(AK.cfg.k)}"></label>`
       + `<div class="akb"><button id="akSv">Salva</button>${att ? `<button id="akOff">Scollega</button>` : ""}</div>`
-      + `<div class="inota">Il collegamento si fa aprendo una volta il link che stampa il servizio quando parte.</div></div>`;
+      + `<div class="inota">Chiedi il link di Ask all'assistente su Telegram e incollalo nel primo campo: indirizzo e token si compilano da soli.</div></div>`;
   }
   if (!AK.storia.length && !AK.busy) {
     h += `<div class="chips aksug">${AKSUG.map(([ic, t]) => `<button class="chip ic" data-aksug="${esc(t)}">${(AKI[ic] || IC[ic])}<span>${esc(t)}</span></button>`).join("")}</div>`;
@@ -221,8 +227,8 @@ function askRender() {
   if (AK.busy) h += `<div class="akbusy"><span></span><span></span><span></span></div>`;
   if (AK.err) h += `<div class="akerr">${IC.avviso}<span>${esc(AK.err)}</span></div>`;
   AK.storia.forEach((e, i) => {
-    h += `<div class="akr${i ? " vecchia" : ""}"${i ? "" : ' id="akR0"'}><div class="akq">${e.voce ? `<span class="akv">${AKI.mic}</span>` : ""}${esc(e.q)}${e.demo ? '<small>senza AI</small>' : ""}</div>`
-      + (e.r ? `<p class="akt">${esc(e.r)}</p>` : "") + e.l.map((x, j) => askCard(x, i, j)).join("") + `</div>`;
+    h += `<div class="akr${i ? " vecchia" : ""}"${i ? "" : ' id="akR0"'}><div class="akq">${e.voce ? `<span class="akv">${AKI.mic}</span>` : ""}${esc(e.q)}${e.attesa ? '<small>intanto dai tuoi luoghi, l\'AI arriva</small>' : e.demo ? '<small>senza AI</small>' : ""}</div>`
+      + (e.r ? `<p class="akt">${esc(e.r)}</p>` : "") + (e.html || "") + e.l.map((x, j) => askCard(x, i, j)).join("") + `</div>`;
   });
   if (AK.storia.length) h += `<button class="akclr" id="akClr">Cancella le domande</button>`;
   s.innerHTML = h;
@@ -248,7 +254,8 @@ function askX(key) { const [i, j] = key.split("-").map(Number); const e = AK.sto
     const sg = t.closest("[data-aksug]"); if (sg) { askChiedi(sg.dataset.aksug); return; }
     if (t.closest("#akS")) { AK.pan = !AK.pan; askRender(); if (AK.pan && askAttivo()) askProva().then(askRender); return; }
     if (t.closest("#akSv")) {
-      const u = $("#akU").value.trim().replace(/\/+$/, ""), k = $("#akK").value.trim();
+      const incollato = $("#akU").value.trim().match(/#ask=([^&\s]+)&k=([^&\s]+)/);
+      const u = incollato ? decodeURIComponent(incollato[1]).replace(/\/+$/, "") : $("#akU").value.trim().replace(/\/+$/, ""), k = incollato ? incollato[2] : $("#akK").value.trim();
       if (u && !/^https:\/\/[^\s/]+/.test(u)) { toast("L'indirizzo deve iniziare con https://"); return; }
       AK.cfg = {url: u, k}; LSS(AKK, AK.cfg); AK.ok = undefined; AK.pan = false; askRender();
       if (askAttivo()) askProva().then(ok => { toast(ok ? "Servizio raggiungibile" : "Il servizio non risponde"); askRender(); });

@@ -1,0 +1,259 @@
+[
+ {
+  "id": "storia",
+  "kind": "themed",
+  "title": "Giorno storico",
+  "placeIds": [
+   "chilin",
+   "wts",
+   "kwcp",
+   "palace",
+   "storia",
+   "tinhau",
+   "linheung",
+   "taikwun",
+   "bluehouse"
+  ],
+  "startMinutes": 570,
+  "endMinutes": 1050,
+  "categories": [
+   "culture"
+  ]
+ },
+ {
+  "id": "mercati",
+  "kind": "themed",
+  "title": "Mercati e street food",
+  "placeIds": [
+   "uccelli",
+   "fayuen",
+   "sneakers",
+   "ladies",
+   "apliu",
+   "ssp",
+   "temple",
+   "hingkee",
+   "graham",
+   "seafood"
+  ],
+  "startMinutes": 840,
+  "endMinutes": 1380,
+  "categories": [
+   "markets",
+   "food"
+  ]
+ },
+ {
+  "id": "sera",
+  "kind": "themed",
+  "title": "Sera in città",
+  "placeIds": [
+   "ktown",
+   "tram",
+   "taikwun",
+   "pmq",
+   "soho",
+   "lkf",
+   "barsyp"
+  ],
+  "startMinutes": 990,
+  "endMinutes": 1500,
+  "categories": [
+   "night",
+   "rides",
+   "nature"
+  ]
+ },
+ {
+  "id": "kowloon",
+  "kind": "themed",
+  "title": "Kowloon di sera",
+  "placeIds": [
+   "starferry",
+   "tstprom",
+   "temple",
+   "hingkee",
+   "ladies",
+   "sneakers",
+   "fayuen"
+  ],
+  "startMinutes": 1020,
+  "endMinutes": 1410,
+  "categories": [
+   "rides",
+   "markets",
+   "food"
+  ]
+ },
+ {
+  "id": "central",
+  "kind": "themed",
+  "title": "Central e Sheung Wan a piedi",
+  "placeIds": [
+   "linheung",
+   "seafood",
+   "graham",
+   "pmq",
+   "taikwun",
+   "hkpark",
+   "bluehouse",
+   "tram"
+  ],
+  "startMinutes": 600,
+  "endMinutes": 1080,
+  "categories": [
+   "culture",
+   "markets",
+   "food"
+  ]
+ },
+ {
+  "id": "mare",
+  "kind": "themed",
+  "title": "Mare e isole",
+  "placeIds": [
+   "cheungchau",
+   "stanley",
+   "aberdeen",
+   "dragon",
+   "leiyuemun"
+  ],
+  "startMinutes": 540,
+  "endMinutes": 1080,
+  "categories": [
+   "nature",
+   "rides"
+  ]
+ },
+ {
+  "id": "villaggi",
+  "kind": "themed",
+  "title": "Villaggi murati",
+  "placeIds": [
+   "tang",
+   "tsui",
+   "kathing",
+   "taifutai",
+   "taiwingwah"
+  ],
+  "startMinutes": 570,
+  "endMinutes": 1050,
+  "categories": [
+   "culture",
+   "food"
+  ],
+  "needsWalking": true
+ },
+ {
+  "id": "central-western-heritage-trail",
+  "kind": "community",
+  "title": "Sentiero storico di Central e Sheung Wan",
+  "summary": "Il percorso dei monumenti curato dall'ufficio governativo per il patrimonio, ridotto ai luoghi del catalogo: Flagstaff House nell'Hong Kong Park, l'ex stazione di polizia di Tai Kwun, Hollywood Road con il PMQ e le vie dei negozi di pesce essiccato di Sheung Wan.",
+  "source": {
+   "name": "Antiquities and Monuments Office, Central and Western Heritage Trail",
+   "url": "https://www.amo.gov.hk/en/heritage-trails/cw-trails/index.html"
+  },
+  "placeIds": [
+   "hkpark",
+   "taikwun",
+   "pmq",
+   "seafood"
+  ],
+  "startMinutes": 600,
+  "endMinutes": 960,
+  "categories": [
+   "culture",
+   "museums",
+   "markets"
+  ]
+ },
+ {
+  "id": "ping-shan-walled-villages",
+  "kind": "community",
+  "title": "Ping Shan e i villaggi murati",
+  "summary": "Mezza giornata nei New Territories come la propone Wikivoyage: il sentiero storico di Ping Shan con la pagoda Tsui Sing Lau e la sala degli antenati Tang, poi il villaggio murato di Kat Hing Wai a Kam Tin.",
+  "source": {
+   "name": "Wikivoyage, Hong Kong/New Territories",
+   "url": "https://en.wikivoyage.org/wiki/Hong_Kong/New_Territories"
+  },
+  "placeIds": [
+   "tsui",
+   "tang",
+   "kathing"
+  ],
+  "startMinutes": 570,
+  "endMinutes": 840,
+  "categories": [
+   "culture",
+   "temples"
+  ]
+ },
+ {
+  "id": "kowloon-street-markets",
+  "kind": "community",
+  "title": "I mercati di strada di Kowloon",
+  "summary": "Dal pomeriggio alla sera tra i mercati che Wikivoyage consiglia a Mong Kok e Yau Ma Tei: uccelli, fiori e pesci rossi, Fa Yuen Street, la via delle sneakers, il Ladies' Market e per finire il mercato notturno di Temple Street.",
+  "source": {
+   "name": "Wikivoyage, Hong Kong/Kowloon",
+   "url": "https://en.wikivoyage.org/wiki/Hong_Kong/Kowloon"
+  },
+  "placeIds": [
+   "uccelli",
+   "fayuen",
+   "sneakers",
+   "ladies",
+   "temple"
+  ],
+  "startMinutes": 900,
+  "endMinutes": 1380,
+  "categories": [
+   "markets",
+   "shopping",
+   "night"
+  ]
+ },
+ {
+  "id": "tsim-sha-tsui-waterfront",
+  "kind": "community",
+  "title": "Lungomare di Tsim Sha Tsui",
+  "summary": "La passeggiata sul lungomare descritta da Wikivoyage, dalla Clock Tower lungo la baia, meglio verso sera, con prima il Museo di Storia di Hong Kong e alla fine la traversata con lo Star Ferry verso le luci di Central.",
+  "source": {
+   "name": "Wikivoyage, Hong Kong/Kowloon",
+   "url": "https://en.wikivoyage.org/wiki/Hong_Kong/Kowloon"
+  },
+  "placeIds": [
+   "storia",
+   "tstprom",
+   "starferry"
+  ],
+  "startMinutes": 900,
+  "endMinutes": 1200,
+  "categories": [
+   "museums",
+   "views",
+   "rides"
+  ]
+ },
+ {
+  "id": "kowloon-temples-walled-city",
+  "kind": "community",
+  "title": "Templi e Città Murata a Kowloon",
+  "summary": "Le tre visite che Wikivoyage segnala nel nord di Kowloon, messe in fila: il tempio taoista di Wong Tai Sin, il monastero di Chi Lin con il giardino Nan Lian e il parco sul sito della Città Murata.",
+  "source": {
+   "name": "Wikivoyage, Hong Kong/Kowloon",
+   "url": "https://en.wikivoyage.org/wiki/Hong_Kong/Kowloon"
+  },
+  "placeIds": [
+   "wts",
+   "chilin",
+   "kwcp"
+  ],
+  "startMinutes": 570,
+  "endMinutes": 900,
+  "categories": [
+   "temples",
+   "culture",
+   "nature"
+  ]
+ }
+]

@@ -1,62 +1,69 @@
-// service worker dell'app: offline per pagina, destinazione, foto, Leaflet e le tile già viste.
-// VER cambia a ogni rilascio: il browser vede un sw.js diverso, lo aggiorna e butta le cache vecchie.
-const VER = 31;
-const C_APP = "giro-app-" + VER, C_IMG = "giro-img-" + VER, C_TILE = "giro-tile";
-const C_GAL = "giro-gal", MAX_GAL = 150;
-const MAX_TILE = 500;
-const BASE = new URL("./", self.location).href, BASEP = new URL(BASE).pathname;
-// the list of destinations is a page script that writes on window: here window is the worker itself
-self.window = self;
-importScripts("destinations/index.js");
-const DEST = "destinations/" + self.ATLANTIS_DESTINATIONS.default + "/";
-const PRE = ["./", "ask.js", "destinations/index.js", DEST + "destination.js", DEST + "places.json",
-  "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
+const VER = 32;
+const APP_CACHE = `atlantis-app-${VER}`;
+const IMAGE_CACHE = "atlantis-images";
+const PHOTO_CACHE = "atlantis-photos";
+const TILE_CACHE = "atlantis-tiles";
+const LIMITS = { [PHOTO_CACHE]: 400, [TILE_CACHE]: 800 };
+const NETWORK_TIMEOUT_MS = 4000;
+const BASE = new URL("./", self.location).href;
 
-self.addEventListener("install", e => {
-  e.waitUntil(caches.open(C_APP).then(c => Promise.all(PRE.map(u => c.add(new Request(u, {cache: "reload"})).catch(() => {})))).then(() => self.skipWaiting()));
-});
-self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => (k.startsWith("giro-app-") && k !== C_APP) || (k.startsWith("giro-img") && k !== C_IMG)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+importScripts("precache.js");
+
+self.addEventListener("install", event => {
+  event.waitUntil(caches.open(APP_CACHE)
+    .then(cache => cache.addAll(self.PRECACHE.map(path => new Request(path, { cache: "reload" }))))
+    .then(() => self.skipWaiting()));
 });
 
-// rete prima, con timeout; se la rete non risponde, la copia in cache
-async function retePrima(req, chiave) {
-  const c = await caches.open(C_APP);
+self.addEventListener("activate", event => {
+  event.waitUntil(caches.keys()
+    .then(keys => Promise.all(keys.filter(key => (key.startsWith("atlantis-app-") && key !== APP_CACHE) || key.startsWith("giro-")).map(key => caches.delete(key))))
+    .then(() => self.clients.claim()));
+});
+
+const withoutSearch = url => url.split("?")[0];
+
+async function networkFirst(request) {
+  const cache = await caches.open(APP_CACHE);
+  const key = withoutSearch(request.url);
   try {
-    const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 4000);
-    // con l'URL e non con la Request: una richiesta di navigazione non si può copiare con opzioni nuove
-    const r = await fetch(req.url, {signal: ctl.signal, cache: "no-store", credentials: "same-origin"}); clearTimeout(to);
-    if (r.ok) c.put(chiave, r.clone());
-    return r;
-  } catch (err) {
-    const v = await c.match(chiave); if (v) return v; throw err;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), NETWORK_TIMEOUT_MS);
+    const response = await fetch(request.url, { signal: controller.signal, cache: "no-store", credentials: "same-origin" });
+    clearTimeout(timer);
+    if (response.ok) await cache.put(key, response.clone());
+    return response;
+  } catch (error) {
+    const cached = await cache.match(key) ?? (request.mode === "navigate" ? await cache.match(BASE) : undefined);
+    if (cached) return cached;
+    throw error;
   }
-}
-// cache prima; se manca la prende dalla rete e la tiene (le risposte opache no: pesano molto nella quota)
-async function cachePrima(req, nome, max) {
-  const c = await caches.open(nome);
-  const v = await c.match(req, {ignoreSearch: nome === C_IMG}); if (v) return v;
-  const r = await fetch(req);
-  if (r.ok) {
-    await c.put(req, r.clone());
-    if (max) c.keys().then(ks => { if (ks.length > max) ks.slice(0, ks.length - max).forEach(k => c.delete(k)); });
-  }
-  return r;
 }
 
-self.addEventListener("fetch", e => {
-  const req = e.request; if (req.method !== "GET") return;
-  const u = new URL(req.url);
-  if (u.href.startsWith(BASE)) {
-    const p = u.pathname.slice(BASEP.length);
-    if (p === "" || p === "index.html") { e.respondWith(retePrima(req, "./")); return; } // solo la pagina dell'app, non le altre della cartella
-    if (/^destinations\/[^/]+(\/(destination\.js|places\.json))?$|^destinations\/index\.js$/.test(p)) { e.respondWith(retePrima(req, p)); return; }
-    if (p === "ask.js") { e.respondWith(retePrima(req, "ask.js")); return; }
-    if (/^destinations\/[^/]+\/img\//.test(p) || p.startsWith("icons/")) { e.respondWith(cachePrima(req, C_IMG)); return; }
-    return; // version.json, sw.js, manifest e il resto: solo rete
+async function cacheFirst(request, cacheName) {
+  const cached = await caches.match(request, { ignoreSearch: cacheName !== TILE_CACHE });
+  if (cached) return cached;
+  const cache = await caches.open(cacheName);
+  const response = await fetch(request);
+  if (response.ok) {
+    await cache.put(request, response.clone());
+    const limit = LIMITS[cacheName];
+    if (limit) cache.keys().then(keys => keys.slice(0, Math.max(0, keys.length - limit)).forEach(key => cache.delete(key)));
   }
-  if (u.hostname === "unpkg.com") { e.respondWith(cachePrima(req, C_APP)); return; }
-  if (u.hostname === "upload.wikimedia.org" || u.hostname === "thumb.wikimedia.org") { e.respondWith(cachePrima(req, C_GAL, MAX_GAL)); return; }
-  if (u.hostname === "tile.openstreetmap.org") { e.respondWith(cachePrima(req, C_TILE, MAX_TILE)); return; }
-  // meteo, avvisi, ricerca, Wikipedia: solo rete (la pagina ha le sue copie)
+  return response;
+}
+
+self.addEventListener("fetch", event => {
+  const request = event.request;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.href.startsWith(BASE)) {
+    const path = url.pathname.slice(new URL(BASE).pathname.length);
+    if (path === "version.json" || path === "sw.js") return;
+    if (/^destinations\/[^/]+\/img\/|^icons\/|^vendor\//.test(path)) { event.respondWith(cacheFirst(request, IMAGE_CACHE)); return; }
+    if (path === "" || path === "index.html" || /\.(js|css|json|webmanifest)$/.test(path)) { event.respondWith(networkFirst(request)); return; }
+    return;
+  }
+  if (url.hostname === "upload.wikimedia.org" || url.hostname === "thumb.wikimedia.org") { event.respondWith(cacheFirst(request, PHOTO_CACHE)); return; }
+  if (url.hostname === "tile.openstreetmap.org") event.respondWith(cacheFirst(request, TILE_CACHE));
 });

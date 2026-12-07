@@ -1,0 +1,73 @@
+.banner{position:fixed;left:10px;right:10px;top:calc(56px + env(safe-area-inset-top));z-index:1260;background:#111;color:#fff;border-radius:16px;padding:14px;font-size:16px;line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:calc(1 - var(--p,0))}
+.banner[hidden]{display:none}
+.banner p{margin:0 0 10px}
+.banner small{display:block;color:#bbb;font-size:13px;margin-top:2px}
+.banner .acts{display:flex;gap:8px}
+.banner button{flex:1;border:0;border-radius:12px;padding:12px 10px;font-size:15px;font-weight:800;background:#333;color:#fff;min-height:44px}
+.banner button.primary{background:#ffd400;color:#111}
+.citylist{display:flex;flex-direction:column;gap:10px}
+.cityrow{border:1.5px solid #e3e3e3;border-radius:14px;padding:12px}
+.cityrow.on{border-color:#111}
+.cityrow .ch{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cityrow .ch b{font-size:17px}
+.cityrow .ch small{display:block;color:#666;font-size:13px;font-weight:500}
+.cityrow .ch button{border:0;border-radius:10px;background:#111;color:#fff;font-weight:800;padding:10px 12px;min-height:44px;font-size:14px;white-space:nowrap}
+.cityrow details{margin-top:8px}
+.cityrow summary{font-size:15px;font-weight:700;color:#1e74ff;padding:6px 0;cursor:pointer}
+.conn{border-top:1px solid #eee;padding:10px 0 4px}
+.conn h4{margin:0 0 4px;font-size:15px;display:flex;align-items:center;gap:6px}
+.conn h4 svg{width:20px;height:20px;flex:none}
+.conn .best{font-size:11px;font-weight:800;background:#d9f5dd;color:#0b5d1e;border-radius:6px;padding:2px 6px;margin-left:auto}
+.conn .facts{font-size:13px;color:#444;line-height:1.4}
+.conn ol{margin:6px 0 4px;padding-left:20px;font-size:14px;line-height:1.4}
+.conn .why{font-size:13px;color:#0b5d1e;margin:4px 0}
+.conn .border{font-size:13px;background:#fff6d6;border-radius:8px;padding:6px 8px;margin:6px 0}
+.conn .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.conn .links a{font-size:14px;font-weight:700;color:#1e74ff;text-decoration:none;border:1.5px solid #d6e4ff;border-radius:10px;padding:8px 10px}
+.practical{margin-top:6px}
+.practical h5{font-size:14px;margin:10px 0 2px}
+.practical ul{margin:0;padding-left:18px;font-size:14px;line-height:1.4;color:#333}
+.worth{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.worth.w-must{background:#111;color:#ffd400}
+.worth.w-skip{background:#eee;color:#777}
+.dworth{border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:15px;line-height:1.4;background:#f5f5f5}
+.dworth b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px}
+.dworth.w-must{background:#111;color:#fff}
+.dworth.w-must b{color:#ffd400}
+.dworth.w-skip{background:#f1f1f1;color:#555}
+.routes{margin:4px 0 6px}
+.routes .rtl{display:flex;align-items:baseline;justify-content:space-between;padding:0 14px;margin:6px 0 6px}
+.routes .rtl b{font-size:17px}
+.routes .rtl small{font-size:13px;color:#666}
+.routes .strip{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 14px 8px}
+.routes .strip::-webkit-scrollbar{display:none}
+.rcard{flex:none;width:230px;text-align:left;border:1.5px solid #e3e3e3;background:#fff;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;color:#111}
+.rcard .imgs{display:flex;gap:4px;height:60px}
+.rcard .imgs img,.rcard .imgs span{flex:1;min-width:0;height:60px;object-fit:cover;border-radius:8px;background:#eee}
+.rcard b{font-size:15px;line-height:1.25}
+.rcard small{font-size:12px;color:#666;line-height:1.3}
+.rcard .src{font-size:11px;color:#1e74ff;font-weight:700}
+.rcard .kind{font-size:11px;font-weight:800;color:#666;text-transform:uppercase;letter-spacing:.3px}
+.journal{position:fixed;inset:0;z-index:2100;background:#fff;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.journal[hidden]{display:none}
+.journal .jh{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 4px;border-bottom:1px solid #eee}
+.journal .jh button{width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1}
+.journal .jh b{font-size:18px}
+.journal .jh small{display:block;color:#666;font-size:13px}
+.journal .jmap{height:42vh;flex:none;background:#ddd}
+.journal .jbody{flex:1;overflow-y:auto;padding:12px 14px calc(20px + env(safe-area-inset-bottom))}
+.journal .stats{display:flex;gap:10px;margin-bottom:10px}
+.journal .stats div{flex:1;background:#f5f5f5;border-radius:12px;padding:8px 10px;font-size:13px;color:#555}
+.journal .stats b{display:block;font-size:20px;color:#111}
+.journal ol{list-style:none;margin:0;padding:0}
+.journal li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:15px}
+.journal li .n{flex:none;width:26px;height:26px;border-radius:50%;background:#1e74ff;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.journal li .n.off{background:#999}
+.journal li small{display:block;color:#666;font-size:13px}
+.journal .jnote{font-size:13px;color:#666;line-height:1.4;margin-top:12px}
+.journal .days{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}
+.journal .days button{flex:none;border:1.5px solid #ddd;background:#fff;border-radius:18px;padding:6px 12px;font-weight:700;font-size:14px}
+.journal .days button.on{background:#111;color:#fff;border-color:#111}
+.jbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:1.5px solid #ddd;background:#fff;border-radius:14px;padding:12px;font-size:15px;font-weight:800;margin-top:8px;color:#111}
+.jbtn svg{width:20px;height:20px}
+.trackdot{width:10px;height:10px;border-radius:50%;background:#1e74ff;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
