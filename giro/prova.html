@@ -98,7 +98,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .adv-t{flex:1;min-width:0}
 .adv-t b{display:block;font-size:17px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .adv-t small{display:flex;align-items:center;gap:4px;font-size:13px;color:#555;margin-top:2px;white-space:nowrap;overflow:hidden}
-.adv-t small svg{width:14px;height:14px;flex:none}
+.adv-t small svg{width:14px;height:14px;flex:none}.adv-t small svg~svg{margin-left:6px}
 .adv-b{flex:none;width:46px;height:46px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;background:#ffd400;color:#111;text-decoration:none}
 .adv-b svg{width:24px;height:24px}
 .adv-b.ok{background:#1e74ff;color:#fff}.adv-b.q{background:#fff;border:2px solid #111}.adv-b.q.on{background:#111;color:#ffd400}
@@ -171,8 +171,8 @@ li.xr.fk.man .tcard{border-color:#e3e3e3;background:#fff}li.xr.fk.man .tw{color:
 .dfoto a{position:absolute;right:0;bottom:0;font-size:10px;background:rgba(0,0,0,.6);color:#eee;padding:3px 7px;border-top-left-radius:8px;text-decoration:none;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dsez{font-size:14px;color:#555;margin:12px 0 2px;display:flex;align-items:center;gap:6px}
 .dfatti{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
-.dfatti span{display:inline-flex;align-items:center;gap:5px;background:#f2f2f2;border-radius:10px;padding:6px 9px;font-size:14px;font-weight:600;color:#333}
-.dfatti span svg{width:16px;height:16px;flex:none}
+.dfatti>span:not(.lab){display:inline-flex;align-items:center;gap:5px;background:#f2f2f2;border-radius:10px;padding:6px 9px;font-size:14px;font-weight:600;color:#333}
+.dfatti span svg{width:16px;height:16px;flex:none}.dfatti .lab{padding:7px 9px;font-size:14px;border-radius:10px}
 .dfatti .fc{color:#fff}
 .dazioni{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 10px}
 .dazioni>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:14px;background:#f2f2f2;color:#111;min-height:66px;font-size:12px;font-weight:700;text-decoration:none;padding:8px 2px}
@@ -446,7 +446,8 @@ const IC={
   occhio:SV('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
   x:SV('<path d="M6 6l12 12M18 6L6 18"/>',' stroke-width="2.4"'),
   giu:SV('<path d="M12 5v14M6 13l6 6 6-6"/>'),
-  qui:SV('<circle cx="12" cy="12" r="5" fill="currentColor"/>')
+  qui:SV('<circle cx="12" cy="12" r="5" fill="currentColor"/>'),
+  bandiera:SV('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>')
 };
 
 // ===== tempo: la giornata va dalle 5:00 alle 5:00, così dopo mezzanotte valgono gli orari della sera =====
@@ -748,7 +749,7 @@ $("#toastU").onclick=()=>{const u=toastU;toastU=null;$("#toast").classList.remov
 function adviceDati(){const pl=piano(),nx=pl?prossima(pl):null;
   if(nx&&!domani()){if(nx.qui)return{k:"qui",ic:"qui",id:nx.p.id,tit:nx.p.nome,sub:[["altro","sei qui"]],b:"fatto"};
     const v=viaggio(origine(),nx.x.ent||nx.p);const mz=mezzo(origine(),nx.x.ent||nx.p,v);
-    return{k:"prox",ic:"naviga",id:nx.p.id,tit:nx.p.nome,sub:nx.tardi?[["orologio","alle "+m2hm(nx.x.arr)]]:[[mz.ic,fmtMin(v.min)],["orologio",m2hm(arrivo(nx,v))]],b:"nav",href:navUrl(nx)}}
+    return{k:"prox",ic:"bandiera",id:nx.p.id,tit:nx.p.nome,sub:nx.tardi?[["orologio","alle "+m2hm(nx.x.arr)]]:[[mz.ic,fmtMin(v.min)],["orologio",m2hm(arrivo(nx,v))]],b:"nav",href:navUrl(nx)}}
   const cand=P.filter(p=>p.h&&!visti[p.id]&&p.tappa!==false);const{lst,G}=ordinati(cand);const b=lst.find(p=>["ok","chiude"].includes(G.get(p.id).k));
   if(b){const g=G.get(b.id);return{k:g.k==="chiude"?"chiude":"ora",ic:"idea",id:b.id,tit:b.nome,sub:[[g.v.w?"piedi":"mtr",fmtMin(g.v.min)]].concat(g.k==="chiude"?[["orologio",g.t.toLowerCase()]]:[]),b:"q"}}
   const dom=lst.filter(p=>["presto","dopo","domani"].includes(G.get(p.id).k));
@@ -1143,9 +1144,9 @@ let cercaTo=null,cercaN=0,cercaRis=[];
 function giaC(x){return P.find(p=>km(p,x)<.05&&p.nome.toLowerCase()===String(x.nome).toLowerCase())}
 function cercaRender(lst,msg){const r=$("#cercaR");r.hidden=false;cercaRis=lst||[];
   r.innerHTML=(msg?`<div class="cmsg">${esc(msg)}</div>`:"")+cercaRis.map((x,i)=>{const g=giaC(x);
-    return`<button class="cr" data-cr="${i}"><span class="cic" style="background:${CAT[x.cat][1]}">${IC[x.cat]}</span><span class="ct"><b>${esc(x.nome)}</b><small>${esc([x.tipo,x.dove,kmTxt(km(origine(),x))].filter(Boolean).join(" · "))}</small></span><span class="cadd">${g?IC.spunta:IC.piu}</span></button>`}).join("")}
+    return`<button class="cr" data-cr="${i}"><span class="cic" style="background:${CAT[x.cat][1]}">${IC[x.cat]}</span><span class="ct"><b>${esc(x.nome)}</b><small>${esc([kmTxt(km(origine(),x)),x.tipo,x.dove].filter(Boolean).join(" · "))}</small></span><span class="cadd">${g?IC.spunta:IC.piu}</span></button>`}).join("")}
 function daPhoton(f){const pr=f.properties||{};const[lng,lat]=f.geometry.coordinates;const via=pr.street?(pr.housenumber?pr.housenumber+" ":"")+pr.street:"";const nome=pr.name||via;
-  return{nome,lat,lng,cat:catDa(pr.osm_key,pr.osm_value,nome),tipo:OSMTIPO[pr.osm_value]||"",dove:[pr.street,pr.district||pr.locality].filter(Boolean).join(", "),osm:pr.osm_type&&pr.osm_id?pr.osm_type+pr.osm_id:null,gm:[nome,nome!==via?via:"",pr.district].filter(Boolean).join(", ")}}
+  return{nome,lat,lng,cat:catDa(pr.osm_key,pr.osm_value,nome),tipo:OSMTIPO[pr.osm_value]||"",dove:[pr.street,(pr.district||pr.locality||"").replace(/ District$/,"")].filter(Boolean).join(", "),osm:pr.osm_type&&pr.osm_id?pr.osm_type+pr.osm_id:null,gm:[nome,nome!==via?via:"",pr.district].filter(Boolean).join(", ")}}
 async function jget(u,ms){const ac=new AbortController();const to=setTimeout(()=>ac.abort(),ms||8000);try{const r=await fetch(u,{signal:ac.signal});if(!r.ok)return null;return await r.json()}catch(e){return null}finally{clearTimeout(to)}}
 async function photon(q,pos){const o=pos||origine();
   const j=await jget("https://photon.komoot.io/api/?q="+encodeURIComponent(q)+"&limit=8&lang=en&lat="+o.lat.toFixed(4)+"&lon="+o.lng.toFixed(4)+"&bbox=113.82,22.15,114.45,22.57");if(!j)throw 0;
@@ -1167,6 +1168,7 @@ async function incolla(t,n){const x=leggiIncolla(t);const nome=x.nome||x.righe[0
   try{
     if(x.lat!=null){let base=null;
       if(nome){const l=await photon(nome,{lat:x.lat,lng:x.lng});base=l.find(r=>km(r,x)<.15)||null}
+      if(!base&&nome){const rv=await photonRev(x.lat,x.lng);if(rv&&km(rv,x)<.08&&simile(rv.nome,nome)>=.5)base=rv}
       if(base)base={...base,lat:x.lat,lng:x.lng};
       else{const rv=nome?null:await photonRev(x.lat,x.lng);const vic=rv&&km(rv,x)<.06;
         base={nome:nome||(vic?rv.nome:"Posto scelto"),lat:x.lat,lng:x.lng,cat:vic?rv.cat:catDa("","",nome),tipo:vic?rv.tipo:"",dove:vic?rv.dove:"",osm:vic?rv.osm:null,gm:x.lat.toFixed(6)+","+x.lng.toFixed(6)}}
