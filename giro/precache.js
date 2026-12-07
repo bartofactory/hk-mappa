@@ -10,6 +10,7 @@ self.PRECACHE = [
  "destinations/hk/routes.json",
  "destinations/macau/pack-data.json",
  "destinations/macau/places.json",
+ "destinations/macau/routes.json",
  "src/assistant/intents.js",
  "src/catalog/place-schema.js",
  "src/connections/connections.js",

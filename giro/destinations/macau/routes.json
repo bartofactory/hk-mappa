@@ -1,0 +1,96 @@
+[
+  {
+    "id": "mgto-world-heritage-central",
+    "kind": "community",
+    "title": "Patrimonio UNESCO nel centro",
+    "summary": "Il giro ufficiale del turismo di Macao: dal Tempio di A-Ma si sale tra Lilau, la Casa del Mandarino e le chiese di San Lorenzo e San Giuseppe, si scende verso il porto interno e si arriva alle Rovine di San Paolo.",
+    "source": { "name": "Macao Government Tourism Office, World Heritage Tour in Central District", "url": "https://www.macaotourism.gov.mo/en/macao-full-of-fun/world-heritage-tour-in-central-district" },
+    "placeIds": ["a-ma-temple", "lilau-square", "mandarins-house", "st-lawrence-church", "st-joseph-seminary", "rua-de-cinco-de-outubro", "travessa-da-paixao", "old-city-walls", "na-tcha-temple", "ruins-of-st-paul"],
+    "startMinutes": 570,
+    "endMinutes": 840,
+    "categories": ["culture", "temples"]
+  },
+  {
+    "id": "mgto-st-lazarus-art",
+    "kind": "community",
+    "title": "Arte e cultura a São Lázaro",
+    "summary": "Funivia fino alla Fortezza della Guia, poi discesa verso Tap Seac e il quartiere di São Lázaro con l'Albergue SCM.",
+    "source": { "name": "Macao Government Tourism Office, Art & Cultural Tour in St. Lazarus Parish", "url": "https://www.macaotourism.gov.mo/en/macao-full-of-fun/art-and-cultural-tour-in-st-lazarus-parish" },
+    "placeIds": ["guia-cable-car", "guia-fortress", "tap-seac-square", "sao-lazaro"],
+    "startMinutes": 900,
+    "endMinutes": 1050,
+    "categories": ["culture", "views"]
+  },
+  {
+    "id": "mgto-taipa-portuguese",
+    "kind": "community",
+    "title": "Atmosfera portoghese a Taipa",
+    "summary": "Le Case-Museo sul vecchio lungomare, la chiesa del Carmo, il tempio di Pak Tai e il museo di storia delle isole, nel paese vecchio di Taipa.",
+    "source": { "name": "Macao Government Tourism Office, Portuguese Ambiance Tour at Taipa Island", "url": "https://www.macaotourism.gov.mo/en/macao-full-of-fun/portuguese-ambiance-tour-at-taipa-island" },
+    "placeIds": ["taipa-houses", "our-lady-of-carmel-church", "pak-tai-temple-taipa", "taipa-coloane-history-museum", "taipa-village"],
+    "startMinutes": 960,
+    "endMinutes": 1110,
+    "categories": ["culture", "museums"]
+  },
+  {
+    "id": "mgto-coloane-tranquility",
+    "kind": "community",
+    "title": "Coloane in tranquillità",
+    "summary": "Breve giro del villaggio di Coloane: la piazza e la cappella di San Francesco Saverio, i templi sul lungomare fino a Tam Kong.",
+    "source": { "name": "Macao Government Tourism Office, Tranquility Tour in Coloane Village", "url": "https://www.macaotourism.gov.mo/en/macao-full-of-fun/tranquility-tour-in-coloane-village" },
+    "placeIds": ["coloane-village", "st-francis-xavier-chapel", "tam-kong-temple"],
+    "startMinutes": 840,
+    "endMinutes": 960,
+    "categories": ["culture", "temples"]
+  },
+  {
+    "id": "centro-storico-mattina",
+    "kind": "themed",
+    "title": "Centro storico di mattina",
+    "summary": "Si parte presto da Largo do Senado prima della folla, si entra nelle case e nei palazzi del centro, si sale alle Rovine e alla Fortezza del Monte e si chiude con noodles e budino di latte.",
+    "placeIds": ["senado-square", "leal-senado", "sam-kai-vui-kun", "cathedral", "lou-kau-mansion", "ruins-of-st-paul", "na-tcha-temple", "mount-fortress", "macao-museum", "tak-seng-on", "wong-chi-kei", "leitaria-i-son"],
+    "startMinutes": 540,
+    "endMinutes": 870,
+    "categories": ["culture", "museums", "food"]
+  },
+  {
+    "id": "barra-penha-lilau",
+    "kind": "themed",
+    "title": "Barra, Penha e Lilau",
+    "summary": "Il sud della penisola: Tempio di A-Ma e Museo Marittimo, salita alla collina della Penha, discesa per Lilau e la Casa del Mandarino, cena portoghese da A Lorcha.",
+    "placeIds": ["a-ma-temple", "maritime-museum", "moorish-barracks", "penha-hill", "lilau-square", "mandarins-house", "st-lawrence-church", "a-lorcha"],
+    "startMinutes": 840,
+    "endMinutes": 1230,
+    "categories": ["temples", "museums", "views", "food"]
+  },
+  {
+    "id": "taipa-cotai-sera",
+    "kind": "themed",
+    "title": "Taipa e Cotai di sera",
+    "summary": "Panino col maiale a Taipa, Case-Museo al tramonto, assaggi in Rua do Cunha e cena portoghese, poi a piedi verso le luci di Cotai fino alle fontane del Wynn Palace.",
+    "placeIds": ["tai-lei-loi-kei", "taipa-houses", "rua-do-cunha", "taipa-village", "o-castico", "venetian", "wynn-palace"],
+    "startMinutes": 900,
+    "endMinutes": 1380,
+    "categories": ["food", "culture", "night", "entertainment"]
+  },
+  {
+    "id": "giro-del-cibo",
+    "kind": "themed",
+    "title": "Giro del cibo",
+    "summary": "Una giornata di assaggi: tartelletta da Margaret's, noodles al Senado, budino di latte, biscotti alle mandorle, noodles di Rua da Felicidade, poi Taipa per il panino col maiale, la serradura e le tartellette di Lord Stow's.",
+    "placeIds": ["margarets-cafe-e-nata", "wong-chi-kei", "leitaria-i-son", "koi-kei", "rua-da-felicidade", "cheong-kei", "tai-lei-loi-kei", "rua-do-cunha", "mok-yee-kee", "litoral"],
+    "startMinutes": 570,
+    "endMinutes": 1290,
+    "categories": ["food"]
+  },
+  {
+    "id": "coloane-pomeriggio-lento",
+    "kind": "themed",
+    "title": "Coloane, pomeriggio lento",
+    "summary": "Panda la mattina tardi, caffè montato a mano tra i cantieri di Lai Chi Vun, il villaggio con le tartellette di Lord Stow's e la cappella, poi la spiaggia di Hac Sa e cena da Fernando's.",
+    "placeIds": ["giant-panda-pavilion", "lai-chi-vun", "hon-kee-cafe", "coloane-village", "lord-stows-bakery", "st-francis-xavier-chapel", "tam-kong-temple", "hac-sa-beach", "fernandos"],
+    "startMinutes": 630,
+    "endMinutes": 1200,
+    "categories": ["nature", "culture", "food"]
+  }
+]

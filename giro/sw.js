@@ -1,4 +1,4 @@
-const VER = 32;
+const VER = 33;
 const APP_CACHE = `atlantis-app-${VER}`;
 const IMAGE_CACHE = "atlantis-images";
 const PHOTO_CACHE = "atlantis-photos";
