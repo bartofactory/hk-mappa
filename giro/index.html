@@ -19,10 +19,18 @@ button{font:inherit;cursor:pointer;color:inherit}
 /* barra in alto */
 #topbar{position:fixed;left:0;right:0;top:0;z-index:1200;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 10px 0;pointer-events:none}
 #topbar>*{pointer-events:auto}
-#titolo{background:#111;color:#fff;border-radius:22px;padding:9px 14px;font-size:16px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.35);white-space:nowrap}
+#titolo{pointer-events:none;background:#111;color:#fff;border-radius:22px;padding:9px 14px;font-size:16px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.35);white-space:nowrap}
 #titolo span{font-weight:400;color:#ccc}
 #topbar .sp{flex:1}
-#ver{background:#fff;border:0;border-radius:22px;padding:9px 12px;min-width:46px;min-height:44px;font-size:14px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+:root{--p:0}
+#topbar{opacity:calc(1 - var(--p))}
+#topbar.via>*{pointer-events:none}
+#avviso{opacity:calc(1 - var(--p))}
+#avviso.via{visibility:hidden;transition:opacity .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s}
+:root.shanima #shHead{transition:padding-top .3s cubic-bezier(.2,.8,.2,1)}
+:root.shanima .grab{transition:height .3s cubic-bezier(.2,.8,.2,1),margin .3s cubic-bezier(.2,.8,.2,1),opacity .3s cubic-bezier(.2,.8,.2,1)}
+:root.shanima #topbar,:root.shanima #avviso{transition:opacity .3s cubic-bezier(.2,.8,.2,1)}
+#stProbe{position:fixed;top:0;left:0;width:0;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none}
 #avviso{position:fixed;left:10px;right:10px;top:calc(56px + env(safe-area-inset-top));z-index:1250;background:#7a1c1c;color:#fff;border-radius:14px;padding:12px 40px 12px 14px;font-size:16px;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 #avviso button.x{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:24px}
 #avvisoA{display:block;margin-top:8px;background:#fff;color:#111;border:0;border-radius:10px;padding:11px 14px;font-weight:800;font-size:16px}
@@ -41,10 +49,10 @@ button{font:inherit;cursor:pointer;color:inherit}
 .npin{color:#111;font-weight:800;border:2px solid #111;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 1px 4px rgba(0,0,0,.6);position:relative}
 .npin b{position:absolute;right:-7px;top:-7px;width:16px;height:16px;border-radius:50%;background:#d62828;border:2px solid #fff}
 /* bottom sheet */
-#sheet{position:fixed;left:0;right:0;bottom:0;z-index:1100;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -4px 22px rgba(0,0,0,.28);display:flex;flex-direction:column;will-change:transform;max-width:720px;margin:0 auto}
-#sheet.anima{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-#shHead{flex:none;touch-action:none;padding:0 14px;user-select:none;-webkit-user-select:none}
-.grab{width:44px;height:5px;border-radius:3px;background:#c8c8c8;margin:9px auto 6px}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:1100;background:#fff;border-radius:calc(20px * (1 - var(--p))) calc(20px * (1 - var(--p))) 0 0;box-shadow:0 -4px 22px rgba(0,0,0,calc(.28 * (1 - var(--p))));display:flex;flex-direction:column;will-change:transform;max-width:720px;margin:0 auto}
+#sheet.anima{transition:transform .3s cubic-bezier(.2,.8,.2,1),border-radius .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s cubic-bezier(.2,.8,.2,1)}
+#shHead{flex:none;touch-action:none;padding:calc(var(--p) * (env(safe-area-inset-top) + 10px)) 14px 0;background:#fff;user-select:none;-webkit-user-select:none}
+.grab{width:44px;height:calc(5px * (1 - var(--p)));border-radius:3px;background:#c8c8c8;margin:calc(9px * (1 - var(--p))) auto calc(6px * (1 - var(--p)));opacity:calc(1 - var(--p))}
 #zona{padding:2px 2px 0;min-height:46px}
 #zNome{font-size:22px;font-weight:800;line-height:1.15;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #zSub{font-size:13px;color:#555;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -227,7 +235,7 @@ li.ko,li.via{margin-bottom:8px}
 </head>
 <body>
 <div id="map"></div>
-<div id="topbar"><div id="titolo">Hong Kong <span id="orologio"></span></div><div class="sp"></div><button id="ver" aria-label="Ricarica"></button></div>
+<div id="topbar"><div id="titolo">Hong Kong <span id="orologio"></span></div></div><div id="stProbe"></div>
 <div id="avviso" hidden><span id="avvisoT"></span><button id="avvisoA" hidden>Attiva la posizione</button><button class="x" id="avvisoX" aria-label="Chiudi">&times;</button></div>
 <button id="loc" aria-label="La mia posizione"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg></button>
 <div id="sheet">
@@ -276,7 +284,7 @@ li.ko,li.via{margin-bottom:8px}
 <button id="nuova">Nuova versione: tocca per aggiornare</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const VER=9;
+const VER=10;
 // link pulito: tolgo dalla barra ogni ?v= o ?_= (i vecchi link funzionano ancora)
 if(location.search)history.replaceState(null,"",location.pathname+location.hash);
 const HOTEL={id:"hotel",lat:22.3000,lng:114.1700,nome:"Hotel Hotel",q:"[indirizzo dell'hotel]"};
@@ -473,10 +481,24 @@ function inquadra(pts,maxZoom){if(!pts.length)return;ultimaVista=[pts,maxZoom];c
 const sh=$("#sheet"),body=$("#shBody");
 let shStato="basso",shH=0;
 function altoSchermo(){return window.visualViewport?Math.round(visualViewport.height):innerHeight}
-function altezze(){const H=altoSchermo();const top=($("#topbar").offsetHeight||50)+8;const head=$("#shHead").offsetHeight+4;
-  return{basso:Math.min(head+6,H*.45),meta:Math.round(H*.52),alto:H-top}}
+// alto = tutto lo schermo: il sheet diventa una pagina bianca. P (0-1) cresce nell'ultimo tratto, dove prima c'era la mappa
+// la testa base (grab visibile, senza padding della safe area) serve a calcolare basso indipendentemente da P
+function gapTop(){return($("#topbar").offsetHeight||50)+8}
+// nell'ultimo tratto la testa cresce (safe area) e la maniglia sparisce: il movimento del sheet si scala perché il contenuto segua il dito
+function tratto(){const H=altoSchermo(),G=gapTop(),D=G+10-($("#stProbe").offsetHeight||0);return{b:H-G,G,D:D>8?D:G}}
+function virtDaH(h){const t=tratto();return h<=t.b?h:t.b+(h-t.b)*t.D/t.G}
+function hDaVirt(v){const t=tratto();return v<=t.b?v:t.b+(v-t.b)*t.G/t.D}
+function testaBase(){const hd=$("#shHead"),g=hd.querySelector(".grab"),cs=getComputedStyle(hd),cg=getComputedStyle(g);
+  return hd.offsetHeight-parseFloat(cs.paddingTop)-g.offsetHeight-parseFloat(cg.marginTop)-parseFloat(cg.marginBottom)+20}
+function altezze(){const H=altoSchermo();const head=testaBase()+4;
+  return{basso:Math.min(head+6,H*.45),meta:Math.round(H*.52),alto:H}}
+let shP=-1;
+function setP(h,anim){const H=altoSchermo(),G=gapTop();const p=Math.max(0,Math.min(1,(h-(H-G))/G));
+  const r=document.documentElement;r.classList.toggle("shanima",!!anim);if(Math.abs(p-shP)>.001){shP=p;r.style.setProperty("--p",p.toFixed(3))}
+  $("#topbar").classList.toggle("via",p>.5);$("#avviso").classList.toggle("via",p>0);
+  const pieno=p>.5;if(pieno!==setP.pieno){setP.pieno=pieno;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=pieno?"#ffffff":"#111111"}}
 function visibile(){return shH||altezze()[shStato]}
-function posiziona(h,anim){const A=altezze();shH=h;sh.style.height=A.alto+"px";sh.classList.toggle("anima",!!anim);sh.style.transform=`translateY(${A.alto-h}px)`;
+function posiziona(h,anim){const A=altezze();shH=h;setP(h,anim);sh.style.height=A.alto+"px";sh.classList.toggle("anima",!!anim);sh.style.transform=`translateY(${A.alto-h}px)`;
   body.style.paddingBottom=`calc(${Math.max(0,A.alto-h)+20}px + env(safe-area-inset-bottom))`;$("#loc").style.bottom=(h+14)+"px";$("#loc").style.display=h>altoSchermo()*.7?"none":"flex";posToast()}
 function vai(stato,anim=true){const prima=shStato;shStato=stato;if(prima==="alto"&&stato!=="alto"){body.scrollTop=0;if(ultimaVista)setTimeout(()=>inquadra(...ultimaVista),320)}
   body.style.overflowY=stato==="alto"?"auto":"hidden";LSS("hkgiro6-sheet",stato);posiziona(altezze()[stato],anim)}
@@ -485,13 +507,13 @@ function suResize(){if(campoAttivo())return;posiziona(altezze()[shStato],false);
 addEventListener("resize",suResize);if(window.visualViewport)visualViewport.addEventListener("resize",suResize);
 // trascinamento: velocità come regressione sugli ultimi 100 ms
 let tr=null;
-function trInizio(y,daTesta){tr={y0:y,h0:shH,daTesta,s0:body.scrollTop,extra:0,camp:[{y,t:performance.now()}]};fermaInerzia()}
+function trInizio(y,daTesta){tr={y0:y,h0:shH,v0:virtDaH(shH),daTesta,s0:body.scrollTop,extra:0,camp:[{y,t:performance.now()}]};fermaInerzia()}
 function velocita(){const c=tr.camp,now=performance.now();const s=c.filter(x=>now-x.t<=100);if(s.length<2)return 0;
   const n=s.length,mt=s.reduce((a,x)=>a+x.t,0)/n,my=s.reduce((a,x)=>a+x.y,0)/n;let num=0,den=0;s.forEach(x=>{num+=(x.t-mt)*(x.y-my);den+=(x.t-mt)**2});return den?num/den:0}
 function trMuovi(y){const A=altezze();tr.camp.push({y,t:performance.now()});if(tr.camp.length>30)tr.camp.shift();
-  let h=tr.h0-(y-tr.y0);
-  if(h>A.alto){if(!tr.daTesta){tr.extra=h-A.alto;body.scrollTop=tr.s0+tr.extra;h=A.alto}else h=A.alto+(h-A.alto)*.15}
-  else{if(tr.extra){tr.extra=0;body.scrollTop=tr.s0}}
+  const v=tr.v0-(y-tr.y0),vMax=virtDaH(A.alto);let h;
+  if(v>vMax){h=A.alto;if(!tr.daTesta){tr.extra=v-vMax;body.scrollTop=tr.s0+tr.extra}}
+  else{h=hDaVirt(v);if(tr.extra){tr.extra=0;body.scrollTop=tr.s0}}
   if(h<A.basso)h=A.basso-(A.basso-h)*.3;posiziona(h,false)}
 function trFine(){const A=altezze();const v=velocita();const extra=tr.extra;tr=null;
   if(extra>0){vai("alto",false);if(v<-.25)inerzia(-v);return}
@@ -510,7 +532,7 @@ function inerzia(v0){let v=v0*16,last=performance.now();fermaInerzia();
 function fermaInerzia(){if(inRaf){cancelAnimationFrame(inRaf);inRaf=null}}
 // testa: si trascina sempre (i tocchi senza movimento restano tocchi sui bottoni)
 const head=$("#shHead");let hp=null;
-head.addEventListener("pointerdown",e=>{hp={id:e.pointerId,y:e.clientY,mosso:false};fermaInerzia()});
+head.addEventListener("pointerdown",e=>{if(tr)trFine();hp={id:e.pointerId,y:e.clientY,mosso:false};fermaInerzia()});
 addEventListener("pointermove",e=>{if(!hp||e.pointerId!==hp.id)return;if(!hp.mosso&&Math.abs(e.clientY-hp.y)>6){hp.mosso=true;try{head.setPointerCapture(e.pointerId)}catch(x){}trInizio(hp.y,true)}if(hp.mosso&&tr)trMuovi(e.clientY)});
 function hpFine(e){if(!hp)return;if(hp.mosso&&tr){trFine();head._noclick=performance.now()}hp=null}
 addEventListener("pointerup",hpFine);addEventListener("pointercancel",hpFine);
@@ -910,9 +932,7 @@ function aggiornaTutto(primo){if(dg)return;invalida();renderZona();renderSugg();
 function orologio(){const t=oraHK();$("#orologio").textContent="· "+t.hour+":"+t.minute}
 setInterval(()=>{orologio();if(dg)return;invalida();renderZona();renderSugg();if(tab==="posti")renderLista();if(tab==="dett")renderDett();if(tab==="iti")itiRender(false)},60000);
 $("#fonti").innerHTML='Orari controllati il 6/12/2026 su <a href="https://www.amo.gov.hk" target="_blank" rel="noopener">Antiquities and Monuments Office</a>, Time Out Hong Kong, Guida Michelin, Lonely Planet, Discover Hong Kong, SCMP. Possono cambiare: in caso di dubbio guarda Google Maps. Tempi stimati in linea d\'aria. Meteo <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, avvisi <a href="https://www.hko.gov.hk" target="_blank" rel="noopener">Hong Kong Observatory</a>. Mappe &copy; OpenStreetMap. Foto da Wikimedia Commons, autori e licenze sulle foto.';
-$("#ver").textContent="v"+VER;
 function ricarica(v){location.replace(location.pathname+"?_="+(v||Date.now())+location.hash)}
-$("#ver").onclick=()=>ricarica();
 async function checkVer(){try{const r=await fetch("version.json?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json();const v=+j.v;if(!(v>VER))return;
   const k="ricaricato-"+v;if(sessionStorage.getItem(k)){$("#nuova").style.display="block";return}sessionStorage.setItem(k,"1");ricarica(v)}catch(e){}}
 $("#nuova").onclick=()=>ricarica();
