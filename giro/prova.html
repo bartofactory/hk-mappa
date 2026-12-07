@@ -85,7 +85,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .chip{flex:none;border:1.5px solid #ccc;background:#fff;border-radius:22px;padding:10px 14px;min-height:44px;font-size:15px;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:6px}
 .chip.on{background:#111;color:#fff;border-color:#111}
 .chip i{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.4)}
-.chip.ic{padding:8px 10px;gap:4px;border-color:#ddd}.chip.ic svg{width:20px;height:20px;flex:none}.chip.ic b{font-size:13px;font-weight:700;color:#666}
+.chip.ic{padding:8px 8px;gap:3px;border-color:#ddd}.chip.ic svg{width:20px;height:20px;flex:none}.chip.ic b{font-size:12px;font-weight:700;color:#666}
 .chip.ic.on{background:var(--c);border-color:var(--c);color:#fff}.chip.ic.on b{color:#fff}
 .chip.ic span{font-size:14px;font-weight:700}
 /* card in cima ai Luoghi */
@@ -101,7 +101,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .adv-t small svg{width:14px;height:14px;flex:none}.adv-t small svg~svg{margin-left:6px}
 .adv-b{flex:none;width:46px;height:46px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;background:#ffd400;color:#111;text-decoration:none}
 .adv-b svg{width:24px;height:24px}
-.adv-b.ok{background:#1e74ff;color:#fff}.adv-b.q{background:#fff;border:2px solid #111}.adv-b.q.on{background:#111;color:#ffd400}
+.adv-b.ok{background:#1e74ff;color:#fff}.adv-b.q{background:#fff;border:2px solid #111}.adv-b.q.on{background:#111;color:#ffd400}.adv-b.q.cd{border-style:dashed}
 #sugg.vuoto{display:none}
 /* ricerca e aggiunta di luoghi */
 #cerca{display:flex;align-items:center;gap:6px;margin:0 14px 8px;background:#f1f1f1;border-radius:14px;padding:0 4px 0 12px;min-height:46px}
@@ -141,7 +141,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .noimg{background:linear-gradient(135deg,#264653,#2a9d8f)!important;display:flex;align-items:center;justify-content:center;color:#fff}
 .noimg svg{width:46%;height:46%}
 li.xr.fk .tw{color:#777}
-.tratte{flex-wrap:wrap}
+.tratte{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y}.tratte::-webkit-scrollbar{display:none}.tratte a{flex:none}
 .rc{flex:1;min-width:0}
 .rn{font-size:17px;font-weight:800;line-height:1.2}
 .rl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:5px 0 3px}
@@ -172,11 +172,11 @@ li.xr.fk .tw{color:#777}
 .dfatti{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
 .dfatti>span:not(.lab){display:inline-flex;align-items:center;gap:5px;background:#f2f2f2;border-radius:10px;padding:6px 9px;font-size:14px;font-weight:600;color:#333}
 .dfatti span svg{width:16px;height:16px;flex:none}.dfatti .lab{padding:7px 9px;font-size:14px;border-radius:10px}
-.dfatti .fc{color:#fff}
+.dfatti>span.fc{color:#fff}
 .dazioni{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 10px}
 .dazioni>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:14px;background:#f2f2f2;color:#111;min-height:66px;font-size:12px;font-weight:700;text-decoration:none;padding:8px 2px}
 .dazioni svg{width:24px;height:24px}
-.dazioni .gm{background:#ffd400}.dazioni .on{background:#111;color:#ffd400}.dazioni .vs{background:#2a9d8f;color:#fff}
+.dazioni .gm{background:#ffd400}.dazioni .cd{background:#fff;box-shadow:inset 0 0 0 2px #111;border:0;outline:2px dashed #fff;outline-offset:-5px}.dazioni .on{background:#111;color:#ffd400}.dazioni .vs{background:#2a9d8f;color:#fff}
 .dtesto p{font-size:17px;line-height:1.5;margin:0 0 12px;color:#1a1a1a}
 .dtit{font-size:13px;font-weight:800;color:#666;text-transform:uppercase;letter-spacing:.5px;margin:18px 0 6px}
 .dfonti{font-size:12px;color:#888;margin-top:14px;line-height:1.5;word-break:break-word}.dfonti a{color:#666}
@@ -726,7 +726,7 @@ function renderLista(){const{lst,G}=ordinati(lista());
   $("#lista").innerHTML=lst.map(p=>{const g=G.get(p.id);const s=statoCoda(p);
     return`<div class="riga${visti[p.id]?" visto":""}" data-id="${p.id}"><span class="swb"><i class="l">${IC.piu}</i><i class="r">${IC.x}</i></span><button class="rapri" data-apri="${p.id}">${foto(p)}<div class="rc"><div class="rn"><span class="rcat" style="background:${catCol(p)}">${IC[catOf(p)]}</span>${esc(p.nome)}</div>
     <div class="rl">${visti[p.id]?'<span class="lab k-visto">Visto</span>':`<span class="lab k-${g.k}">${esc(g.t)}</span>`}<span class="rd">${esc(tempoTxt(g))}</span></div>
-    ${s==="giro"?'<div class="rq on">Nel giro di oggi</div>':s==="coda"?'<div class="rq">In coda, oggi non entra</div>':""}</div></button>${qbHtml(p)}</div>`}).join("");
+    </div></button>${qbHtml(p)}</div>`}).join("");
   renderSugg();aggiornaTabN()}
 $("#lista").addEventListener("click",e=>{const qb=e.target.closest("[data-q]");if(qb){toggleCoda(qb.dataset.q,qb);return}const r=e.target.closest("[data-apri]");if(r)apriDett(r.dataset.apri,true)});
 function vistaTutti(){const{lst,G}=ordinati(P.filter(p=>p.h&&!visti[p.id]));const pts=lst.filter(p=>G.get(p.id).r<=2).slice(0,10).map(p=>[p.lat,p.lng]);if(pts.length<3)lst.slice(0,8).forEach(p=>pts.push([p.lat,p.lng]));if(io&&km(io,HOTEL)<25)pts.push([io.lat,io.lng]);inquadra(pts,15)}
@@ -758,14 +758,14 @@ function adviceHtml(){const a=adviceDati();if(!a)return"";
   const lab={qui:"Sei qui",prox:"Prossima tappa",ora:"Ora conviene",chiude:"Ora conviene, chiude presto",chiuso:"Apre per primo"}[a.k];
   let bt="";if(a.b==="nav")bt=`<a class="adv-b" data-nav href="${a.href}" target="_blank" rel="noopener" aria-label="Naviga in Google Maps">${IC.naviga}</a>`;
   else if(a.b==="fatto")bt=`<button class="adv-b ok" data-fatto="${a.id}" aria-label="Fatto, prossima tappa">${IC.spunta}</button>`;
-  else if(a.b==="q"){const p=P.find(x=>x.id===a.id);const on=inGiro(p);bt=`<button class="adv-b q${on?" on":""}" data-q="${a.id}" aria-label="${on?"Togli dal giro":"Aggiungi al giro"}">${on?IC.spunta:IC.piu}</button>`}
+  else if(a.b==="q"){const p=P.find(x=>x.id===a.id);const st=statoCoda(p);bt=`<button class="adv-b q${st==="giro"?" on":st==="coda"?" cd":""}" data-q="${a.id}" aria-label="${st?"Togli dal giro":"Aggiungi al giro"}">${st?IC.spunta:IC.piu}</button>`}
   return`<div class="adv k-${a.k}"><button class="adv-m" data-apri="${a.id}" aria-label="${esc(lab)}: ${esc(a.tit)}"><span class="adv-i">${IC[a.ic]}</span><span class="adv-t"><b>${esc(a.tit)}</b><small>${a.sub.map(([i,t])=>IC[i]+esc(t)).join('<span style="width:8px;flex:none"></span>')}</small></span></button>${bt}</div>`}
 function renderSugg(){const s=$("#sugg");if(!P.length)return;const h=adviceHtml();s.className=h?"":"vuoto";s.innerHTML=h}
 $("#sugg").addEventListener("click",e=>{const f=e.target.closest("[data-fatto]");if(f){fatto(f.dataset.fatto);return}if(e.target.closest("[data-nav]")){fissaOrdine();return}const q=e.target.closest("[data-q]");if(q){toggleCoda(q.dataset.q);return}const a=e.target.closest("[data-apri]");if(a)apriDett(a.dataset.apri,true)});
 
 // ===== dettaglio di un posto =====
 function apriDett(id,pagina){
-  if(tab!=="dett")dettDa=tab==="iti"?"iti":"posti";
+  if(tab!=="dett"){dettDa=tab==="iti"?"iti":"posti";apriDett.s=body.scrollTop;apriDett.st=shStato}
   dettId=id;setTab("dett");if(pagina)vai("alto");else if(shStato!=="meta")vai("meta");body.scrollTop=0;renderDett();aggiornaPin();
   const p=id==="hotel"?HOTEL:P.find(x=>x.id===id);const pts=[[p.lat,p.lng]];if(io&&km(io,p)<12&&km(io,p)>.05)pts.push([io.lat,io.lng]);
   setTimeout(()=>inquadra(pts,16),30)}
@@ -794,15 +794,15 @@ function renderDett(){const d=$("#tDett");const id=dettId;if(!id)return;
   if(p.h)fatti.push(visti[p.id]?`<span class="lab k-visto">Visto</span>`:`<span class="lab k-${g.k}">${esc(g.t)}</span>`);
   if(s==="giro"&&x)fatti.push(`<span>${IC.naviga}nel giro alle ${m2hm(x.ini)}</span>`);
   const az=[`<a class="gm" href="${gmUrl(p)}" target="_blank" rel="noopener">${IC.mappa}Maps</a>`];
-  if(s!==null)az.push(`<button class="${s?"on":""}" data-giro="${p.id}" aria-label="${s?"Togli dal giro":"Aggiungi al giro"}">${s?IC.spunta:IC.piu}${s?"Nel giro":"Giro"}</button>`);
+  if(s!==null)az.push(`<button class="${s==="giro"?"on":s==="coda"?"cd":""}" data-giro="${p.id}" aria-label="${s?"Togli dal giro":"Aggiungi al giro"}">${s?IC.spunta:IC.piu}${s==="giro"?"Nel giro":s==="coda"?"In coda":"Giro"}</button>`);
   az.push(`<button class="${visti[p.id]?"vs":""}" data-visto="${p.id}">${visti[p.id]?IC.spunta:IC.occhio}${visti[p.id]?"Visto":"Segna visto"}</button>`);
   if(p.wiki)az.push(`<a href="${esc(p.wiki)}" target="_blank" rel="noopener">${IC.wiki}Wikipedia</a>`);
   const testo=(p.scheda&&p.scheda.length?p.scheda:[p.info]).map(t=>`<p>${esc(t)}</p>`).join("");
-  const fonti=(p.fonti||[]).map(u=>{let h=u;try{h=new URL(u).hostname.replace(/^www\./,"")}catch(e){}return`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(h)}</a>`}).join(", ");
+  const visto=new Set();const fonti=(p.fonti||(p.mio&&p.wiki?[p.wiki]:[])).map(u=>{let h=u;try{h=new URL(u).hostname.replace(/^www\./,"").replace(/^(en|it)\.m\./,"$1.")}catch(e){}if(visto.has(h))return"";visto.add(h);return`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(h)}</a>`}).filter(Boolean).join(", ");
   const mio=p.mio?`<div class="dtit">Categoria</div><div class="dcat">${CATO.map(k=>`<button class="${catOf(p)===k?"on":""}" style="background:${CAT[k][1]}" data-cat="${k}" aria-label="${CAT[k][0]}">${IC[k]}</button>`).join("")}</div><button class="big grigio" data-elimina="${p.id}" style="margin-top:14px">Elimina questo posto</button>`:"";
   d.innerHTML=back+fotoH+`<h2 style="margin-top:12px">${esc(p.nome)}</h2><div class="dfatti">${fatti.join("")}</div><div class="dazioni" style="grid-template-columns:repeat(${az.length},1fr)">${az.join("")}</div>${met}
    <div class="dtesto" style="margin-top:12px">${testo}</div>
-   ${orari?`<div class="dtit">Orari${p.hStim?" (stimati)":""}</div><div class="dorari">${esc(orari)}</div>`:""}
+   ${orari?`<div class="dtit">Orari${p.hStim?" (stimati)":""}</div><div class="dorari">${esc(orari)}</div>`:p.h&&!p.h.length?`<div class="dtit">Orari</div><div class="dorari">Chiuso oggi</div>`:""}
    ${p.come?`<div class="dtit">Come arrivare</div><div class="dcome">${p.come}</div>`:""}
    ${p.cons?`<div class="dcons" style="margin-top:12px">${esc(p.cons)}</div>`:""}
    ${mio}
@@ -810,7 +810,7 @@ function renderDett(){const d=$("#tDett");const id=dettId;if(!id)return;
 function gmUrl(p){const w=io?aPiedi(io,p).min<=20:true;const modo=p.modo==="driving"?"driving":(io?(w?"walking":"transit"):p.modo);
   return"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(q(p))+"&travelmode="+modo+(io?"&dir_action=navigate":"")}
 $("#tDett").addEventListener("click",e=>{
-  if(e.target.closest("[data-back]")){const t=dettDa;dettId=null;setTab(t);if(t==="iti")itiRender(true);else renderLista();body.scrollTop=0;return}
+  if(e.target.closest("[data-back]")){const t=dettDa;dettId=null;setTab(t);if(t==="iti")itiRender(true);else renderLista();body.scrollTop=apriDett.s||0;return}
   const v=e.target.closest("[data-visto]");if(v){const id=v.dataset.visto;if(visti[id])delete visti[id];else visti[id]=true;LSS("hkgiro-visto",visti);invalida();renderDett();aggiornaPin();renderSugg();aggiornaTabN();return}
   const g=e.target.closest("[data-giro]");if(g){toggleCoda(g.dataset.giro,null);return}
   const c=e.target.closest("[data-cat]");if(c){const p=P.find(x=>x.id===dettId);if(p&&p.mio){p.cat=c.dataset.cat;if(p.hStim){const d0=CATDEF[p.cat];p.h=d0.h;p.dur=d0.dur;p.ar=d0.ar;delete _hx[p.id]}salvaMiei();invalida();disegnaPin();renderChips();renderDett()}return}
@@ -869,6 +869,9 @@ function domani(){return IT.ini!=null&&!!IT.giorno&&IT.giorno>dataLogica()}
 function fineDef(){const a=Math.ceil(adesso()/5)*5;return a+90<=1380?1380:Math.min(1740,Math.max(a+180,1440))}
 function fineM(){let f=IT.fine==null?fineDef():IT.fine;const i=iniM();if(f<i+60)f=Math.min(1740,i+60);return f}
 function partenza(){const pt=IT.part||{tipo:"gps"};
+  if(pt.tipo!=="gps"&&!domani()){const ult=IT.ultima&&IT.ultima.g===dataLogica()?IT.ultima:null;const via=IT.ini!=null?adesso()>IT.ini+15:!!ult;
+    if(via&&io)return{id:"io",lat:io.lat,lng:io.lng,nome:"Da dove sei",q:io.lat.toFixed(5)+","+io.lng.toFixed(5),gps:true};
+    if(via&&ult)return{id:"ult",lat:ult.lat,lng:ult.lng,nome:ult.nome,q:ult.q}}
   if(pt.tipo==="gps"&&io)return{id:"io",lat:io.lat,lng:io.lng,nome:"Da dove sei",q:io.lat.toFixed(5)+","+io.lng.toFixed(5),gps:true};
   if(pt.tipo==="coord"&&pt.lat!=null)return{id:"coord",lat:pt.lat,lng:pt.lng,nome:pt.nome||"Punto scelto",q:pt.lat.toFixed(5)+","+pt.lng.toFixed(5)};
   if(pt.tipo==="punto"){const p=P.find(x=>x.id===pt.id);if(p)return{lat:p.lat,lng:p.lng,nome:p.nome,q:p.gm,id:p.id}}
@@ -909,13 +912,15 @@ function pianifica(){const S=partenza();const ini=iniM(),fine=fineM();const sel=
   const geo=o=>{let t=0,pr=S;for(const p of o){t+=viaggio(pr,p).min;pr=p}if(fin)t+=viaggio(pr,fin).min;return t};
   const durata=o=>geo(o)+o.reduce((s,p)=>s+p.dur,0);
   let fuori=[],rest=[];
-  for(const p of sel){const ap=hx(p).some(([a,c])=>a<fine&&c>ini+20);if(ap)rest.push(p);else fuori.push({p,chiuso:true,ko:"chiuso in questo orario ("+p.h.map(([a,c])=>a.replace(/^0/,"")+"-"+m2hm(hm2m(c))).join(", ")+")"})}
+  for(const p of sel){const ap=hx(p).some(([a,c])=>a<fine&&c>ini+20);if(ap)rest.push(p);else fuori.push({p,chiuso:true,ko:p.h.length?"chiuso in questo orario ("+p.h.map(([a,c])=>a.replace(/^0/,"")+"-"+m2hm(hm2m(c))).join(", ")+")":"chiuso oggi"})}
   if(IT.manuale){const esc0=IT.manEsclusi||[];const ordM=IT.manuale.map(id=>rest.find(p=>p.id===id)).filter(Boolean).concat(rest.filter(p=>!IT.manuale.includes(p.id)&&!esc0.includes(p.id)));
     rest.filter(p=>esc0.includes(p.id)&&!IT.manuale.includes(p.id)).forEach(p=>fuori.push({p,ko:"",man:true}));
-    return{S,ini,fine,man:true,...simula(S,ordM,ini,fine,IT.ritorno),fuori}}
+    let ordOk=ordM,sm=simula(S,ordM,ini,fine,IT.ritorno);
+    for(let k=0;k<20&&sm.out.some(x=>x.ko);k++){const ko=sm.out.find(x=>x.ko);fuori.push({p:ko.p,ko:ko.ko});ordOk=ordOk.filter(p=>p!==ko.p);sm=simula(S,ordOk,ini,fine,IT.ritorno)}
+    return{S,ini,fine,man:true,...sm,fuori}}
   let ord=ordinaDistanza(S,rest,IT.ritorno);
   while(ord.length&&ini+durata(ord)>fine){let best=null,bs=-1;
-    ord.forEach((p,i)=>{const pr=i?ord[i-1]:S,nx=i<ord.length-1?ord[i+1]:fin;let sv=viaggio(pr,p).min+(nx?viaggio(p,nx).min-viaggio(pr,nx).min:0)+p.dur*.3;if(p.s==="stasera")sv*=.35;if(sv>bs){bs=sv;best=p}});
+    ord.forEach((p,i)=>{const pr=i?ord[i-1]:S,nx=i<ord.length-1?ord[i+1]:fin;let sv=viaggio(pr,p).min+(nx?viaggio(p,nx).min-viaggio(pr,nx).min:0)+p.dur*.3;if(sv>bs){bs=sv;best=p}});
     fuori.push({p:best,ko:"il tempo non basta, ed è la tappa più fuori strada"});rest=rest.filter(p=>p!==best);ord=ordinaDistanza(S,rest,IT.ritorno)}
   const ordT=ordinaTempo(S,ord,ini);const attesa=sm=>sm.out.reduce((t,x)=>t+(x.w||0),0);
   const valuta=sm=>sm.costo+attesa(sm)*.5;
@@ -926,7 +931,7 @@ function pianifica(){const S=partenza();const ini=iniM(),fine=fineM();const sel=
       if(best){ord=best;sim=simula(S,ord,ini,fine,IT.ritorno);cambiato=true;break}}
     if(!cambiato)break}
   for(let k=0;k<40&&sim.pen>0;k++){const ko=sim.out.find(x=>x.ko);fuori.push({p:ko.p,ko:ko.ko});ord=ord.filter(p=>p!==ko.p);sim=simula(S,ord,ini,fine,IT.ritorno)}
-  for(const f of fuori.filter(f=>!f.chiuso).sort((a,b)=>(b.p.s==="stasera")-(a.p.s==="stasera"))){let best=null,bc=1e9;
+  for(const f of fuori.filter(f=>!f.chiuso)){let best=null,bc=1e9;
     for(let i=0;i<=ord.length;i++){const prova=ord.slice(0,i).concat([f.p],ord.slice(i));const s2=simula(S,prova,ini,fine,IT.ritorno);if(s2.pen===0&&!s2.out.some(x=>x.w>20)&&valuta(s2)<bc){bc=valuta(s2);best=prova}}
     if(best){ord=best;sim=simula(S,ord,ini,fine,IT.ritorno);fuori=fuori.filter(x=>x!==f)}}
   return{S,ini,fine,man:false,...sim,fuori}}
@@ -940,7 +945,7 @@ function proxTxt(nx){const v=viaggio(origine(),nx.x.ent||nx.p);const pl=piano();
   if(nx.tardi)return"Il giro parte alle "+m2hm(pl.ini)+": arrivo verso le "+m2hm(nx.x.arr);
   return fmtMin(v.min)+" "+mezzo(origine(),nx.x.ent||nx.p,v).t+" "+daTxt()+", arrivo verso le "+m2hm(arrivo(nx,v))}
 function prossima(pl){const ok=pl.out.filter(x=>!x.ko);if(!ok.length)return null;const x=ok[0];const qui=!!io&&!domani()&&adesso()>=pl.ini-15&&km(io,x.ent||x.p)<.1;return{x,p:x.p,qui,tardi:!domani()&&pl.ini>adesso()+15}}
-function fatto(id){const prima=JSON.stringify(IT);visti[id]=true;LSS("hkgiro-visto",visti);if(IT.manuale)IT.manuale=IT.manuale.filter(x=>x!==id);itiSalva();invalida();aggiornaPin();toast("Fatto: "+P.find(x=>x.id===id).nome,()=>{delete visti[id];LSS("hkgiro-visto",visti);IT=JSON.parse(prima);itiSalva();invalida();aggiornaPin();aggiornaViste()});aggiornaViste()}
+function fatto(id){const prima=JSON.stringify(IT);{const p=P.find(x=>x.id===id),x=ultimoPiano&&ultimoPiano.out.find(y=>y.p.id===id&&!y.ko),u=(x&&x.usc)||p;if(u)IT.ultima={lat:u.lat,lng:u.lng,nome:p.nome,q:q(u),g:dataLogica()}}visti[id]=true;LSS("hkgiro-visto",visti);if(IT.manuale)IT.manuale=IT.manuale.filter(x=>x!==id);itiSalva();invalida();aggiornaPin();toast("Fatto: "+P.find(x=>x.id===id).nome,()=>{delete visti[id];LSS("hkgiro-visto",visti);IT=JSON.parse(prima);itiSalva();invalida();aggiornaPin();aggiornaViste()});aggiornaViste()}
 // al primo "Naviga" l'ordine si ferma: il GPS aggiorna orari e tempi, non l'ordine
 function fissaOrdine(){const pl=piano();if(!pl||IT.manuale)return;IT.manuale=pl.out.filter(x=>!x.ko).map(x=>x.p.id);IT.manEsclusi=pl.fuori.map(f=>f.p.id);itiSalva();invalida();setTimeout(aggiornaViste,300)}
 function navUrl(nx){const dest=nx.x.ent||nx.p;const v=viaggio(origine(),dest);
@@ -1041,7 +1046,7 @@ const PRESET=[["ora","Adesso"],["mattina","Mattina",540,780],["pome","Pomeriggio
 $("#preset").innerHTML=PRESET.map(p=>`<button class="chip" data-p="${p[0]}">${p[1]}</button>`).join("");
 function presetAttivo(){if(IT.ini==null)return"ora";const p=PRESET.find(p=>p[2]===IT.ini&&p[3]===IT.fine);return p?p[0]:""}
 $("#preset").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;const p=PRESET.find(x=>x[0]===b.dataset.p);
-  if(p[0]==="ora"){IT.ini=null;if(IT.fine!=null&&IT.fine<adesso()+60)IT.fine=null}else{IT.ini=p[2];IT.fine=p[3]}fissaGiorno();IT.manuale=null;itiSalva();itiRender(true)});
+  if(p[0]==="ora"){IT.ini=null;IT.fine=null}else{IT.ini=p[2];IT.fine=p[3]}fissaGiorno();IT.manuale=null;itiSalva();itiRender(true)});
 $("#tick").innerHTML=[[360,"6"],[720,"12"],[1080,"18"],[1440,"24"],[1680,"4"]].map(([m,t])=>`<span style="left:${(m-300)/1440*100}%">${t}</span>`).join("");
 function fill(){const a=+$("#rIni").value,b=+$("#rFine").value;const f=$("#rFill");const W=$(".range").clientWidth-36;if(W<=0)return;f.style.left=(18+(a-300)/1440*W)+"px";f.style.width=Math.max(0,(b-a)/1440*W)+"px"}
 let rT=null,rAttivo=false;
@@ -1076,7 +1081,7 @@ function dgPosiziona(){const dy=dg.yl-dg.y0+(body.scrollTop-dg.s0)+dg.off;dg.li.
   dg.lis.forEach((x,j)=>{if(x===dg.li)return;let t=0;if(j>dg.da&&j<=a)t=-dg.h;else if(j<dg.da&&j>=a)t=dg.h;x.style.transform=t?`translateY(${t}px)`:""})}
 addEventListener("pointermove",e=>{if(!dg||e.pointerId!==dg.id)return;e.preventDefault();dg.yl=e.clientY;dgPosiziona()},{passive:false});
 function dgFine(e){if(!dg)return;if(e&&e.pointerId!==undefined&&e.pointerId!==dg.id)return;const{lis,da,a}=dg;dg=null;cancelAnimationFrame(dgRaf);$("#iTappe").classList.remove("riordino");
-  if(a!==da){// sopra la linea = nel giro in quest'ordine, sotto = fuori (stile coda di Spotify)
+  const kS=lis.findIndex(x=>x.classList.contains("sepd"));if(a!==da&&!(da>kS&&a>kS)){// sopra la linea = nel giro in quest'ordine, sotto = fuori (stile coda di Spotify)
     const ids=lis.map(x=>x.dataset.id||"|");const [m]=ids.splice(da,1);ids.splice(a,0,m);const k=ids.indexOf("|");const sopra=ids.slice(0,k),sotto=ids.slice(k+1);
     const prima=JSON.stringify(IT);const eraTp=new Set(lis.filter(x=>x.classList.contains("tp")).map(x=>x.dataset.id));let msg="";const pm=P.find(x=>x.id===m);
     sopra.forEach(id=>{const p=P.find(x=>x.id===id);if(p&&!inGiro(p))metti(id,true)});
@@ -1091,12 +1096,12 @@ $("#iTappe").addEventListener("touchmove",e=>{if(dg&&e.cancelable)e.preventDefau
 // su una tappa se sei entro 120 m, altrimenti sul tratto più vicino (entro 500 m) all'altezza della frazione percorsa
 function xy(p,o){return[(p.lng-o.lng)*111.32*Math.cos(o.lat*Math.PI/180),(p.lat-o.lat)*110.57]}
 function doveSono(pl){if(!io||!pl||domani()||adesso()<pl.ini-15)return null;const ok=pl.out.filter(x=>!x.ko);
-  for(const x of ok){if(km(io,x.ent||x.p)<.12||(x.usc&&km(io,x.usc)<.12))return{t:"tappa",id:x.p.id}}
+  const segD=(a,b)=>{const A=xy(a,io),B=xy(b,io);const dx=B[0]-A[0],dy=B[1]-A[1];const L2=dx*dx+dy*dy;let f=L2?-(A[0]*dx+A[1]*dy)/L2:0;f=Math.max(0,Math.min(1,f));return{f,d:Math.hypot(A[0]+f*dx,A[1]+f*dy)}};
+  for(const x of ok){if(km(io,x.ent||x.p)<.12||(x.usc&&km(io,x.usc)<.12))return{t:"tappa",id:x.p.id};if(x.usc&&x.ent&&x.usc!==x.ent&&segD(x.ent,x.usc).d<.3)return{t:"tappa",id:x.p.id}}
   if(pl.S.gps)return{t:"start"};
-  const segs=[];let prev=pl.S;ok.forEach(x=>{segs.push({a:prev,b:x.ent||x.p,k:x.p.id});prev=x.usc||x.ent||x.p});if(pl.rit)segs.push({a:prev,b:HOTEL,k:"rit"});
-  let best=null;for(const sg of segs){const A=xy(sg.a,io),B=xy(sg.b,io);const dx=B[0]-A[0],dy=B[1]-A[1];const L2=dx*dx+dy*dy;let f=L2?-(A[0]*dx+A[1]*dy)/L2:0;f=Math.max(0,Math.min(1,f));
-    const d=Math.hypot(A[0]+f*dx,A[1]+f*dy);if(!best||d<best.d)best={t:"seg",k:sg.k,f,d}}
-  return best&&best.d<.5?best:null}
+  const segs=[];let prev=pl.S;ok.forEach(x=>{segs.push({a:prev,b:x.ent||x.p,k:x.p.id,t0:x.parti,t1:x.arr});prev=x.usc||x.ent||x.p});if(pl.rit)segs.push({a:prev,b:HOTEL,k:"rit",t0:pl.rit.parti,t1:pl.rit.arr});
+  const T=adesso();let best=null;for(const sg of segs){const{f,d}=segD(sg.a,sg.b);if(d>=.5)continue;const fuoriOra=Math.max(0,(sg.t0||0)-T,T-(sg.t1||T));const c=d+fuoriOra/60*.5;if(!best||c<best.c)best={t:"seg",k:sg.k,f,d,c}}
+  return best}
 function mettiDot(){const ol=$("#iTappe");if(!ol||tab!=="iti"||dg)return;ol.querySelectorAll(".iodot").forEach(x=>x.remove());ol.querySelectorAll("li.iohere").forEach(x=>x.classList.remove("iohere"));
   const d=doveSono(ultimoPiano);if(!d||d.t==="start")return;
   if(d.t==="tappa"){const li=[...ol.querySelectorAll("li.tp")].find(x=>x.dataset.id===d.id);if(li){li.classList.add("iohere");li.querySelector(".tcard").insertAdjacentHTML("beforeend",'<b class="iodot"></b>')}return}
@@ -1105,14 +1110,18 @@ function mettiDot(){const ol=$("#iTappe");if(!ol||tab!=="iti"||dg)return;ol.quer
 // ===== Luoghi: scorri una riga a destra per metterla nel giro, a sinistra per toglierla =====
 let sw=null;
 $("#lista").addEventListener("pointerdown",e=>{const r=e.target.closest(".riga");if(!r||e.target.closest(".qb")||e.button>0)return;const p=P.find(x=>x.id===r.dataset.id);if(!p||statoCoda(p)===null)return;
-  sw={r,id:p.id,x:e.clientX,y:e.clientY,pid:e.pointerId,on:false,dx:0,dentro:inGiro(p)}});
+  sw={r,id:p.id,x:e.clientX,y:e.clientY,pid:e.pointerId,on:false,dx:0,dentro:statoCoda(p)==="giro"}});
 addEventListener("pointermove",e=>{if(!sw||e.pointerId!==sw.pid)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
   if(!sw.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){sw=null;return}if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.4)return;sw.on=true;sw.r.classList.remove("torna");try{sw.r.setPointerCapture(e.pointerId)}catch(x){}}
   let d=sw.dentro?Math.min(0,dx):Math.max(0,dx);d=Math.sign(d)*Math.min(Math.abs(d),140);sw.dx=d;
   sw.r.style.setProperty("--dx",d+"px");sw.r.classList.toggle("swa",d>0);sw.r.classList.toggle("swd",d<0);sw.r.classList.toggle("pronto",Math.abs(d)>=70)});
 function swFine(e){if(!sw||(e&&e.pointerId!==sw.pid))return;const t=sw;sw=null;if(!t.on)return;body._noclick=performance.now();
   t.r.classList.add("torna");t.r.style.setProperty("--dx","0px");setTimeout(()=>t.r.classList.remove("swa","swd","pronto","torna"),220);
-  if(Math.abs(t.dx)>=70)setTimeout(()=>toggleCoda(t.id),150)}
+  if(Math.abs(t.dx)>=70)setTimeout(()=>{const p=P.find(x=>x.id===t.id);if(t.dx>0&&p&&statoCoda(p)==="coda")forzaNelGiro(p);else toggleCoda(t.id)},150)}
+// un posto in coda che oggi non entra: lo metto nel giro dove costa meno (l'ordine diventa manuale)
+function forzaNelGiro(p){const prima=JSON.stringify(IT);const pl=piano();if(!IT.manuale&&pl){IT.manuale=pl.out.filter(x=>!x.ko).map(x=>x.p.id);IT.manEsclusi=pl.fuori.map(f=>f.p.id)}
+  if(IT.manEsclusi)IT.manEsclusi=IT.manEsclusi.filter(x=>x!==p.id);inserisciMeglio(p);itiSalva();invalida();
+  toast(statoCoda(p)==="giro"?"Nel giro: "+p.nome:"Oggi non ci sta: "+p.nome,()=>{IT=JSON.parse(prima);itiSalva();invalida();aggiornaViste()});aggiornaViste()}
 addEventListener("pointerup",swFine);addEventListener("pointercancel",swFine);
 
 // ===== aggiungere un posto: ricerca per nome (Photon, OpenStreetMap) o incolla da Google Maps =====
@@ -1132,13 +1141,13 @@ function catDa(k,v,nome){k=k||"";v=v||"";
   if(/temple|monastery|nunnery|church|museum|heritage|mansion|ancestral|walled/.test(n))return"cultura";
   if(/market|bazaar/.test(n))return"mercati";
   if(/\bbar\b|\bpub\b|brewery|cocktail/.test(n))return"notte";
-  if(/park|peak|beach|trail|garden|island|bay\b/.test(n))return"natura";
+  if(/park|beach|trail|garden|island|bay\b/.test(n)&&!/station|school|car park/.test(n))return"natura";
   if(/restaurant|noodle|dim sum|dumpling|cafe|café|kitchen|tea house|bakery|congee|roast/.test(n))return"cibo";
   if(/ferry|tram|pier|cable car|funicular/.test(n))return"giri";
   return"altro"}
 const OSMTIPO={restaurant:"Ristorante",fast_food:"Cibo veloce",cafe:"Caffè",food_court:"Food court",bar:"Bar",pub:"Pub",nightclub:"Locale",marketplace:"Mercato",place_of_worship:"Luogo di culto",museum:"Museo",gallery:"Galleria",attraction:"Attrazione",viewpoint:"Panorama",park:"Parco",garden:"Giardino",peak:"Cima",beach:"Spiaggia",ferry_terminal:"Molo dei traghetti",monastery:"Monastero",artwork:"Opera d'arte"};
 let cercaTo=null,cercaN=0,cercaRis=[];
-function giaC(x){return P.find(p=>km(p,x)<.05&&p.nome.toLowerCase()===String(x.nome).toLowerCase())}
+function giaC(x){return P.find(p=>p.tappa!==false&&((x.osm&&p.osm===x.osm)||(km(p,x)<.08&&(p.nome.toLowerCase()===String(x.nome).toLowerCase()||simile(p.nome,x.nome)>=.5))))}
 function cercaRender(lst,msg){const r=$("#cercaR");r.hidden=false;cercaRis=lst||[];
   r.innerHTML=(msg?`<div class="cmsg">${esc(msg)}</div>`:"")+cercaRis.map((x,i)=>{const g=giaC(x);
     return`<button class="cr" data-cr="${i}"><span class="cic" style="background:${CAT[x.cat][1]}">${IC[x.cat]}</span><span class="ct"><b>${esc(x.nome)}</b><small>${esc([kmTxt(km(origine(),x)),x.tipo,x.dove].filter(Boolean).join(" · "))}</small></span><span class="cadd">${g?IC.spunta:IC.piu}</span></button>`}).join("")}
@@ -1146,20 +1155,21 @@ function daPhoton(f){const pr=f.properties||{};const[lng,lat]=f.geometry.coordin
   return{nome,lat,lng,cat:catDa(pr.osm_key,pr.osm_value,nome),tipo:OSMTIPO[pr.osm_value]||"",dove:[pr.street,(pr.district||pr.locality||"").replace(/ District$/,"")].filter(Boolean).join(", "),osm:pr.osm_type&&pr.osm_id?pr.osm_type+pr.osm_id:null,gm:[nome,nome!==via?via:"",pr.district].filter(Boolean).join(", ")}}
 async function jget(u,ms){const ac=new AbortController();const to=setTimeout(()=>ac.abort(),ms||8000);try{const r=await fetch(u,{signal:ac.signal});if(!r.ok)return null;return await r.json()}catch(e){return null}finally{clearTimeout(to)}}
 async function photon(q,pos){const o=pos||origine();
-  const j=await jget("https://photon.komoot.io/api/?q="+encodeURIComponent(q)+"&limit=8&lang=en&lat="+o.lat.toFixed(4)+"&lon="+o.lng.toFixed(4)+"&bbox=113.82,22.15,114.45,22.57");if(!j)throw 0;
+  const j=await jget("https://photon.komoot.io/api/?q="+encodeURIComponent(q)+"&limit=6&lang=en&lat="+o.lat.toFixed(4)+"&lon="+o.lng.toFixed(4)+"&bbox=113.82,22.15,114.45,22.57");if(!j)throw 0;
   const vis=new Set();return(j.features||[]).map(daPhoton).filter(x=>{const k=x.nome+Math.round(x.lat*1e3)+Math.round(x.lng*1e3);if(!x.nome||vis.has(k))return false;vis.add(k);return true})}
-async function photonRev(lat,lng){const j=await jget("https://photon.komoot.io/reverse?lat="+lat+"&lon="+lng+"&lang=en&limit=1");const f=j&&(j.features||[])[0];return f?daPhoton(f):null}
+async function photonRev(lat,lng){const j=await jget("https://photon.komoot.io/reverse?lat="+lat+"&lon="+lng+"&lang=en&limit=6&radius=0.1");const fs=(j&&j.features)||[];
+  const f=fs.find(f=>/^(tourism|amenity|historic|leisure|shop|natural|heritage)$/.test(f.properties.osm_key)&&f.properties.name&&!/school|centre for the elderly|clinic|office|bank|parking|toilet/i.test(f.properties.name));return f?daPhoton(f):null}
 // testo incollato: coordinate dai link lunghi, nome da /maps/place/NOME/ o dalle righe di testo della condivisione
 function leggiIncolla(t){const o={};
-  for(const re of[/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/,/@(-?\d+\.\d+),\s*(-?\d+\.\d+)/,/[?&](?:q|ll|query|destination|center)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/,/(?:^|\s)(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{2,3}\.\d{3,})(?=\s|$)/]){const m=t.match(re);if(m){o.lat=+m[1];o.lng=+m[2];break}}
+  for(const re of[/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/,/@(-?\d+\.\d+),\s*(-?\d+\.\d+)/,/[?&](?:q|ll|query|destination|center)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/,/(?:^|\s)(-?\d{1,2}\.\d+)\s*,\s*(-?\d{2,3}\.\d+)(?=\s|$)/]){const m=t.match(re);if(m){o.lat=+m[1];o.lng=+m[2];break}}
   const pm=t.match(/\/maps\/place\/([^/@?\s]+)/);if(pm){try{o.nome=decodeURIComponent(pm[1].replace(/\+/g," "))}catch(e){}}
   const qm=t.match(/[?&](?:q|query)=([^&\s]+)/);if(!o.nome&&qm&&!/^-?\d/.test(qm[1])){try{o.nome=decodeURIComponent(qm[1].replace(/\+/g," "))}catch(e){}}
-  o.righe=t.split(/\n/).map(x=>x.replace(/https?:\/\/\S+/g,"").trim()).filter(x=>x&&!/^-?\d{1,2}\.\d+\s*,/.test(x));
+  o.righe=t.split(/\n/).map(x=>x.replace(/https?:\/\/\S+/g,"").trim()).filter(x=>x&&!/^-?\d{1,2}\.\d+\s*,\s*-?\d{2,3}\.\d+\s*$/.test(x));
   o.breve=/maps\.app\.goo\.gl|goo\.gl\/maps/.test(t);return o}
 function cercaInput(){const t=$("#cercaT").value;$("#cercaX").hidden=!t;clearTimeout(cercaTo);const n=++cercaN;
   if(!t.trim()){$("#cercaR").hidden=true;$("#cercaR").innerHTML="";cercaRis=[];return}
-  if(/https?:\/\/|\n/.test(t)||/^\s*-?\d{1,2}\.\d{3,}\s*,/.test(t)){incolla(t,n);return}
-  if(t.trim().length<3)return;
+  if(/https?:\/\/|\n/.test(t)||/^\s*-?\d{1,2}\.\d+\s*,\s*-?\d{2,3}\.\d+\s*$/.test(t)){incolla(t,n);return}
+  if(t.trim().length<3){$("#cercaR").hidden=true;cercaRis=[];return}
   cercaTo=setTimeout(async()=>{try{const l=await photon(t.trim());if(n===cercaN)cercaRender(l,l.length?"":"Nessun posto trovato")}catch(e){if(n===cercaN)cercaRender([],"Ricerca non disponibile: sei offline?")}},350)}
 async function incolla(t,n){const x=leggiIncolla(t);const nome=x.nome||x.righe[0]||"";
   try{
@@ -1181,7 +1191,7 @@ function aggiungi(x){const g=giaC(x);
   if(P.some(q=>q.id===p.id))p.id+="-"+Date.now().toString(36);
   const prima=JSON.stringify(IT);P.push(p);salvaMiei();metti(p.id,true);if(IT.manuale)inserisciMeglio(p);itiSalva();invalida();
   disegnaPin();renderChips();chiudiCerca();aggiornaViste();
-  toast("Aggiunto: "+p.nome,()=>{eliminaMio(p.id,true);IT=JSON.parse(prima);itiSalva();invalida();aggiornaViste()});
+  {const st=statoCoda(p);toast((st==="giro"?"Aggiunto al giro: ":"Aggiunto, in coda: ")+p.nome,()=>{eliminaMio(p.id,true);IT=JSON.parse(prima);itiSalva();invalida();aggiornaViste()})}
   arricchisci(p)}
 function eliminaMio(id,zitto){const i=P.findIndex(p=>p.id===id&&p.mio);if(i<0)return;const p=P[i];const prima=JSON.stringify(IT);
   P.splice(i,1);salvaMiei();delete IT.inc[id];delete IT.off[id];if(IT.manuale)IT.manuale=IT.manuale.filter(x=>x!==id);itiSalva();invalida();
@@ -1190,16 +1200,16 @@ function eliminaMio(id,zitto){const i=P.findIndex(p=>p.id===id&&p.mio);if(i<0)re
 // orari di OpenStreetMap per oggi (forme semplici: "Mo-Fr 10:00-20:00; Sa,Su 09:00-21:00", "24/7", "off"); altrimenti null
 function orariOggi(t){try{t=String(t).trim();if(t==="24/7")return[["00:00","24:00"]];
   const GG=["Mo","Tu","We","Th","Fr","Sa","Su"];const wd=(new Date(dataLogica()+"T12:00:00Z").getUTCDay()+6)%7;const fm=v=>String(Math.floor(v/60)).padStart(2,"0")+":"+String(v%60).padStart(2,"0");
-  let res=null;
+  let res=null,conGiorni=false;
   for(let r of t.split(";")){r=r.trim();if(!r)continue;const m=r.match(/^((?:Mo|Tu|We|Th|Fr|Sa|Su|PH)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?(?:\s*,\s*(?:Mo|Tu|We|Th|Fr|Sa|Su|PH)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?)*)?\s*(.*)$/);if(!m)return null;
-    let vale=!m[1];if(m[1])for(const tok of m[1].split(/\s*,\s*/)){if(tok==="PH")continue;const[a,b]=tok.split("-");const ia=GG.indexOf(a),ib=b?GG.indexOf(b):ia;if(ia<=ib?(wd>=ia&&wd<=ib):(wd>=ia||wd<=ib))vale=true}
+    let vale=!m[1];if(m[1]&&m[1]!=="PH")conGiorni=true;if(m[1])for(const tok of m[1].split(/\s*,\s*/)){if(tok==="PH")continue;const[a,b]=tok.split("-");const ia=GG.indexOf(a),ib=b?GG.indexOf(b):ia;if(ia<=ib?(wd>=ia&&wd<=ib):(wd>=ia||wd<=ib))vale=true}
     if(!vale)continue;const z=m[2].trim();if(!z)continue;
     if(/^(off|closed)$/i.test(z)){res=[];continue}
     const iv=[];for(const k of z.split(/\s*,\s*/)){const q=k.match(/^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})\+?$/);if(!q)return null;let a=+q[1]*60+ +q[2],b=+q[3]*60+ +q[4];if(b<=a)b+=1440;iv.push([fm(a),fm(b)])}
     res=iv}
-  return res}catch(e){return null}}
+  return res===null&&conGiorni?[]:res}catch(e){return null}}
 function simile(a,b){const t=x=>new Set(String(x).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>2&&!/^(the|and|hong|kong)$/.test(w)));
-  const A=t(a),B=t(b);if(!A.size||!B.size)return 0;let c=0;A.forEach(w=>{if(B.has(w))c++});return c/Math.min(A.size,B.size)}
+  const A=t(a),B=t(b);if(!A.size||!B.size)return 0;let c=0;A.forEach(w=>{if(B.has(w))c++});return c/Math.max(A.size,B.size)}
 // orari, Wikipedia e foto per un posto aggiunto: tag di OpenStreetMap (Nominatim), poi Wikidata o ricerca vicino su Wikipedia
 async function arricchisci(p){let tags={};
   if(p.osm){const j=await jget("https://nominatim.openstreetmap.org/lookup?osm_ids="+encodeURIComponent(p.osm)+"&format=jsonv2&extratags=1&accept-language=en");const o=j&&j[0];if(o)tags=o.extratags||{}}
@@ -1208,13 +1218,14 @@ async function arricchisci(p){let tags={};
   let w=null;
   if(tags.wikidata){const j=await jget("https://www.wikidata.org/w/api.php?action=wbgetentities&ids="+encodeURIComponent(tags.wikidata)+"&props=sitelinks&sitefilter=itwiki|enwiki&format=json&origin=*");const e=j&&j.entities&&j.entities[tags.wikidata];const sl=e&&e.sitelinks;if(sl){if(sl.itwiki)w={l:"it",t:sl.itwiki.title};else if(sl.enwiki)w={l:"en",t:sl.enwiki.title}}}
   if(!w&&tags.wikipedia){const m=String(tags.wikipedia).match(/^(it|en):(.+)$/);if(m)w={l:m[1],t:m[2]}}
-  if(!w){const j=await jget("https://en.wikipedia.org/w/api.php?action=query&list=geosearch&gscoord="+p.lat+"|"+p.lng+"&gsradius=250&gslimit=10&format=json&origin=*");const l=(j&&j.query&&j.query.geosearch)||[];const b=l.map(x=>({x,s:simile(x.title,p.nome)})).sort((a,b)=>b.s-a.s)[0];if(b&&b.s>=.5)w={l:"en",t:b.x.title}}
+  if(!w){const j=await jget("https://en.wikipedia.org/w/api.php?action=query&list=geosearch&gscoord="+p.lat+"|"+p.lng+"&gsradius=250&gslimit=10&format=json&origin=*");const l=(j&&j.query&&j.query.geosearch)||[];const b=l.map(x=>({x,s:simile(x.title,p.nome)})).sort((a,b)=>b.s-a.s)[0];if(b&&b.s>=.67)w={l:"en",t:b.x.title}}
   if(w){const j=await jget("https://"+w.l+".wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(w.t.replace(/ /g,"_")));
     if(j&&j.extract&&j.type!=="disambiguation"){p.scheda=[j.extract];p.wiki=(j.content_urls&&j.content_urls.mobile&&j.content_urls.mobile.page)||"https://"+w.l+".wikipedia.org/wiki/"+encodeURIComponent(w.t.replace(/ /g,"_"));if(j.thumbnail&&j.thumbnail.source)p.img=j.thumbnail.source}}
   if(!P.includes(p))return;salvaMiei();invalida();disegnaPin();aggiornaViste()}
 $("#cerca .ci").innerHTML=IC.cerca;$("#cercaX").innerHTML=IC.x;
 $("#cercaT").addEventListener("input",cercaInput);
-$("#cercaT").addEventListener("focus",()=>{if(shStato!=="alto")vai("alto")});
+$("#cercaT").addEventListener("paste",e=>{const t=e.clipboardData&&e.clipboardData.getData("text");if(!t||!/\n|https?:\/\//.test(t))return;e.preventDefault();$("#cercaT").value=t.replace(/\s+/g," ").trim();$("#cercaX").hidden=false;clearTimeout(cercaTo);incolla(t,++cercaN)});
+$("#cercaT").addEventListener("focus",()=>{if(shStato!=="alto")vai("alto");setTimeout(()=>{const c=$("#cerca");if(c.offsetTop<body.scrollTop)body.scrollTop=Math.max(0,c.offsetTop-8)},50)});
 $("#cercaT").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#cercaT").blur()}});
 $("#cercaX").onclick=chiudiCerca;
 $("#cercaR").addEventListener("click",e=>{const b=e.target.closest("[data-cr]");if(b){const x=cercaRis[+b.dataset.cr];if(x)aggiungi(x)}});
