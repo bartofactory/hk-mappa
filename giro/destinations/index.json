@@ -2,6 +2,7 @@
  "default": "hk",
  "destinations": [
   "hk",
-  "macau"
+  "macau",
+  "shenzhen"
  ]
 }

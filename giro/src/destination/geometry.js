@@ -23,10 +23,12 @@ export function nearestZoneKm(pack, point) {
 }
 
 const NEAR_ZONE_KM = 1.5;
+const AT_ZONE_KM = 0.6;
 
 export function locateDestination(packs, point) {
-  const inside = packs.filter(pack => containsPoint(pack, point));
-  const candidates = inside.length ? inside : packs.filter(pack => isInside(pack.bounds, point) && nearestZoneKm(pack, point) <= NEAR_ZONE_KM);
+  const inBounds = packs.filter(pack => isInside(pack.bounds, point));
+  const inside = inBounds.filter(pack => containsPoint(pack, point) || nearestZoneKm(pack, point) <= AT_ZONE_KM);
+  const candidates = inside.length ? inside : inBounds.filter(pack => nearestZoneKm(pack, point) <= NEAR_ZONE_KM);
   if (candidates.length < 2) return candidates[0] ?? null;
   return candidates.reduce((best, pack) => nearestZoneKm(pack, point) < nearestZoneKm(best, point) ? pack : best);
 }

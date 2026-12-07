@@ -1,0 +1,4390 @@
+[
+  {
+    "id": "huaqiangbei",
+    "name": "Huaqiangbei, la via dell'elettronica",
+    "localName": "华强北",
+    "lat": 22.54738,
+    "lng": 114.08154,
+    "category": "markets",
+    "worth": "must",
+    "worthReason": "È il posto che spiega Shenzhen meglio di qualsiasi museo: il mercato di componenti elettronici più grande del mondo, da vedere almeno una volta.",
+    "summary": "Una via pedonale lunga quasi un chilometro con palazzi interi pieni di banchi: componenti, telefoni, droni, cavi, robot, riparazioni.",
+    "why": "Qui nascono e si riparano gli oggetti che usiamo ogni giorno. Nei piani bassi dei mercati si comprano resistenze a sacchetti, nei piani alti si cambiano schermi di telefoni in dieci minuti, e in mezzo ci sono gadget che in Europa arriveranno tra un anno. Anche se non compri niente, il ritmo dei commercianti, dei fattorini con i carrelli e dei clienti che contrattano è uno spettacolo.",
+    "highlights": [
+      "SEG Electronics Market, il mercato storico dei componenti",
+      "Telefoni usati e ricondizionati",
+      "Droni, robot giocattolo, stampanti 3D",
+      "Riparazioni rapide di telefoni e computer",
+      "Il viavai dei fattorini con i carrelli"
+    ],
+    "zone": "Huaqiangbei",
+    "durationMinutes": 120,
+    "setting": "mixed",
+    "hours": {
+      "0": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "1": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "2": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "3": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "4": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "5": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "6": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ]
+    },
+    "hoursNote": "La via è sempre aperta; i mercati al chiuso aprono verso le 10:00 e molti banchi iniziano a chiudere dalle 17:00-18:00. Meglio il pomeriggio presto.",
+    "hoursSources": [
+      "https://en.wikivoyage.org/wiki/Shenzhen/Center",
+      "https://www.wanderinchina.com/destinations/shenzhen/huaqiangbei/"
+    ],
+    "fee": {
+      "type": "free",
+      "note": "Ingresso libero ai mercati"
+    },
+    "mapsQuery": "Huaqiangbei Pedestrian Street Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linee 1, 2, 3, 7: Huaqiang Road o Huaqiangbei",
+    "gettingThere": "Scendi alla stazione Huaqiang Road (linea 1) o Huaqiangbei (linee 2, 7) e sei sulla via pedonale.",
+    "tip": "I prezzi si contrattano e le etichette sono in cinese: fotografa il prodotto e confronta su due o tre banchi prima di comprare.",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Huaqiangbei_July_2024_%281%29.jpg/1280px-Huaqiangbei_July_2024_%281%29.jpg",
+      "author": "Lyg 2001",
+      "license": "CC BY-SA 4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Huaqiangbei_July_2024_(1).jpg"
+    },
+    "gallery": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Marketplace_at_Huaqiangbei%2C_Shenzhen_%E2%80%94_1.jpg/1280px-Marketplace_at_Huaqiangbei%2C_Shenzhen_%E2%80%94_1.jpg",
+        "author": "I am smiling",
+        "license": "CC BY 4.0",
+        "link": "https://commons.wikimedia.org/wiki/File:Marketplace_at_Huaqiangbei,_Shenzhen_%E2%80%94_1.jpg",
+        "caption": "Un banco di componenti in uno dei mercati"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Huaqiangbei%26Shennan_Cross2021.jpg/1280px-Huaqiangbei%26Shennan_Cross2021.jpg",
+        "author": "Charlie fong",
+        "license": "CC BY-SA 4.0",
+        "link": "https://commons.wikimedia.org/wiki/File:Huaqiangbei%26Shennan_Cross2021.jpg",
+        "caption": "L'incrocio tra Huaqiangbei e Shennan Road"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/SZ_%E6%B7%B1%E5%9C%B3_ShenZhen_%E7%A6%8F%E7%94%B0%E5%8D%80_Futian_%E8%8F%AF%E5%BC%B7%E5%8C%97_Huaqiang_North_Road_%E8%B3%BD%E6%A0%BC%E5%BB%A3%E5%A0%B4_%E9%9B%BB%E5%AD%90%E5%B8%82%E5%A0%B4_SEQ_E-Market_March_2024_R12S_13.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_ShenZhen_%E7%A6%8F%E7%94%B0%E5%8D%80_Futian_%E8%8F%AF%E5%BC%B7%E5%8C%97_Huaqiang_North_Road_%E8%B3%BD%E6%A0%BC%E5%BB%A3%E5%A0%B4_%E9%9B%BB%E5%AD%90%E5%B8%82%E5%A0%B4_SEQ_E-Market_March_2024_R12S_13.jpg",
+        "author": "Weu MGliam MAA 06 Twoua",
+        "license": "CC0",
+        "link": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_ShenZhen_%E7%A6%8F%E7%94%B0%E5%8D%80_Futian_%E8%8F%AF%E5%BC%B7%E5%8C%97_Huaqiang_North_Road_%E8%B3%BD%E6%A0%BC%E5%BB%A3%E5%A0%B4_%E9%9B%BB%E5%AD%90%E5%B8%82%E5%A0%B4_SEQ_E-Market_March_2024_R12S_13.jpg",
+        "caption": "Dentro il SEG Electronics Market"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Storia",
+        "paragraphs": [
+          "Negli anni Ottanta questa zona era piena di fabbriche di elettronica statali. Quando le fabbriche si sono spostate in periferia, i capannoni sono diventati mercati e la strada è diventata il centro di scambio di componenti per tutta la Cina.",
+          "Nel 2020 si contavano circa 38.000 attività. La via oggi è pedonale e ha preso il nome di Huaqiang Road; i grandi palazzi dei mercati hanno ognuno una specialità."
+        ]
+      },
+      {
+        "title": "Cosa vedere",
+        "paragraphs": [
+          "SEG Electronics Market occupa i primi dieci piani della SEG Plaza: al piano terra componenti all'ingrosso, ai piani alti computer e riparazioni. Yuanwang Digital Mall è il posto per robot, realtà virtuale e stampa 3D; Feiyang Times è il regno dei telefoni usati.",
+          "Nelle strade laterali verso nord ci sono decine di ristoranti economici di tutta la Cina, utili per pranzo o cena."
+        ]
+      },
+      {
+        "title": "Consigli",
+        "items": [
+          "Vai di pomeriggio presto: verso sera molti banchi chiudono.",
+          "Per comprare usa Alipay, quasi nessuno accetta carte estere.",
+          "Controlla le prese e i caricatori: in Italia servono spine europee.",
+          "Le batterie al litio sfuse hanno limiti in aereo: compra solo con l'etichetta dei Wh.",
+          "Il Huaqiangbei Museum (quinto piano del palazzo Modern Window) racconta la storia della via; chiuso il lunedì."
+        ]
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Huaqiangbei",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Huaqiangbei",
+      "https://www.szft.gov.cn/en/life/shopping/content/post_12765323.html",
+      "https://en.wikivoyage.org/wiki/Shenzhen/Center",
+      "https://www.eyeshenzhen.com/content/2023-05/11/content_30192586.htm"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "seg-electronics-market",
+    "name": "SEG Electronics Market",
+    "localName": "赛格电子市场",
+    "lat": 22.54397,
+    "lng": 114.08234,
+    "category": "markets",
+    "worth": "recommended",
+    "worthReason": "Il mercato storico di Huaqiangbei: dieci piani di componenti e riparazioni, il cuore della via.",
+    "summary": "Il mercato dell'elettronica nei primi dieci piani della SEG Plaza, con banchi di componenti, computer e tecnici al lavoro.",
+    "why": "È il posto dove vedere da vicino come funziona la filiera: piccoli banchi che vendono un solo tipo di connettore, tecnici che saldano sotto la lente, clienti che comprano a sacchetti. È un labirinto, ma è anche la parte più autentica di Huaqiangbei.",
+    "highlights": [
+      "Piano terra: componenti all'ingrosso",
+      "Piani 4-6: computer e riparazioni",
+      "Tecnici che saldano al banco"
+    ],
+    "zone": "Huaqiangbei",
+    "durationMinutes": 60,
+    "setting": "indoor",
+    "hours": {
+      "0": [
+        [
+          "09:30",
+          "18:30"
+        ]
+      ],
+      "1": [
+        [
+          "09:30",
+          "18:30"
+        ]
+      ],
+      "2": [
+        [
+          "09:30",
+          "18:30"
+        ]
+      ],
+      "3": [
+        [
+          "09:30",
+          "18:30"
+        ]
+      ],
+      "4": [
+        [
+          "09:30",
+          "18:30"
+        ]
+      ],
+      "5": [
+        [
+          "09:30",
+          "18:30"
+        ]
+      ],
+      "6": [
+        [
+          "09:30",
+          "18:30"
+        ]
+      ]
+    },
+    "hoursNote": "Orario indicativo da una sola guida; i banchi iniziano a chiudere dalle 17:00-18:00.",
+    "hoursSources": [
+      "https://uk.trip.com/guide/china/shenzhen-electronic-market.html"
+    ],
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "SEG Plaza Huaqiang North Road Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linea 1, Huaqiang Road",
+    "tip": "Molti banchi del piano terra vendono solo all'ingrosso: per un solo pezzo chiedi, a volte dicono di no.",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/SZ_%E6%B7%B1%E5%9C%B3_ShenZhen_%E7%A6%8F%E7%94%B0%E5%8D%80_Futian_%E8%8F%AF%E5%BC%B7%E5%8C%97_Huaqiang_North_Road_%E8%B3%BD%E6%A0%BC%E5%BB%A3%E5%A0%B4_%E9%9B%BB%E5%AD%90%E5%B8%82%E5%A0%B4_SEQ_E-Market_March_2024_R12S_13.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_ShenZhen_%E7%A6%8F%E7%94%B0%E5%8D%80_Futian_%E8%8F%AF%E5%BC%B7%E5%8C%97_Huaqiang_North_Road_%E8%B3%BD%E6%A0%BC%E5%BB%A3%E5%A0%B4_%E9%9B%BB%E5%AD%90%E5%B8%82%E5%A0%B4_SEQ_E-Market_March_2024_R12S_13.jpg",
+      "author": "Weu MGliam MAA 06 Twoua",
+      "license": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_ShenZhen_%E7%A6%8F%E7%94%B0%E5%8D%80_Futian_%E8%8F%AF%E5%BC%B7%E5%8C%97_Huaqiang_North_Road_%E8%B3%BD%E6%A0%BC%E5%BB%A3%E5%A0%B4_%E9%9B%BB%E5%AD%90%E5%B8%82%E5%A0%B4_SEQ_E-Market_March_2024_R12S_13.jpg"
+    },
+    "sections": [
+      {
+        "title": "Storia",
+        "paragraphs": [
+          "La SEG Plaza, 71 piani, è stata completata nel 2000. Nel maggio 2021 la torre ha iniziato a oscillare e fu evacuata: la causa era l'antenna sul tetto, che il vento faceva vibrare. L'antenna è stata tolta e il mercato ha riaperto.",
+          "A maggio 2026 la guida agli acquisti del distretto di Futian lo indicava ancora in piena attività."
+        ]
+      },
+      {
+        "title": "Consigli",
+        "items": [
+          "Le insegne sono solo in cinese: un traduttore con fotocamera aiuta molto.",
+          "Contratta con calma e confronta più banchi.",
+          "Il palazzo è grande e i piani si somigliano: fotografa il numero del banco se vuoi tornarci."
+        ]
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/SEG_Plaza",
+    "sources": [
+      "https://en.wikipedia.org/wiki/SEG_Plaza",
+      "https://www.szft.gov.cn/en/life/shopping/content/post_12765323.html",
+      "https://en.wikivoyage.org/wiki/Shenzhen/Center"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "lianhuashan-park",
+    "name": "Lianhuashan Park e la statua di Deng Xiaoping",
+    "localName": "莲花山公园",
+    "lat": 22.55663,
+    "lng": 114.05324,
+    "category": "views",
+    "worth": "must",
+    "worthReason": "Dalla cima vedi tutto l'asse di Futian e i grattacieli del centro: è il panorama classico di Shenzhen, gratis.",
+    "summary": "Un grande parco su sette colline in cima all'asse centrale di Futian; sulla vetta c'è la statua di Deng Xiaoping che guarda la città.",
+    "why": "Qui capisci il progetto di Shenzhen: dalla piazza in cima vedi in fila la biblioteca, il Civic Center e i grattacieli del CBD fino al Ping An. La statua di Deng, il leader che nel 1980 fece della città una zona economica speciale, è un luogo di visita per molti cinesi. Al tramonto la luce sui grattacieli è bellissima.",
+    "highlights": [
+      "La piazza in cima con la statua di Deng Xiaoping",
+      "Vista sull'asse di Futian e sul Ping An",
+      "Il lago dei loti e il prato degli aquiloni",
+      "La passerella verso UpperHills"
+    ],
+    "zone": "Lianhuashan",
+    "durationMinutes": 90,
+    "setting": "outdoor",
+    "hours": {
+      "0": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "1": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "2": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "3": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "4": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "5": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "6": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ]
+    },
+    "hoursNote": "Il parco viene svuotato dalle 22:30. Ingresso libero.",
+    "hoursSources": [
+      "https://www.sz.gov.cn/en_szgov/news/infocus/park/csgy/content/post_11190503.html"
+    ],
+    "preferredHours": [
+      [
+        "16:30",
+        "18:30"
+      ]
+    ],
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "Lianhuashan Park Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linee 3 e 4, Children's Palace; linea 10, Lianhua Village",
+    "gettingThere": "Dalla stazione Children's Palace attraversi il viale verso nord ed entri dall'ingresso sud; alla vetta sono circa 20 minuti di salita facile.",
+    "tip": "Sali verso le 17: vedi il tramonto e poi le luci dei grattacieli. Nelle sere dello spettacolo di luci la vetta si riempie presto.",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Shenzhen_Lianhuashan_Park_2019.jpg/1280px-Shenzhen_Lianhuashan_Park_2019.jpg",
+      "author": "Shihu7",
+      "license": "CC BY-SA 4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Shenzhen_Lianhuashan_Park_2019.jpg"
+    },
+    "gallery": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Dengxiaoping_lianhuashan.JPG/1280px-Dengxiaoping_lianhuashan.JPG",
+        "author": "Mengyeyue",
+        "license": "CC BY-SA 3.0",
+        "link": "https://commons.wikimedia.org/wiki/File:Dengxiaoping_lianhuashan.JPG",
+        "caption": "La statua di Deng Xiaoping sulla vetta"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Night_of_Civic_Center_Shenzhen_from_Lianhua_Mountain.jpg/1280px-Night_of_Civic_Center_Shenzhen_from_Lianhua_Mountain.jpg",
+        "author": "Sparktour",
+        "license": "CC BY-SA 4.0",
+        "link": "https://commons.wikimedia.org/wiki/File:Night_of_Civic_Center_Shenzhen_from_Lianhua_Mountain.jpg",
+        "caption": "Il Civic Center e Futian di sera visti dalla collina"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Storia",
+        "paragraphs": [
+          "Il parco è stato aperto nel giugno 1997 e copre 181 ettari. Il nome, collina del loto, viene dalle sette alture che si abbracciano come i petali di un fiore.",
+          "La statua in bronzo di Deng Xiaoping, alta sei metri, è stata messa nel 2000 sulla piazza della vetta, a poco più di cento metri d'altezza. Il basamento porta una scritta di Jiang Zemin."
+        ]
+      },
+      {
+        "title": "Cosa vedere",
+        "paragraphs": [
+          "Dalla piazza della vetta il colpo d'occhio è sull'asse centrale di Futian: Book City, il tetto ad ali del Civic Center e il CBD con il Ping An Finance Centre.",
+          "In basso ci sono il lago dei loti e un grande prato dove le famiglie fanno volare gli aquiloni. Una passerella sopraelevata collega il parco al complesso UpperHills."
+        ]
+      },
+      {
+        "title": "Consigli",
+        "items": [
+          "La salita è su strade asfaltate e scale, adatta a tutti.",
+          "Porta acqua: in cima ci sono pochi chioschi.",
+          "Combina la visita con MOCAPE, la biblioteca e il Civic Center, tutti a dieci minuti a piedi."
+        ]
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Lianhuashan_Park",
+    "sources": [
+      "https://www.sz.gov.cn/en_szgov/news/infocus/park/csgy/content/post_11190503.html",
+      "https://en.wikipedia.org/wiki/Lianhuashan_Park",
+      "https://www.eyeshenzhen.com/content/2026-02/13/content_31947864.htm"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "civic-center",
+    "name": "Civic Center e Civic Square",
+    "localName": "市民中心",
+    "lat": 22.54414,
+    "lng": 114.05458,
+    "category": "culture",
+    "worth": "recommended",
+    "worthReason": "Il grande tetto ad ali e la piazza sono il simbolo di Futian e il punto da cui partire per il centro nuovo.",
+    "summary": "Il palazzo del governo cittadino con un tetto ondulato lungo quasi mezzo chilometro, davanti a una grande piazza sull'asse di Futian.",
+    "why": "Non si visita dentro, ma la piazza è il punto migliore per capire la geometria del centro: a nord la collina di Lianhuashan, a sud il CBD. Nell'ala ovest c'è il Museo di Shenzhen, gratuito. Nelle sere dello spettacolo di luci la piazza diventa la platea.",
+    "highlights": [
+      "Il tetto ad ali lungo 486 metri",
+      "La vista sull'asse fino a Lianhuashan",
+      "Il Museo di Shenzhen nell'ala del palazzo"
+    ],
+    "zone": "Civic Center",
+    "durationMinutes": 30,
+    "setting": "outdoor",
+    "hours": null,
+    "hoursNote": "Piazza aperta. Nelle sere dello spettacolo di luci l'accesso alla piazza si prenota sul mini programma WeChat del distretto.",
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "Shenzhen Civic Center Square",
+    "accessMode": "transit",
+    "transitHint": "metro linee 2 e 4, Civic Center",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Civic_Center%2C_Shenzhen_Lianhuashan_Park_%282018.9%29_Daytime.jpg/1280px-Civic_Center%2C_Shenzhen_Lianhuashan_Park_%282018.9%29_Daytime.jpg",
+      "author": "Sparktour",
+      "license": "CC BY-SA 4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Civic_Center,_Shenzhen_Lianhuashan_Park_(2018.9)_Daytime.jpg"
+    },
+    "sections": [
+      {
+        "title": "Storia",
+        "paragraphs": [
+          "Il progetto è dello studio di John M.Y. Lee, vincitore di un concorso internazionale nel 1996. Il tetto, ispirato ai tetti tradizionali della Cina del sud e all'aquila, è largo 154 metri e lungo 486.",
+          "La struttura del tetto fu montata nel 1998 ma rivestita solo nel 2004."
+        ]
+      },
+      {
+        "title": "Consigli",
+        "items": [
+          "Arriva dalla metro Civic Center e attraversa la piazza verso nord: in 15 minuti sei a Lianhuashan.",
+          "Il Museo di Shenzhen è chiuso il lunedì."
+        ]
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Civic_Center_(Shenzhen)",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Civic_Center_(Shenzhen)",
+      "https://www.eyeshenzhen.com/content/2026-02/13/content_31947864.htm",
+      "https://en.wikivoyage.org/wiki/Shenzhen/Center"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "shenzhen-museum",
+    "name": "Museo di Shenzhen (storia e tradizioni)",
+    "localName": "深圳博物馆 历史民俗馆",
+    "lat": 22.5463,
+    "lng": 114.05663,
+    "category": "museums",
+    "worth": "recommended",
+    "worthReason": "Gratuito e ben fatto: in un'ora racconta come un borgo di pescatori è diventato una metropoli in quarant'anni.",
+    "summary": "La sede principale del museo cittadino, dentro il Civic Center: storia antica, tradizioni locali e la nascita della zona economica speciale.",
+    "why": "Le sale sulla riforma economica, con foto e oggetti degli anni Ottanta, mostrano quanto in fretta è cambiato tutto. C'è anche una strada tradizionale ricostruita e una parte sui pescatori e sui villaggi hakka. Al piano terra arrivano spesso mostre temporanee dai grandi musei cinesi.",
+    "highlights": [
+      "La storia della zona economica speciale",
+      "La strada tradizionale ricostruita",
+      "Reperti trovati durante i cantieri della città",
+      "Mostre temporanee al piano terra"
+    ],
+    "zone": "Civic Center",
+    "durationMinutes": 75,
+    "setting": "indoor",
+    "hours": {
+      "0": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "2": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "3": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "4": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "5": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "6": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ]
+    },
+    "hoursNote": "Chiuso il lunedì. Ultimo ingresso 17:30. Non serve prenotare; porta il passaporto.",
+    "hoursSources": [
+      "https://www.szft.gov.cn/en/life/cultural/mseums/content/post_4209892.html",
+      "https://www.sz.gov.cn/en_szgov/news/notices/content/post_12882475.html"
+    ],
+    "fee": {
+      "type": "free",
+      "note": "Gratuito, a volte controllano il documento"
+    },
+    "mapsQuery": "Shenzhen Museum Civic Center Fuzhong 3rd Road",
+    "accessMode": "transit",
+    "transitHint": "metro linee 2 e 4, Civic Center",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/SZ_%E6%B7%B1%E5%9C%B3%E5%B8%82_Shenzhen_%E7%A6%8F%E7%94%B0%E5%8D%80_Futian_%E5%B8%82%E6%B0%91%E4%B8%AD%E5%BF%83_Civic_Center_%E7%A6%8F%E4%B8%AD%E4%B8%89%E8%B7%AF_Fuzhong_3rd_Road_%E9%87%91%E7%94%B0%E8%B7%AF_Jintian_Road_Shenzhen_Museum_January_2026_N13P_04.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3%E5%B8%82_Shenzhen_%E7%A6%8F%E7%94%B0%E5%8D%80_Futian_%E5%B8%82%E6%B0%91%E4%B8%AD%E5%BF%83_Civic_Center_%E7%A6%8F%E4%B8%AD%E4%B8%89%E8%B7%AF_Fuzhong_3rd_Road_%E9%87%91%E7%94%B0%E8%B7%AF_Jintian_Road_Shenzhen_Museum_January_2026_N13P_04.jpg",
+      "author": "GAFLWING 218 lNANGM",
+      "license": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3%E5%B8%82_Shenzhen_%E7%A6%8F%E7%94%B0%E5%8D%80_Futian_%E5%B8%82%E6%B0%91%E4%B8%AD%E5%BF%83_Civic_Center_%E7%A6%8F%E4%B8%AD%E4%B8%89%E8%B7%AF_Fuzhong_3rd_Road_%E9%87%91%E7%94%B0%E8%B7%AF_Jintian_Road_Shenzhen_Museum_January_2026_N13P_04.jpg"
+    },
+    "sections": [
+      {
+        "title": "Cosa vedere",
+        "paragraphs": [
+          "Il percorso principale racconta la storia di Shenzhen: geografia, epoca antica, età moderna, tradizioni popolari e infine la fondazione della zona economica speciale nel 1980.",
+          "Il museo ha altre sedi: l'arte antica in Tongxin Road e la sala sulla riforma e apertura dentro il MOCAPE."
+        ]
+      },
+      {
+        "title": "Consigli",
+        "items": [
+          "Le didascalie principali hanno l'inglese.",
+          "Combinalo con MOCAPE, a cinque minuti a piedi, che ospita la sala sulla riforma economica.",
+          "Il lunedì è chiuso."
+        ]
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Shenzhen_Museum",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Shenzhen_Museum",
+      "https://www.szft.gov.cn/en/life/cultural/mseums/content/post_4209892.html",
+      "https://www.sz.gov.cn/en_szgov/news/latest/content/post_11452718.html"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "mocape",
+    "name": "MOCAPE, museo di arte contemporanea e urbanistica",
+    "localName": "深圳市当代艺术与城市规划馆",
+    "lat": 22.54853,
+    "lng": 114.0567,
+    "category": "museums",
+    "worth": "recommended",
+    "worthReason": "Un edificio spettacolare di Coop Himmelb(l)au, gratuito, con mostre d'arte e il plastico della città: ottimo anche per chi ama l'architettura.",
+    "summary": "Due musei sotto un'unica pelle di vetro e metallo: arte contemporanea da una parte, urbanistica di Shenzhen dall'altra.",
+    "why": "Dentro, la luce che passa dalle facciate sfaccettate crea spazi sempre diversi. Le mostre d'arte cambiano spesso; la parte sulla città racconta con plastici e mappe come Shenzhen è stata pianificata. Al suo interno c'è anche la sala sulla riforma e apertura, con il furgone usato da Deng Xiaoping nel viaggio al sud del 1992.",
+    "highlights": [
+      "L'architettura a vele di vetro",
+      "Il plastico della città",
+      "La sala sulla riforma e apertura",
+      "Mostre d'arte contemporanea"
+    ],
+    "zone": "Civic Center",
+    "durationMinutes": 90,
+    "setting": "indoor",
+    "hours": {
+      "0": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "2": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "3": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "4": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "5": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "6": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ]
+    },
+    "hoursNote": "Chiuso il lunedì. Ultimo ingresso 17:30 (il sito del distretto indica chiusura alle 17:30).",
+    "hoursSources": [
+      "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Attractions/content/post_12404821.html",
+      "https://www.szft.gov.cn/en/life/cultural/mseums/content/post_7773158.html"
+    ],
+    "fee": {
+      "type": "free",
+      "note": "Alcune mostre temporanee possono essere a pagamento"
+    },
+    "mapsQuery": "MOCAPE Shenzhen Museum of Contemporary Art and Planning Exhibition",
+    "accessMode": "transit",
+    "transitHint": "metro linea 4, Children's Palace, uscita A2",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%A6%8F%E7%94%B0_Futian_%E6%B7%B1%E5%9C%B3%E5%B8%82%E7%95%B6%E4%BB%A3%E8%97%9D%E8%A1%93%E8%88%87%E5%9F%8E%E5%B8%82%E8%A6%8F%E5%8A%83%E9%A4%A8_MOCAPE_Museum_January_2026_N13P_03.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%A6%8F%E7%94%B0_Futian_%E6%B7%B1%E5%9C%B3%E5%B8%82%E7%95%B6%E4%BB%A3%E8%97%9D%E8%A1%93%E8%88%87%E5%9F%8E%E5%B8%82%E8%A6%8F%E5%8A%83%E9%A4%A8_MOCAPE_Museum_January_2026_N13P_03.jpg",
+      "author": "GAFLWING 218 lNANGM",
+      "license": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%A6%8F%E7%94%B0_Futian_%E6%B7%B1%E5%9C%B3%E5%B8%82%E7%95%B6%E4%BB%A3%E8%97%9D%E8%A1%93%E8%88%87%E5%9F%8E%E5%B8%82%E8%A6%8F%E5%8A%83%E9%A4%A8_MOCAPE_Museum_January_2026_N13P_03.jpg"
+    },
+    "gallery": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/07_The_Museum_of_Contemporary_Art_%26_Planning_Exhibition_in_2025.jpg/1280px-07_The_Museum_of_Contemporary_Art_%26_Planning_Exhibition_in_2025.jpg",
+        "author": "Renek78",
+        "license": "CC0",
+        "link": "https://commons.wikimedia.org/wiki/File:07_The_Museum_of_Contemporary_Art_%26_Planning_Exhibition_in_2025.jpg",
+        "caption": "Una sala espositiva nel 2025"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Storia",
+        "paragraphs": [
+          "Progettato dallo studio austriaco Coop Himmelb(l)au e aperto nel 2016, ha più di 88.000 metri quadrati. Unisce il Museo di arte contemporanea e il Museo dell'urbanistica sotto un'unica copertura."
+        ]
+      },
+      {
+        "title": "Consigli",
+        "items": [
+          "Controlla all'ingresso le mostre in corso: alcune hanno biglietto.",
+          "Il guardaroba con armadietti è utile se hai lo zaino.",
+          "Da qui la biblioteca, la sala concerti e Lianhuashan sono a pochi minuti."
+        ]
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/MOCAUP",
+    "sources": [
+      "https://en.wikipedia.org/wiki/MOCAUP",
+      "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Attractions/content/post_12404821.html",
+      "https://en.wikivoyage.org/wiki/Shenzhen/Center"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "ping-an-free-sky",
+    "name": "Ping An Finance Centre, terrazza Free Sky",
+    "localName": "平安金融中心 云际观光层",
+    "lat": 22.53641,
+    "lng": 114.05047,
+    "category": "views",
+    "worth": "recommended",
+    "worthReason": "Il punto più alto della città aperto al pubblico, al 116° piano: con il cielo limpido vedi fino a Hong Kong.",
+    "summary": "Il grattacielo più alto di Shenzhen, 599 metri, con un osservatorio a oltre 540 metri d'altezza.",
+    "why": "Dall'alto la città appare per quello che è: un tappeto di grattacieli che arriva fino al mare e ai monti di Hong Kong. Nei giorni feriali di solito c'è poca gente. Vale solo con buona visibilità: con la foschia si vede poco.",
+    "highlights": [
+      "Vista a 360 gradi dal 116° piano",
+      "Angoli con il pavimento di vetro",
+      "Vista su Hong Kong nei giorni limpidi"
+    ],
+    "zone": "Futian CBD",
+    "durationMinutes": 75,
+    "setting": "indoor",
+    "hours": {
+      "0": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "1": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "2": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "3": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "4": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "5": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "6": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ]
+    },
+    "hoursNote": "Le fonti non concordano: 9:00-22:00 con ultimo ingresso 21:15 secondo Wikivoyage, 10:00-20:00 secondo altre. Qui è indicata la fascia comune; verifica il giorno stesso.",
+    "hoursSources": [
+      "https://en.wikivoyage.org/wiki/Shenzhen/Center",
+      "https://thetowerinfo.com/visit-ping-an-finance-center-observatory"
+    ],
+    "fee": {
+      "type": "paid",
+      "price": "CNY 200",
+      "note": "Prezzo di Wikivoyage; una fonte del 2024 indica CNY 180. Biglietteria al piano interrato o online"
+    },
+    "mapsQuery": "Ping An Finance Centre Free Sky observation deck Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linee 1 e 3, Shopping Park; linee 2 e 11, Futian",
+    "tip": "Guarda prima il meteo e la foschia: se dal basso non vedi la cima, rimanda.",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Ping_An_Finance_Centre_Shenzhen_China_%2836533732800%29.jpg/1280px-Ping_An_Finance_Centre_Shenzhen_China_%2836533732800%29.jpg",
+      "author": "Chris from Shenzhen, China",
+      "license": "CC BY-SA 2.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Ping_An_Finance_Centre_Shenzhen_China_(36533732800).jpg"
+    },
+    "sections": [
+      {
+        "title": "Storia",
+        "paragraphs": [
+          "Completato nel 2017 su progetto dello studio americano KPF, è alto 599 metri ed è il più alto di Shenzhen. La terrazza Free Sky è al 116° piano."
+        ]
+      },
+      {
+        "title": "Consigli",
+        "items": [
+          "Prima della salita c'è una breve presentazione, poi un ascensore molto veloce.",
+          "Il tramonto è il momento migliore: vedi la città sia di giorno sia illuminata.",
+          "Porta il passaporto per il biglietto."
+        ]
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Ping_An_Finance_Centre",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ping_An_Finance_Centre",
+      "https://en.wikivoyage.org/wiki/Shenzhen/Center",
+      "https://thetowerinfo.com/visit-ping-an-finance-center-observatory"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "futian-light-show",
+    "name": "Spettacolo di luci di Futian",
+    "localName": "福田中心区灯光秀",
+    "lat": 22.54414,
+    "lng": 114.05458,
+    "category": "night",
+    "worth": "recommended",
+    "worthReason": "Quarantatré grattacieli che si accendono insieme in un unico spettacolo: se capiti in una sera giusta è da non perdere.",
+    "summary": "Uno spettacolo di luci sulle facciate dei grattacieli del CBD di Futian, visto dalla Civic Square o dalla cima di Lianhuashan.",
+    "why": "Le facciate diventano un unico schermo che racconta la città con colori e animazioni, per circa un quarto d'ora. È gratuito e lo guardano migliaia di persone. Di solito si tiene solo il venerdì, il sabato e nei giorni festivi.",
+    "highlights": [
+      "Le facciate di 43 grattacieli animate insieme",
+      "La vista dalla vetta di Lianhuashan",
+      "La folla in piazza"
+    ],
+    "zone": "Civic Center",
+    "durationMinutes": 30,
+    "setting": "outdoor",
+    "hours": {
+      "5": [
+        [
+          "19:00",
+          "21:30"
+        ]
+      ],
+      "6": [
+        [
+          "19:00",
+          "21:30"
+        ]
+      ]
+    },
+    "hoursNote": "Schema abituale d'inverno: venerdì, sabato, festivi e vigilie, spettacoli alle 19:00, 20:00 e 21:00 di circa 15 minuti. Il calendario di dicembre 2026 non è stato trovato: un giovedì come il 10 dicembre di solito non c'è. Può saltare per maltempo.",
+    "hoursSources": [
+      "https://m.bendibao.com/show983253_3.html",
+      "https://www.sz.gov.cn/en_szgov/news/infocus/APEC2026/News/content/post_13067312.html"
+    ],
+    "preferredHours": [
+      [
+        "19:00",
+        "21:30"
+      ]
+    ],
+    "fee": {
+      "type": "free",
+      "note": "Per la Civic Square serve una prenotazione gratuita sul mini programma WeChat 福田中心区夜景灯光预约导引服务; la vetta di Lianhuashan è libera"
+    },
+    "mapsQuery": "Shenzhen Civic Center Square",
+    "accessMode": "transit",
+    "transitHint": "metro linee 2 e 4, Civic Center",
+    "tip": "Senza prenotazione sali sulla vetta di Lianhuashan almeno 30 minuti prima: c'è poco posto.",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Shenzhen_light_show_in_2025.jpg/1280px-Shenzhen_light_show_in_2025.jpg",
+      "author": "Renek78",
+      "license": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:Shenzhen_light_show_in_2025.jpg"
+    },
+    "sections": [
+      {
+        "title": "Cosa sapere",
+        "paragraphs": [
+          "Lo spettacolo è stato fermo da fine aprile a ottobre 2026 per un rinnovo completo dell'impianto. A novembre 2026 è tornato con un'edizione speciale per il vertice APEC.",
+          "I posti migliori sono la Civic Square (su prenotazione, quattro settori), la vetta di Lianhuashan (libera, affollata) e l'ingresso del Children's Palace."
+        ]
+      },
+      {
+        "title": "Consigli",
+        "items": [
+          "La prenotazione apre alle 10 di tre giorni prima e chi arriva tardi non entra.",
+          "Gli orari possono cambiare: controlla le notizie del distretto di Futian il giorno stesso."
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.sz.gov.cn/en_szgov/news/infocus/APEC2026/News/content/post_13067312.html",
+      "https://www.eyeshenzhen.com/content/2026-02/13/content_31947864.htm",
+      "https://m.bendibao.com/show983253_3.html"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "sea-world",
+    "name": "Sea World e la nave Minghua",
+    "localName": "海上世界",
+    "lat": 22.4864,
+    "lng": 113.9117,
+    "category": "night",
+    "worth": "must",
+    "worthReason": "La serata classica di Shekou: una nave da crociera francese incastrata nel cemento, intorno ristoranti e bar con gente da tutto il mondo.",
+    "summary": "Una piazza sul lungomare di Shekou costruita intorno alla Minghua, una vecchia nave passeggeri trasformata in albergo e ristoranti, con una fontana musicale la sera.",
+    "why": "Shekou è stata la prima zona della città aperta agli stranieri e qui si sente ancora: menu in inglese, bar, cucina di mezzo mondo accanto a quella cinese. La sera la piazza si illumina, la fontana suona e si cena all'aperto anche a dicembre.",
+    "highlights": [
+      "La nave Minghua, ex transatlantico francese",
+      "La fontana musicale la sera",
+      "Ristoranti e bar intorno al lago",
+      "Il Design Society a due passi"
+    ],
+    "zone": "Sea World",
+    "durationMinutes": 120,
+    "setting": "outdoor",
+    "meal": true,
+    "hours": null,
+    "hoursNote": "Piazza sempre aperta; ristoranti e bar hanno i loro orari. Fontana musicale dal martedì alla domenica verso le 19:30, 20:00 e 20:30 secondo il governo cittadino (una guida recente dice ogni ora dalle 19:00); niente spettacolo il lunedì.",
+    "hoursSources": [
+      "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Districts/NanshanDistrict/content/mpost_11884972.html",
+      "https://www.asiaundiscovered.com/sea-world-shenzhen/"
+    ],
+    "preferredHours": [
+      [
+        "18:30",
+        "22:00"
+      ]
+    ],
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "Sea World Shekou Minghua Ship Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linee 2 e 8, Sea World, uscita A",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Sea_World_in_Shekou_Shenzhen2021.jpg/1280px-Sea_World_in_Shekou_Shenzhen2021.jpg",
+      "author": "Charlie fong",
+      "license": "CC BY-SA 4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Sea_World_in_Shekou_Shenzhen2021.jpg"
+    },
+    "gallery": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/SZ_Shenzhen_Nanshan_Shekou_Sea_World_water_pool_Minghua_ship_April_2025_R12S_01.jpg/1280px-SZ_Shenzhen_Nanshan_Shekou_Sea_World_water_pool_Minghua_ship_April_2025_R12S_01.jpg",
+        "author": "Hoai Chonag Fornai",
+        "license": "CC0",
+        "link": "https://commons.wikimedia.org/wiki/File:SZ_Shenzhen_Nanshan_Shekou_Sea_World_water_pool_Minghua_ship_April_2025_R12S_01.jpg",
+        "caption": "La Minghua e la vasca della piazza"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E8%9B%87%E5%8F%A3_Shekou_%E6%B5%B7%E4%B8%8A%E4%B8%96%E7%95%8C_Sea_World_%E5%A4%9C%E5%B8%82_night_tourism_July_2024_R12S_08.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E8%9B%87%E5%8F%A3_Shekou_%E6%B5%B7%E4%B8%8A%E4%B8%96%E7%95%8C_Sea_World_%E5%A4%9C%E5%B8%82_night_tourism_July_2024_R12S_08.jpg",
+        "author": "MKaalei SZEO",
+        "license": "CC0",
+        "link": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E8%9B%87%E5%8F%A3_Shekou_%E6%B5%B7%E4%B8%8A%E4%B8%96%E7%95%8C_Sea_World_%E5%A4%9C%E5%B8%82_night_tourism_July_2024_R12S_08.jpg",
+        "caption": "Sea World la sera"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Storia",
+        "paragraphs": [
+          "La Minghua è stata varata in Francia nel 1962 con il nome Ancerville e navigava sulla rotta per il Madagascar. Comprata dalla Cina, nel 1983-84 arrivò a Shekou: pescava troppo per il canale previsto, così l'acqua fu prosciugata e lo scafo fissato nel cemento.",
+          "La zona era stata sviluppata da China Merchants come porta della riforma economica. Da allora Shekou è il quartiere degli stranieri di Shenzhen."
+        ]
+      },
+      {
+        "title": "Cosa fare",
+        "paragraphs": [
+          "Fare il giro del lago di sera, cenare su una delle terrazze, bere qualcosa nei bar intorno alla piazza. A cinque minuti ci sono il Design Society e il parco costiero di Taizi Bay."
+        ]
+      },
+      {
+        "title": "Consigli",
+        "items": [
+          "Il lunedì niente fontana.",
+          "Qui i menu in inglese sono comuni e molti locali accettano carte estere, ma tieni Alipay.",
+          "Per tornare in centro la metro chiude verso mezzanotte: dopo serve Didi."
+        ]
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Sea_World_(Shenzhen)",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sea_World_(Shenzhen)",
+      "https://en.wikipedia.org/wiki/Minghua_(ship)",
+      "https://www.eyeshenzhen.com/content/2025-09/17/content_31656861.htm",
+      "https://www.asiaundiscovered.com/sea-world-shenzhen/"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "design-society",
+    "name": "Design Society (Sea World Culture and Arts Center)",
+    "localName": "海上世界文化艺术中心",
+    "lat": 22.48316,
+    "lng": 113.91203,
+    "category": "museums",
+    "worth": "recommended",
+    "worthReason": "Un edificio di Fumihiko Maki affacciato sul mare, con mostre di design e terrazze aperte: bello anche solo da attraversare.",
+    "summary": "Il centro culturale di Shekou progettato dal premio Pritzker Fumihiko Maki, con gallerie di design, negozi e terrazze sulla baia.",
+    "why": "I tre volumi che sporgono verso il mare guardano Hong Kong e la baia; dentro ci sono mostre di design e architettura, una libreria e caffè. Le parti comuni e le terrazze sono gratuite. È a cinque minuti dalla piazza di Sea World.",
+    "highlights": [
+      "L'architettura di Fumihiko Maki",
+      "Le terrazze sulla baia",
+      "Mostre di design a pagamento",
+      "Libreria e negozi di design"
+    ],
+    "zone": "Sea World",
+    "durationMinutes": 60,
+    "setting": "indoor",
+    "hours": {
+      "1": [
+        [
+          "10:00",
+          "19:00"
+        ]
+      ],
+      "2": [
+        [
+          "10:00",
+          "19:00"
+        ]
+      ],
+      "3": [
+        [
+          "10:00",
+          "19:00"
+        ]
+      ],
+      "4": [
+        [
+          "10:00",
+          "19:00"
+        ]
+      ],
+      "5": [
+        [
+          "10:00",
+          "19:00"
+        ]
+      ],
+      "0": [
+        [
+          "10:00",
+          "21:00"
+        ]
+      ],
+      "6": [
+        [
+          "10:00",
+          "21:00"
+        ]
+      ]
+    },
+    "hoursNote": "Orari delle gallerie dal sito ufficiale (in versione beta, forse non aggiornato); l'edificio apre 10:00-22:00. Ultimo ingresso 30 minuti prima. Il programma delle mostre di fine 2026 non è stato verificato.",
+    "hoursSources": [
+      "https://www.designsociety.cn/"
+    ],
+    "fee": {
+      "type": "paid",
+      "note": "Prezzo secondo la mostra; spazi comuni gratuiti"
+    },
+    "mapsQuery": "Sea World Culture and Arts Center Shekou",
+    "accessMode": "transit",
+    "transitHint": "metro linee 2 e 8, Sea World",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/%E6%B5%B7%E4%B8%8A%E4%B8%96%E7%95%8C%E6%96%87%E5%8C%96%E8%89%BA%E6%9C%AF%E4%B8%AD%E5%BF%83_2.jpg/1280px-%E6%B5%B7%E4%B8%8A%E4%B8%96%E7%95%8C%E6%96%87%E5%8C%96%E8%89%BA%E6%9C%AF%E4%B8%AD%E5%BF%83_2.jpg",
+      "author": "Mx. Granger",
+      "license": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E4%B8%8A%E4%B8%96%E7%95%8C%E6%96%87%E5%8C%96%E8%89%BA%E6%9C%AF%E4%B8%AD%E5%BF%83_2.jpg"
+    },
+    "sections": [
+      {
+        "title": "Storia",
+        "paragraphs": [
+          "Aperto a dicembre 2017, è stato progettato da Fumihiko Maki. Design Society è gestito da China Merchants Shekou; il Victoria and Albert Museum di Londra è stato partner per anni con una propria galleria, ma la collaborazione oggi è conclusa."
+        ]
+      },
+      {
+        "title": "Consigli",
+        "items": [
+          "Sali sulle terrazze per la vista sulla baia al tramonto.",
+          "Controlla le mostre in corso all'ingresso prima di comprare il biglietto."
+        ]
+      }
+    ],
+    "website": "https://www.designsociety.cn/",
+    "wiki": "https://en.wikipedia.org/wiki/Sea_World_Culture_and_Arts_Center",
+    "sources": [
+      "https://www.designsociety.cn/",
+      "https://www.vam.ac.uk/info/va-at-design-society-shekou",
+      "https://en.wikipedia.org/wiki/Sea_World_Culture_and_Arts_Center"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "nantou-old-town",
+    "name": "Città vecchia di Nantou",
+    "localName": "南头古城",
+    "lat": 22.54485,
+    "lng": 113.91568,
+    "category": "culture",
+    "worth": "must",
+    "worthReason": "La radice storica di Shenzhen: una cittadella con 1.700 anni di storia dove oggi vivono famiglie, botteghe e caffè.",
+    "summary": "L'antico capoluogo della contea di Xin'an, che governava Shenzhen e Hong Kong, oggi un quartiere vissuto con porta Ming, templi, vicoli e locali nuovi.",
+    "why": "In una città nata negli anni Ottanta, qui trovi la parte vecchia: la porta sud di epoca Ming, la sede dell'antica contea, il tempio di Guandi e le sale degli antenati, mescolati a case abitate, negozi di design e piccole trattorie. È il posto giusto per vedere come la città antica e quella nuova convivono.",
+    "highlights": [
+      "La porta sud di epoca Ming",
+      "L'ufficio dell'antica contea di Xin'an",
+      "Il tempio di Guandi e le sale degli antenati",
+      "Vicoli con caffè, botteghe e snack"
+    ],
+    "zone": "Nantou",
+    "durationMinutes": 120,
+    "setting": "outdoor",
+    "hours": null,
+    "hoursNote": "Le strade sono sempre aperte; i negozi aprono verso le 11 e chiudono verso le 21. Il museo interno è aperto 10:00-17:00 (ultimo ingresso 16:30), chiuso il lunedì, gratuito.",
+    "hoursSources": [
+      "https://www.eyeshenzhen.com/content/2023-05/11/content_30192584.htm"
+    ],
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "Nantou Ancient City South Gate Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linea 12, Nantou Ancient City; linea 1, Taoyuan",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/%E5%8D%97%E5%A4%B4%E5%8F%A4%E5%9F%8E%E5%8D%97%E9%97%A82022.jpg/1280px-%E5%8D%97%E5%A4%B4%E5%8F%A4%E5%9F%8E%E5%8D%97%E9%97%A82022.jpg",
+      "author": "Iswzo",
+      "license": "CC BY-SA 4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:%E5%8D%97%E5%A4%B4%E5%8F%A4%E5%9F%8E%E5%8D%97%E9%97%A82022.jpg"
+    },
+    "gallery": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Tofu_shop_-_Nantou_-_20160827.jpg/1280px-Tofu_shop_-_Nantou_-_20160827.jpg",
+        "author": "DragonSamYU",
+        "license": "CC BY-SA 4.0",
+        "link": "https://commons.wikimedia.org/wiki/File:Tofu_shop_-_Nantou_-_20160827.jpg",
+        "caption": "Una bottega di tofu nei vicoli"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Storia",
+        "paragraphs": [
+          "La storia del luogo si fa risalire al 331, sotto la dinastia Jin orientale. Dal 1573 fu sede della contea di Xin'an, che amministrava l'attuale Shenzhen e anche Hong Kong.",
+          "Negli ultimi anni il quartiere è stato restaurato senza svuotarlo: accanto ai monumenti ci sono ancora case popolari e attività di quartiere."
+        ]
+      },
+      {
+        "title": "Cosa vedere",
+        "paragraphs": [
+          "Entra dalla porta sud e segui la via principale verso nord: incontri l'ufficio della contea, la sala della corporazione di Dongguan, la sala del clan Wen e il tempio di Guandi. Il museo racconta la città con circa 300 oggetti."
+        ]
+      },
+      {
+        "title": "Consigli",
+        "items": [
+          "Il museo è chiuso il lunedì, le strade no.",
+          "Fermati a mangiare qualcosa nei vicoli: ci sono snack cantonesi e caffè.",
+          "Si combina bene con Shekou e Sea World, a 15 minuti di Didi."
+        ]
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Nantou_(historic_town)",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Nantou_(historic_town)",
+      "https://www.eyeshenzhen.com/content/2023-05/11/content_30192584.htm",
+      "https://www.eastchinatrip.com/nantou-ancient-city-shenzhen-guide/"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "oct-loft",
+    "name": "OCT Loft",
+    "localName": "华侨城创意文化园",
+    "lat": 22.54122,
+    "lng": 113.98862,
+    "category": "culture",
+    "worth": "recommended",
+    "worthReason": "Vecchie fabbriche trasformate in gallerie, librerie e caffè: la Shenzhen creativa, rilassata e gratuita.",
+    "summary": "Un ex quartiere industriale di OCT diviso in due zone, con gallerie d'arte, studi di design, librerie indipendenti e caffè sotto gli alberi.",
+    "why": "È il posto per una mattina lenta: si cammina tra capannoni dipinti, si entra in una libreria, si guarda una mostra di arte contemporanea e si beve un caffè buono. Qui c'è OCAT, uno dei primi spazi non profit di arte contemporanea in Cina.",
+    "highlights": [
+      "OCAT, centro di arte contemporanea",
+      "Old Heaven Books, libreria e dischi",
+      "Capannoni con murales e negozi di design",
+      "Caffè sotto gli alberi"
+    ],
+    "zone": "OCT",
+    "durationMinutes": 90,
+    "setting": "mixed",
+    "hours": null,
+    "hoursNote": "Le strade sono sempre aperte. Negozi in genere 11:00-21:00. OCAT e la OCT Art & Design Gallery sono aperti 10:00-17:30, chiusi il lunedì.",
+    "hoursSources": [
+      "https://www.e-flux.com/directory/7924/ocat-shenzhen",
+      "https://www.eastchinatrip.com/shenzhen-oct-loft-creative-culture-park-guide/"
+    ],
+    "fee": {
+      "type": "free",
+      "note": "Le mostre possono avere un biglietto"
+    },
+    "mapsQuery": "OCT Loft Creative Culture Park Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linea 1, Qiaocheng East (uscita A); linea 2, Qiaocheng North",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/OCT_LOFT%2C_SHENZHEN.jpg/1280px-OCT_LOFT%2C_SHENZHEN.jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:OCT_LOFT,_SHENZHEN.jpg"
+    },
+    "gallery": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/OCT_LOFT%2C_SHENZHEN_%2819%29.jpg/1280px-OCT_LOFT%2C_SHENZHEN_%2819%29.jpg",
+        "author": "Dinkun Chen",
+        "license": "CC BY-SA 4.0",
+        "link": "https://commons.wikimedia.org/wiki/File:OCT_LOFT,_SHENZHEN_(19).jpg",
+        "caption": "Un capannone della zona sud"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Cosa vedere",
+        "paragraphs": [
+          "La zona sud ha LOFT53, il mercato del fine settimana F3 e lo spazio E5. La zona nord, dall'altra parte della strada, ha la libreria Old Heaven Books e il negozio IM LOFTSHOP.",
+          "Poco lontano, sullo Shennan Boulevard, c'è il He Xiangning Art Museum, gratuito."
+        ]
+      },
+      {
+        "title": "Consigli",
+        "items": [
+          "Il lunedì le gallerie sono chiuse: meglio un altro giorno.",
+          "Molti negozietti aprono solo dopo le 13."
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.eastchinatrip.com/shenzhen-oct-loft-creative-culture-park-guide/",
+      "https://www.e-flux.com/directory/7924/ocat-shenzhen",
+      "https://www.eyeshenzhen.com/content/2022-09/28/content_25390048.htm"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "shenzhen-bay-park",
+    "name": "Shenzhen Bay Park",
+    "localName": "深圳湾公园",
+    "lat": 22.52203,
+    "lng": 113.95811,
+    "category": "nature",
+    "worth": "recommended",
+    "worthReason": "Chilometri di lungomare gratuito con vista su Hong Kong: a dicembre arrivano gli uccelli migratori.",
+    "summary": "Un lungo parco costiero sulla baia di Shenzhen, tra Futian e Nanshan, con passeggiata, pista ciclabile e la vista sul ponte per Hong Kong.",
+    "why": "È il posto dove i residenti vanno a camminare, correre e guardare il tramonto. Dall'altra parte dell'acqua ci sono le colline dei Nuovi Territori di Hong Kong. In inverno sulle distese di fango con la bassa marea si vedono aironi e spatole minori.",
+    "highlights": [
+      "Tramonto sulla baia",
+      "Vista sul ponte di Shenzhen Bay e su Hong Kong",
+      "Uccelli migratori d'inverno",
+      "Pista ciclabile lungo il mare"
+    ],
+    "zone": "Shenzhen Bay",
+    "durationMinutes": 90,
+    "setting": "outdoor",
+    "hours": {
+      "0": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "1": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "2": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "3": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "4": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "5": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "6": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ]
+    },
+    "hoursSources": [
+      "https://www.sz.gov.cn/en_szgov/news/infocus/park/csgy/content/post_11027359.html"
+    ],
+    "preferredHours": [
+      [
+        "16:00",
+        "18:30"
+      ]
+    ],
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "Shenzhen Bay Park",
+    "accessMode": "transit",
+    "transitHint": "metro linea 9, Shenzhen Bay Park (uscita E); linea 2, Houhai per il tratto ovest",
+    "tip": "Il parco è lungo più di dieci chilometri: scegli un tratto. Quello tra Houhai e il ponte è il più panoramico.",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Shenzhen_Bay_Park_-_2019-12-09_-_1.jpg/1280px-Shenzhen_Bay_Park_-_2019-12-09_-_1.jpg",
+      "author": "Mx. Granger",
+      "license": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:Shenzhen_Bay_Park_-_2019-12-09_-_1.jpg"
+    },
+    "gallery": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Shenzhen_Bay_Bridge_To_HK_on_Shenzhen_Side.jpg/1280px-Shenzhen_Bay_Bridge_To_HK_on_Shenzhen_Side.jpg",
+        "author": "Sparktour",
+        "license": "CC BY-SA 4.0",
+        "link": "https://commons.wikimedia.org/wiki/File:Shenzhen_Bay_Bridge_To_HK_on_Shenzhen_Side.jpg",
+        "caption": "Il ponte di Shenzhen Bay verso Hong Kong"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Cosa fare",
+        "paragraphs": [
+          "Si può camminare o noleggiare una bici con le app di bike sharing. Lungo il percorso ci sono spiagge di sassi, mangrovie, prati e chioschi.",
+          "Il tratto est arriva fino a OCT Harbour e al parco delle mangrovie di Futian."
+        ]
+      },
+      {
+        "title": "Consigli",
+        "items": [
+          "Porta acqua e crema: c'è poca ombra.",
+          "Il binocolo è utile per gli uccelli in inverno."
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.sz.gov.cn/en_szgov/news/infocus/park/csgy/content/post_11027359.html",
+      "https://www.travelofchina.com/shenzhen-bay-park-free-entry-rare-birds-and-a-clear-view-into-hong-kong/"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "dongmen",
+    "name": "Dongmen, la via pedonale",
+    "localName": "东门步行街",
+    "lat": 22.54829,
+    "lng": 114.11434,
+    "category": "markets",
+    "worth": "recommended",
+    "worthReason": "Il mercato da cui è nata la città, oggi un dedalo di negozi economici e cibo di strada: caotico e vivo.",
+    "summary": "Il quartiere commerciale più vecchio di Shenzhen, nato attorno al mercato che ha dato il nome alla città, oggi tutto pedonale.",
+    "why": "Qui c'era Shenzhen Xu, il mercato del villaggio da cui la metropoli prende il nome. Oggi è un intrico di vie piene di vestiti economici, scarpe, snack e gente di ogni età. Di sera si riempie ancora di più.",
+    "highlights": [
+      "Il vecchio mercato da cui viene il nome della città",
+      "Cibo di strada e il food court Dongmending",
+      "Negozi economici di vestiti e accessori",
+      "La targa del primo McDonald's della Cina continentale"
+    ],
+    "zone": "Dongmen",
+    "durationMinutes": 90,
+    "setting": "outdoor",
+    "hours": null,
+    "hoursNote": "Le vie sono sempre aperte; i negozi aprono la mattina tardi e restano aperti fino a sera.",
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "Dongmen Pedestrian Street Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linee 1 e 3, Laojie, uscita A",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E6%9D%B1%E9%96%80_Dongmen_%E8%80%81%E8%A1%97_Lao_Jie_%E6%AD%A5%E8%A1%8C%E8%A1%97_pedestrian_street_July_2025_N13P_35.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E6%9D%B1%E9%96%80_Dongmen_%E8%80%81%E8%A1%97_Lao_Jie_%E6%AD%A5%E8%A1%8C%E8%A1%97_pedestrian_street_July_2025_N13P_35.jpg",
+      "author": "HOISAIWIM TUNGWAH",
+      "license": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E6%9D%B1%E9%96%80_Dongmen_%E8%80%81%E8%A1%97_Lao_Jie_%E6%AD%A5%E8%A1%8C%E8%A1%97_pedestrian_street_July_2025_N13P_35.jpg"
+    },
+    "gallery": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E6%9D%B1%E9%96%80%E9%A3%9F%E8%A1%97_Dongmen_Pedestrian_Street_night_November_2024_R12S_17.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E6%9D%B1%E9%96%80%E9%A3%9F%E8%A1%97_Dongmen_Pedestrian_Street_night_November_2024_R12S_17.jpg",
+        "author": "TWMEAU rOEPPOUL",
+        "license": "CC0",
+        "link": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E6%9D%B1%E9%96%80%E9%A3%9F%E8%A1%97_Dongmen_Pedestrian_Street_night_November_2024_R12S_17.jpg",
+        "caption": "Dongmen la sera"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Storia",
+        "paragraphs": [
+          "Il mercato di Shenzhen Xu ha circa trecento anni. Le vie sono state chiuse al traffico nel 1999 e oggi ci passano centinaia di migliaia di persone al giorno.",
+          "Nell'ottobre 1990 qui ha aperto il primo McDonald's della Cina continentale."
+        ]
+      },
+      {
+        "title": "Consigli",
+        "items": [
+          "Tieni d'occhio il telefono nella folla.",
+          "Attento ai motorini elettrici anche nelle vie pedonali.",
+          "Per mangiare prova il food court Dongmending (uscita C della metro)."
+        ]
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Dongmen,_Shenzhen",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dongmen,_Shenzhen",
+      "https://www.szlh.gov.cn/English/exploring/shoppingdining/content/post_7979273.html",
+      "https://en.wikivoyage.org/wiki/Shenzhen/Center"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "dafen",
+    "name": "Dafen, il villaggio dei pittori",
+    "localName": "大芬油画村",
+    "lat": 22.61264,
+    "lng": 114.13127,
+    "category": "culture",
+    "worth": "recommended",
+    "worthReason": "Un villaggio dove si dipingono a mano migliaia di quadri: un pezzo curioso e unico della Shenzhen fabbrica del mondo.",
+    "summary": "Un quartiere di Longgang con più di mille gallerie e laboratori dove si copiano capolavori e oggi si dipinge anche arte originale.",
+    "why": "Cammini tra vicoli coperti di tele: Van Gogh, Monet, ritratti su ordinazione, e pittori che lavorano davanti alla bottega. Per decenni da qui è uscita gran parte dei quadri a olio venduti nel mondo. Oggi molti artisti fanno opere proprie e c'è un museo d'arte.",
+    "highlights": [
+      "Pittori al lavoro nei vicoli",
+      "Copie di capolavori su ordinazione",
+      "Il Dafen Art Museum",
+      "Cornici e colori a buon prezzo"
+    ],
+    "zone": "Dafen",
+    "durationMinutes": 120,
+    "setting": "outdoor",
+    "hours": null,
+    "hoursNote": "Il villaggio è sempre aperto; le gallerie aprono in genere 9:30-18:30. Il Dafen Art Museum è aperto 9:30-17:30 (ultimo ingresso 17:00), chiuso il lunedì.",
+    "hoursSources": [
+      "https://www.sz.gov.cn/en_szgov/aboutsz/photos/content/post_12264255.html",
+      "https://www.chinahighlights.com/shenzhen/attraction/dafen-oil-painting-village.htm"
+    ],
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "Dafen Oil Painting Village Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linea 3, Dafen, uscita A1",
+    "gettingThere": "Linea 3 fino a Dafen: dal centro di Futian circa 35-40 minuti. In Didi circa 30 minuti.",
+    "tip": "Se compri, chiedi un quadro dipinto a mano: alcune tele sono stampe ritoccate. Il trasporto si fa arrotolando la tela.",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/2025_in_Dafen_Oil_Painting_Village_02.jpg/1280px-2025_in_Dafen_Oil_Painting_Village_02.jpg",
+      "author": "Renek78",
+      "license": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:2025_in_Dafen_Oil_Painting_Village_02.jpg"
+    },
+    "gallery": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Artists_at_work_in_Dafen_Oil_Painting_Village.jpg/1280px-Artists_at_work_in_Dafen_Oil_Painting_Village.jpg",
+        "author": "Mx. Granger",
+        "license": "CC0",
+        "link": "https://commons.wikimedia.org/wiki/File:Artists_at_work_in_Dafen_Oil_Painting_Village.jpg",
+        "caption": "Pittori al lavoro"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/2025_in_Dafen_Oil_Painting_Village_03.jpg/1280px-2025_in_Dafen_Oil_Painting_Village_03.jpg",
+        "author": "Renek78",
+        "license": "CC0",
+        "link": "https://commons.wikimedia.org/wiki/File:2025_in_Dafen_Oil_Painting_Village_03.jpg",
+        "caption": "Un vicolo di gallerie nel 2025"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Storia",
+        "paragraphs": [
+          "Dal 1989 un mercante di Hong Kong, Huang Jiang, iniziò a far copiare quadri a olio qui, dove la manodopera costava poco ed era vicino al confine. Al culmine Dafen produceva una parte enorme dei quadri a olio venduti in Europa e negli Stati Uniti.",
+          "Oggi nell'area lavorano circa ottomila persone e più di quattrocento artisti fanno opere originali. Il museo d'arte è stato aperto nel 2007."
+        ]
+      },
+      {
+        "title": "Consigli",
+        "items": [
+          "Il lunedì il museo è chiuso, il villaggio no.",
+          "Un ritratto da una foto richiede qualche giorno: chiedi tempi e prezzo prima.",
+          "Si combina con Gankeng, a 20 minuti di Didi."
+        ]
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Dafen",
+    "sources": [
+      "https://www.sz.gov.cn/en_szgov/aboutsz/photos/content/post_12264255.html",
+      "https://www.chinahighlights.com/shenzhen/attraction/dafen-oil-painting-village.htm",
+      "https://en.wikivoyage.org/wiki/Shenzhen/East"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "xianhu-botanical-garden",
+    "name": "Giardino botanico di Xianhu (Fairy Lake)",
+    "localName": "仙湖植物园",
+    "lat": 22.58079,
+    "lng": 114.17574,
+    "category": "nature",
+    "worth": "recommended",
+    "worthReason": "Il parco più bello di Shenzhen, ai piedi del monte Wutong, con un lago, una foresta fossile e il tempio Hongfa.",
+    "summary": "Un grande giardino botanico sulle pendici del monte Wutong, con migliaia di specie, un lago e il tempio buddista Hongfa.",
+    "why": "È verde vero, lontano dai grattacieli: sentieri tra cicadi, bambù, piante del deserto e una foresta di tronchi fossili. In alto c'è il tempio Hongfa, sempre pieno di fedeli. Si passa facilmente mezza giornata.",
+    "highlights": [
+      "Il lago e i padiglioni",
+      "La foresta fossile e il museo dei fossili",
+      "Il giardino delle cicadi",
+      "Il tempio Hongfa"
+    ],
+    "zone": "Xianhu",
+    "durationMinutes": 180,
+    "setting": "outdoor",
+    "hours": {
+      "0": [
+        [
+          "06:00",
+          "21:30"
+        ]
+      ],
+      "1": [
+        [
+          "06:00",
+          "21:30"
+        ]
+      ],
+      "2": [
+        [
+          "06:00",
+          "21:30"
+        ]
+      ],
+      "3": [
+        [
+          "06:00",
+          "21:30"
+        ]
+      ],
+      "4": [
+        [
+          "06:00",
+          "21:30"
+        ]
+      ],
+      "5": [
+        [
+          "06:00",
+          "21:30"
+        ]
+      ],
+      "6": [
+        [
+          "06:00",
+          "21:30"
+        ]
+      ]
+    },
+    "hoursNote": "Alcune guide indicano orari più brevi. Il museo dei fossili è aperto 8:00-18:00, chiuso il lunedì.",
+    "hoursSources": [
+      "https://travelchinaguide.com/attraction/guangdong/shenzhen/fairylake-botanical-garden.htm",
+      "https://en.wikivoyage.org/wiki/Shenzhen/Center"
+    ],
+    "fee": {
+      "type": "paid",
+      "price": "CNY 15",
+      "note": "Dalle 8 alle 18; gratis prima e dopo. Navetta interna CNY 3-10"
+    },
+    "mapsQuery": "Fairy Lake Botanical Garden Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linee 2 e 8, Liantang o Xianhu Road, poi circa 1 km a piedi",
+    "tip": "Prendi la navetta interna fino al tempio e scendi a piedi verso il lago.",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/FAIRYLAKE_BOTANICAL_GARDEN.jpg/1280px-FAIRYLAKE_BOTANICAL_GARDEN.jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:FAIRYLAKE_BOTANICAL_GARDEN.jpg"
+    },
+    "sections": [
+      {
+        "title": "Storia",
+        "paragraphs": [
+          "Fondato nel 1983 e aperto nel 1988, copre circa 600 ettari ed è gestito insieme all'Accademia delle scienze cinese. Ha migliaia di specie in diciassette giardini a tema."
+        ]
+      },
+      {
+        "title": "Consigli",
+        "items": [
+          "Il biglietto si paga con un codice QR all'ingresso.",
+          "Porta scarpe comode: le distanze sono grandi.",
+          "Nei giorni del primo e quindicesimo giorno del mese lunare il tempio è affollatissimo."
+        ]
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Fairy_Lake_Botanical_Garden",
+    "sources": [
+      "https://travelchinaguide.com/attraction/guangdong/shenzhen/fairylake-botanical-garden.htm",
+      "https://en.wikivoyage.org/wiki/Shenzhen/Center",
+      "https://zh.wikipedia.org/wiki/仙湖植物园"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "hongfa-temple",
+    "name": "Tempio Hongfa",
+    "localName": "弘法寺",
+    "lat": 22.58018,
+    "lng": 114.17729,
+    "category": "temples",
+    "worth": "recommended",
+    "worthReason": "Il tempio buddista più frequentato della città, sulla collina sopra il lago di Xianhu: incenso, monaci e una vista sul verde.",
+    "summary": "Un grande monastero buddista costruito tra il 1985 e il 1992 sulle pendici del monte Wutong, dentro il giardino botanico.",
+    "why": "È un tempio vivo, con fedeli che bruciano incenso e monaci che recitano. Le sale salgono una dopo l'altra lungo la collina. È uno dei pochi grandi templi costruiti in Cina dopo il 1949.",
+    "highlights": [
+      "La salita lungo l'asse delle sale",
+      "La sala principale del Buddha",
+      "La mensa vegetariana del tempio"
+    ],
+    "zone": "Xianhu",
+    "durationMinutes": 60,
+    "setting": "mixed",
+    "hours": {
+      "0": [
+        [
+          "08:00",
+          "18:30"
+        ]
+      ],
+      "1": [
+        [
+          "08:00",
+          "18:30"
+        ]
+      ],
+      "2": [
+        [
+          "08:00",
+          "18:30"
+        ]
+      ],
+      "3": [
+        [
+          "08:00",
+          "18:30"
+        ]
+      ],
+      "4": [
+        [
+          "08:00",
+          "18:30"
+        ]
+      ],
+      "5": [
+        [
+          "08:00",
+          "18:30"
+        ]
+      ],
+      "6": [
+        [
+          "08:00",
+          "18:30"
+        ]
+      ]
+    },
+    "hoursNote": "Orario da una sola fonte. Si entra dal giardino botanico, che ha il suo biglietto. Molto affollato il primo e il quindicesimo giorno del mese lunare.",
+    "hoursSources": [
+      "https://au.trip.com/travel-guide/shenzhen/hongfa-temple-10521332/"
+    ],
+    "fee": {
+      "type": "free",
+      "note": "Si paga solo il biglietto del giardino botanico (CNY 15 dalle 8 alle 18)"
+    },
+    "mapsQuery": "Hongfa Temple Fairy Lake Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linee 2 e 8, Xianhu Road, poi navetta del giardino",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Hongfa_Temple%2C_Shenzhen_009.jpg/1280px-Hongfa_Temple%2C_Shenzhen_009.jpg",
+      "author": "Huangdan2060",
+      "license": "CC BY 4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Hongfa_Temple,_Shenzhen_009.jpg"
+    },
+    "sections": [
+      {
+        "title": "Storia",
+        "paragraphs": [
+          "Costruito sotto la guida del maestro chan Benhuan e consacrato nel giugno 1992, è descritto come il primo nuovo tempio buddista costruito in Cina dopo il 1949. Occupa più di 30.000 metri quadrati."
+        ]
+      },
+      {
+        "title": "Consigli",
+        "items": [
+          "Spalle e ginocchia coperte, niente foto alle persone che pregano.",
+          "La mensa vegetariana serve solo a orari fissi e con lunghe code."
+        ]
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Hongfa_Temple",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hongfa_Temple",
+      "https://zh.wikipedia.org/wiki/弘法寺_(深圳)",
+      "https://en.wikivoyage.org/wiki/Shenzhen/Center"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "hakka-walled-village",
+    "name": "Villaggio fortificato di Crane Lake (museo hakka di Longgang)",
+    "localName": "鹤湖新居",
+    "lat": 22.73089,
+    "lng": 114.26107,
+    "category": "culture",
+    "worth": "recommended",
+    "worthReason": "Una delle più grandi case fortificate hakka della Cina, silenziosa e gratuita: la Shenzhen prima della città.",
+    "summary": "Un enorme complesso fortificato costruito dalla famiglia Luo tra il Settecento e il 1817, oggi museo della cultura hakka.",
+    "why": "Mura alte, torri agli angoli, centinaia di stanze intorno a cortili e sale degli antenati: è il modo in cui vivevano gli hakka, gente arrivata dal nord che costruiva case-fortezza per difendersi. Dentro ci sono attrezzi, mobili e foto della vita contadina. Di solito c'è pochissima gente.",
+    "highlights": [
+      "Le mura e le torri d'angolo",
+      "Le sale degli antenati della famiglia Luo",
+      "Gli attrezzi della vita contadina hakka",
+      "Il pozzo quadrato"
+    ],
+    "zone": "Longgang centro",
+    "durationMinutes": 90,
+    "setting": "mixed",
+    "hours": {
+      "0": [
+        [
+          "09:00",
+          "17:30"
+        ]
+      ],
+      "2": [
+        [
+          "09:00",
+          "17:30"
+        ]
+      ],
+      "3": [
+        [
+          "09:00",
+          "17:30"
+        ]
+      ],
+      "4": [
+        [
+          "09:00",
+          "17:30"
+        ]
+      ],
+      "5": [
+        [
+          "09:00",
+          "17:30"
+        ]
+      ],
+      "6": [
+        [
+          "09:00",
+          "17:30"
+        ]
+      ]
+    },
+    "hoursNote": "Chiuso il lunedì, aperto se il lunedì è festivo.",
+    "hoursSources": [
+      "https://www.lg.gov.cn/english/travel/culture/content/post_12840953.html"
+    ],
+    "fee": {
+      "type": "free",
+      "note": "Gratuito secondo il governo di Longgang"
+    },
+    "mapsQuery": "Longgang Hakka Culture Museum Crane Lake",
+    "accessMode": "transit",
+    "transitHint": "metro linea 3, Nanlian (uscita C1), o linea 16, Longyuan",
+    "gettingThere": "La linea 3 da Futian impiega circa un'ora; in Didi 45-50 minuti.",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Crane_Lake_Wei_%28Longgang_Museum_of_Hakka_Culture%29_2.jpg/1280px-Crane_Lake_Wei_%28Longgang_Museum_of_Hakka_Culture%29_2.jpg",
+      "author": "Mx. Granger",
+      "license": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:Crane_Lake_Wei_(Longgang_Museum_of_Hakka_Culture)_2.jpg"
+    },
+    "gallery": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Crane_Lake_Wei_%28Longgang_Museum_of_Hakka_Culture%29_1.jpg/1280px-Crane_Lake_Wei_%28Longgang_Museum_of_Hakka_Culture%29_1.jpg",
+        "author": "Mx. Granger",
+        "license": "CC0",
+        "link": "https://commons.wikimedia.org/wiki/File:Crane_Lake_Wei_(Longgang_Museum_of_Hakka_Culture)_1.jpg",
+        "caption": "Un cortile interno"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Square_well_%28Longgang_Museum_of_Hakka_Culture%29.jpg/1280px-Square_well_%28Longgang_Museum_of_Hakka_Culture%29.jpg",
+        "author": "Mx. Granger",
+        "license": "CC0",
+        "link": "https://commons.wikimedia.org/wiki/File:Square_well_(Longgang_Museum_of_Hakka_Culture).jpg",
+        "caption": "Il pozzo quadrato"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Storia",
+        "paragraphs": [
+          "Lo costruì Luo Ruifeng, un hakka arrivato da Xingning: i lavori iniziarono sotto l'imperatore Qianlong e il corpo principale fu finito nel 1817. Copre circa 25.000 metri quadrati.",
+          "Il nome viene dal lago e dai prati dove un tempo si posavano le gru. Dal 1996 è il museo del folklore hakka di Longgang."
+        ]
+      },
+      {
+        "title": "Consigli",
+        "items": [
+          "Il lunedì è chiuso.",
+          "Si combina con Gankeng o Dafen nella stessa giornata, in Didi.",
+          "Le didascalie in inglese sono poche: un traduttore con fotocamera aiuta."
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.lg.gov.cn/english/travel/culture/content/post_12840953.html",
+      "https://www.lg.gov.cn/english/travel/attractions/content/post_1738919.html",
+      "https://en.wikivoyage.org/wiki/Shenzhen/East"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "dapeng-fortress",
+    "name": "Fortezza di Dapeng",
+    "localName": "大鹏所城",
+    "lat": 22.59787,
+    "lng": 114.50769,
+    "category": "culture",
+    "worth": "recommended",
+    "worthReason": "Una fortezza Ming del 1394 ancora abitata, in riva al mare: la gita fuori città più bella, se hai un giorno intero.",
+    "summary": "Una cittadella militare costruita contro i pirati giapponesi, con mura, porte, case di generali e vicoli oggi pieni di locande e caffè.",
+    "why": "È la fortezza Ming meglio conservata della Cina sud-orientale e ha dato a Shenzhen il soprannome di Pengcheng. Dentro le mura si cammina tra case basse, templi e la residenza del generale Lai Enjue, che nel 1839 combatté contro gli inglesi. Vicino ci sono le spiagge della penisola di Dapeng.",
+    "highlights": [
+      "Le mura e la porta sud",
+      "La residenza del generale Lai Enjue",
+      "Il tempio di Tianhou",
+      "Vicoli con locande e caffè"
+    ],
+    "zone": "Dapeng",
+    "durationMinutes": 150,
+    "setting": "outdoor",
+    "hours": {
+      "0": [
+        [
+          "09:00",
+          "18:00"
+        ]
+      ],
+      "1": [
+        [
+          "09:00",
+          "18:00"
+        ]
+      ],
+      "2": [
+        [
+          "09:00",
+          "18:00"
+        ]
+      ],
+      "3": [
+        [
+          "09:00",
+          "18:00"
+        ]
+      ],
+      "4": [
+        [
+          "09:00",
+          "18:00"
+        ]
+      ],
+      "5": [
+        [
+          "09:00",
+          "18:00"
+        ]
+      ],
+      "6": [
+        [
+          "09:00",
+          "18:00"
+        ]
+      ]
+    },
+    "hoursNote": "Orari del governo di Dapeng (2025) per le sale museali; i vicoli sono accessibili più a lungo. Non è indicato un giorno di chiusura, ma alcune sale potrebbero chiudere il lunedì.",
+    "hoursSources": [
+      "https://www.dpxq.gov.cn/english/travel/culturalattractions/content/post_3361416.html"
+    ],
+    "fee": {
+      "type": "free",
+      "note": "Gratuita secondo Wikivoyage"
+    },
+    "mapsQuery": "Dapeng Fortress Shenzhen",
+    "accessMode": "driving",
+    "transitHint": "autobus E11 o M471 fino a Dapeng Fortress",
+    "gettingThere": "È a circa 55 km dal centro: in Didi da Futian circa un'ora o un'ora e un quarto, con i mezzi pubblici più di due ore.",
+    "tip": "Vai in giornata con Didi e torna prima di sera: le corse di ritorno dalla penisola sono lunghe e care di notte.",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Dapeng_Fortress%2C_Shenzhen.jpg/1280px-Dapeng_Fortress%2C_Shenzhen.jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Dapeng_Fortress,_Shenzhen.jpg"
+    },
+    "gallery": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Dapeng_Fortress%2C_Shenzhen_%283%29.jpg/1280px-Dapeng_Fortress%2C_Shenzhen_%283%29.jpg",
+        "author": "Dinkun Chen",
+        "license": "CC BY-SA 4.0",
+        "link": "https://commons.wikimedia.org/wiki/File:Dapeng_Fortress,_Shenzhen_(3).jpg",
+        "caption": "Dentro le mura"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Dapeng_Fortress%2C_Shenzhen_%282%29.jpg/1280px-Dapeng_Fortress%2C_Shenzhen_%282%29.jpg",
+        "author": "Dinkun Chen",
+        "license": "CC BY-SA 4.0",
+        "link": "https://commons.wikimedia.org/wiki/File:Dapeng_Fortress,_Shenzhen_(2).jpg",
+        "caption": "Un vicolo della fortezza"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Storia",
+        "paragraphs": [
+          "Fu costruita nel 1394 dal generale Zhang Bin per difendere la costa dai pirati; nel 1571 resistette a un assedio di oltre quaranta giorni. Copre circa 110.000 metri quadrati.",
+          "Il generale Lai Enjue, che vi abitava, nel 1839 guidò le giunche cinesi contro le navi inglesi al largo di Kowloon, uno degli scontri che precedettero la guerra dell'oppio."
+        ]
+      },
+      {
+        "title": "Consigli",
+        "items": [
+          "Combinala con il villaggio di Jiaochangwei, a pochi minuti, per un pranzo sul mare.",
+          "Porta contanti e Alipay: nei vicoli ci sono piccoli negozi."
+        ]
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Dapeng_Fortress",
+    "sources": [
+      "https://www.dpxq.gov.cn/english/travel/culturalattractions/content/post_3361416.html",
+      "https://en.wikipedia.org/wiki/Dapeng_Fortress",
+      "https://en.wikivoyage.org/wiki/Shenzhen/East"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "wutong-mountain",
+    "name": "Monte Wutong",
+    "localName": "梧桐山",
+    "lat": 22.58227,
+    "lng": 114.21467,
+    "category": "nature",
+    "worth": "recommended",
+    "worthReason": "La cima più alta di Shenzhen, 944 metri: una vera camminata in montagna a mezz'ora dal centro, con vista sul mare e su Hong Kong.",
+    "summary": "Il parco naturale sul monte più alto della città, con sentieri e strade che salgono a Piccolo e Grande Wutong.",
+    "why": "Per chi ama camminare è la gita migliore senza uscire dalla città: boschi, ruscelli, scalinate e in cima la vista sulla baia di Dapeng e sui Nuovi Territori. È gratuito e nei giorni feriali tranquillo.",
+    "highlights": [
+      "La vetta di Grande Wutong",
+      "Il percorso lungo il torrente Taishan",
+      "La vista sulla baia di Dapeng e su Hong Kong"
+    ],
+    "zone": "Wutong Shan",
+    "durationMinutes": 300,
+    "setting": "outdoor",
+    "exposed": true,
+    "hours": {
+      "0": [
+        [
+          "06:00",
+          "19:00"
+        ]
+      ],
+      "1": [
+        [
+          "06:00",
+          "19:00"
+        ]
+      ],
+      "2": [
+        [
+          "06:00",
+          "19:00"
+        ]
+      ],
+      "3": [
+        [
+          "06:00",
+          "19:00"
+        ]
+      ],
+      "4": [
+        [
+          "06:00",
+          "19:00"
+        ]
+      ],
+      "5": [
+        [
+          "06:00",
+          "19:00"
+        ]
+      ],
+      "6": [
+        [
+          "06:00",
+          "19:00"
+        ]
+      ]
+    },
+    "hoursNote": "Orario del governo cittadino; altri siti indicano orari più brevi. Andata e ritorno in vetta richiedono 4-5 ore: parti presto.",
+    "hoursSources": [
+      "https://www.sz.gov.cn/en_szgov/news/infocus/park/zrgy/content/post_10870484.html"
+    ],
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "Wutong Mountain South Gate Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linee 2 e 8, Wutongshan South",
+    "tip": "Il percorso del torrente Taishan è il più bello ma ha molti gradini: porta acqua e scarpe con suola buona.",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/WUTONG_MOUNTAIN%2C_SHENZHEN_%282%29.jpg/1280px-WUTONG_MOUNTAIN%2C_SHENZHEN_%282%29.jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:WUTONG_MOUNTAIN,_SHENZHEN_(2).jpg"
+    },
+    "sections": [
+      {
+        "title": "Percorsi",
+        "paragraphs": [
+          "La strada nord di Wutong (7,8 km) porta a Piccolo Wutong in 2,5-3,5 ore. Il sentiero del torrente Taishan, passando per la pozza Hulu, sale a Grande Wutong in 3-4 ore. La strada di Bitong è la più dura.",
+          "Non ci sono funivie: si sale solo a piedi."
+        ]
+      },
+      {
+        "title": "Consigli",
+        "items": [
+          "Evita i giorni con avvisi di temporale.",
+          "Scendi prima del buio: i sentieri non sono illuminati.",
+          "In cima trovi pochi chioschi."
+        ]
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Wutong_Mountain",
+    "sources": [
+      "https://www.sz.gov.cn/en_szgov/news/infocus/park/zrgy/content/post_10870484.html",
+      "https://en.wikipedia.org/wiki/Wutong_Mountain",
+      "https://en.wikivoyage.org/wiki/Shenzhen/Center"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "shuiwei-1368",
+    "name": "Shuiwei 1368, via del cibo",
+    "localName": "水围1368文化街区",
+    "lat": 22.52246,
+    "lng": 114.05861,
+    "category": "food",
+    "worth": "recommended",
+    "worthReason": "Un villaggio urbano rinnovato pieno di locali dove mangiano i residenti: la strada del cibo più golosa della città secondo la stampa locale.",
+    "summary": "I vicoli del villaggio di Shuiwei, vicino al valico di Futian, trasformati in una strada di ristoranti, snack e caffè.",
+    "why": "Shuiwei è uno dei villaggi inglobati dalla città: case strette, vicoli e oggi decine di locali, dai piatti cantonesi alla zuppa piccante. A due passi c'è Tai Shan Lao, segnalato dalla guida MICHELIN per il riso all'anguilla in pentola di terracotta.",
+    "highlights": [
+      "Snack cantonesi lungo i vicoli",
+      "Riso all'anguilla in pentola di terracotta",
+      "Il villaggio urbano di Shuiwei"
+    ],
+    "zone": "Shuiwei e Huanggang",
+    "durationMinutes": 90,
+    "setting": "outdoor",
+    "meal": true,
+    "hours": null,
+    "hoursNote": "Strada aperta; ogni locale ha i suoi orari, in genere dal pranzo a tarda sera.",
+    "preferredHours": [
+      [
+        "18:00",
+        "21:30"
+      ]
+    ],
+    "fee": {
+      "type": "purchase",
+      "note": "Paghi quello che mangi, quasi sempre con Alipay o WeChat"
+    },
+    "mapsQuery": "Shuiwei 1368 Futian Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linea 7, Huanggang Village",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/SZ_Shenzhen_Futian_%E6%B0%B4%E5%9C%8D%E6%9D%91_ShuiWei_Cun_Village_shop_restaurant_April_2026_N13P_02.jpg/1280px-SZ_Shenzhen_Futian_%E6%B0%B4%E5%9C%8D%E6%9D%91_ShuiWei_Cun_Village_shop_restaurant_April_2026_N13P_02.jpg",
+      "author": "HWUE 223 RIWAME Zhognn 8820",
+      "license": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:SZ_Shenzhen_Futian_%E6%B0%B4%E5%9C%8D%E6%9D%91_ShuiWei_Cun_Village_shop_restaurant_April_2026_N13P_02.jpg"
+    },
+    "sections": [
+      {
+        "title": "Storia",
+        "paragraphs": [
+          "La tradizione fa risalire il villaggio al 1368, l'inizio della dinastia Ming: da qui il nome. Molti abitanti portano il cognome Zhuang."
+        ]
+      },
+      {
+        "title": "Cosa mangiare",
+        "items": [
+          "Tai Shan Lao (水围六街5号): riso all'anguilla in pentola di terracotta, Bib Gourmand MICHELIN 2026; orari non verificati",
+          "Snack cantonesi e dolci lungo la via",
+          "Hot pot e cucine di altre province"
+        ]
+      }
+    ],
+    "sources": [
+      "http://www.eyeshenzhen.com/content/2024-09/11/content_31206086.htm",
+      "https://zh.wikipedia.org/wiki/水围村",
+      "https://guide.michelin.com/en/guangdong-province/shenzhen_1030672/restaurant/tai-shan-lao-huang-shan-fan"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "zhuo-yue-xuan",
+    "name": "Zhuo Yue Xuan, dim sum al Four Seasons",
+    "localName": "卓粤轩",
+    "lat": 22.53597,
+    "lng": 114.05284,
+    "category": "food",
+    "worth": "optional",
+    "worthReason": "Dim sum raffinati a pranzo in un ristorante segnalato dalla guida MICHELIN, comodo nel CBD: caro, ma una certezza.",
+    "summary": "Il ristorante cantonese del Four Seasons di Futian, selezionato dalla prima guida MICHELIN di Shenzhen (2026); dim sum solo a pranzo.",
+    "zone": "Futian CBD",
+    "durationMinutes": 75,
+    "setting": "indoor",
+    "meal": true,
+    "hours": {
+      "1": [
+        [
+          "11:30",
+          "14:30"
+        ],
+        [
+          "17:30",
+          "22:30"
+        ]
+      ],
+      "2": [
+        [
+          "11:30",
+          "14:30"
+        ],
+        [
+          "17:30",
+          "22:30"
+        ]
+      ],
+      "3": [
+        [
+          "11:30",
+          "14:30"
+        ],
+        [
+          "17:30",
+          "22:30"
+        ]
+      ],
+      "4": [
+        [
+          "11:30",
+          "14:30"
+        ],
+        [
+          "17:30",
+          "22:30"
+        ]
+      ],
+      "5": [
+        [
+          "11:30",
+          "14:30"
+        ],
+        [
+          "17:30",
+          "22:30"
+        ]
+      ],
+      "0": [
+        [
+          "10:30",
+          "14:30"
+        ],
+        [
+          "17:30",
+          "22:30"
+        ]
+      ],
+      "6": [
+        [
+          "10:30",
+          "14:30"
+        ],
+        [
+          "17:30",
+          "22:30"
+        ]
+      ]
+    },
+    "hoursNote": "Orari dalla guida MICHELIN. Prenotazione consigliata: +86 755 8826 8800.",
+    "hoursSources": [
+      "https://guide.michelin.com/en/guangdong-province/shenzhen_1030672/restaurant/zhuo-yue-xuan"
+    ],
+    "fee": {
+      "type": "purchase",
+      "note": "Fascia di prezzo alta; servizio di solito sul conto. Accetta carte"
+    },
+    "mapsQuery": "Four Seasons Hotel Shenzhen Zhuo Yue Xuan",
+    "accessMode": "transit",
+    "transitHint": "metro linee 1 e 3, Shopping Park",
+    "sources": [
+      "https://guide.michelin.com/en/guangdong-province/shenzhen_1030672/restaurant/zhuo-yue-xuan"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "dongmen-food",
+    "name": "Dongmending, il food court di Dongmen",
+    "localName": "东门町美食街",
+    "lat": 22.54829,
+    "lng": 114.11434,
+    "category": "food",
+    "worth": "optional",
+    "worthReason": "Snack da tutta la Cina in un mercato coperto pulito, nel mezzo di Dongmen: comodo per assaggiare molte cose spendendo poco.",
+    "summary": "Due piani di banchi di cibo di strada al chiuso, con posti a sedere, accanto alla via pedonale di Dongmen.",
+    "highlights": [
+      "Ostriche alla griglia con aglio",
+      "Tofu fermentato",
+      "Noodles piccanti del Sichuan"
+    ],
+    "zone": "Dongmen",
+    "durationMinutes": 60,
+    "setting": "indoor",
+    "meal": true,
+    "hours": null,
+    "hoursNote": "Orari del food court non trovati; la zona è viva dal pranzo a tarda sera.",
+    "fee": {
+      "type": "purchase",
+      "note": "Si paga al banco, quasi solo con Alipay o WeChat"
+    },
+    "mapsQuery": "Dongmending Food Street Laojie Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linee 1 e 3, Laojie, uscita C",
+    "sources": [
+      "https://www.eyeshenzhen.com/content/2025-07/15/content_31611451.htm",
+      "https://en.wikivoyage.org/wiki/Shenzhen/Center"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "huaqiangbei-food-street",
+    "name": "Vie del cibo di Huaqiangbei",
+    "localName": "华强北美食街",
+    "lat": 22.54919,
+    "lng": 114.08365,
+    "category": "food",
+    "worth": "optional",
+    "worthReason": "Dopo i mercati dell'elettronica, le vie laterali offrono la scelta più ampia di cucine regionali a buon prezzo.",
+    "summary": "Le vie intorno a Zhenxing Road, Huafa Road e Yannan Road, piene di ristoranti hunanesi, chaoshan, sichuanesi e cantonesi.",
+    "highlights": [
+      "Cucina hunanese piccante",
+      "Snack di Chaoshan",
+      "Pane naan uiguro"
+    ],
+    "zone": "Huaqiangbei",
+    "durationMinutes": 60,
+    "setting": "mixed",
+    "meal": true,
+    "hours": null,
+    "hoursNote": "Strade aperte; ristoranti con orari propri, in genere pranzo e cena.",
+    "fee": {
+      "type": "purchase"
+    },
+    "mapsQuery": "Zhenxing Road Huaqiangbei Shenzhen",
+    "accessMode": "walking",
+    "transitHint": "metro Huaqiangbei",
+    "sources": [
+      "http://www.eyeshenzhen.com/content/2024-09/11/content_31206086.htm",
+      "https://en.wikivoyage.org/wiki/Shenzhen/Center"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "bagua-food-street",
+    "name": "Bagua 1st Road, hot pot di manzo chaoshan",
+    "localName": "八卦一路美食街",
+    "lat": 22.55983,
+    "lng": 114.09425,
+    "category": "food",
+    "worth": "optional",
+    "worthReason": "La via del cibo storica di Futian, dove provare l'hot pot di manzo fresco alla maniera di Chaoshan.",
+    "summary": "Una via di ristoranti di molte province; tra le catene c'è Baheli Haiji, nome famoso dell'hot pot di manzo di Shantou.",
+    "why": "L'hot pot chaoshan è diverso da quello del Sichuan: brodo chiaro e tagli di manzo freschissimi, tagliati a mano e cotti pochi secondi, con la salsa shacha. Si ordina un piatto per ogni taglio.",
+    "highlights": [
+      "Tagli di manzo fresco cotti pochi secondi",
+      "Polpette di manzo battute a mano",
+      "Salsa shacha"
+    ],
+    "zone": "Bagualing",
+    "durationMinutes": 75,
+    "setting": "indoor",
+    "meal": true,
+    "hours": null,
+    "hoursNote": "Strada aperta; orari dei singoli ristoranti non verificati. La filiale di Baheli Haiji viene da una fonte del 2023.",
+    "fee": {
+      "type": "purchase",
+      "note": "Hot pot di manzo circa CNY 80-150 a persona (fonte non ufficiale)"
+    },
+    "mapsQuery": "Bagua 1st Road food street Futian Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linea 9, Yuanling",
+    "sources": [
+      "http://www.eyeshenzhen.com/content/2023-05/12/content_30222725.htm"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "shekou-bars",
+    "name": "Bar di Shekou e Sea World",
+    "localName": "蛇口酒吧",
+    "lat": 22.4855,
+    "lng": 113.9118,
+    "category": "night",
+    "worth": "optional",
+    "worthReason": "La vita notturna più rilassata della città: pub, birre artigianali e terrazze, frequentati da stranieri e locali.",
+    "summary": "I bar intorno alla piazza di Sea World e lungo Taizi Road, dove dagli anni Ottanta si ritrovano gli stranieri di Shenzhen.",
+    "highlights": [
+      "Pub irlandese McCawley's",
+      "La terrazza The Terrace su Taizi Road",
+      "Birre artigianali da Brew"
+    ],
+    "zone": "Sea World",
+    "durationMinutes": 90,
+    "setting": "mixed",
+    "hours": null,
+    "hoursNote": "Orari dei singoli bar non verificati: in genere dalle 17 a notte fonda. I locali cambiano spesso.",
+    "preferredHours": [
+      [
+        "20:00",
+        "24:00"
+      ]
+    ],
+    "fee": {
+      "type": "purchase"
+    },
+    "mapsQuery": "Sea World Shekou bars Taizi Road",
+    "accessMode": "transit",
+    "transitHint": "metro linee 2 e 8, Sea World",
+    "tip": "Il primo bar occidentale di Shenzhen, lo Snake Pit, aprì qui nel 1987; oggi non risulta più attivo.",
+    "sources": [
+      "https://www.asiaundiscovered.com/sea-world-shenzhen/",
+      "https://www.eyeshenzhen.com/content/2025-06/24/content_31584208.htm"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "he-xiangning-art-museum",
+    "name": "He Xiangning Art Museum",
+    "localName": "何香凝美术馆",
+    "lat": 22.53598,
+    "lng": 113.97677,
+    "category": "museums",
+    "worth": "optional",
+    "worthReason": "Piccolo museo gratuito, il primo museo nazionale d'arte cinese dedicato a una persona: buono se sei già a OCT.",
+    "summary": "Il museo dedicato alla pittrice e rivoluzionaria He Xiangning, con le sue opere e mostre temporanee di arte cinese.",
+    "zone": "OCT",
+    "durationMinutes": 45,
+    "setting": "indoor",
+    "hours": {
+      "0": [
+        [
+          "09:30",
+          "17:00"
+        ]
+      ],
+      "2": [
+        [
+          "09:30",
+          "17:00"
+        ]
+      ],
+      "3": [
+        [
+          "09:30",
+          "17:00"
+        ]
+      ],
+      "4": [
+        [
+          "09:30",
+          "17:00"
+        ]
+      ],
+      "5": [
+        [
+          "09:30",
+          "17:00"
+        ]
+      ],
+      "6": [
+        [
+          "09:30",
+          "17:00"
+        ]
+      ]
+    },
+    "hoursNote": "Chiuso il lunedì salvo festivi; ultimo ingresso 16:30. Un sito indica 10:00-18:00.",
+    "hoursSources": [
+      "https://www.eyeshenzhen.com/content/2023-05/12/content_30192685.htm"
+    ],
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "He Xiangning Art Museum Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linea 1, Overseas Chinese Town, uscita C",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/He_Xiangning_Art_Museum1.jpg/1280px-He_Xiangning_Art_Museum1.jpg",
+      "author": "Huangdan2060",
+      "license": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:He_Xiangning_Art_Museum1.jpg"
+    },
+    "sources": [
+      "https://www.eyeshenzhen.com/content/2023-05/12/content_30192685.htm"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "oct-harbour",
+    "name": "OCT Harbour",
+    "localName": "欢乐海岸",
+    "lat": 22.52595,
+    "lng": 113.983,
+    "category": "night",
+    "worth": "optional",
+    "worthReason": "Una passeggiata serale sul lago con negozi e ristoranti, comoda dopo Shenzhen Bay Park; niente di unico.",
+    "summary": "Un quartiere di svago sul lago accanto al parco della baia, con centro commerciale, ristoranti, un acquario e uno spettacolo sull'acqua la sera.",
+    "zone": "Shenzhen Bay",
+    "durationMinutes": 75,
+    "setting": "mixed",
+    "hours": {
+      "0": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "1": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "2": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "3": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "4": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "5": [
+        [
+          "10:00",
+          "22:30"
+        ]
+      ],
+      "6": [
+        [
+          "10:00",
+          "22:30"
+        ]
+      ]
+    },
+    "hoursNote": "Orari del centro commerciale; la zona all'aperto è sempre accessibile. Lo spettacolo sull'acqua (20:00, non il lunedì) viene da fonti vecchie.",
+    "hoursSources": [
+      "https://mtr.com.hk/archive/ch/services/ShenZhen/6_Shenzhen_attractions_oct_harbour_E.pdf"
+    ],
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "OCT Harbour Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linea 9, Shenzhen Bay Park, uscita E",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/OCT_HARBOUR%2C_SHENZHEN_%283%29.jpg/1280px-OCT_HARBOUR%2C_SHENZHEN_%283%29.jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:OCT_HARBOUR,_SHENZHEN_(3).jpg"
+    },
+    "wiki": "https://en.wikipedia.org/wiki/OCT_Harbour",
+    "sources": [
+      "https://en.wikipedia.org/wiki/OCT_Harbour",
+      "https://www.eastchinatrip.com/oct-harbour-shenzhen-guide/"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "window-of-the-world",
+    "name": "Window of the World",
+    "localName": "世界之窗",
+    "lat": 22.53751,
+    "lng": 113.96976,
+    "category": "entertainment",
+    "worth": "skip",
+    "worthReason": "Copie in scala di monumenti del mondo, dalla Tour Eiffel alle piramidi: per un italiano con poco tempo vale poco, ed è caro.",
+    "summary": "Parco a tema del 1994 con più di 130 riproduzioni di monumenti, tra cui una Tour Eiffel in scala 1:3 visibile da lontano.",
+    "zone": "Window of the World",
+    "durationMinutes": 180,
+    "setting": "outdoor",
+    "hours": {
+      "0": [
+        [
+          "09:30",
+          "21:30"
+        ]
+      ],
+      "1": [
+        [
+          "09:30",
+          "21:30"
+        ]
+      ],
+      "2": [
+        [
+          "09:30",
+          "21:30"
+        ]
+      ],
+      "3": [
+        [
+          "09:30",
+          "21:30"
+        ]
+      ],
+      "4": [
+        [
+          "09:30",
+          "21:30"
+        ]
+      ],
+      "5": [
+        [
+          "09:30",
+          "21:30"
+        ]
+      ],
+      "6": [
+        [
+          "09:30",
+          "21:30"
+        ]
+      ]
+    },
+    "hoursNote": "Orari in vigore da novembre 2025, ultimo ingresso 21:00.",
+    "hoursSources": [
+      "https://www.klook.com/en-US/activity/9352-window-of-the-world-ticket-guangdong"
+    ],
+    "fee": {
+      "type": "paid",
+      "price": "CNY 220",
+      "note": "Biglietto serale circa CNY 100-120"
+    },
+    "mapsQuery": "Window of the World Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linee 1 e 2, Window of the World, uscita J",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/WINDOWS_OF_THE_WORLD_SHENZHEN_%2837%29.jpg/1280px-WINDOWS_OF_THE_WORLD_SHENZHEN_%2837%29.jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:WINDOWS_OF_THE_WORLD_SHENZHEN_(37).jpg"
+    },
+    "wiki": "https://en.wikipedia.org/wiki/Window_of_the_World",
+    "sources": [
+      "https://www.trip.com/guide/destination/window-of-the-world.html",
+      "https://www.klook.com/en-US/activity/9352-window-of-the-world-ticket-guangdong"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "splendid-china",
+    "name": "Splendid China e villaggi delle etnie",
+    "localName": "锦绣中华民俗村",
+    "lat": 22.53338,
+    "lng": 113.98362,
+    "category": "entertainment",
+    "worth": "optional",
+    "worthReason": "Kitsch ma curioso: miniature dei monumenti cinesi e villaggi delle minoranze con spettacoli serali. Solo se ami il genere.",
+    "summary": "Due parchi in uno: 82 miniature di luoghi cinesi, compresa la Grande Muraglia, e villaggi ricostruiti delle etnie con danze e spettacoli.",
+    "zone": "OCT",
+    "durationMinutes": 240,
+    "setting": "outdoor",
+    "hours": {
+      "0": [
+        [
+          "10:00",
+          "21:30"
+        ]
+      ],
+      "1": [
+        [
+          "10:00",
+          "21:30"
+        ]
+      ],
+      "2": [
+        [
+          "10:00",
+          "21:30"
+        ]
+      ],
+      "3": [
+        [
+          "10:00",
+          "21:30"
+        ]
+      ],
+      "4": [
+        [
+          "10:00",
+          "21:30"
+        ]
+      ],
+      "5": [
+        [
+          "10:00",
+          "21:30"
+        ]
+      ],
+      "6": [
+        [
+          "10:00",
+          "21:30"
+        ]
+      ]
+    },
+    "hoursNote": "Le fonti variano tra le 21:00 e le 22:00; ingresso serale dalle 17:30, ultimo ingresso verso le 21:00.",
+    "hoursSources": [
+      "https://www.travelchinaguide.com/attraction/guangdong/shenzhen-splendid-china-folk-culture-village-tickets.htm",
+      "https://www.chinahighlights.com/shenzhen/attraction/china-folk-culture-village.htm"
+    ],
+    "fee": {
+      "type": "paid",
+      "price": "CNY 220",
+      "note": "Biglietto serale CNY 100"
+    },
+    "mapsQuery": "Splendid China Folk Culture Village Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linea 1, OCT, uscita D",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/1_shenzhen_splendid_china_2011.JPG/1280px-1_shenzhen_splendid_china_2011.JPG",
+      "author": "chensiyuan",
+      "license": "CC BY-SA 4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:1_shenzhen_splendid_china_2011.JPG"
+    },
+    "wiki": "https://en.wikipedia.org/wiki/Splendid_China_Folk_Village",
+    "sources": [
+      "https://www.chinahighlights.com/shenzhen/attraction/china-folk-culture-village.htm",
+      "https://www.travelchinaguide.com/attraction/guangdong/shenzhen-splendid-china-folk-culture-village-tickets.htm"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "happy-valley",
+    "name": "Happy Valley",
+    "localName": "欢乐谷",
+    "lat": 22.54463,
+    "lng": 113.97536,
+    "category": "entertainment",
+    "worth": "skip",
+    "worthReason": "Un parco divertimenti con montagne russe come tanti: costa caro e porta via una giornata.",
+    "summary": "Il grande parco divertimenti di OCT, con nove aree a tema e giostre adrenaliniche.",
+    "zone": "Window of the World",
+    "durationMinutes": 300,
+    "setting": "outdoor",
+    "exposed": true,
+    "hours": {
+      "0": [
+        [
+          "10:00",
+          "21:00"
+        ]
+      ],
+      "1": [
+        [
+          "10:00",
+          "21:00"
+        ]
+      ],
+      "2": [
+        [
+          "10:00",
+          "21:00"
+        ]
+      ],
+      "3": [
+        [
+          "10:00",
+          "21:00"
+        ]
+      ],
+      "4": [
+        [
+          "10:00",
+          "21:00"
+        ]
+      ],
+      "5": [
+        [
+          "10:00",
+          "21:00"
+        ]
+      ],
+      "6": [
+        [
+          "10:00",
+          "21:00"
+        ]
+      ]
+    },
+    "hoursNote": "Orari variabili secondo stagione ed eventi.",
+    "hoursSources": [
+      "http://www.travelchinaguide.com/attraction/guangdong/shenzhen/happy-valley/"
+    ],
+    "fee": {
+      "type": "paid",
+      "price": "CNY 260",
+      "note": "Biglietto serale CNY 130"
+    },
+    "mapsQuery": "Happy Valley Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro Window of the World, uscita A",
+    "sources": [
+      "http://www.travelchinaguide.com/attraction/guangdong/shenzhen/happy-valley/"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "talent-park",
+    "name": "Talent Park",
+    "localName": "人才公园",
+    "lat": 22.51488,
+    "lng": 113.9383,
+    "category": "night",
+    "worth": "optional",
+    "worthReason": "Un lago tra i grattacieli di Houhai, bello al tramonto; lo spettacolo di luci c'è solo il venerdì e il sabato.",
+    "summary": "Un parco con un grande lago nel quartiere degli headquarters di Houhai, con vista sulla torre China Resources a forma di bambù.",
+    "zone": "Houhai",
+    "durationMinutes": 60,
+    "setting": "outdoor",
+    "hours": {
+      "0": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "1": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "2": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "3": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "4": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "5": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "6": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ]
+    },
+    "hoursNote": "Ultimo ingresso 22:30. Spettacolo di luci solo venerdì, sabato e festivi, da novembre a marzo alle 19:00, 20:00 e 21:00.",
+    "hoursSources": [
+      "https://www.sz.gov.cn/en_szgov/news/infocus/park/csgy/content/post_10986925.html",
+      "https://www.travelofchina.com/shenzhen-talent-park/"
+    ],
+    "preferredHours": [
+      [
+        "17:00",
+        "21:30"
+      ]
+    ],
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "Shenzhen Talent Park",
+    "accessMode": "transit",
+    "transitHint": "metro linea 13, Talent Park",
+    "sources": [
+      "https://www.sz.gov.cn/en_szgov/news/infocus/park/csgy/content/post_10986925.html",
+      "https://www.travelofchina.com/shenzhen-talent-park/"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "shenzhen-bay-sports-center",
+    "name": "Shenzhen Bay Sports Center, lo Spring Cocoon",
+    "localName": "深圳湾体育中心",
+    "lat": 22.52133,
+    "lng": 113.9448,
+    "category": "views",
+    "worth": "optional",
+    "worthReason": "Un bozzolo bianco di acciaio sul mare: si guarda da fuori in cinque minuti passando per Houhai.",
+    "summary": "Il complesso sportivo costruito per le Universiadi del 2011, con un tetto a reticolo bianco che avvolge stadio, palazzetto e piscina.",
+    "zone": "Houhai",
+    "durationMinutes": 20,
+    "setting": "outdoor",
+    "hours": null,
+    "hoursNote": "Esterno sempre visibile; dentro solo per eventi.",
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "Shenzhen Bay Sports Center",
+    "accessMode": "transit",
+    "transitHint": "metro linee 2 e 11, Houhai",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Shenzhen_Bay_Sports_Center202012fromsouth.jpg/1280px-Shenzhen_Bay_Sports_Center202012fromsouth.jpg",
+      "author": "Charlie fong",
+      "license": "CC BY-SA 4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Shenzhen_Bay_Sports_Center202012fromsouth.jpg"
+    },
+    "wiki": "https://en.wikipedia.org/wiki/Shenzhen_Bay_Sports_Center",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Shenzhen_Bay_Sports_Center"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "mixc-shenzhen-bay",
+    "name": "MixC Shenzhen Bay",
+    "localName": "深圳湾万象城",
+    "lat": 22.5179,
+    "lng": 113.93891,
+    "category": "shopping",
+    "worth": "optional",
+    "worthReason": "Il centro commerciale di lusso di Houhai, utile per una cena o per ripararsi dalla pioggia.",
+    "summary": "Un grande centro commerciale ai piedi della torre a bambù di China Resources, con circa 500 marchi e molti ristoranti.",
+    "zone": "Houhai",
+    "durationMinutes": 60,
+    "setting": "indoor",
+    "hours": {
+      "0": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "1": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "2": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "3": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "4": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "5": [
+        [
+          "10:00",
+          "22:30"
+        ]
+      ],
+      "6": [
+        [
+          "10:00",
+          "22:30"
+        ]
+      ]
+    },
+    "hoursSources": [
+      "https://www.sz.gov.cn/en_szgov/news/infocus/Shopping/"
+    ],
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "MixC Shenzhen Bay",
+    "accessMode": "transit",
+    "transitHint": "metro linee 2 e 11, Houhai",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%8D%97%E5%B1%B1%E5%8D%80_Nanshan_%E6%B7%B1%E5%9C%B3%E7%81%A3_Shenzhen_Bay_MixC_mall_Zone_D_C_May_2026_N13P_113.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%8D%97%E5%B1%B1%E5%8D%80_Nanshan_%E6%B7%B1%E5%9C%B3%E7%81%A3_Shenzhen_Bay_MixC_mall_Zone_D_C_May_2026_N13P_113.jpg",
+      "author": "TWS LUOK Mingaowpuo",
+      "license": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%8D%97%E5%B1%B1%E5%8D%80_Nanshan_%E6%B7%B1%E5%9C%B3%E7%81%A3_Shenzhen_Bay_MixC_mall_Zone_D_C_May_2026_N13P_113.jpg"
+    },
+    "sources": [
+      "https://www.sz.gov.cn/en_szgov/news/infocus/Shopping/",
+      "https://en.wikipedia.org/wiki/MixC_Shenzhen_Bay"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "chiwan-tin-hau-temple",
+    "name": "Tempio di Tianhou a Chiwan",
+    "localName": "赤湾天后宫",
+    "lat": 22.48102,
+    "lng": 113.88733,
+    "category": "temples",
+    "worth": "optional",
+    "worthReason": "Uno dei tre grandi templi della dea del mare in Cina, legato all'ammiraglio Zheng He; vale con un'ora libera a Shekou.",
+    "summary": "Il tempio della dea Mazu fondato sotto i Song e ricostruito negli anni Novanta, ai piedi della collina con il forte di Chiwan.",
+    "zone": "Chiwan",
+    "durationMinutes": 60,
+    "setting": "mixed",
+    "hours": {
+      "0": [
+        [
+          "08:00",
+          "17:30"
+        ]
+      ],
+      "1": [
+        [
+          "08:00",
+          "17:30"
+        ]
+      ],
+      "2": [
+        [
+          "08:00",
+          "17:30"
+        ]
+      ],
+      "3": [
+        [
+          "08:00",
+          "17:30"
+        ]
+      ],
+      "4": [
+        [
+          "08:00",
+          "17:30"
+        ]
+      ],
+      "5": [
+        [
+          "08:00",
+          "17:30"
+        ]
+      ],
+      "6": [
+        [
+          "08:00",
+          "17:30"
+        ]
+      ]
+    },
+    "hoursNote": "Orario del governo cittadino (2023). Ingresso gratuito o CNY 15 secondo le fonti.",
+    "hoursSources": [
+      "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Attractions/content/post_11857083.html"
+    ],
+    "mapsQuery": "Chiwan Tianhou Temple Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linea 2, Chiwan",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Chiwan_Tianhou_Temple_2018-10-12_1.jpg/1280px-Chiwan_Tianhou_Temple_2018-10-12_1.jpg",
+      "author": "Mx. Granger",
+      "license": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:Chiwan_Tianhou_Temple_2018-10-12_1.jpg"
+    },
+    "sections": [
+      {
+        "title": "Storia",
+        "paragraphs": [
+          "Secondo la tradizione la dea salvò il navigatore Zheng He, che fece ampliare il tempio. Distrutto in gran parte negli anni Cinquanta, è stato ricostruito nel 1992 e riaperto nel 1995."
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Attractions/content/post_11857083.html",
+      "https://en.wikipedia.org/wiki/Chiwan"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "nanshan-park",
+    "name": "Nanshan Park, il monte sopra Shekou",
+    "localName": "南山公园",
+    "lat": 22.49595,
+    "lng": 113.89909,
+    "category": "nature",
+    "worth": "optional",
+    "worthReason": "Una salita di qualche ora con la vista su Shekou, Qianhai e Hong Kong: buona per chi vuole muoversi.",
+    "summary": "Un parco collinare di 350 ettari sopra Shekou, con sentieri a gradini e una strada asfaltata fino alle cime.",
+    "zone": "Shekou",
+    "durationMinutes": 180,
+    "setting": "outdoor",
+    "hours": {
+      "0": [
+        [
+          "06:00",
+          "21:00"
+        ]
+      ],
+      "1": [
+        [
+          "06:00",
+          "21:00"
+        ]
+      ],
+      "2": [
+        [
+          "06:00",
+          "21:00"
+        ]
+      ],
+      "3": [
+        [
+          "06:00",
+          "21:00"
+        ]
+      ],
+      "4": [
+        [
+          "06:00",
+          "21:00"
+        ]
+      ],
+      "5": [
+        [
+          "06:00",
+          "21:00"
+        ]
+      ],
+      "6": [
+        [
+          "06:00",
+          "21:00"
+        ]
+      ]
+    },
+    "hoursSources": [
+      "https://www.sz.gov.cn/en_szgov/news/infocus/park/csgy/content/post_10983935.html"
+    ],
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "Nanshan Park Shenzhen Bieshu Road entrance",
+    "accessMode": "transit",
+    "transitHint": "metro linea 2, Shekou Port o Sea World, poi a piedi",
+    "sources": [
+      "https://www.sz.gov.cn/en_szgov/news/infocus/park/csgy/content/post_10983935.html"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "oct-wetland",
+    "name": "Parco delle zone umide di OCT",
+    "localName": "华侨城国家湿地公园",
+    "lat": 22.53175,
+    "lng": 113.97341,
+    "category": "nature",
+    "worth": "optional",
+    "worthReason": "Mangrovie e uccelli a numero chiuso in mezzo alla città: serve la prenotazione, quindi solo se sei organizzato.",
+    "summary": "Una zona umida protetta di circa 68 ettari sul bordo della baia, con sentieri tra mangrovie e capanni per gli uccelli.",
+    "zone": "OCT",
+    "durationMinutes": 90,
+    "setting": "outdoor",
+    "hours": {
+      "0": [
+        [
+          "09:30",
+          "17:00"
+        ]
+      ],
+      "2": [
+        [
+          "09:30",
+          "17:00"
+        ]
+      ],
+      "4": [
+        [
+          "09:30",
+          "17:00"
+        ]
+      ],
+      "5": [
+        [
+          "09:30",
+          "17:00"
+        ]
+      ],
+      "6": [
+        [
+          "09:30",
+          "17:00"
+        ]
+      ]
+    },
+    "hoursNote": "Chiuso lunedì e mercoledì salvo festivi; ultimo ingresso 16:30. Prenotazione obbligatoria (di solito su WeChat): non verificato se funziona con il passaporto.",
+    "hoursSources": [
+      "https://www.sz.gov.cn/en_szgov/news/infocus/park/zrgy/content/post_10871632.html"
+    ],
+    "mapsQuery": "OCT Wetland Park Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linea 9, Shenzhen Bay Park",
+    "sources": [
+      "https://www.sz.gov.cn/en_szgov/news/infocus/park/zrgy/content/post_10871632.html"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "nanhai-ecool",
+    "name": "Nanhai E-Cool",
+    "localName": "南海意库",
+    "lat": 22.48973,
+    "lng": 113.91288,
+    "category": "culture",
+    "worth": "optional",
+    "worthReason": "Ex fabbrica Sanyo coperta di piante, con caffè e negozi di design: una sosta piacevole a Shekou.",
+    "summary": "Un complesso di capannoni industriali trasformato in parco creativo con studi di architettura, caffè e piccole boutique.",
+    "zone": "Shekou",
+    "durationMinutes": 40,
+    "setting": "mixed",
+    "hours": null,
+    "hoursNote": "Complesso aperto; caffè e negozi hanno i loro orari.",
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "Nanhai E-Cool Shekou",
+    "accessMode": "transit",
+    "transitHint": "metro linee 2 e 8, Sea World, uscita C",
+    "sources": [
+      "https://www.sz.gov.cn/en_szgov/travel/areas/content/post_10684425.html",
+      "https://timeout.com/hong-kong/things-to-do/nanhai-e-cool"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "qianhai-stone-park",
+    "name": "Qianhai Stone Park",
+    "localName": "前海石公园",
+    "lat": 22.52914,
+    "lng": 113.88476,
+    "category": "nature",
+    "worth": "optional",
+    "worthReason": "Un lungomare nuovo davanti allo skyline in costruzione di Qianhai: interessante per vedere la città che cresce.",
+    "summary": "Un parco sulla baia di Qianhai attorno a una grande roccia simbolo, con vista sui grattacieli della zona di cooperazione con Hong Kong.",
+    "zone": "Qianhai",
+    "durationMinutes": 60,
+    "setting": "outdoor",
+    "hours": {
+      "0": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "1": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "2": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "3": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "4": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "5": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "6": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ]
+    },
+    "hoursSources": [
+      "https://www.sz.gov.cn/en_szgov/news/infocus/park/csgy/content/post_11192902.html"
+    ],
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "Qianhai Stone Park Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linea 5, Qianwan, poi circa 1 km a piedi",
+    "sources": [
+      "https://www.sz.gov.cn/en_szgov/news/infocus/park/csgy/content/post_11192902.html",
+      "https://qh.sz.gov.cn/en/life-in-qianhai/parks-and-greenways"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "shenzhen-library",
+    "name": "Biblioteca di Shenzhen",
+    "localName": "深圳图书馆",
+    "lat": 22.5486,
+    "lng": 114.05205,
+    "category": "culture",
+    "worth": "optional",
+    "worthReason": "L'edificio di Arata Isozaki con la facciata di vetro piegato: si entra liberi, vale per chi ama l'architettura.",
+    "summary": "La biblioteca centrale della città, progettata da Arata Isozaki insieme alla sala concerti di fronte.",
+    "zone": "Civic Center",
+    "durationMinutes": 30,
+    "setting": "indoor",
+    "hours": {
+      "0": [
+        [
+          "09:00",
+          "21:00"
+        ]
+      ],
+      "2": [
+        [
+          "09:00",
+          "21:00"
+        ]
+      ],
+      "3": [
+        [
+          "09:00",
+          "21:00"
+        ]
+      ],
+      "4": [
+        [
+          "09:00",
+          "21:00"
+        ]
+      ],
+      "5": [
+        [
+          "09:00",
+          "21:00"
+        ]
+      ],
+      "6": [
+        [
+          "09:00",
+          "21:00"
+        ]
+      ]
+    },
+    "hoursNote": "Chiusa il lunedì.",
+    "hoursSources": [
+      "https://www.sz.gov.cn/en_szgov/life/cultural/libraries/content/post_10791995.html"
+    ],
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "Shenzhen Library Fuzhong 1st Road",
+    "accessMode": "transit",
+    "transitHint": "metro linee 3 e 4, Children's Palace, uscita D",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Shenzhen_Library_Overview.jpg/1280px-Shenzhen_Library_Overview.jpg",
+      "author": "WiNG",
+      "license": "CC BY 3.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Shenzhen_Library_Overview.jpg"
+    },
+    "wiki": "https://en.wikipedia.org/wiki/Shenzhen_Library",
+    "sources": [
+      "https://www.sz.gov.cn/en_szgov/life/cultural/libraries/content/post_10791995.html",
+      "https://en.wikipedia.org/wiki/Shenzhen_Library"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "central-book-city",
+    "name": "Central Book City",
+    "localName": "深圳书城中心城",
+    "lat": 22.5493,
+    "lng": 114.05447,
+    "category": "shopping",
+    "worth": "optional",
+    "worthReason": "Una libreria enorme dove i ragazzi leggono seduti per terra: curiosa da attraversare tra Lianhuashan e il Civic Center.",
+    "summary": "Una delle librerie più grandi del mondo per superficie, progettata dallo studio di Kisho Kurokawa, sull'asse centrale di Futian.",
+    "zone": "Civic Center",
+    "durationMinutes": 40,
+    "setting": "indoor",
+    "hours": {
+      "1": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "2": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "3": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "4": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "5": [
+        [
+          "10:00",
+          "22:30"
+        ]
+      ],
+      "6": [
+        [
+          "09:30",
+          "22:30"
+        ]
+      ],
+      "0": [
+        [
+          "09:30",
+          "22:00"
+        ]
+      ]
+    },
+    "hoursNote": "Orari da Wikivoyage.",
+    "hoursSources": [
+      "https://en.wikivoyage.org/wiki/Shenzhen/Center"
+    ],
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "Shenzhen Book City Central",
+    "accessMode": "transit",
+    "transitHint": "metro Children's Palace o Civic Center",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Shenzhen_Book_City_Centre_City.jpg/1280px-Shenzhen_Book_City_Centre_City.jpg",
+      "author": "WiNG",
+      "license": "CC BY 3.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Shenzhen_Book_City_Centre_City.jpg"
+    },
+    "sources": [
+      "https://zh.wikipedia.org/wiki/深圳中心书城",
+      "https://en.wikivoyage.org/wiki/Shenzhen/Center"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "coco-park",
+    "name": "Coco Park e la via dei bar",
+    "localName": "购物公园",
+    "lat": 22.53639,
+    "lng": 114.04887,
+    "category": "night",
+    "worth": "optional",
+    "worthReason": "Bar e ristoranti intorno a una piazza aperta nel CBD: comodo per bere qualcosa dopo il Ping An, un po' caro.",
+    "summary": "Un centro commerciale in parte all'aperto con una piazza centrale e una via di bar, collegato alla rete di gallerie sotterranee di Futian.",
+    "zone": "Futian CBD",
+    "durationMinutes": 90,
+    "setting": "mixed",
+    "hours": null,
+    "hoursNote": "Orari del centro commerciale e dei bar non verificati; la piazza è aperta.",
+    "preferredHours": [
+      [
+        "19:00",
+        "24:00"
+      ]
+    ],
+    "fee": {
+      "type": "purchase"
+    },
+    "mapsQuery": "Coco Park Futian Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linee 1 e 3, Shopping Park, uscite C o G",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/SKY_PLAZA_IN_COCO_PARK%2C_SHENZHEN_%2851%29.jpg/1280px-SKY_PLAZA_IN_COCO_PARK%2C_SHENZHEN_%2851%29.jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:SKY_PLAZA_IN_COCO_PARK,_SHENZHEN_(51).jpg"
+    },
+    "sources": [
+      "https://www.szft.gov.cn/en/life/shopping/content/post_4428027.html",
+      "https://en.wikivoyage.org/wiki/Shenzhen/Center"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "upperhills",
+    "name": "UpperHills",
+    "localName": "深业上城",
+    "lat": 22.56016,
+    "lng": 114.06512,
+    "category": "shopping",
+    "worth": "optional",
+    "worthReason": "Un centro commerciale con un piccolo borgo di case basse sul tetto e le passerelle verso Lianhuashan: carino dopo il parco.",
+    "summary": "Il complesso di SOM con una torre di 388 metri, un centro commerciale e una piattaforma rialzata di negozi bassi collegata da passerelle ai due parchi vicini.",
+    "zone": "Meilin",
+    "durationMinutes": 60,
+    "setting": "mixed",
+    "hours": null,
+    "hoursNote": "Orari del centro commerciale non verificati; passerelle e piattaforma sono spazi aperti.",
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "UpperHills Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linea 10, Donggualing; oppure a piedi da Lianhuashan per la passerella",
+    "sources": [
+      "https://zh.wikipedia.org/wiki/深业上城",
+      "https://www.szft.gov.cn/en/life/shopping/content/post_4428027.html"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "futian-mangrove",
+    "name": "Parco ecologico delle mangrovie di Futian",
+    "localName": "福田红树林生态公园",
+    "lat": 22.51182,
+    "lng": 114.03473,
+    "category": "nature",
+    "worth": "optional",
+    "worthReason": "Mangrovie e uccelli migratori a pochi passi dal centro, gratuito: a dicembre è la stagione migliore per il birdwatching.",
+    "summary": "Un parco di 38 ettari alla foce del fiume Shenzhen, di fronte alla riserva di Mai Po di Hong Kong.",
+    "zone": "Mangrovie di Futian",
+    "durationMinutes": 75,
+    "setting": "outdoor",
+    "hours": {
+      "0": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "1": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "2": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "3": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "4": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "5": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ],
+      "6": [
+        [
+          "06:00",
+          "23:00"
+        ]
+      ]
+    },
+    "hoursNote": "Wikivoyage indica invece chiusura il martedì: non confermato. La riserva naturale accanto è un'altra cosa e richiede prenotazione.",
+    "hoursSources": [
+      "https://www.sz.gov.cn/en_szgov/news/infocus/park/zrgy/content/post_10870560.html"
+    ],
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "Futian Mangrove Ecological Park",
+    "accessMode": "transit",
+    "transitHint": "metro linea 7, Shawei, uscita B",
+    "sources": [
+      "https://www.sz.gov.cn/en_szgov/news/infocus/park/zrgy/content/post_10870560.html",
+      "https://www.eyeshenzhen.com/content/2025-09/15/content_31656795.htm"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "luohu-commercial-city",
+    "name": "Luohu Commercial City",
+    "localName": "罗湖商业城",
+    "lat": 22.53281,
+    "lng": 114.11393,
+    "category": "shopping",
+    "worth": "skip",
+    "worthReason": "Famoso per le imitazioni e i venditori insistenti: non vale il tempo, e comprare falsi da riportare in Italia è rischioso.",
+    "summary": "Un centro commerciale di cinque piani all'uscita del valico di Lo Wu, pieno di borse, orologi e vestiti per lo più contraffatti.",
+    "zone": "Luohu stazione",
+    "durationMinutes": 45,
+    "setting": "indoor",
+    "hours": null,
+    "hoursNote": "Orari non verificati.",
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "Luohu Commercial City",
+    "accessMode": "transit",
+    "transitHint": "metro linea 1, Luohu",
+    "wiki": "https://en.wikipedia.org/wiki/Luohu_Commercial_City",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Luohu_Commercial_City",
+      "https://en.wikivoyage.org/wiki/Shenzhen/Center"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "gankeng-hakka-town",
+    "name": "Gankeng, borgo hakka",
+    "localName": "甘坑客家小镇",
+    "lat": 22.65897,
+    "lng": 114.09959,
+    "category": "culture",
+    "worth": "optional",
+    "worthReason": "Un borgo hakka molto restaurato e turistico, ma con una torre di terra battuta vera: comodo con la linea 10.",
+    "summary": "Un'area storica hakka di Longgang, con torre di guardia in terra battuta, porta sud, tempio di Guandi e locali.",
+    "zone": "Gankeng",
+    "durationMinutes": 150,
+    "setting": "outdoor",
+    "hours": null,
+    "hoursNote": "Le strade sono sempre aperte; le attrazioni a pagamento hanno orari propri.",
+    "fee": {
+      "type": "free",
+      "note": "Alcune attrazioni interne a pagamento"
+    },
+    "mapsQuery": "Gankeng Hakka Town Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linea 10, Gankeng, uscita B, poi 13 minuti a piedi",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Gankeng_Historic_Hakka_Town_%28Shenzhen%29_03.jpg/1280px-Gankeng_Historic_Hakka_Town_%28Shenzhen%29_03.jpg",
+      "author": "Ubahnverleih",
+      "license": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:Gankeng_Historic_Hakka_Town_(Shenzhen)_03.jpg"
+    },
+    "sources": [
+      "https://www.eastchinatrip.com/gankeng-hakka-town-shenzhen-guide/",
+      "https://en.wikivoyage.org/wiki/Shenzhen/East"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "guanlan-print-village",
+    "name": "Villaggio della stampa d'arte di Guanlan",
+    "localName": "观澜版画村",
+    "lat": 22.74391,
+    "lng": 114.08624,
+    "category": "culture",
+    "worth": "optional",
+    "worthReason": "Un vecchio villaggio hakka trasformato in base per artisti dell'incisione, con il museo cinese della stampa: tranquillo e lontano.",
+    "summary": "Le case hakka di Dashuitian restaurate come studi di incisori, con un laghetto e il China Printmaking Museum.",
+    "zone": "Guanlan",
+    "durationMinutes": 120,
+    "setting": "outdoor",
+    "hours": null,
+    "hoursNote": "Il villaggio è aperto e gratuito. Il museo della stampa ha orari incerti (9:00-18:30 secondo una fonte; una guida del 2019 lo dava chiuso il martedì).",
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "Guanlan Original Printmaking Base",
+    "accessMode": "transit",
+    "transitHint": "metro linea 4, Niuhu, poi bus 312 o M285",
+    "gettingThere": "Da Futian circa 70 minuti tra metro e bus; in Didi 40-50 minuti.",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF%E5%8D%80_Longhua_%E8%A3%95%E6%96%B0%E8%B7%AF_Yuxin_Road_%E8%A7%80%E7%80%BE_%E5%8E%9F%E5%89%B5%E7%89%88%E7%95%AB%E5%9F%BA%E5%9C%B0_Guanlan_Original_Printmaking_Base_n_Park_n_Village_January_2024_R12S_29.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF%E5%8D%80_Longhua_%E8%A3%95%E6%96%B0%E8%B7%AF_Yuxin_Road_%E8%A7%80%E7%80%BE_%E5%8E%9F%E5%89%B5%E7%89%88%E7%95%AB%E5%9F%BA%E5%9C%B0_Guanlan_Original_Printmaking_Base_n_Park_n_Village_January_2024_R12S_29.jpg",
+      "author": "Singkabee Liam H Tonga",
+      "license": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF%E5%8D%80_Longhua_%E8%A3%95%E6%96%B0%E8%B7%AF_Yuxin_Road_%E8%A7%80%E7%80%BE_%E5%8E%9F%E5%89%B5%E7%89%88%E7%95%AB%E5%9F%BA%E5%9C%B0_Guanlan_Original_Printmaking_Base_n_Park_n_Village_January_2024_R12S_29.jpg"
+    },
+    "sources": [
+      "https://www.szlhq.gov.cn/english/explore_longhua/printmaking/content/post_8640753.html",
+      "https://en.wikivoyage.org/wiki/Shenzhen/West"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "guanlan-old-market",
+    "name": "Antico mercato di Guanlan",
+    "localName": "观澜古墟",
+    "lat": 22.72249,
+    "lng": 114.0493,
+    "category": "culture",
+    "worth": "optional",
+    "worthReason": "Il più grande complesso di edifici hakka della città, con torri di guardia e botteghe rinnovate: abbinalo a Guanlan.",
+    "summary": "Un mercato di oltre duecento anni con 213 edifici antichi, cinque vie e dodici torri di guardia, riaperto con caffè e negozi.",
+    "zone": "Guanlan",
+    "durationMinutes": 75,
+    "setting": "outdoor",
+    "hours": null,
+    "hoursNote": "Area aperta tutto il giorno; negozi con orari propri.",
+    "hoursSources": [
+      "https://www.szlhq.gov.cn/english/GuanlanCultureTown/ScenicSpots/Must-visitPlaces/content/post_9073450.html"
+    ],
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "Guanlan Ancient Market Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linea 4, Guanlan, uscita B",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/SZ_Shenzhen_Longhua_Guanlan_Ancient_Old_Market_village_diaolou_Guanlan_Wanding_Art_Museum_March_2025_R12S_09.jpg/1280px-SZ_Shenzhen_Longhua_Guanlan_Ancient_Old_Market_village_diaolou_Guanlan_Wanding_Art_Museum_March_2025_R12S_09.jpg",
+      "author": "Hha Ting Tong",
+      "license": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:SZ_Shenzhen_Longhua_Guanlan_Ancient_Old_Market_village_diaolou_Guanlan_Wanding_Art_Museum_March_2025_R12S_09.jpg"
+    },
+    "sources": [
+      "https://www.szlhq.gov.cn/english/GuanlanCultureTown/ScenicSpots/Must-visitPlaces/content/post_9073450.html"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "shenzhen-art-museum-longhua",
+    "name": "Nuovo Museo d'arte di Shenzhen",
+    "localName": "深圳美术馆新馆",
+    "lat": 22.6277,
+    "lng": 114.01877,
+    "category": "museums",
+    "worth": "optional",
+    "worthReason": "Un grande museo nuovo e gratuito vicino alla stazione di Shenzhen North, con la seconda biblioteca di fronte.",
+    "summary": "Il museo d'arte cittadino aperto nel 2023 su progetto di KSP Jurgen Engel, con 18 gallerie; di fronte la biblioteca nord dello stesso studio.",
+    "zone": "Shenzhen North",
+    "durationMinutes": 90,
+    "setting": "indoor",
+    "hours": {
+      "0": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "2": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "3": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "4": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "5": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "6": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ]
+    },
+    "hoursNote": "Ultimo ingresso 17:30. La chiusura del lunedì è confermata solo da fonti meno recenti. Porta il passaporto.",
+    "hoursSources": [
+      "https://www.szlhq.gov.cn/english/licc/newsevents/newsevent/content/post_12724767.html"
+    ],
+    "fee": {
+      "type": "free",
+      "note": "Probabilmente gratuito, non confermato"
+    },
+    "mapsQuery": "Shenzhen Art Museum New Venue Longhua",
+    "accessMode": "transit",
+    "transitHint": "metro linee 4 e 6, Hongshan, uscita A1",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/SZ_Shenzhen_Longhua_%E6%B7%B1%E5%9C%B3%E7%BE%8E%E8%A1%93%E9%A4%A8_Shenzhen_Art_Museum_1616pm_August_2026_N13P_112.jpg/1280px-SZ_Shenzhen_Longhua_%E6%B7%B1%E5%9C%B3%E7%BE%8E%E8%A1%93%E9%A4%A8_Shenzhen_Art_Museum_1616pm_August_2026_N13P_112.jpg",
+      "author": "KAMEI SZE 2620M",
+      "license": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:SZ_Shenzhen_Longhua_%E6%B7%B1%E5%9C%B3%E7%BE%8E%E8%A1%93%E9%A4%A8_Shenzhen_Art_Museum_1616pm_August_2026_N13P_112.jpg"
+    },
+    "sources": [
+      "https://www.eyeshenzhen.com/content/2023-10/26/content_30552911.htm",
+      "https://www.szlhq.gov.cn/english/licc/newsevents/newsevent/content/post_12724767.html"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "dameisha",
+    "name": "Spiaggia di Dameisha",
+    "localName": "大梅沙海滨公园",
+    "lat": 22.59435,
+    "lng": 114.30209,
+    "category": "nature",
+    "worth": "optional",
+    "worthReason": "La spiaggia più lunga della città, raggiungibile in metro: a dicembre è tranquilla, ma l'acqua non è delle più pulite.",
+    "summary": "Una spiaggia di 1,8 km nel distretto di Yantian, con le grandi statue alate, una torre panoramica e il lungomare.",
+    "zone": "Dameisha",
+    "durationMinutes": 120,
+    "setting": "outdoor",
+    "exposed": true,
+    "hours": {
+      "0": [
+        [
+          "07:00",
+          "23:00"
+        ]
+      ],
+      "1": [
+        [
+          "07:00",
+          "23:00"
+        ]
+      ],
+      "2": [
+        [
+          "07:00",
+          "23:00"
+        ]
+      ],
+      "3": [
+        [
+          "07:00",
+          "23:00"
+        ]
+      ],
+      "4": [
+        [
+          "07:00",
+          "23:00"
+        ]
+      ],
+      "5": [
+        [
+          "07:00",
+          "23:00"
+        ]
+      ],
+      "6": [
+        [
+          "07:00",
+          "23:00"
+        ]
+      ]
+    },
+    "hoursNote": "La spiaggia viene sgomberata dalle 22:00. A piedi o in metro non serve prenotare.",
+    "hoursSources": [
+      "https://www.travelofchina.com/dameisha-coastal-park/"
+    ],
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "Dameisha Beach Park Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linea 8, Dameisha, uscita A (circa 50 minuti da Futian)",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dameisha_Beach_230530_%281%29.jpg/1280px-Dameisha_Beach_230530_%281%29.jpg",
+      "author": "Nkon21",
+      "license": "CC BY-SA 4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Dameisha_Beach_230530_(1).jpg"
+    },
+    "wiki": "https://en.wikipedia.org/wiki/Dameisha_Beach",
+    "sources": [
+      "https://www.travelofchina.com/dameisha-coastal-park/",
+      "https://en.wikivoyage.org/wiki/Shenzhen/East"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "yantian-boardwalk",
+    "name": "Passerella sul mare di Yantian",
+    "localName": "盐田海滨栈道",
+    "lat": 22.58748,
+    "lng": 114.28775,
+    "category": "nature",
+    "worth": "optional",
+    "worthReason": "Una camminata facile sul mare da Dameisha verso Yantian, che finisce alla via dei frutti di mare.",
+    "summary": "Parte di un percorso costiero di 19,5 km; il tratto Dameisha-Yantian è di circa 4 km.",
+    "zone": "Dameisha",
+    "durationMinutes": 90,
+    "setting": "outdoor",
+    "exposed": true,
+    "hours": null,
+    "hoursNote": "Percorso aperto; può chiudere in caso di tifone.",
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "Yantian Seaside Boardwalk Dameisha",
+    "accessMode": "transit",
+    "transitHint": "metro linea 8, Dameisha",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%B9%BD%E7%94%B0%E5%8D%80_Yantian_%E5%A4%A7%E6%A2%85%E6%B2%99%E6%B5%B7%E6%BF%B1%E6%A3%A7%E9%81%93_Dameisha_Seashore_Walkway_May_2025_R12S_07.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%B9%BD%E7%94%B0%E5%8D%80_Yantian_%E5%A4%A7%E6%A2%85%E6%B2%99%E6%B5%B7%E6%BF%B1%E6%A3%A7%E9%81%93_Dameisha_Seashore_Walkway_May_2025_R12S_07.jpg",
+      "author": "MACAHWM Bewizo Hom",
+      "license": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%B9%BD%E7%94%B0%E5%8D%80_Yantian_%E5%A4%A7%E6%A2%85%E6%B2%99%E6%B5%B7%E6%BF%B1%E6%A3%A7%E9%81%93_Dameisha_Seashore_Walkway_May_2025_R12S_07.jpg"
+    },
+    "sources": [
+      "https://www.travelofchina.com/dameisha-coastal-park/",
+      "https://en.wikivoyage.org/wiki/Shenzhen/East"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "oct-east",
+    "name": "OCT East",
+    "localName": "东部华侨城",
+    "lat": 22.62276,
+    "lng": 114.28347,
+    "category": "entertainment",
+    "worth": "skip",
+    "worthReason": "Parco a tema per famiglie cinesi, caro e lontano; vale solo per la vista dalle colline.",
+    "summary": "Un grande complesso turistico sulle colline sopra Dameisha, con parco divertimenti, piantagioni di tè e alberghi a tema.",
+    "zone": "Dameisha",
+    "durationMinutes": 300,
+    "setting": "outdoor",
+    "exposed": true,
+    "hours": {
+      "1": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "2": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "3": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "4": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "5": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "0": [
+        [
+          "09:30",
+          "18:00"
+        ]
+      ],
+      "6": [
+        [
+          "09:30",
+          "18:00"
+        ]
+      ]
+    },
+    "hoursNote": "Orari di Knight Valley, le fonti non concordano. Con la pioggia molte attrazioni chiudono.",
+    "hoursSources": [
+      "https://en.wikivoyage.org/wiki/Shenzhen/East"
+    ],
+    "fee": {
+      "type": "paid",
+      "price": "circa CNY 200",
+      "note": "Knight Valley; biglietto combinato CNY 250-300"
+    },
+    "mapsQuery": "OCT East Shenzhen",
+    "accessMode": "driving",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/OCT_East_in_June_2019.jpg/1280px-OCT_East_in_June_2019.jpg",
+      "author": "Mx. Granger",
+      "license": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:OCT_East_in_June_2019.jpg"
+    },
+    "wiki": "https://en.wikipedia.org/wiki/OCT_East",
+    "sources": [
+      "https://en.wikipedia.org/wiki/OCT_East",
+      "https://en.wikivoyage.org/wiki/Shenzhen/East"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "jiaochangwei",
+    "name": "Jiaochangwei, villaggio sul mare",
+    "localName": "较场尾",
+    "lat": 22.59228,
+    "lng": 114.50612,
+    "category": "nature",
+    "worth": "optional",
+    "worthReason": "Locande e caffè sulla sabbia accanto alla fortezza di Dapeng: il posto per il pranzo in quella gita.",
+    "summary": "Un villaggio di pescatori pieno di piccole locande, con bar sulla spiaggia e vicoli di ristoranti.",
+    "zone": "Dapeng",
+    "durationMinutes": 75,
+    "setting": "outdoor",
+    "hours": null,
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "Jiaochangwei Dapeng Shenzhen",
+    "accessMode": "driving",
+    "sources": [
+      "https://www.dpxq.gov.cn/english/travel/culturalattractions/content/post_3361439.html"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "xichong-beach",
+    "name": "Spiaggia di Xichong",
+    "localName": "西涌",
+    "lat": 22.4855,
+    "lng": 114.5468,
+    "category": "nature",
+    "worth": "optional",
+    "worthReason": "La spiaggia più bella e pulita di Shenzhen, ma in fondo alla penisola: un'ora e mezza di Didi.",
+    "summary": "Una lunga spiaggia nel parco nazionale di Dapeng, affacciata sul Mar Cinese Meridionale, con un sentiero costiero verso Dongchong.",
+    "zone": "Xichong",
+    "durationMinutes": 180,
+    "setting": "outdoor",
+    "exposed": true,
+    "hours": null,
+    "hoursNote": "Spiaggia aperta, orari non trovati; può chiudere per tifone.",
+    "fee": {
+      "type": "free",
+      "note": "Nessun biglietto trovato nelle pagine ufficiali"
+    },
+    "mapsQuery": "Xichong Beach Dapeng Shenzhen",
+    "accessMode": "driving",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Sunset_on_Xichong.JPG/1280px-Sunset_on_Xichong.JPG",
+      "author": "Clestur",
+      "license": "Public domain",
+      "link": "https://commons.wikimedia.org/wiki/File:Sunset_on_Xichong.JPG"
+    },
+    "sources": [
+      "https://www.dpxq.gov.cn/english/travel/naturalattractions/content/post_3349659.html"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "airport-t3",
+    "name": "Aeroporto di Bao'an, Terminal 3",
+    "localName": "深圳宝安国际机场 T3",
+    "lat": 22.63944,
+    "lng": 113.81083,
+    "category": "views",
+    "worth": "optional",
+    "worthReason": "Il terminal a nido d'ape di Massimiliano e Doriana Fuksas: da guardare con calma se passi di qui.",
+    "summary": "Il terminal aperto nel 2013 su progetto dello studio Fuksas, soprannominato il grande pesce volante; da qui le navette per il molo dei traghetti di Fuyong.",
+    "zone": "Aeroporto",
+    "durationMinutes": 30,
+    "setting": "indoor",
+    "hours": null,
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "Shenzhen Bao'an International Airport Terminal 3",
+    "accessMode": "transit",
+    "transitHint": "metro linea 11, Airport",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Shenzhen_Bao%27an_International_Airport_Terminal_3_in_September_2025.jpg/1280px-Shenzhen_Bao%27an_International_Airport_Terminal_3_in_September_2025.jpg",
+      "author": "Renek78",
+      "license": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:Shenzhen_Bao%27an_International_Airport_Terminal_3_in_September_2025.jpg"
+    },
+    "wiki": "https://en.wikipedia.org/wiki/Shenzhen_Bao%27an_International_Airport",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Shenzhen_Bao%27an_International_Airport",
+      "https://en.wikipedia.org/wiki/Massimiliano_Fuksas"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "natural-history-museum",
+    "name": "Museo di storia naturale di Shenzhen",
+    "localName": "深圳自然博物馆",
+    "lat": 22.69537,
+    "lng": 114.35878,
+    "category": "museums",
+    "worth": "optional",
+    "worthReason": "Aperto a luglio 2026, grande e spettacolare, ma a un'ora e mezza dal centro.",
+    "summary": "Il nuovo museo di Pingshan progettato da 3XN, con otto sale dal cosmo ai dinosauri fino all'ecologia del delta.",
+    "zone": "Pingshan",
+    "durationMinutes": 180,
+    "setting": "indoor",
+    "hours": {
+      "0": [
+        [
+          "09:30",
+          "18:00"
+        ]
+      ],
+      "2": [
+        [
+          "09:30",
+          "18:00"
+        ]
+      ],
+      "3": [
+        [
+          "09:30",
+          "18:00"
+        ]
+      ],
+      "4": [
+        [
+          "09:30",
+          "18:00"
+        ]
+      ],
+      "5": [
+        [
+          "09:30",
+          "18:00"
+        ]
+      ],
+      "6": [
+        [
+          "09:30",
+          "18:00"
+        ]
+      ]
+    },
+    "hoursNote": "Chiuso il lunedì, ultimo ingresso 17:30. Probabile prenotazione online: non verificato.",
+    "hoursSources": [
+      "https://zh.wikipedia.org/wiki/深圳自然博物馆",
+      "https://en.wikivoyage.org/wiki/Shenzhen/East"
+    ],
+    "fee": {
+      "type": "paid",
+      "price": "CNY 80"
+    },
+    "mapsQuery": "Shenzhen Natural History Museum Pingshan",
+    "accessMode": "transit",
+    "transitHint": "metro linea 16, Shabo, uscita C",
+    "sources": [
+      "https://zh.wikipedia.org/wiki/深圳自然博物馆",
+      "https://www.szpsq.gov.cn/english/News/Features/content/post_12807770.html"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "chiwan-left-fort",
+    "name": "Forte sinistro di Chiwan",
+    "localName": "赤湾左炮台",
+    "lat": 22.47133,
+    "lng": 113.88646,
+    "category": "views",
+    "worth": "optional",
+    "worthReason": "Un forte Qing su una collinetta con vista sul porto: si abbina al tempio di Tianhou.",
+    "summary": "Una batteria costiera di epoca Qing che vide combattere nelle guerre dell'oppio, oggi con vista sul porto container di Chiwan.",
+    "zone": "Chiwan",
+    "durationMinutes": 40,
+    "setting": "outdoor",
+    "hours": null,
+    "hoursNote": "Orari non verificati; una guida lo indica aperto tutto il giorno.",
+    "mapsQuery": "Chiwan Left Fort Shenzhen",
+    "accessMode": "walking",
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Chiwan_Left_Fort_20140515.JPG/1280px-Chiwan_Left_Fort_20140515.JPG",
+      "author": "颐园新居",
+      "license": "CC BY-SA 3.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Chiwan_Left_Fort_20140515.JPG"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Chiwan",
+      "https://shenzhenshopper.com/?p=3386"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "shenzhen-safari-park",
+    "name": "Safari Park di Shenzhen",
+    "localName": "深圳野生动物园",
+    "lat": 22.5998,
+    "lng": 113.96828,
+    "category": "entertainment",
+    "worth": "skip",
+    "worthReason": "Uno zoo grande e caro; per un viaggiatore adulto con poco tempo non vale la giornata.",
+    "summary": "Un parco zoologico di 64 ettari a Xili, con animali in semilibertà e spettacoli.",
+    "zone": "Xili",
+    "durationMinutes": 240,
+    "setting": "outdoor",
+    "hours": {
+      "0": [
+        [
+          "09:30",
+          "18:00"
+        ]
+      ],
+      "1": [
+        [
+          "09:30",
+          "18:00"
+        ]
+      ],
+      "2": [
+        [
+          "09:30",
+          "18:00"
+        ]
+      ],
+      "3": [
+        [
+          "09:30",
+          "18:00"
+        ]
+      ],
+      "4": [
+        [
+          "09:30",
+          "18:00"
+        ]
+      ],
+      "5": [
+        [
+          "09:30",
+          "18:00"
+        ]
+      ],
+      "6": [
+        [
+          "09:30",
+          "18:00"
+        ]
+      ]
+    },
+    "hoursNote": "Ultimo ingresso 17:00. L'apertura serale c'è solo da maggio a ottobre.",
+    "hoursSources": [
+      "https://travelchinaguide.com/attraction/guangdong/shenzhen/safari-park.htm"
+    ],
+    "fee": {
+      "type": "paid",
+      "price": "CNY 240"
+    },
+    "mapsQuery": "Shenzhen Safari Park",
+    "accessMode": "driving",
+    "sources": [
+      "https://travelchinaguide.com/attraction/guangdong/shenzhen/safari-park.htm"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "hubei-old-village",
+    "name": "Villaggio antico di Hubei",
+    "localName": "湖贝古村",
+    "lat": 22.54723,
+    "lng": 114.12044,
+    "category": "culture",
+    "worth": "optional",
+    "worthReason": "Uno dei villaggi più vecchi del centro, accanto a Dongmen, dentro un grande progetto di rinnovo: quanto se ne può vedere oggi non è verificato.",
+    "summary": "Un vecchio villaggio di Luohu con vicoli e case basse, stretto tra i nuovi palazzi vicino alla metro Hubei.",
+    "zone": "Hubei",
+    "durationMinutes": 45,
+    "setting": "outdoor",
+    "hours": null,
+    "hoursNote": "Area urbana aperta; non è stato possibile verificare quanto del villaggio sia visitabile nel 2026 per i lavori di rinnovo.",
+    "fee": {
+      "type": "free"
+    },
+    "mapsQuery": "Hubei Ancient Village Luohu Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linea 2, Hubei",
+    "tip": "Vai solo se sei già a Dongmen e hai mezz'ora in più.",
+    "sources": [
+      "https://en.wikivoyage.org/wiki/Shenzhen/Center"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "dawan-shiju",
+    "name": "Dawan Shiju, casa fortificata hakka",
+    "localName": "大万世居",
+    "lat": 22.68377,
+    "lng": 114.33789,
+    "category": "culture",
+    "worth": "optional",
+    "worthReason": "Una casa fortificata hakka del Settecento grande quanto Crane Lake, più trascurata ma autentica; lontana e con orari incerti.",
+    "summary": "Un grande complesso hakka quadrato di Pingshan, costruito tra il 1763 e il 1791, con oltre quattrocento stanze.",
+    "zone": "Pingshan",
+    "durationMinutes": 60,
+    "setting": "mixed",
+    "hours": {
+      "0": [
+        [
+          "10:00",
+          "11:30"
+        ],
+        [
+          "14:30",
+          "17:30"
+        ]
+      ],
+      "2": [
+        [
+          "10:00",
+          "11:30"
+        ],
+        [
+          "14:30",
+          "17:30"
+        ]
+      ],
+      "3": [
+        [
+          "10:00",
+          "11:30"
+        ],
+        [
+          "14:30",
+          "17:30"
+        ]
+      ],
+      "4": [
+        [
+          "10:00",
+          "11:30"
+        ],
+        [
+          "14:30",
+          "17:30"
+        ]
+      ],
+      "5": [
+        [
+          "10:00",
+          "11:30"
+        ],
+        [
+          "14:30",
+          "17:30"
+        ]
+      ],
+      "6": [
+        [
+          "10:00",
+          "11:30"
+        ],
+        [
+          "14:30",
+          "17:30"
+        ]
+      ]
+    },
+    "hoursNote": "Le tre fonti trovate non concordano (9-21, 10-18 con pausa pranzo, 9-12 e 14-17:30, forse chiuso il lunedì): qui solo le fasce in cui tutte la danno aperta. A volte è aperta solo una delle tre porte.",
+    "hoursSources": [
+      "https://en.wikivoyage.org/wiki/Shenzhen/East",
+      "https://www.sz.gov.cn/szstory/202212/content/post_10360615.html"
+    ],
+    "fee": {
+      "type": "free",
+      "note": "Gratuita secondo Wikivoyage"
+    },
+    "mapsQuery": "Dawan Shiju Pingshan Shenzhen",
+    "accessMode": "driving",
+    "gettingThere": "In Didi da Futian circa un'ora.",
+    "sources": [
+      "https://www.sz.gov.cn/szstory/202212/content/post_10360615.html",
+      "https://en.wikivoyage.org/wiki/Shenzhen/East"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "leyuan-seafood-street",
+    "name": "Leyuan Road, via dei frutti di mare",
+    "localName": "乐园路海鲜一条街",
+    "lat": 22.54974,
+    "lng": 114.12266,
+    "category": "food",
+    "worth": "optional",
+    "worthReason": "La più vecchia via del cibo del centro: scegli il pesce dalle vasche e decidi come cucinarlo, alla cantonese.",
+    "summary": "Una via di Luohu con ristoranti di pesce alla buona, vasche di pesci e crostacei vivi e tavoli fino a tardi.",
+    "zone": "Hubei",
+    "durationMinutes": 75,
+    "setting": "mixed",
+    "meal": true,
+    "hours": null,
+    "hoursNote": "Via aperta; secondo una fonte del 2023 alcuni locali restano aperti tutta la notte. Stato nel 2026 non verificato.",
+    "fee": {
+      "type": "purchase",
+      "note": "Il pesce si paga a peso: concorda il prezzo al jin (mezzo chilo) prima della cottura"
+    },
+    "mapsQuery": "Leyuan Road seafood street Luohu Shenzhen",
+    "accessMode": "transit",
+    "transitHint": "metro linea 2, Hubei",
+    "sources": [
+      "http://www.eyeshenzhen.com/content/2023-05/12/content_30222725.htm"
+    ],
+    "verifiedOn": "2026-12-08"
+  },
+  {
+    "id": "oh-bay",
+    "name": "OH Bay e la ruota panoramica Bay Glory",
+    "localName": "欢乐港湾",
+    "lat": 22.54631,
+    "lng": 113.88101,
+    "category": "views",
+    "worth": "optional",
+    "worthReason": "Una ruota panoramica di 128 metri sul mare di Bao'an, bella al tramonto; da non confondere con OCT Harbour.",
+    "summary": "Un lungomare di svago a Bao'an con negozi, ristoranti e la ruota panoramica Bay Glory affacciata sulla baia di Qianhai.",
+    "zone": "Bao'an centro",
+    "durationMinutes": 90,
+    "setting": "outdoor",
+    "exposed": true,
+    "hours": {
+      "0": [
+        [
+          "14:00",
+          "22:00"
+        ]
+      ],
+      "1": [
+        [
+          "14:00",
+          "22:00"
+        ]
+      ],
+      "2": [
+        [
+          "14:00",
+          "22:00"
+        ]
+      ],
+      "3": [
+        [
+          "14:00",
+          "22:00"
+        ]
+      ],
+      "4": [
+        [
+          "14:00",
+          "22:00"
+        ]
+      ],
+      "5": [
+        [
+          "14:00",
+          "22:00"
+        ]
+      ],
+      "6": [
+        [
+          "14:00",
+          "22:00"
+        ]
+      ]
+    },
+    "hoursNote": "Orari della ruota secondo Trip.com, ultimo ingresso 21:30; da verificare. Con vento forte la ruota si ferma.",
+    "hoursSources": [
+      "https://nz.trip.com/moments/poi-bay-glory-ferris-wheel-112647075"
+    ],
+    "preferredHours": [
+      [
+        "17:00",
+        "20:00"
+      ]
+    ],
+    "fee": {
+      "type": "paid",
+      "note": "Ruota panoramica da circa CNY 140 secondo Trip.com"
+    },
+    "mapsQuery": "OH Bay Bay Glory Ferris Wheel Bao'an Shenzhen",
+    "accessMode": "driving",
+    "sources": [
+      "https://nz.trip.com/moments/poi-bay-glory-ferris-wheel-112647075"
+    ],
+    "verifiedOn": "2026-12-08"
+  }
+]

@@ -1,0 +1,1231 @@
+{
+ "id": "shenzhen",
+ "name": "Shenzhen",
+ "timeZone": "Asia/Shanghai",
+ "currency": "CNY",
+ "languages": [
+  "zh-Hans"
+ ],
+ "center": {
+  "lat": 22.545,
+  "lng": 114.02,
+  "zoom": 12
+ },
+ "bounds": {
+  "south": 22.44,
+  "west": 113.74,
+  "north": 22.8,
+  "east": 114.62
+ },
+ "boundary": [
+  [
+   [
+    22.5237,
+    114.067
+   ],
+   [
+    22.5238,
+    114.0668
+   ],
+   [
+    22.5237,
+    114.0668
+   ],
+   [
+    22.5237,
+    114.067
+   ]
+  ],
+  [
+   [
+    22.5237,
+    114.067
+   ],
+   [
+    22.5237,
+    114.067
+   ],
+   [
+    22.5237,
+    114.067
+   ],
+   [
+    22.5237,
+    114.067
+   ]
+  ],
+  [
+   [
+    22.7181,
+    113.6805
+   ],
+   [
+    22.676,
+    113.7154
+   ],
+   [
+    22.5978,
+    113.7468
+   ],
+   [
+    22.5549,
+    113.7241
+   ],
+   [
+    22.4477,
+    113.7502
+   ],
+   [
+    22.3748,
+    113.7016
+   ],
+   [
+    22.3185,
+    113.7054
+   ],
+   [
+    22.2719,
+    113.7727
+   ],
+   [
+    22.2773,
+    113.807
+   ],
+   [
+    22.2577,
+    113.8346
+   ],
+   [
+    22.2731,
+    113.8474
+   ],
+   [
+    22.3333,
+    113.8691
+   ],
+   [
+    22.4288,
+    113.8691
+   ],
+   [
+    22.5102,
+    113.9952
+   ],
+   [
+    22.5026,
+    114.0527
+   ],
+   [
+    22.5365,
+    114.089
+   ],
+   [
+    22.5418,
+    114.1483
+   ],
+   [
+    22.562,
+    114.1615
+   ],
+   [
+    22.5437,
+    114.2336
+   ],
+   [
+    22.5655,
+    114.276
+   ],
+   [
+    22.562,
+    114.434
+   ],
+   [
+    22.545,
+    114.4551
+   ],
+   [
+    22.4687,
+    114.4549
+   ],
+   [
+    22.3651,
+    114.5024
+   ],
+   [
+    21.8214,
+    114.5024
+   ],
+   [
+    21.95,
+    114.7967
+   ],
+   [
+    22.416,
+    114.5575
+   ],
+   [
+    22.4621,
+    114.5782
+   ],
+   [
+    22.5119,
+    114.645
+   ],
+   [
+    22.5793,
+    114.6071
+   ],
+   [
+    22.6635,
+    114.5908
+   ],
+   [
+    22.6631,
+    114.4269
+   ],
+   [
+    22.6788,
+    114.4232
+   ],
+   [
+    22.692,
+    114.4409
+   ],
+   [
+    22.7257,
+    114.3984
+   ],
+   [
+    22.763,
+    114.4183
+   ],
+   [
+    22.7805,
+    114.4061
+   ],
+   [
+    22.76,
+    114.3841
+   ],
+   [
+    22.7669,
+    114.3533
+   ],
+   [
+    22.7866,
+    114.3381
+   ],
+   [
+    22.8093,
+    114.3487
+   ],
+   [
+    22.8124,
+    114.3366
+   ],
+   [
+    22.8109,
+    114.2803
+   ],
+   [
+    22.7841,
+    114.2474
+   ],
+   [
+    22.8164,
+    114.2211
+   ],
+   [
+    22.7818,
+    114.1744
+   ],
+   [
+    22.7384,
+    114.2109
+   ],
+   [
+    22.6579,
+    114.1759
+   ],
+   [
+    22.6595,
+    114.1559
+   ],
+   [
+    22.6826,
+    114.1633
+   ],
+   [
+    22.7164,
+    114.1391
+   ],
+   [
+    22.7257,
+    114.1022
+   ],
+   [
+    22.7497,
+    114.0935
+   ],
+   [
+    22.7442,
+    114.0675
+   ],
+   [
+    22.7746,
+    114.0435
+   ],
+   [
+    22.7662,
+    113.9979
+   ],
+   [
+    22.8028,
+    113.986
+   ],
+   [
+    22.8002,
+    113.9701
+   ],
+   [
+    22.8126,
+    113.9716
+   ],
+   [
+    22.8355,
+    113.933
+   ],
+   [
+    22.8353,
+    113.8995
+   ],
+   [
+    22.8441,
+    113.9297
+   ],
+   [
+    22.8457,
+    113.8931
+   ],
+   [
+    22.8644,
+    113.8862
+   ],
+   [
+    22.8398,
+    113.8676
+   ],
+   [
+    22.8363,
+    113.836
+   ],
+   [
+    22.8038,
+    113.8322
+   ],
+   [
+    22.787,
+    113.7958
+   ],
+   [
+    22.7566,
+    113.7862
+   ],
+   [
+    22.7295,
+    113.7499
+   ],
+   [
+    22.7181,
+    113.6805
+   ]
+  ],
+  [
+   [
+    22.5229,
+    114.0665
+   ],
+   [
+    22.5228,
+    114.0665
+   ],
+   [
+    22.5229,
+    114.0666
+   ],
+   [
+    22.5229,
+    114.0665
+   ]
+  ],
+  [
+   [
+    22.5233,
+    114.0665
+   ],
+   [
+    22.5232,
+    114.0665
+   ],
+   [
+    22.5233,
+    114.0666
+   ],
+   [
+    22.5233,
+    114.0665
+   ]
+  ],
+  [
+   [
+    22.5228,
+    114.0666
+   ],
+   [
+    22.5228,
+    114.0667
+   ],
+   [
+    22.5228,
+    114.0667
+   ],
+   [
+    22.5228,
+    114.0666
+   ]
+  ],
+  [
+   [
+    22.5233,
+    114.0666
+   ],
+   [
+    22.5232,
+    114.0666
+   ],
+   [
+    22.5232,
+    114.0667
+   ],
+   [
+    22.5233,
+    114.0666
+   ]
+  ],
+  [
+   [
+    22.5238,
+    114.0667
+   ],
+   [
+    22.5238,
+    114.0667
+   ],
+   [
+    22.5238,
+    114.0667
+   ],
+   [
+    22.5238,
+    114.0667
+   ]
+  ],
+  [
+   [
+    22.5232,
+    114.0667
+   ],
+   [
+    22.5231,
+    114.0668
+   ],
+   [
+    22.5232,
+    114.0668
+   ],
+   [
+    22.5232,
+    114.0667
+   ]
+  ],
+  [
+   [
+    22.5242,
+    114.067
+   ],
+   [
+    22.5241,
+    114.0671
+   ],
+   [
+    22.5242,
+    114.0672
+   ],
+   [
+    22.5242,
+    114.067
+   ]
+  ],
+  [
+   [
+    22.5241,
+    114.0669
+   ],
+   [
+    22.5241,
+    114.0669
+   ],
+   [
+    22.5241,
+    114.067
+   ],
+   [
+    22.5241,
+    114.0669
+   ]
+  ],
+  [
+   [
+    22.5228,
+    114.0671
+   ],
+   [
+    22.5227,
+    114.067
+   ],
+   [
+    22.5228,
+    114.0671
+   ],
+   [
+    22.5228,
+    114.0671
+   ]
+  ],
+  [
+   [
+    22.5228,
+    114.0672
+   ],
+   [
+    22.5228,
+    114.0672
+   ],
+   [
+    22.5228,
+    114.0672
+   ],
+   [
+    22.5228,
+    114.0672
+   ]
+  ],
+  [
+   [
+    22.5227,
+    114.0672
+   ],
+   [
+    22.5226,
+    114.0673
+   ],
+   [
+    22.5227,
+    114.0673
+   ],
+   [
+    22.5227,
+    114.0672
+   ]
+  ],
+  [
+   [
+    22.5228,
+    114.0673
+   ],
+   [
+    22.5227,
+    114.0673
+   ],
+   [
+    22.5227,
+    114.0673
+   ],
+   [
+    22.5228,
+    114.0673
+   ]
+  ],
+  [
+   [
+    22.523,
+    114.0673
+   ],
+   [
+    22.523,
+    114.0674
+   ],
+   [
+    22.523,
+    114.0674
+   ],
+   [
+    22.523,
+    114.0673
+   ]
+  ],
+  [
+   [
+    22.5231,
+    114.0673
+   ],
+   [
+    22.523,
+    114.0674
+   ],
+   [
+    22.523,
+    114.0674
+   ],
+   [
+    22.5231,
+    114.0673
+   ]
+  ],
+  [
+   [
+    22.5241,
+    114.0675
+   ],
+   [
+    22.5239,
+    114.0675
+   ],
+   [
+    22.524,
+    114.0676
+   ],
+   [
+    22.5241,
+    114.0675
+   ]
+  ],
+  [
+   [
+    22.523,
+    114.0675
+   ],
+   [
+    22.5229,
+    114.0675
+   ],
+   [
+    22.5229,
+    114.0675
+   ],
+   [
+    22.523,
+    114.0675
+   ]
+  ],
+  [
+   [
+    22.5236,
+    114.0677
+   ],
+   [
+    22.5235,
+    114.0675
+   ],
+   [
+    22.5235,
+    114.0677
+   ],
+   [
+    22.5236,
+    114.0677
+   ]
+  ],
+  [
+   [
+    22.524,
+    114.0676
+   ],
+   [
+    22.5238,
+    114.0677
+   ],
+   [
+    22.524,
+    114.0676
+   ],
+   [
+    22.524,
+    114.0676
+   ]
+  ],
+  [
+   [
+    22.524,
+    114.0677
+   ],
+   [
+    22.524,
+    114.0677
+   ],
+   [
+    22.524,
+    114.0677
+   ],
+   [
+    22.524,
+    114.0677
+   ]
+  ],
+  [
+   [
+    22.5235,
+    114.0678
+   ],
+   [
+    22.5234,
+    114.0679
+   ],
+   [
+    22.5235,
+    114.0679
+   ],
+   [
+    22.5235,
+    114.0678
+   ]
+  ],
+  [
+   [
+    22.91,
+    114.9133
+   ],
+   [
+    22.8804,
+    114.9367
+   ],
+   [
+    22.8702,
+    114.9206
+   ],
+   [
+    22.8434,
+    114.9272
+   ],
+   [
+    22.8376,
+    114.9456
+   ],
+   [
+    22.8124,
+    114.9399
+   ],
+   [
+    22.776,
+    114.9959
+   ],
+   [
+    22.7572,
+    114.9898
+   ],
+   [
+    22.6734,
+    115.0369
+   ],
+   [
+    22.1282,
+    115.2048
+   ],
+   [
+    22.2115,
+    115.3891
+   ],
+   [
+    22.782,
+    115.2096
+   ],
+   [
+    22.7986,
+    115.2159
+   ],
+   [
+    22.8133,
+    115.1713
+   ],
+   [
+    22.8352,
+    115.1541
+   ],
+   [
+    22.8369,
+    115.1089
+   ],
+   [
+    22.931,
+    115.1629
+   ],
+   [
+    22.9904,
+    115.1475
+   ],
+   [
+    23.0165,
+    115.1062
+   ],
+   [
+    22.9984,
+    115.0954
+   ],
+   [
+    23.0104,
+    115.0803
+   ],
+   [
+    22.9695,
+    115.0433
+   ],
+   [
+    22.91,
+    114.9133
+   ]
+  ]
+ ],
+ "areas": {
+  "F": "Futian",
+  "L": "Luohu",
+  "N": "Nanshan",
+  "B": "Bao'an",
+  "H": "Longhua",
+  "G": "Longgang",
+  "P": "Pingshan",
+  "Y": "Yantian",
+  "D": "Dapeng"
+ },
+ "zones": [
+  [
+   "Shekou",
+   22.487,
+   113.9165,
+   "N"
+  ],
+  [
+   "Sea World",
+   22.483,
+   113.911,
+   "N"
+  ],
+  [
+   "Taizi Bay",
+   22.479,
+   113.903,
+   "N"
+  ],
+  [
+   "Chiwan",
+   22.472,
+   113.885,
+   "N"
+  ],
+  [
+   "Nantou",
+   22.543,
+   113.919,
+   "N"
+  ],
+  [
+   "Qianhai",
+   22.53,
+   113.895,
+   "N"
+  ],
+  [
+   "Nanshan centro",
+   22.525,
+   113.928,
+   "N"
+  ],
+  [
+   "Houhai",
+   22.518,
+   113.942,
+   "N"
+  ],
+  [
+   "Shenzhen Bay",
+   22.51,
+   113.96,
+   "N"
+  ],
+  [
+   "Science Park",
+   22.543,
+   113.953,
+   "N"
+  ],
+  [
+   "OCT",
+   22.539,
+   113.982,
+   "N"
+  ],
+  [
+   "Window of the World",
+   22.537,
+   113.972,
+   "N"
+  ],
+  [
+   "Xili",
+   22.59,
+   113.96,
+   "N"
+  ],
+  [
+   "Chegongmiao",
+   22.539,
+   114.025,
+   "F"
+  ],
+  [
+   "Xiangmihu",
+   22.548,
+   114.025,
+   "F"
+  ],
+  [
+   "Mangrovie di Futian",
+   22.525,
+   114.005,
+   "F"
+  ],
+  [
+   "Futian CBD",
+   22.537,
+   114.056,
+   "F"
+  ],
+  [
+   "Civic Center",
+   22.544,
+   114.059,
+   "F"
+  ],
+  [
+   "Lianhuashan",
+   22.555,
+   114.056,
+   "F"
+  ],
+  [
+   "Meilin",
+   22.564,
+   114.06,
+   "F"
+  ],
+  [
+   "Gangxia",
+   22.538,
+   114.068,
+   "F"
+  ],
+  [
+   "Shuiwei e Huanggang",
+   22.525,
+   114.065,
+   "F"
+  ],
+  [
+   "Huaqiangbei",
+   22.544,
+   114.086,
+   "F"
+  ],
+  [
+   "Bagualing",
+   22.56,
+   114.095,
+   "F"
+  ],
+  [
+   "Lizhi Park",
+   22.546,
+   114.103,
+   "L"
+  ],
+  [
+   "Guomao",
+   22.54,
+   114.117,
+   "L"
+  ],
+  [
+   "Luohu stazione",
+   22.533,
+   114.117,
+   "L"
+  ],
+  [
+   "Dongmen",
+   22.547,
+   114.118,
+   "L"
+  ],
+  [
+   "Hubei",
+   22.545,
+   114.128,
+   "L"
+  ],
+  [
+   "Shuibei",
+   22.564,
+   114.121,
+   "L"
+  ],
+  [
+   "Xianhu",
+   22.58,
+   114.175,
+   "L"
+  ],
+  [
+   "Wutong Shan",
+   22.58,
+   114.2,
+   "L"
+  ],
+  [
+   "Bao'an centro",
+   22.556,
+   113.883,
+   "B"
+  ],
+  [
+   "Aeroporto",
+   22.639,
+   113.811,
+   "B"
+  ],
+  [
+   "Fenghuang",
+   22.627,
+   113.886,
+   "B"
+  ],
+  [
+   "Shajing",
+   22.73,
+   113.835,
+   "B"
+  ],
+  [
+   "Shenzhen North",
+   22.61,
+   114.029,
+   "H"
+  ],
+  [
+   "Guanlan",
+   22.72,
+   114.05,
+   "H"
+  ],
+  [
+   "Dafen",
+   22.613,
+   114.137,
+   "G"
+  ],
+  [
+   "Gankeng",
+   22.655,
+   114.153,
+   "G"
+  ],
+  [
+   "Longgang centro",
+   22.73,
+   114.275,
+   "G"
+  ],
+  [
+   "Pingshan",
+   22.694,
+   114.345,
+   "P"
+  ],
+  [
+   "Shatoujiao",
+   22.551,
+   114.233,
+   "Y"
+  ],
+  [
+   "Dameisha",
+   22.594,
+   114.305,
+   "Y"
+  ],
+  [
+   "Dapeng",
+   22.595,
+   114.52,
+   "D"
+  ],
+  [
+   "Xichong",
+   22.481,
+   114.548,
+   "D"
+  ]
+ ],
+ "divide": null,
+ "transit": {
+  "defaultMode": {
+   "label": "metro",
+   "icon": "metro"
+  },
+  "closed": {
+   "from": 1410,
+   "to": 1830,
+   "mode": {
+    "label": "Didi o taxi (metro chiusa)",
+    "icon": "taxi"
+   }
+  },
+  "corridors": [],
+  "mixedHint": "metro o Didi",
+  "lastServiceHint": "La metro apre verso le 6:00-6:30. Gli ultimi treni partono dai capolinea verso le 23:00-23:30 e le corse finiscono intorno a mezzanotte: dopo serve Didi o un taxi."
+ },
+ "weather": {
+  "points": {
+   "centro": [
+    22.545,
+    114.08
+   ],
+   "nanshan": [
+    22.51,
+    113.93
+   ],
+   "baoan": [
+    22.64,
+    113.83
+   ],
+   "nord": [
+    22.68,
+    114.13
+   ],
+   "costa-est": [
+    22.59,
+    114.4
+   ]
+  },
+  "pointAreas": [
+   {
+    "west": 114.25,
+    "point": "costa-est"
+   },
+   {
+    "south": 22.6,
+    "west": 113.98,
+    "point": "nord"
+   },
+   {
+    "south": 22.57,
+    "east": 113.98,
+    "point": "baoan"
+   },
+   {
+    "east": 113.99,
+    "point": "nanshan"
+   }
+  ],
+  "warnings": {
+   "feed": "none"
+  },
+  "credit": "Open-Meteo. Avvisi ufficiali: Shenzhen Meteorological Bureau (weather.sz.gov.cn)"
+ },
+ "practical": [
+  {
+   "title": "Ingresso in Cina",
+   "items": [
+    "Con il passaporto italiano ordinario non serve il visto per soggiorni fino a 30 giorni per turismo, affari, visite ad amici e parenti, scambi o transito. Il 1 dicembre 2026 il Ministero degli Esteri cinese ha prorogato questa esenzione fino al 31 dicembre 2028.",
+    "Ogni ingresso vale al massimo 30 giorni. Hong Kong e Macao contano come estero: se esci verso di loro e rientri, al rientro riparte un nuovo periodo.",
+    "L'esenzione non copre lavoro, studio o giornalismo: per questi serve un visto.",
+    "La carta di arrivo si compila gratis online prima di partire, sul sito dell'Immigrazione cinese (s.nia.gov.cn/ArrivalCardFillingPC/), con l'app NIA 12367 o con il mini programma in Alipay o WeChat. Se non l'hai fatto, al controllo passaporti ci sono chioschi, un codice QR o il modulo di carta. Diffida dei siti che chiedono soldi: è gratuita.",
+    "Vale da qualsiasi valico aperto agli stranieri. Da Macao i traghetti arrivano al terminal di Shekou (Shekou Cruise Center) o al terminal traghetti dell'aeroporto di Fuyong; in alternativa si passa a piedi a Gongbei o Hengqin verso Zhuhai e si prende il treno. Da Hong Kong i valichi principali sono Lo Wu, Futian, Shenzhen Bay e la stazione di West Kowloon.",
+    "Al valico ti fotografano e prendono le impronte digitali. Tieni pronto l'indirizzo dove dormi: lo chiedono sulla carta di arrivo.",
+    "Porta sempre il passaporto con te: serve per hotel, musei con biglietto nominativo, treni e a volte per entrare nei parchi su prenotazione."
+   ]
+  },
+  {
+   "title": "Pagamenti",
+   "items": [
+    "In Cina si paga quasi tutto con il telefono: Alipay e WeChat Pay. Installa Alipay prima di partire e collega la tua carta Visa o Mastercard: funziona con il numero di telefono italiano e il passaporto.",
+    "Le app possono applicare una piccola commissione sui pagamenti più alti con carta estera (di solito sopra i 200 yuan): controlla nell'app prima di pagare.",
+    "Per pagare mostri il tuo codice QR alla cassa, oppure inquadri il codice QR del negozio e scrivi tu la cifra.",
+    "Alberghi, grandi centri commerciali e catene accettano spesso anche carte estere contactless, ma i piccoli ristoranti e le bancarelle quasi mai.",
+    "Tieni comunque un po' di contanti in yuan (qualche centinaio): per legge i negozi devono accettarli, ma spesso non hanno resto. Gli sportelli di Bank of China e ICBC accettano carte estere.",
+    "La mancia non si usa. Negli alberghi e nei ristoranti eleganti può esserci un servizio del 10-15% già sul conto."
+   ]
+  },
+  {
+   "title": "Internet",
+   "items": [
+    "Con una eSIM estera o il roaming del tuo operatore il traffico passa dall'estero: Google, Google Maps, WhatsApp e Gmail funzionano.",
+    "Con il Wi-Fi dell'albergo o di un locale invece Google, WhatsApp e Instagram sono bloccati: per le cose importanti resta sui dati mobili.",
+    "Google Maps in Cina ha mappe incomplete e posizioni spostate di qualche centinaio di metri: per cercare posti e indicazioni usa Amap (Gaode), che ha una versione in inglese.",
+    "Utili da installare: Alipay (pagamenti, codice della metro, Didi), WeChat (molti musei e ristoranti si prenotano con i suoi mini programmi), Amap, un traduttore con fotocamera."
+   ]
+  },
+  {
+   "title": "Muoversi",
+   "items": [
+    "La metro è veloce, pulita e segnalata anche in inglese. Il biglietto costa da 2 yuan in su secondo la distanza.",
+    "Il modo più semplice di pagare: in Alipay apri Transport (o cerca Shenzhen Metro), attiva il codice QR della metro e passalo sul lettore del tornello. Dal 2026 i tornelli accettano anche le carte estere contactless, ancora in prova: tieni Alipay come riserva.",
+    "A ogni stazione c'è il controllo bagagli con il nastro, come in aeroporto: conta un paio di minuti in più.",
+    "La metro chiude verso mezzanotte. Di sera e per le zone lontane (Dapeng, Dameisha) usa Didi: si apre dentro Alipay, è in inglese, l'indirizzo si sceglie sulla mappa e il pagamento è automatico.",
+    "Quando prendi un taxi o un Didi tieni il nome del posto in caratteri cinesi: gli autisti quasi mai parlano inglese.",
+    "Attenzione ai motorini elettrici: sono silenziosi e passano anche sui marciapiedi."
+   ]
+  },
+  {
+   "title": "Lingua",
+   "items": [
+    "Si parla il mandarino. Molti abitanti vengono da altre province; il cantonese si sente nei villaggi vecchi e tra chi è nato qui.",
+    "L'inglese è poco diffuso fuori da alberghi, centri commerciali e zone come Shekou. Un traduttore con fotocamera e voce risolve quasi tutto.",
+    "Molti ristoranti hanno menu con le foto o si ordina con il codice QR sul tavolo: il traduttore della fotocamera legge anche quello.",
+    "Parole utili: nǐ hǎo (ciao), xièxie (grazie), duōshǎo qián (quanto costa), mǎidān (il conto), bú yào là (non piccante)."
+   ]
+  },
+  {
+   "title": "Sicurezza e buone maniere",
+   "items": [
+    "Shenzhen è una città molto sicura, anche di notte. Il rischio più concreto è il traffico: attraversa sulle strisce e guarda sempre i motorini.",
+    "L'acqua del rubinetto non si beve: compra bottiglie o usa l'acqua bollita degli alberghi.",
+    "Non fotografare militari, polizia e valichi di frontiera, e non far volare droni: nelle zone di confine sono vietati.",
+    "Evita discorsi politici con chi non conosci. Fumare è vietato nei luoghi pubblici chiusi e sui mezzi.",
+    "Molti musei chiudono il lunedì e alcuni chiedono la prenotazione su WeChat: controlla sempre la scheda del posto.",
+    "Numeri utili: polizia 110, ambulanza 120, pompieri 119. In caso di problemi seri contatta il Consolato Generale d'Italia a Guangzhou."
+   ]
+  }
+ ],
+ "sources": [
+  "https://m.gmw.cn/2026-12/01/content_1304591149.htm",
+  "https://chicago.china-consulate.gov.cn/eng/zytz_0/202512/t20251204_11767048.htm",
+  "https://english.shanghai.gov.cn/en-CustomsImmigration/20251112/c90227e252884a949f2091c37a0818ac.html",
+  "https://www.sz.gov.cn/en_szgov/news/latest/content/post_12916798.html",
+  "https://weather.sz.gov.cn/en/en_warmweather/",
+  "https://en.wikivoyage.org/wiki/Shenzhen",
+  "https://www.trip.com/guide/transport/shenzhen-metro.html"
+ ],
+ "aliases": [
+  "Shenzhen",
+  "Shekou"
+ ]
+}

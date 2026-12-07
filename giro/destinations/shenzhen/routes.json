@@ -1,0 +1,318 @@
+[
+  {
+    "id": "shenzhen-101",
+    "kind": "community",
+    "title": "Shenzhen in un giorno",
+    "summary": "Il giro classico proposto da EyeShenzhen: la collina di Lianhuashan, il MOCAPE, il Ping An, OCT Loft e la sera a Sea World. Qui senza Window of the World, che non vale il tempo.",
+    "source": {
+      "name": "EyeShenzhen, One-day trip itinerary: Shenzhen 101",
+      "url": "https://www.eyeshenzhen.com/content/2025-06/04/content_31589717.htm"
+    },
+    "placeIds": [
+      "lianhuashan-park",
+      "mocape",
+      "ping-an-free-sky",
+      "oct-loft",
+      "sea-world"
+    ],
+    "startMinutes": 540,
+    "endMinutes": 1320,
+    "categories": [
+      "views",
+      "museums",
+      "culture",
+      "night"
+    ]
+  },
+  {
+    "id": "one-day-planning",
+    "kind": "community",
+    "title": "Un giorno tra Futian, la baia e Dongmen",
+    "summary": "Dalla piazza del Civic Center al lungomare della baia, poi la sera nella vecchia Dongmen, come nella proposta di EyeShenzhen.",
+    "source": {
+      "name": "EyeShenzhen, One day in Shenzhen: Planning your trip",
+      "url": "https://www.eyeshenzhen.com/content/2024-05/11/content_30931422.htm"
+    },
+    "placeIds": [
+      "civic-center",
+      "shenzhen-museum",
+      "oct-loft",
+      "shenzhen-bay-park",
+      "oct-harbour",
+      "dongmen",
+      "dongmen-food"
+    ],
+    "startMinutes": 570,
+    "endMinutes": 1290,
+    "categories": [
+      "culture",
+      "nature",
+      "markets"
+    ]
+  },
+  {
+    "id": "shekou-on-foot",
+    "kind": "community",
+    "title": "Shekou a piedi",
+    "summary": "Una passeggiata lenta nel quartiere degli stranieri: la fabbrica verde di Nanhai E-Cool, il Design Society, la piazza della Minghua e i bar la sera.",
+    "source": {
+      "name": "Shenzhen Daily via EyeShenzhen, Exploring Shekou on foot",
+      "url": "https://www.eyeshenzhen.com/content/2025-10/16/content_31717008.htm"
+    },
+    "placeIds": [
+      "nanhai-ecool",
+      "design-society",
+      "sea-world",
+      "shekou-bars"
+    ],
+    "startMinutes": 900,
+    "endMinutes": 1380,
+    "categories": [
+      "culture",
+      "night"
+    ]
+  },
+  {
+    "id": "art-and-design",
+    "kind": "community",
+    "title": "Arte e design: da Dafen a Shekou",
+    "summary": "Il percorso artistico di IN SHENZHEN: i pittori di Dafen, i musei e le gallerie di OCT, il Design Society al tramonto.",
+    "source": {
+      "name": "EyeShenzhen (IN SHENZHEN), One-day trip itinerary: Art & design",
+      "url": "https://www.eyeshenzhen.com/content/2025-06/06/content_31591912.htm"
+    },
+    "placeIds": [
+      "dafen",
+      "he-xiangning-art-museum",
+      "oct-loft",
+      "design-society",
+      "sea-world"
+    ],
+    "startMinutes": 570,
+    "endMinutes": 1230,
+    "categories": [
+      "culture",
+      "museums"
+    ]
+  },
+  {
+    "id": "layers-of-history",
+    "kind": "community",
+    "title": "Strati di storia: Chiwan e Nantou",
+    "summary": "La Shenzhen prima di Shenzhen: il tempio della dea del mare e il forte di Chiwan, la città vecchia di Nantou e il museo cittadino.",
+    "source": {
+      "name": "EyeShenzhen (IN SHENZHEN), One-day trip itinerary: Layers of history",
+      "url": "https://www.eyeshenzhen.com/content/2025-06/13/content_31598784.htm"
+    },
+    "placeIds": [
+      "chiwan-tin-hau-temple",
+      "chiwan-left-fort",
+      "nantou-old-town",
+      "shenzhen-museum"
+    ],
+    "startMinutes": 570,
+    "endMinutes": 1080,
+    "categories": [
+      "culture",
+      "temples",
+      "museums"
+    ]
+  },
+  {
+    "id": "bay-coast-ride",
+    "kind": "community",
+    "title": "La costa della baia in bici o a piedi",
+    "summary": "Il lungomare di Shenzhen Bay da OCT Harbour a Houhai, con il Talent Park e lo Spring Cocoon, fino a Shekou, come nel percorso in bici di Shenzhen Daily.",
+    "source": {
+      "name": "Shenzhen Daily via EyeShenzhen, Rediscover SZ by bike, route 1",
+      "url": "https://www.eyeshenzhen.com/content/2025-11/03/content_31741035.htm"
+    },
+    "placeIds": [
+      "oct-harbour",
+      "shenzhen-bay-park",
+      "shenzhen-bay-sports-center",
+      "talent-park",
+      "sea-world"
+    ],
+    "startMinutes": 900,
+    "endMinutes": 1260,
+    "categories": [
+      "nature",
+      "night"
+    ]
+  },
+  {
+    "id": "yantian-seaside",
+    "kind": "community",
+    "title": "Il mare di Yantian",
+    "summary": "La passerella sul mare e la spiaggia di Dameisha, come nel percorso marittimo di Shenzhen Daily (senza Zhongying Street, chiusa agli stranieri).",
+    "source": {
+      "name": "Shenzhen Daily via EyeShenzhen, Savor and stroll: maritime heritage route",
+      "url": "https://www.eyeshenzhen.com/content/2025-07/02/content_31617850.htm"
+    },
+    "placeIds": [
+      "yantian-boardwalk",
+      "dameisha"
+    ],
+    "startMinutes": 600,
+    "endMinutes": 960,
+    "categories": [
+      "nature"
+    ]
+  },
+  {
+    "id": "cyber-shenzhen",
+    "kind": "community",
+    "title": "Shenzhen tecnologica",
+    "summary": "La parte a piedi del percorso ufficiale Cyber Shenzhen: i mercati di Huaqiangbei e il MOCAPE, poi la piazza del Civic Center.",
+    "source": {
+      "name": "Shenzhen Government Online, City Walk: Cyber Shenzhen",
+      "url": "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/CitywalkRoutes/CyberSZ/content/post_11893874.html"
+    },
+    "placeIds": [
+      "huaqiangbei",
+      "seg-electronics-market",
+      "huaqiangbei-food-street",
+      "mocape",
+      "civic-center"
+    ],
+    "startMinutes": 600,
+    "endMinutes": 1080,
+    "categories": [
+      "markets",
+      "museums"
+    ]
+  },
+  {
+    "id": "hakka-line16",
+    "kind": "community",
+    "title": "Gita hakka con la metro",
+    "summary": "Le case fortificate hakka di Longgang raggiunte in metro, come nel percorso della linea 16 di Shenzhen Daily; qui con Gankeng al ritorno.",
+    "source": {
+      "name": "Shenzhen Daily via EyeShenzhen, Enjoy a Hakka trip via Metro Line 16",
+      "url": "https://www.eyeshenzhen.com/content/2023-04/27/content_30193711.htm"
+    },
+    "placeIds": [
+      "hakka-walled-village",
+      "gankeng-hakka-town"
+    ],
+    "startMinutes": 570,
+    "endMinutes": 1080,
+    "categories": [
+      "culture"
+    ]
+  },
+  {
+    "id": "futian-axis",
+    "kind": "themed",
+    "title": "L'asse di Futian: architettura e panorami",
+    "summary": "Tutta l'architettura del centro nuovo in una giornata a piedi: biblioteca e libreria, MOCAPE, Civic Center, il Ping An e il tramonto da Lianhuashan.",
+    "placeIds": [
+      "shenzhen-library",
+      "central-book-city",
+      "mocape",
+      "shenzhen-museum",
+      "civic-center",
+      "ping-an-free-sky",
+      "lianhuashan-park",
+      "upperhills"
+    ],
+    "startMinutes": 600,
+    "endMinutes": 1170,
+    "categories": [
+      "culture",
+      "museums",
+      "views"
+    ]
+  },
+  {
+    "id": "electronics-and-old-market",
+    "kind": "themed",
+    "title": "Huaqiangbei e la vecchia Dongmen",
+    "summary": "Il pomeriggio tra i mercati dell'elettronica, la sera nel mercato da cui è nata la città, con cena di strada.",
+    "placeIds": [
+      "huaqiangbei",
+      "seg-electronics-market",
+      "huaqiangbei-food-street",
+      "dongmen",
+      "dongmen-food",
+      "hubei-old-village"
+    ],
+    "startMinutes": 780,
+    "endMinutes": 1290,
+    "categories": [
+      "markets",
+      "food"
+    ]
+  },
+  {
+    "id": "painters-and-hakka",
+    "kind": "themed",
+    "title": "Pittori di Dafen e villaggi hakka",
+    "summary": "Una giornata verso est: il villaggio dei pittori, il borgo di Gankeng e la grande casa fortificata di Crane Lake.",
+    "placeIds": [
+      "dafen",
+      "gankeng-hakka-town",
+      "hakka-walled-village"
+    ],
+    "startMinutes": 570,
+    "endMinutes": 1050,
+    "categories": [
+      "culture"
+    ]
+  },
+  {
+    "id": "nanshan-evening-food",
+    "kind": "themed",
+    "title": "Nantou, Shekou e cena a Sea World",
+    "summary": "I vicoli di Nantou nel pomeriggio, poi Shekou e la sera tra i ristoranti e i bar intorno alla Minghua.",
+    "placeIds": [
+      "nantou-old-town",
+      "nanhai-ecool",
+      "design-society",
+      "sea-world",
+      "shekou-bars"
+    ],
+    "startMinutes": 840,
+    "endMinutes": 1380,
+    "categories": [
+      "culture",
+      "food",
+      "night"
+    ]
+  },
+  {
+    "id": "green-luohu",
+    "kind": "themed",
+    "title": "Verde e templi a Luohu",
+    "summary": "Mattina nel giardino botanico di Xianhu con il tempio Hongfa; chi ha gambe può salire sul monte Wutong.",
+    "placeIds": [
+      "xianhu-botanical-garden",
+      "hongfa-temple",
+      "wutong-mountain"
+    ],
+    "startMinutes": 540,
+    "endMinutes": 1020,
+    "categories": [
+      "nature",
+      "temples"
+    ]
+  },
+  {
+    "id": "dapeng-day",
+    "kind": "themed",
+    "title": "Giornata a Dapeng",
+    "summary": "La fortezza Ming di Dapeng, pranzo sul mare a Jiaochangwei e, con tempo e Didi, la spiaggia di Xichong.",
+    "placeIds": [
+      "dapeng-fortress",
+      "jiaochangwei",
+      "xichong-beach"
+    ],
+    "startMinutes": 540,
+    "endMinutes": 1080,
+    "categories": [
+      "culture",
+      "nature"
+    ]
+  }
+]
