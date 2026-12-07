@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
-<meta name="theme-color" content="#111">
+<meta name="theme-color" content="#ffffff">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -37,7 +37,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 :root.shanima #shHead{transition:padding-top .3s cubic-bezier(.2,.8,.2,1)}
 :root.shanima .grab{transition:height .3s cubic-bezier(.2,.8,.2,1),margin .3s cubic-bezier(.2,.8,.2,1),opacity .3s cubic-bezier(.2,.8,.2,1)}
 :root.shanima #topbar,:root.shanima #avviso{transition:opacity .3s cubic-bezier(.2,.8,.2,1)}
-:root{--sx:min(env(safe-area-inset-top),40px)}
+:root{--sx:0px}
 #stProbe{position:fixed;top:0;left:0;width:0;height:calc(env(safe-area-inset-top) + var(--sx));visibility:hidden;pointer-events:none}
 #avviso{position:fixed;left:10px;right:10px;top:calc(56px + env(safe-area-inset-top));z-index:1250;background:#7a1c1c;color:#fff;border-radius:14px;padding:12px 40px 12px 14px;font-size:16px;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 #avviso button.x{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:24px}
@@ -61,7 +61,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:1100;background:#fff;border-radius:calc(20px * (1 - var(--p))) calc(20px * (1 - var(--p))) 0 0;box-shadow:0 -4px 22px rgba(0,0,0,calc(.28 * (1 - var(--p))));display:flex;flex-direction:column;will-change:transform;max-width:720px;margin:0 auto}
 #sheet::after{content:"";position:absolute;left:0;right:0;top:100%;height:160px;background:#fff;pointer-events:none}
 #sheet.anima{transition:transform .3s cubic-bezier(.2,.8,.2,1),border-radius .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s cubic-bezier(.2,.8,.2,1)}
-#shHead{flex:none;touch-action:none;padding:calc(var(--p) * (env(safe-area-inset-top) + var(--sx) + 10px)) 14px 0;background:#fff;user-select:none;-webkit-user-select:none}
+#shHead{flex:none;touch-action:none;padding:calc(var(--p) * (env(safe-area-inset-top) + 6px)) 14px 0;background:#fff;user-select:none;-webkit-user-select:none}
 .grab{width:44px;height:calc(5px * (1 - var(--p)));border-radius:3px;background:#c8c8c8;margin:calc(9px * (1 - var(--p))) auto calc(6px * (1 - var(--p)));opacity:calc(1 - var(--p))}
 #zona{padding:2px 2px 0;min-height:46px}
 #zNome{font-size:22px;font-weight:800;line-height:1.15;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -489,7 +489,7 @@ html,body{background:#fff}
 #sheet{bottom:auto;top:0}
 #wxPan{inset:auto;top:0;left:0;right:0;height:var(--H,100%)}
 :root{--tbh:calc(50px + env(safe-area-inset-bottom))}
-html:not(.std) #tabbar{top:auto;bottom:0}
+#tabbar{top:auto!important;bottom:0}
 #tabbar{position:fixed;left:0;right:0;top:calc(var(--H,100%) - var(--tbh));height:var(--tbh);z-index:1110;background:#fff;border-top:.5px solid #d8d8d8;display:flex;padding:0 0 env(safe-area-inset-bottom);max-width:720px;margin:0 auto;user-select:none;-webkit-user-select:none;touch-action:none}
 #tabbar button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#8e8e93;padding:5px 0 3px;min-height:50px}
 #tabbar button.on{color:#111}
@@ -569,6 +569,27 @@ html:not(.std) #tabbar{top:auto;bottom:0}
 @media (prefers-reduced-motion:reduce){#onb .oscr,#onb .oscr.su,#onb .oscr.esce,.oc,.ocf,.pcard,.oico{animation:none!important}.oprog i.on::after{animation:none}}
 #tProf .pf{padding:0 16px 30px}#tProf .dsx:first-child{margin-top:8px}.piccole .oc{min-height:52px;animation:none}.piccole .oc .oct b{font-size:16px}
 .pfb{display:grid;gap:8px;margin-top:18px}
+
+/* feel da app (v24) */
+html,body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+input,textarea,.dtesto,.akt,.akx{-webkit-user-select:text;user-select:text}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none;width:0;height:0}
+button,a,[role=button]{-webkit-touch-callout:none}
+#tabbar button,.big,.dazioni>*,.chip,.cr,.adv,.riga2,.tratte a,.oback,.oskip,.obtn,#wxBtn,#hBack,#loc,.akclr,.aks,li.grx button{transition:opacity .12s,transform .12s}
+#tabbar button:active,.big:active,.dazioni>*:active,.chip:active,.cr:active,.riga2:active,.tratte a:active,.oback:active,.oskip:active,#wxBtn:active,#hBack:active,#loc:active,.akclr:active,.aks:active,li.grx button:active{opacity:.55}
+.big:active,.obtn:active,.dazioni>*:active{transform:scale(.97)}
+#tabbar button:active .tbi{transform:scale(.9)}#tabbar .tbi{transition:transform .12s}
+.rapri:active,.ti:active{opacity:.7}
+/* scheletro mentre arrivano i posti */
+#lista:empty{min-height:420px;background:linear-gradient(90deg,#f2f2f2 0,#fafafa 40%,#f2f2f2 80%) 0 0/200% 100%;-webkit-mask:repeating-linear-gradient(#000 0 64px,transparent 64px 84px);mask:repeating-linear-gradient(#000 0 64px,transparent 64px 84px);margin:6px 0;border-radius:12px;animation:skel 1.2s linear infinite}
+@keyframes skel{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){#lista:empty{animation:none}}
+/* transizioni tra le tab (Safari 18+): il contenuto sfuma, tab bar e testa restano ferme */
+#tabbar{view-transition-name:tabbar}#shHead{view-transition-name:testa}#shBody{view-transition-name:corpo}
+::view-transition-old(root),::view-transition-new(root){animation:none}
+::view-transition-old(corpo){animation:vtOut .14s cubic-bezier(.4,0,1,1) both}::view-transition-new(corpo){animation:vtIn .24s cubic-bezier(.22,1,.36,1) both}
+@keyframes vtOut{to{opacity:0}}@keyframes vtIn{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
 <body>
@@ -626,7 +647,7 @@ html:not(.std) #tabbar{top:auto;bottom:0}
 <button id="nuova">Nuova versione: tocca per aggiornare</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
-const VER=23;
+const VER=24;
 // link pulito: tolgo dalla barra ogni ?v= o ?_= (i vecchi link funzionano ancora)
 if(location.search)history.replaceState(null,"",location.pathname+location.hash);
 const HOTEL={id:"hotel",lat:22.3000,lng:114.1700,nome:"Hotel Hotel",q:"[indirizzo dell'hotel]"};
@@ -1157,8 +1178,7 @@ if(navigator.standalone===true)document.documentElement.classList.add("std");
 const standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
 // nella PWA su iOS il viewport puo' essere piu' corto dello schermo (status bar black-translucent): si prende il massimo tra viewport, 100vh e schermo
 function altoSchermo(){let H=window.visualViewport&&visualViewport.scale<1.05?Math.round(visualViewport.height):innerHeight;if(navigator.standalone!==true&&!campoAttivo())H=Math.min(H,innerHeight,document.documentElement.clientHeight||H);
-  if(navigator.standalone===true&&!campoAttivo()){const v=$("#vhProbe").offsetHeight||0;const port=matchMedia("(orientation: portrait)").matches;const sc=port?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);
-    H=Math.max(H,v,innerHeight);if(sc&&sc>H&&sc-H<120)H=sc}
+  if(navigator.standalone===true&&!campoAttivo())H=Math.max(innerHeight,document.documentElement.clientHeight||0);
   if(altoSchermo.u!==H&&!(window.visualViewport&&innerHeight-visualViewport.height>150)){altoSchermo.u=H;document.documentElement.style.setProperty("--H",H+"px")}return H}
 function tbH(){return $("#tabbar").offsetHeight||50}
 // dove finisce davvero bottom:0 (su iOS standalone puo' stare sopra il bordo dello schermo)
@@ -1242,8 +1262,10 @@ function setTab(t){const prima=tab;tab=t;
   if(vIti){mappa.removeLayer(lPin);lIti.addTo(mappa)}else{mappa.removeLayer(lIti);lPin.addTo(mappa)}
   if(t!=="dett"&&dettId){dettId=null;aggiornaPin()}
   LSS("hkgiro6-tab",t==="dett"?dettDa:t);renderZona()}
-document.querySelectorAll("#tabbar button").forEach(b=>b.onclick=()=>{const t=b.dataset.tab;if(tab==="dett"&&t===dettDa){tornaIndietro();return}if(shStato==="basso")vai("meta");setTab(t);body.scrollTop=0;
-  if(t==="iti")itiRender(true);else if(VX[t])VX[t].render();else{renderLista();if(filtro==="tutte")vistaTutti();else vistaSezione()}});
+document.querySelectorAll("#tabbar button").forEach(b=>b.onclick=()=>{const t=b.dataset.tab;vib();if(tab==="dett"&&t===dettDa){tornaIndietro();return}if(shStato==="basso")vai("meta");
+  const fai=()=>{setTab(t);body.scrollTop=0;if(t==="iti")itiRender(true);else if(VX[t])VX[t].render();else{renderLista();if(filtro==="tutte")vistaTutti();else vistaSezione()}};
+  if(document.startViewTransition&&t!==tab&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.startViewTransition(fai);else fai()});
+function vib(){try{if(navigator.vibrate)navigator.vibrate(8)}catch(e){}}
 
 // ===== Luoghi: la coda =====
 function posti(){return P.filter(p=>p.tappa!==false)}
@@ -1591,7 +1613,7 @@ function itiRender(fit){
   const nx=prossima(pl);let top="";
   if(nx&&!domani())top+=adviceHtml();
   const L1=ok.length?linkGm(pl):[];const numDi=new Map();ok.forEach((x,i)=>{[x.p,x.ent,x.usc].forEach(y=>{if(y&&y.nome&&!numDi.has(y.nome))numDi.set(y.nome,i+1)})});
-  if(L1.length)top+=`<div class="gmrow"><a class="big giallo" data-nav href="${L1[0].u}" target="_blank" rel="noopener">${IC.mappa}<span>Apri in Google Maps</span></a></div>`+(L1.length>1?`<div class="tratte" style="margin-top:8px">${L1.map((l,k)=>{const nd=numDi.get(l.a);const lab=nd?(l.tappe>0&&nd-l.tappe>=1?(nd-l.tappe)+"-"+nd:String(nd)):/hotel|des voeux/i.test(l.a)?"H":String(k+1);return`<a class="${k===0?"on":""}${lab.length>2?" lungo":""}" data-nav href="${l.u}" target="_blank" rel="noopener" aria-label="Tratta ${k+1}: ${esc(daL(l.da))} a ${esc(l.a)}, ${esc(l.modo)}">${lab}</a>`}).join("")}</div>`:"");
+  if(L1.length)top+=`<div class="gmrow"><a class="big giallo" data-nav href="${L1[0].u}" target="_blank" rel="noopener">${IC.mappa}<span>Apri in Google Maps</span></a></div>`+(L1.length>1?`<div class="tratte" style="margin-top:8px">${L1.map((l,k)=>{const nd=numDi.get(l.a)||(()=>{const i=ok.findIndex(x=>(x.ent&&x.ent!==x.p&&l.a.includes(x.ent.nome))||l.a.startsWith(x.p.nome.split(",")[0]));return i>=0?i+1:0})();const lab=nd?(l.tappe>0&&nd-l.tappe>=1?(nd-l.tappe)+"-"+nd:String(nd)):/hotel|des voeux/i.test(l.a)?"H":String(k+1);return`<a class="${k===0?"on":""}${lab.length>2?" lungo":""}" data-nav href="${l.u}" target="_blank" rel="noopener" aria-label="Tratta ${k+1}: ${esc(daL(l.da))} a ${esc(l.a)}, ${esc(l.modo)}">${lab}</a>`}).join("")}</div>`:"");
   if(!ok.length)top+=`<div class="nota0">Con questi orari non entra nessuna tappa: allarga l'orario o aggiungi posti dai Luoghi.</div>`;
   $("#iTop").innerHTML=top;
   $("#iRicalcola").hidden=!pl.man;
@@ -2008,6 +2030,6 @@ function galApplica(mv){if(!galZ)return;const z=galZ;
 
 $("#galX").innerHTML=IC.x;
 </script>
-<script src="ask.js?v=23"></script>
+<script src="ask.js?v=24"></script>
 </body>
 </html>
