@@ -1,6 +1,6 @@
 // service worker della pagina giro: offline per pagina, dati, foto, Leaflet e le tile già viste.
 // VER cambia a ogni rilascio: il browser vede un sw.js diverso, lo aggiorna e butta le cache vecchie.
-const VER = 21;
+const VER = 22;
 const C_APP = "giro-app-" + VER, C_IMG = "giro-img-" + VER, C_TILE = "giro-tile";
 const C_GAL = "giro-gal", MAX_GAL = 150;
 const MAX_TILE = 500;
