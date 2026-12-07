@@ -19,16 +19,17 @@ button{font:inherit;cursor:pointer;color:inherit}
 /* barra in alto */
 #topbar{position:fixed;left:0;right:0;top:0;z-index:1200;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 10px 0;pointer-events:none}
 #topbar>*{pointer-events:auto}
-#titolo{background:#111;color:#fff;border-radius:22px;padding:9px 14px;font-size:16px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.35);white-space:nowrap}
+#titolo{pointer-events:none;background:#111;color:#fff;border-radius:22px;padding:9px 14px;font-size:16px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.35);white-space:nowrap}
 #titolo span{font-weight:400;color:#ccc}
 #topbar .sp{flex:1}
-@property --p{syntax:"<number>";inherits:true;initial-value:0}
 :root{--p:0}
-:root.shanima{transition:--p .3s cubic-bezier(.2,.8,.2,1)}
 #topbar{opacity:calc(1 - var(--p))}
 #topbar.via>*{pointer-events:none}
 #avviso{opacity:calc(1 - var(--p))}
-#avviso.via{visibility:hidden}
+#avviso.via{visibility:hidden;transition:opacity .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s}
+:root.shanima #shHead{transition:padding-top .3s cubic-bezier(.2,.8,.2,1)}
+:root.shanima .grab{transition:height .3s cubic-bezier(.2,.8,.2,1),margin .3s cubic-bezier(.2,.8,.2,1),opacity .3s cubic-bezier(.2,.8,.2,1)}
+:root.shanima #topbar,:root.shanima #avviso{transition:opacity .3s cubic-bezier(.2,.8,.2,1)}
 #stProbe{position:fixed;top:0;left:0;width:0;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none}
 #avviso{position:fixed;left:10px;right:10px;top:calc(56px + env(safe-area-inset-top));z-index:1250;background:#7a1c1c;color:#fff;border-radius:14px;padding:12px 40px 12px 14px;font-size:16px;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 #avviso button.x{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:24px}
@@ -49,7 +50,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .npin b{position:absolute;right:-7px;top:-7px;width:16px;height:16px;border-radius:50%;background:#d62828;border:2px solid #fff}
 /* bottom sheet */
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:1100;background:#fff;border-radius:calc(20px * (1 - var(--p))) calc(20px * (1 - var(--p))) 0 0;box-shadow:0 -4px 22px rgba(0,0,0,calc(.28 * (1 - var(--p))));display:flex;flex-direction:column;will-change:transform;max-width:720px;margin:0 auto}
-#sheet.anima{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#sheet.anima{transition:transform .3s cubic-bezier(.2,.8,.2,1),border-radius .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s cubic-bezier(.2,.8,.2,1)}
 #shHead{flex:none;touch-action:none;padding:calc(var(--p) * (env(safe-area-inset-top) + 10px)) 14px 0;background:#fff;user-select:none;-webkit-user-select:none}
 .grab{width:44px;height:calc(5px * (1 - var(--p)));border-radius:3px;background:#c8c8c8;margin:calc(9px * (1 - var(--p))) auto calc(6px * (1 - var(--p)));opacity:calc(1 - var(--p))}
 #zona{padding:2px 2px 0;min-height:46px}
@@ -482,7 +483,11 @@ let shStato="basso",shH=0;
 function altoSchermo(){return window.visualViewport?Math.round(visualViewport.height):innerHeight}
 // alto = tutto lo schermo: il sheet diventa una pagina bianca. P (0-1) cresce nell'ultimo tratto, dove prima c'era la mappa
 // la testa base (grab visibile, senza padding della safe area) serve a calcolare basso indipendentemente da P
-function gapTop(){return($("#titolo").offsetHeight||40)+16}
+function gapTop(){return($("#topbar").offsetHeight||50)+8}
+// nell'ultimo tratto la testa cresce (safe area) e la maniglia sparisce: il movimento del sheet si scala perché il contenuto segua il dito
+function tratto(){const H=altoSchermo(),G=gapTop(),D=G+10-($("#stProbe").offsetHeight||0);return{b:H-G,G,D:D>8?D:G}}
+function virtDaH(h){const t=tratto();return h<=t.b?h:t.b+(h-t.b)*t.D/t.G}
+function hDaVirt(v){const t=tratto();return v<=t.b?v:t.b+(v-t.b)*t.G/t.D}
 function testaBase(){const hd=$("#shHead"),g=hd.querySelector(".grab"),cs=getComputedStyle(hd),cg=getComputedStyle(g);
   return hd.offsetHeight-parseFloat(cs.paddingTop)-g.offsetHeight-parseFloat(cg.marginTop)-parseFloat(cg.marginBottom)+20}
 function altezze(){const H=altoSchermo();const head=testaBase()+4;
@@ -490,7 +495,8 @@ function altezze(){const H=altoSchermo();const head=testaBase()+4;
 let shP=-1;
 function setP(h,anim){const H=altoSchermo(),G=gapTop();const p=Math.max(0,Math.min(1,(h-(H-G))/G));
   const r=document.documentElement;r.classList.toggle("shanima",!!anim);if(Math.abs(p-shP)>.001){shP=p;r.style.setProperty("--p",p.toFixed(3))}
-  $("#topbar").classList.toggle("via",p>.5);$("#avviso").classList.toggle("via",p>.5)}
+  $("#topbar").classList.toggle("via",p>.5);$("#avviso").classList.toggle("via",p>0);
+  const pieno=p>.5;if(pieno!==setP.pieno){setP.pieno=pieno;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=pieno?"#ffffff":"#111111"}}
 function visibile(){return shH||altezze()[shStato]}
 function posiziona(h,anim){const A=altezze();shH=h;setP(h,anim);sh.style.height=A.alto+"px";sh.classList.toggle("anima",!!anim);sh.style.transform=`translateY(${A.alto-h}px)`;
   body.style.paddingBottom=`calc(${Math.max(0,A.alto-h)+20}px + env(safe-area-inset-bottom))`;$("#loc").style.bottom=(h+14)+"px";$("#loc").style.display=h>altoSchermo()*.7?"none":"flex";posToast()}
@@ -501,13 +507,13 @@ function suResize(){if(campoAttivo())return;posiziona(altezze()[shStato],false);
 addEventListener("resize",suResize);if(window.visualViewport)visualViewport.addEventListener("resize",suResize);
 // trascinamento: velocità come regressione sugli ultimi 100 ms
 let tr=null;
-function trInizio(y,daTesta){tr={y0:y,h0:shH,daTesta,s0:body.scrollTop,extra:0,camp:[{y,t:performance.now()}]};fermaInerzia()}
+function trInizio(y,daTesta){tr={y0:y,h0:shH,v0:virtDaH(shH),daTesta,s0:body.scrollTop,extra:0,camp:[{y,t:performance.now()}]};fermaInerzia()}
 function velocita(){const c=tr.camp,now=performance.now();const s=c.filter(x=>now-x.t<=100);if(s.length<2)return 0;
   const n=s.length,mt=s.reduce((a,x)=>a+x.t,0)/n,my=s.reduce((a,x)=>a+x.y,0)/n;let num=0,den=0;s.forEach(x=>{num+=(x.t-mt)*(x.y-my);den+=(x.t-mt)**2});return den?num/den:0}
 function trMuovi(y){const A=altezze();tr.camp.push({y,t:performance.now()});if(tr.camp.length>30)tr.camp.shift();
-  let h=tr.h0-(y-tr.y0);
-  if(h>A.alto){if(!tr.daTesta){tr.extra=h-A.alto;body.scrollTop=tr.s0+tr.extra;h=A.alto}else h=A.alto+(h-A.alto)*.15}
-  else{if(tr.extra){tr.extra=0;body.scrollTop=tr.s0}}
+  const v=tr.v0-(y-tr.y0),vMax=virtDaH(A.alto);let h;
+  if(v>vMax){h=A.alto;if(!tr.daTesta){tr.extra=v-vMax;body.scrollTop=tr.s0+tr.extra}}
+  else{h=hDaVirt(v);if(tr.extra){tr.extra=0;body.scrollTop=tr.s0}}
   if(h<A.basso)h=A.basso-(A.basso-h)*.3;posiziona(h,false)}
 function trFine(){const A=altezze();const v=velocita();const extra=tr.extra;tr=null;
   if(extra>0){vai("alto",false);if(v<-.25)inerzia(-v);return}
