@@ -1,4 +1,4 @@
-.banner{position:fixed;left:10px;right:10px;top:calc(56px + env(safe-area-inset-top));z-index:1260;background:#111;color:#fff;border-radius:16px;padding:14px;font-size:16px;line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:calc(1 - var(--p,0))}
+.banner{position:fixed;left:10px;right:10px;top:calc(56px + env(safe-area-inset-top));z-index:1700;background:#111;color:#fff;border-radius:16px;padding:14px;font-size:16px;line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:calc(1 - var(--p,0))}
 .banner[hidden]{display:none}
 .banner p{margin:0 0 10px}
 .banner small{display:block;color:#bbb;font-size:13px;margin-top:2px}
