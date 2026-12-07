@@ -1,10 +1,11 @@
 // service worker della pagina giro: offline per pagina, dati, foto, Leaflet e le tile già viste.
 // VER cambia a ogni rilascio: il browser vede un sw.js diverso, lo aggiorna e butta le cache vecchie.
-const VER = 20;
+const VER = 21;
 const C_APP = "giro-app-" + VER, C_IMG = "giro-img-" + VER, C_TILE = "giro-tile";
+const C_GAL = "giro-gal", MAX_GAL = 150;
 const MAX_TILE = 500;
 const BASE = new URL("./", self.location).href, BASEP = new URL(BASE).pathname;
-const PRE = ["./", "punti.json", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
+const PRE = ["./", "punti.json", "ask.js", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(C_APP).then(c => Promise.all(PRE.map(u => c.add(new Request(u, {cache: "reload"})).catch(() => {})))).then(() => self.skipWaiting()));
@@ -45,10 +46,12 @@ self.addEventListener("fetch", e => {
     const p = u.pathname.slice(BASEP.length);
     if (p === "" || p === "index.html") { e.respondWith(retePrima(req, "./")); return; } // solo la pagina dell'app, non le altre della cartella
     if (p === "punti.json") { e.respondWith(retePrima(req, "punti.json")); return; }
+    if (p === "ask.js") { e.respondWith(retePrima(req, "ask.js")); return; }
     if (p.startsWith("img/") || p.startsWith("icons/")) { e.respondWith(cachePrima(req, C_IMG)); return; }
     return; // version.json, sw.js, manifest e il resto: solo rete
   }
   if (u.hostname === "unpkg.com") { e.respondWith(cachePrima(req, C_APP)); return; }
+  if (u.hostname === "upload.wikimedia.org") { e.respondWith(cachePrima(req, C_GAL, MAX_GAL)); return; }
   if (u.hostname === "tile.openstreetmap.org") { e.respondWith(cachePrima(req, C_TILE, MAX_TILE)); return; }
   // meteo, avvisi, ricerca, Wikipedia: solo rete (la pagina ha le sue copie)
 });
