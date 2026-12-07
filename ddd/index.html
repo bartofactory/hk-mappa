@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Giro HK: domini ed entità</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#fff;color:#111;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+header{flex:none;padding:calc(env(safe-area-inset-top) + 10px) 16px 8px;border-bottom:.5px solid #ddd}
+header h1{font-size:19px;margin:0 0 4px;letter-spacing:-.2px}
+header p{margin:0;font-size:13px;line-height:1.35;color:#444}
+header p b{color:#111}
+main{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;display:none;flex-direction:column}
+.view.on{display:flex}
+.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 16px 24px}
+nav{flex:none;display:flex;border-top:.5px solid #d8d8d8;padding-bottom:env(safe-area-inset-bottom);background:#fff}
+nav button{flex:1;border:0;background:none;padding:8px 0 6px;font:600 11px system-ui,-apple-system,sans-serif;color:#8e8e93;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px}
+nav button svg{width:25px;height:25px}
+nav button.on{color:#111}
+/* viewer */
+.viewer{position:relative;flex:none;height:46%;min-height:240px;border-bottom:.5px solid #ddd;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#vER .viewer{flex:1;height:auto;border-bottom:0}
+.viewer svg{width:100%;height:100%;display:block}
+.zb{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:8px;z-index:2}
+.zb button{width:44px;height:44px;border-radius:12px;border:1px solid #ccc;background:#fff;font:600 22px system-ui;color:#111;display:flex;align-items:center;justify-content:center;padding:0}
+.zb button.fit{font-size:12px}
+.hint{position:absolute;left:10px;top:8px;font-size:11px;color:#888;pointer-events:none}
+/* svg testo */
+.nd text{font-family:system-ui,-apple-system,sans-serif}
+.dim{opacity:.13}
+.edge{fill:none;stroke:#9a9a9a;stroke-width:2}
+.edge.hl{stroke:#111;stroke-width:3.5}
+.card-ent rect.bx{fill:#fff;stroke-width:3}
+/* card domini */
+h2{font-size:17px;margin:18px 0 8px}
+h2:first-child{margin-top:4px}
+.dc{border:1px solid #e3e3e3;border-radius:14px;margin:0 0 10px;overflow:hidden}
+.dc>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 14px;font-weight:700;font-size:16px;min-height:52px;cursor:pointer}
+.dc>summary::-webkit-details-marker{display:none}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.dc>summary .tg{margin-left:auto;font-size:11px;font-weight:600;color:#777}
+.dc>summary .ch{width:16px;height:16px;transition:transform .2s;color:#999}
+.dc[open]>summary .ch{transform:rotate(90deg)}
+.dc .in{padding:0 14px 14px;font-size:14px;line-height:1.45}
+.dc .in h4{margin:12px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:#666}
+.dc .in ul{margin:0;padding-left:18px}
+.dc .in li{margin:2px 0}
+code,.ln{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.ln{color:#666}
+.ent-chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 10px;margin:3px 4px 0 0;font-size:13px;font-weight:600}
+.rows{border-top:1px solid #eee}
+.row{padding:12px 0;border-bottom:1px solid #eee;font-size:14px;line-height:1.45}
+.row b{display:block;font-size:15px;margin-bottom:2px}
+.num{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:50%;border:1.5px solid #111;font-weight:700;font-size:13px;margin-right:8px;flex:none}
+.step{display:flex;gap:4px;padding:12px 0;border-bottom:1px solid #eee;font-size:14px;line-height:1.45}
+.step .t{font-weight:700;font-size:15px}
+.step .v{color:#555;margin-top:3px}
+.step.top .num{background:#111;color:#fff}
+.lbl{display:inline-block;font-size:11px;font-weight:700;border:1px solid #111;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+pre{font-size:11.5px;line-height:1.4;overflow-x:auto;background:none;border:1px solid #e3e3e3;border-radius:10px;padding:10px;margin:6px 0}
+.bug{border:1px solid #e3e3e3;border-radius:14px;padding:14px;margin-bottom:12px;font-size:14px;line-height:1.45}
+.bug .t{font-weight:700;font-size:16px;margin-bottom:6px}
+.bug .k{font-size:12px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.4px;margin-top:10px}
+/* pannello dettaglio ER */
+#det{position:absolute;left:0;right:0;bottom:0;max-height:58%;background:#fff;border-top:1px solid #ccc;border-radius:16px 16px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.08);transform:translateY(105%);transition:transform .25s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;z-index:5}
+#det.on{transform:none}
+#det .dh{display:flex;align-items:center;gap:10px;padding:12px 8px 8px 16px;flex:none}
+#det .dh .nm{font-size:18px;font-weight:700}
+#det .dh .dm{font-size:12px;color:#666;font-weight:600}
+#det .dh button{margin-left:auto;width:44px;height:44px;border:0;background:none;font-size:26px;color:#666}
+#det .db{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px 16px;font-size:14px;line-height:1.45}
+#det h4{margin:10px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:#666}
+#det ul{margin:0;padding-left:18px}
+.rel{display:flex;align-items:center;gap:8px;width:100%;border:0;border-bottom:1px solid #eee;background:none;padding:10px 0;font:inherit;text-align:left;color:#111;min-height:44px}
+.rel .cd{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#555;min-width:52px}
+.rel .ar{margin-left:auto;color:#aaa}
+.legend{display:flex;flex-wrap:wrap;gap:4px 10px;padding:8px 12px;font-size:11.5px;border-top:.5px solid #ddd;flex:none}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend .dot{width:9px;height:9px}
+</style>
+</head>
+<body>
+<header>
+<h1>Giro HK: domini ed entità</h1>
+<p>Il cuore è la <b>Pianificazione del giro</b>, attorno ci sono 6 domini di supporto più la <b>Scoperta</b>.</p>
+<p>Oggi è tutto un unico script: 258 funzioni e circa 20 variabili globali.</p>
+<p>La proposta è un modulo per dominio con logica pura, uno store con Annulla unico e un bundle unico per il telefono.</p>
+</header>
+<main>
+<section class="view on" id="vDom">
+  <div class="viewer" id="wDom"><div class="hint">Pizzica per zoom, trascina, tocca un dominio</div><div class="zb"><button data-z="in" aria-label="Zoom avanti">+</button><button data-z="out" aria-label="Zoom indietro">−</button><button data-z="fit" class="fit">Adatta</button></div></div>
+  <div class="scroll" id="domList"></div>
+</section>
+<section class="view" id="vER">
+  <div class="viewer" id="wER"><div class="hint">Tocca un'entità per vedere le relazioni</div><div class="zb"><button data-z="in" aria-label="Zoom avanti">+</button><button data-z="out" aria-label="Zoom indietro">−</button><button data-z="fit" class="fit">Adatta</button></div></div>
+  <div class="legend" id="leg"></div>
+  <div id="det"><div class="dh"><span class="dot" id="dDot"></span><div><div class="nm" id="dNm"></div><div class="dm" id="dDm"></div></div><button id="dX" aria-label="Chiudi">×</button></div><div class="db" id="dBody"></div></div>
+</section>
+<section class="view" id="vPiano"><div class="scroll" id="pianoBody"></div></section>
+<section class="view" id="vBug"><div class="scroll" id="bugBody"></div></section>
+</main>
+<nav>
+<button data-v="vDom" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="8.5" y="14" width="7" height="7" rx="2"/><path d="M10 7h4M7 10l3 4M17 10l-3 4"/></svg>Domini</button>
+<button data-v="vER"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="8" height="10" rx="1.5"/><rect x="14" y="10" width="8" height="10" rx="1.5"/><path d="M2 7.5h8M14 13.5h8M10 9h2v6h2"/></svg>ER</button>
+<button data-v="vPiano"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h3M4 12h3M4 18h3M10 6h10M10 12h10M10 18h10"/></svg>Piano</button>
+<button data-v="vBug"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="8" width="10" height="12" rx="5"/><path d="M9 8a3 3 0 0 1 6 0M12 12v8M4 13h3M17 13h3M5 8l2 2M19 8l-2 2M5 19l2-2M19 19l-2-2"/></svg>Bug</button>
+</nav>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const NS="http://www.w3.org/2000/svg";
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+
+// ===== DOMINI =====
+const D={
+ giro:{n:"Pianificazione del giro",tg:"CORE",c:"#d62828",x:450,y:420,
+  r:"Con i luoghi scelti, gli orari, i gusti e la partenza costruisce la giornata (ordine, orari, spostamenti, rientro) e spiega perché una tappa resta fuori.",
+  ent:["Itinerario","Partenza","Piano","Tappa","Tappa scartata","Piano suggerito","Giudizio"],
+  fn:[["piano()","1448","piano con cache"],["pianifica","1546","chiusi, ordine manuale o automatico"],["costruisci","1516","inserimento, 2-opt, scambi, riempimento"],["simula","1472","percorre un ordine"],["costoSim","1504","viaggi, attese, porto, pasti"],["finestra","1467","apertura utile per la visita"],["motivoFuori","1540","perché resta fuori"],["controllaGiorno","1455","invarianti dell'itinerario"],["giudizio","1139","Conviene ora, Chiude fra..."],["pianiPerTe","805","piani suggeriti dal profilo"]],
+  pb:["I motivi di scarto sono frasi rilette con regex (1557, 1565, 1658)","Annulla copiato a mano in 10 punti","Chiama direttamente toast, tab e sheet"]},
+ tempo:{n:"Tempo",tg:"KERNEL",c:"#555",x:450,y:90,
+  r:"Ora di Hong Kong e giornata logica dalle 5:00 alle 5:00: dopo mezzanotte valgono gli orari della sera.",
+  ent:["Giornata logica","Minuto della giornata","Durata"],
+  fn:[["oraHK","877","sempre fuso Asia/Hong_Kong"],["adesso","878","minuti 300..1740"],["dataLogica","880","data HK di adesso meno 5 h"],["hm2m / m2hm","881","conversioni"],["fmtMin","883","1 ora e 20"]],
+  pb:["Orologio di prova via window.__ORA e __DATA: va iniettato"]},
+ catalogo:{n:"Catalogo luoghi",tg:"ACL OSM, Wikipedia",c:"#1f6feb",x:130,y:300,
+  r:"I 40 luoghi curati più i tuoi: dati, orari della settimana, schede, ingresso, foto e galleria. Arricchisce i luoghi aggiunti da OSM, Wikidata e Wikipedia.",
+  ent:["Luogo","Luogo mio","Categoria","Orari settimana","Sezione scheda","Foto","Alloggio"],
+  fn:[["punti.json + hkgiro-miei","1927","caricamento"],["hx(p)","888","intervalli oggi + domani"],["oreGiorno","887","scrive gli orari del giorno nei luoghi"],["aggiungi / eliminaMio","1858","luoghi tuoi"],["arricchisci","1885","OSM, Wikidata, Wikipedia"],["schedaHtml","1385","sezioni della scheda"]],
+  pb:["oreGiorno modifica p.h di tutti i luoghi: chi legge in quel momento vede un altro giorno","Hotel è una costante, non un'entità"]},
+ meteo:{n:"Meteo",tg:"ACL Open-Meteo, HKO",c:"#0e8fa8",x:770,y:300,
+  r:"Previsioni orarie per 4 punti di Hong Kong, soglie di rischio, allerte sulle tappe e sui tratti a piedi, avvisi ufficiali HKO.",
+  ent:["Previsione","Punto meteo","Condizione oraria","Allerta","Avviso HKO"],
+  fn:[["caricaMeteo","944","Open-Meteo, cache 1 h"],["problemi / peggiore","963","rischi con le soglie"],["alertTappa","978","allerta su tappa"],["alternativa","992","più tardi o al coperto"],["caricaHKO","950","avvisi ufficiali"]],
+  pb:["alternativa legge ultimoPiano globale","renderHKO riposiziona lo sheet","pannello meteo: 115 righe di sola interfaccia"]},
+ spost:{n:"Spostamenti e geografia",tg:"config HK",c:"#1a8f5a",x:650,y:620,
+  r:"Tempi a piedi e coi mezzi, mezzo suggerito, porto e traversate, zone e quartieri, link Google Maps.",
+  ent:["Viaggio","Mezzo","Zona"],
+  fn:[["viaggio / viaggio0","899","con cache"],["aPiedi / coiMezzi","893","12 min + 2,4 min/km"],["isola","895","lato del porto con tre rette"],["estremi","896","entrata e uscita Star Ferry"],["mezzo","904","MTR, tram, taxi notturno"],["navUrl / linkGm","1580","tratte Google Maps"]],
+  pb:["Regole riconosciute dall'id (cheungchau in 5 punti)","Cache WeakMap: dalla partenza non si riusa mai"]},
+ profilo:{n:"Profilo del viaggiatore",tg:"+ Visti",c:"#7048e8",x:250,y:620,
+  r:"Gusti, ritmo, mezzi, fasce orarie e cibo. Da qui escono le politiche per il pianificatore: peso delle categorie, durata, tappe massime, soglia a piedi.",
+  ent:["Profilo","Visto"],
+  fn:[["prof / profSalva","765","hkgiro-profilo"],["wCat","767","peso categoria"],["durP","768","durata per ritmo"],["capTappe","769","6, 14, senza limite"],["sogliaPiedi","770","25, 20, 8 min"],["valore","1503","valore del luogo"],["DOM / onboarding","780","6 domande"]],
+  pb:["visti è scritto in 4 punti diversi","profSalva svuota le cache del pianificatore"]},
+ pos:{n:"Posizione",tg:"GPS",c:"#c77700",x:450,y:780,
+  r:"GPS, permesso e istruzioni, zona e via a parole, dove sei rispetto al giro.",
+  ent:["Posizione"],
+  fn:[["gpsOn / gpsOff","1419","watch e permesso"],["origine","910","GPS o hotel"],["doveCerca","1774","Nominatim ogni 20 s"],["doveSono","1751","tappa o tratto"]],
+  pb:[]},
+ scoperta:{n:"Scoperta",tg:"ricerca, incolla, Ask",c:"#c2255c",x:130,y:470,
+  r:"Ricerca locale con errori e sinonimi, ricerca su OpenStreetMap, incolla da Google Maps, Ask con risposta breve e card aggiungibili.",
+  ent:["Risposta Ask","Proposta"],
+  fn:[["cercaLocale","738","punteggio con Levenshtein"],["indice","727","indice di ricerca"],["photon","1826","ricerca OSM"],["leggiIncolla","1832","link e coordinate"],["askContesto","ask:44","contesto per il servizio"],["askLocale","ask:75","senza servizio"]],
+  pb:["ask.js usa circa 40 funzioni globali del file principale","indice vecchio dopo elimina + aggiungi (vedi Bug)"]}
+};
+const DEP=[["giro","catalogo"],["giro","tempo"],["giro","spost"],["giro","profilo"],["giro","meteo",1],["giro","pos"],["meteo","tempo"],["meteo","catalogo"],["catalogo","tempo"],["scoperta","catalogo"],["scoperta","giro"],["scoperta","pos"],["pos","spost"]];
+const COUP=[
+ ["Orari scritti dentro i luoghi","oreGiorno (887) sovrascrive p.h di tutti i luoghi. Va una funzione orariDel(luogo, data) che non modifica niente."],
+ ["Motivi come testo","Il pianificatore scrive frasi e poi le rilegge con regex. Servono codici (CHIUSO, NO_RIENTRO, RITMO_MAX...) e un traduttore."],
+ ["Regole di Hong Kong negli id","cheungchau, starferry, liste di id nei piani e nel cibo: vanno in una configurazione Destinazione e in campi dei dati."],
+ ["Il dominio chiama l'interfaccia","fatto, applicaPiano, renderHKO, toggleCoda toccano toast, tab e sheet. Con gli eventi l'interfaccia reagisce da sola."],
+ ["Annulla copiato a mano","JSON.stringify(IT) in 10 punti, ognuno ripristina cose diverse. Uno store salva lo stato prima di ogni comando."],
+ ["Ridisegno a pioggia","invalida, aggiornaViste, aggiornaTutto e un ridisegno ogni 60 s. Con lo store: un ricalcolo per cambiamento."],
+ ["Cache legate agli oggetti","_VG su WeakMap, p._E scritto sul luogo, IDX valido finché non cambia il numero dei luoghi."],
+ ["Sezione e Categoria","La UI usa le categorie, ma chi entra in automatico lo decide ancora p.s. Va un concetto suo: Candidato automatico."],
+ ["ask.js dipende da circa 40 globali","Ogni rinomina nel file principale può rompere Ask in silenzio."],
+ ["Test legati ai nomi globali","L'harness chiama piano() in jsdom: servono shim su window durante la migrazione."]
+];
+const UIL={n:"Interfaccia",r:"Shell (sheet, tab, Indietro, toast), mappa Leaflet e viste: legge tutti i contesti e manda comandi."};
+const PIA={n:"Piattaforma",r:"Salvataggi (11 chiavi), rete, PWA: service worker, manifest, version.json. Sta sotto a tutti."};
+
+// ===== ENTITÀ (ER) =====
+const W=230;
+const E={
+ Luogo:{d:"catalogo",x:560,y:520,t:"Entità, radice di aggregato",f:["id PK","nome","lat, lng","cat → Categoria","s (sezione)","dur, v (valore)","pref, pasto","altro (traversata)"],inv:["id unico","senza orari non entra mai nel giro","tappa:false (MTR, Rientro) non è un luogo"],w:"punti.json, P globale; aggiunti a runtime h0, _E, mio, hStim, osm"},
+ "Luogo mio":{d:"catalogo",x:560,y:930,t:"Sottotipo di Luogo",f:["s = \"mio\"","hStim (orari stimati)","osm, ai","img"],inv:["orari da CATDEF finché OSM non li corregge"],w:"aggiungi 1858, eliminaMio 1867, salvaMiei 1799 (hkgiro-miei)"},
+ Categoria:{d:"catalogo",x:190,y:420,t:"Value object",f:["id (cibo, mercati, cultura...)","nome","icona"],inv:["ha sostituito la Sezione nella UI"],w:"CAT 661, catOf 663, IC 678"},
+ "Orari settimana":{d:"catalogo",x:190,y:600,t:"Value object",f:["giorno 0-6","intervalli [apre, chiude]"],inv:["oggi + domani +1440 fusi in hx(p)"],w:"campo hw; hx 888; oreGiorno 887 li copia in p.h"},
+ Foto:{d:"catalogo",x:190,y:760,t:"Value object",f:["url","autore","licenza","link"],inv:["solo Commons con licenza"],w:"foto, galleria; galFoto 1939"},
+ "Sezione scheda":{d:"catalogo",x:190,y:940,t:"Value object",f:["t (titolo)","p[] paragrafi","l[] link"],inv:["schede vecchie a stringhe diventano \"In breve\""],w:"schedaHtml 1385"},
+ Alloggio:{d:"catalogo",x:1300,y:60,t:"Entità (oggi costante HOTEL)",f:["nome","lat, lng","indirizzo"],inv:["oggi uno solo"],w:"HOTEL 656, dettaglio 1340"},
+ Itinerario:{d:"giro",x:960,y:230,t:"Aggregato (l'intenzione)",f:["sez[]","inc{id}, off{id}","part → Partenza","ini, fine","giorno","ritorno","manuale[], manG","ultima"],inv:["ordine manuale di un giorno passato si scarta","orario senza giorno riceve il giorno","giro di ieri torna automatico","manG solo se c'è manuale"],w:"IT globale, hkgiro6-iti; itiSalva 1445, controllaGiorno 1455"},
+ Partenza:{d:"giro",x:1300,y:260,t:"Value object",f:["tipo: gps | hotel | altro | punto | coord","id?","lat, lng","nome"],inv:["se il giro è partito vale l'ultima tappa fatta"],w:"partenza() 1459"},
+ Piano:{d:"giro",x:960,y:560,t:"Risultato calcolato, non salvato",f:["S partenza risolta","ini, fine","man","rit (rientro)","fineT, pen, costo"],inv:["si ricalcola quando cambia qualcosa"],w:"piano() 1448, ultimoPiano, pianoValido"},
+ Tappa:{d:"giro",x:960,y:820,t:"Value object",f:["p → Luogo","v → Viaggio","arr, ini, fine","w (attesa)","ent, usc"],inv:["almeno il 60% della visita nell'apertura","attesa massima 60 min"],w:"simula 1472, finestra 1467"},
+ "Tappa scartata":{d:"giro",x:1300,y:590,t:"Value object",f:["p → Luogo","ko (motivo, oggi testo)","chiuso?, man?"],inv:["motivo da trasformare in codice"],w:"motivoFuori 1540, motivo 1658, posGrigi 1651"},
+ "Piano suggerito":{d:"giro",x:560,y:230,t:"Value object (modello)",f:["id, nome","ids[] → Luogo","punteggio"],inv:["togli i doppioni"],w:"MODELLI 788, calcPiano 798, pianiPerTe 805"},
+ Giudizio:{d:"giro",x:560,y:60,t:"Value object",f:["k: ok | chiude | lontano...","t (testo)","r (rango)","v"],inv:["dipende da ora, orari e distanza"],w:"giudizio 1139, punteggio 1155"},
+ "Giornata logica":{d:"tempo",x:960,y:40,t:"Value object",f:["data AAAA-MM-GG","dalle 5:00 alle 5:00"],inv:["cambia alle 5:00, non a mezzanotte"],w:"dataLogica 880, piuUno 1452"},
+ Profilo:{d:"profilo",x:190,y:60,t:"Aggregato (uno per dispositivo)",f:["cat[] → Categoria","ritmo","mezzi","fasce[]","cibo","fatto"],inv:["impone peso, durata, tappe max, soglia a piedi"],w:"PROF, hkgiro-profilo, prof 765"},
+ Visto:{d:"profilo",x:190,y:290,t:"Insieme di id",f:["id → Luogo"],inv:["un luogo visto esce da giro, coda e consigli"],w:"visti, hkgiro-visto (scritto in 4 punti)"},
+ Viaggio:{d:"spost",x:960,y:1060,t:"Value object",f:["min","modo","w (a piedi)","d (km)"],inv:["mai a piedi attraverso il porto","a piedi solo sotto la soglia del profilo"],w:"viaggio 899, aPiedi 893, coiMezzi 894"},
+ Mezzo:{d:"spost",x:1300,y:1060,t:"Value object",f:["t: MTR, tram, traghetto, taxi","ic"],inv:["dopo le 00:45 taxi (MTR chiusa)"],w:"mezzo 904, sulTram 903"},
+ Zona:{d:"spost",x:560,y:1110,t:"Value object",f:["nome","centro lat, lng"],inv:["54 centri fissi"],w:"ZONE 916, AREE 917, zona 918"},
+ "Punto meteo":{d:"meteo",x:1680,y:760,t:"Configurazione",f:["k: urb | sud | ntw | cc","lat, lng"],inv:["ogni luogo cade in un punto"],w:"WXP 939, wxPunto 942"},
+ Previsione:{d:"meteo",x:1680,y:560,t:"Aggregato in cache (1 h)",f:["ts","pts{k}"],inv:["si rinnova dopo 1 ora"],w:"WX, hkgiro13-wx, caricaMeteo 944"},
+ "Condizione oraria":{d:"meteo",x:1680,y:960,t:"Value object",f:["ora","T, AT, RH, DP","PP, PR (pioggia)","WG, WS (vento)","UV"],inv:["soglie in SOGLIE 938"],w:"wxIn 960"},
+ Allerta:{d:"meteo",x:1300,y:820,t:"Value object",f:["tipo, lvl 1-3","m (minuto)","alt (alternativa)"],inv:["il rischio peggiore nella finestra della tappa"],w:"alertTappa 978, alternativa 992"},
+ "Avviso HKO":{d:"meteo",x:1680,y:395,t:"Value object",f:["codice","nome","attivo"],inv:["fonte ufficiale"],w:"HKO, caricaHKO 950"},
+ Posizione:{d:"pos",x:1300,y:430,t:"Entità (una, viva)",f:["lat, lng","acc","permesso"],inv:["se negata si parte dall'hotel"],w:"io, gpsOn 1419, doveSono 1751"},
+ "Risposta Ask":{d:"scoperta",x:1680,y:60,t:"Entità (storia di 8)",f:["q domanda","r risposta","ts"],inv:["risposte molto brevi"],w:"hkgiro-ask-storia, ask:41"},
+ Proposta:{d:"scoperta",x:1680,y:210,t:"Value object",f:["nome, categoria","lat, lng, zona","perche","id_esistente?"],inv:["se esiste già si collega al luogo"],w:"ask.js, ask_server.py"}
+};
+// relazioni: [da, a, card da, card a, etichetta, tratteggiata]
+const R=[
+ ["Luogo","Categoria","N","1","ha categoria"],
+ ["Luogo","Orari settimana","1","7","orari"],
+ ["Luogo","Foto","1","N","galleria"],
+ ["Luogo","Sezione scheda","1","N","scheda"],
+ ["Luogo mio","Luogo","","","è un",1],
+ ["Luogo","Zona","N","1","sta in"],
+ ["Luogo","Punto meteo","N","1","meteo da"],
+ ["Itinerario","Partenza","1","1","parte da"],
+ ["Itinerario","Luogo","N","N","include / esclude / ordina"],
+ ["Itinerario","Alloggio","N","0..1","rientro"],
+ ["Itinerario","Giornata logica","N","1","giorno"],
+ ["Partenza","Posizione","N","0..1","GPS"],
+ ["Partenza","Alloggio","N","0..1","hotel"],
+ ["Piano","Itinerario","N","1","calcolato da"],
+ ["Piano","Tappa","1","N","tappe"],
+ ["Piano","Tappa scartata","1","N","fuori"],
+ ["Tappa","Luogo","N","1","visita"],
+ ["Tappa scartata","Luogo","N","1","non entra"],
+ ["Tappa","Viaggio","1","1","arrivo"],
+ ["Viaggio","Mezzo","N","1","con"],
+ ["Tappa","Allerta","1","0..1","rischio meteo"],
+ ["Piano suggerito","Luogo","N","N","propone"],
+ ["Giudizio","Luogo","N","1","su"],
+ ["Profilo","Categoria","N","N","interessi"],
+ ["Profilo","Visto","1","N","già visti"],
+ ["Visto","Luogo","N","1",""],
+ ["Previsione","Punto meteo","1","N","per punto"],
+ ["Punto meteo","Condizione oraria","1","N","ogni ora"],
+ ["Allerta","Condizione oraria","N","1","da"],
+ ["Allerta","Avviso HKO","N","0..N","ufficiale",1],
+ ["Posizione","Zona","N","1","in"],
+ ["Risposta Ask","Proposta","1","N","card"],
+ ["Proposta","Luogo","0..1","0..1","diventa",1]
+];
+function hE(k){return 46+E[k].f.length*24+10}
+
+// ===== pan / zoom =====
+function PanZoom(wrap,W0,H0,onTap){
+ const svg=el("svg",{},null);wrap.insertBefore(svg,wrap.firstChild);
+ const g=el("g",{},svg);let x=0,y=0,k=1;const P=new Map();let st=null,lastTap=0,moved=false,downT=0,downTarget=null;
+ const KMIN=.15,KMAX=4;
+ function ap(){g.setAttribute("transform",`translate(${x},${y}) scale(${k})`)}
+ function fit(){const r=wrap.getBoundingClientRect();if(!r.width)return;const m=12;k=Math.min((r.width-m*2)/W0,(r.height-m*2)/H0);x=(r.width-W0*k)/2;y=(r.height-H0*k)/2;ap()}
+ function zoomAt(f,cx,cy,anim){const nk=Math.max(KMIN,Math.min(KMAX,k*f));const ox=(cx-x)/k,oy=(cy-y)/k;
+  if(anim){const k0=k,x0=x,y0=y,x1=cx-ox*nk,y1=cy-oy*nk,t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/220),e=1-Math.pow(1-p,3);k=k0+(nk-k0)*e;x=x0+(x1-x0)*e;y=y0+(y1-y0)*e;ap();if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+  else{k=nk;x=cx-ox*k;y=cy-oy*k;ap()}}
+ function loc(e){const r=wrap.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+ svg.addEventListener("pointerdown",e=>{svg.setPointerCapture(e.pointerId);P.set(e.pointerId,loc(e));
+  if(P.size===1){moved=false;downT=performance.now();downTarget=e.target;st={x,y,p:loc(e)}}
+  else if(P.size===2){moved=true;const [a,b]=[...P.values()];st={d:Math.hypot(a.x-b.x,a.y-b.y),k,x,y,m:{x:(a.x+b.x)/2,y:(a.y+b.y)/2}}}});
+ svg.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,loc(e));
+  if(P.size===1&&st&&st.p){const p=loc(e);const dx=p.x-st.p.x,dy=p.y-st.p.y;if(Math.hypot(dx,dy)>8)moved=true;if(moved){x=st.x+dx;y=st.y+dy;ap()}}
+  else if(P.size===2&&st&&st.d){const [a,b]=[...P.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+   const nk=Math.max(KMIN,Math.min(KMAX,st.k*d/st.d));const ox=(st.m.x-st.x)/st.k,oy=(st.m.y-st.y)/st.k;k=nk;x=m.x-ox*k;y=m.y-oy*k;ap()}});
+ function up(e){if(!P.has(e.pointerId))return;const p=P.get(e.pointerId);P.delete(e.pointerId);
+  if(P.size===1){const q=[...P.values()][0];st={x,y,p:q}}
+  else if(P.size===0){if(!moved&&performance.now()-downT<400){const now=performance.now();
+    if(now-lastTap<320){lastTap=0;zoomAt(2,p.x,p.y,true)}else{lastTap=now;onTap&&onTap(downTarget)}}st=null}}
+ svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+ svg.addEventListener("wheel",e=>{e.preventDefault();const p=loc(e);zoomAt(Math.exp(-e.deltaY*.002),p.x,p.y)},{passive:false});
+ wrap.querySelectorAll(".zb button").forEach(b=>b.addEventListener("click",()=>{const r=wrap.getBoundingClientRect();
+  if(b.dataset.z==="fit")fit();else zoomAt(b.dataset.z==="in"?1.5:1/1.5,r.width/2,r.height/2,true)}));
+ return{svg,g,fit,centra(cx,cy,kk){const r=wrap.getBoundingClientRect();const nk=Math.max(k,kk||0);const t0=performance.now(),k0=k,x0=x,y0=y,x1=r.width/2-cx*nk,y1=r.height*.28-cy*nk;
+   const step=t=>{const p=Math.min(1,(t-t0)/260),e=1-Math.pow(1-p,3);k=k0+(nk-k0)*e;x=x0+(x1-x0)*e;y=y0+(y1-y0)*e;ap();if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}};
+}
+
+// ===== vista Domini =====
+const BW=250,BH=96;
+const pzD=PanZoom($("#wDom"),900,1010,t=>{const n=t&&t.closest&&t.closest("[data-d]");if(n)apriDominio(n.dataset.d,true)});
+(function disegnaDomini(){const g=pzD.g;
+ const defs=el("defs",{},pzD.svg);const mk=el("marker",{id:"ar",viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"9",markerHeight:"9",orient:"auto-start-reverse"},defs);el("path",{d:"M0 0L10 5L0 10z",fill:"#777"},mk);
+ const eg=el("g",{},g);
+ for(const [a,b,das] of DEP){const A=D[a],B=D[b];const p=clipBox(A.x,A.y,B.x,B.y,BW/2+6,BH/2+6);
+  el("line",{x1:p.x1,y1:p.y1,x2:p.x2,y2:p.y2,stroke:"#888","stroke-width":2.5,"stroke-dasharray":das?"8 6":"","marker-end":"url(#ar)"},eg)}
+ for(const k in D){const d=D[k];const n=el("g",{"data-d":k,class:"nd",transform:`translate(${d.x-BW/2},${d.y-BH/2})`,style:"cursor:pointer"},g);
+  el("rect",{width:BW,height:BH,rx:16,fill:"#fff",stroke:d.c,"stroke-width":k==="giro"?6:3},n);
+  el("circle",{cx:22,cy:30,r:8,fill:d.c},n);
+  const words=d.n.split(" ");let l1=d.n,l2="";if(d.n.length>18){let s="";for(const w of words){if((s+" "+w).trim().length>16&&s){break}s=(s+" "+w).trim()}l1=s;l2=d.n.slice(s.length).trim()}
+  const t=el("text",{x:38,y:37,"font-size":22,"font-weight":700,fill:"#111"},n);t.textContent=l1;
+  if(l2){const t2=el("text",{x:38,y:62,"font-size":22,"font-weight":700,fill:"#111"},n);t2.textContent=l2}
+  const tg=el("text",{x:38,y:l2?85:66,"font-size":15,fill:d.c,"font-weight":600},n);tg.textContent=d.tg}
+ // fasce Interfaccia e Piattaforma
+ const fy=[880,950];[[UIL,"#333"],[PIA,"#999"]].forEach(([o,c],i)=>{const n=el("g",{class:"nd"},g);el("rect",{x:20,y:fy[i],width:860,height:52,rx:12,fill:"#fff",stroke:c,"stroke-width":2,"stroke-dasharray":"6 5"},n);
+  const t=el("text",{x:40,y:fy[i]+33,"font-size":19,"font-weight":700,fill:"#111"},n);t.textContent=o.n+(i?": sotto a tutti (salvataggi, rete, PWA)":": legge tutti e manda comandi")});
+})();
+function clipBox(x1,y1,x2,y2,hw,hh,hw2,hh2){hw2=hw2||hw;hh2=hh2||hh;const dx=x2-x1,dy=y2-y1;
+ const f=(w,h)=>{const tx=Math.abs(dx)>1e-6?w/Math.abs(dx):1e9,ty=Math.abs(dy)>1e-6?h/Math.abs(dy):1e9;return Math.min(tx,ty)};
+ const a=f(hw,hh),b=f(hw2,hh2);return{x1:x1+dx*a,y1:y1+dy*a,x2:x2-dx*b,y2:y2-dy*b}}
+(function cardDomini(){let h="<h2>I domini</h2>";
+ for(const k of ["giro","catalogo","tempo","spost","profilo","meteo","pos","scoperta"]){const d=D[k];
+  h+=`<details class="dc" id="dc-${k}"><summary><span class="dot" style="background:${d.c}"></span>${esc(d.n)}<span class="tg">${esc(d.tg)}</span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></summary><div class="in">
+  <div>${esc(d.r)}</div><h4>Entità</h4><div>${d.ent.map(e=>`<span class="ent-chip" data-e="${esc(e)}" style="border-color:${d.c}">${esc(e)}</span>`).join("")}</div>
+  <h4>Funzioni e righe di index.html</h4><ul>${d.fn.map(f=>`<li><code>${esc(f[0])}</code> <span class="ln">${esc(f[1])}</span>: ${esc(f[2])}</li>`).join("")}</ul>
+  ${d.pb.length?`<h4>Da sciogliere</h4><ul>${d.pb.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:""}</div></details>`}
+ h+=`<details class="dc"><summary><span class="dot" style="background:#333"></span>Interfaccia e Piattaforma<svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></summary><div class="in"><div>${esc(UIL.r)}</div><div style="margin-top:6px">${esc(PIA.r)}</div></div></details>`;
+ h+="<h2>Accoppiamenti da sciogliere</h2><div class='rows'>"+COUP.map((c,i)=>`<div class="row"><b>${i+1}. ${esc(c[0])}</b>${esc(c[1])}</div>`).join("")+"</div>";
+ $("#domList").innerHTML=h;
+ $("#domList").addEventListener("click",e=>{const c=e.target.closest(".ent-chip");if(!c)return;const n=c.dataset.e;const key=Object.keys(E).find(k=>k.toLowerCase()===n.toLowerCase());if(key){vai("vER");setTimeout(()=>selEnt(key,true),60)}});
+})();
+function apriDominio(k,scroll){const c=$("#dc-"+k);if(!c)return;c.open=true;if(scroll){const L=$("#domList");L.scrollTo({top:c.offsetTop-8,behavior:"smooth"})}}
+
+// ===== vista ER =====
+const pzE=PanZoom($("#wER"),1940,1260,t=>{const n=t&&t.closest&&t.closest("[data-e]");if(n)selEnt(n.dataset.e);else chiudiDet()});
+const EG={},LG=[];
+(function disegnaER(){const g=pzE.g;const eg=el("g",{},g),ng=el("g",{},g),lg=el("g",{},g);
+ R.forEach((r,i)=>{const A=E[r[0]],B=E[r[1]];const ax=A.x+W/2,ay=A.y+hE(r[0])/2,bx=B.x+W/2,by=B.y+hE(r[1])/2;
+  const p=clipBox(ax,ay,bx,by,W/2,hE(r[0])/2,W/2,hE(r[1])/2);
+  const ln=el("line",{x1:p.x1,y1:p.y1,x2:p.x2,y2:p.y2,class:"edge","stroke-dasharray":r[5]?"8 6":""},eg);
+  const L=Math.hypot(p.x2-p.x1,p.y2-p.y1)||1,ux=(p.x2-p.x1)/L,uy=(p.y2-p.y1)/L,nx=-uy,ny=ux;
+  const grp=el("g",{},lg);
+  const lab=(s,px,py)=>{if(!s)return;const w=s.length*9+10;el("rect",{x:px-w/2,y:py-12,width:w,height:22,rx:6,fill:"#fff",stroke:"#bbb"},grp);const t=el("text",{x:px,y:py+4,"text-anchor":"middle","font-size":14,"font-weight":700,fill:"#111","font-family":"ui-monospace,Menlo,monospace"},grp);t.textContent=s};
+  lab(r[2],p.x1+ux*26+nx*14,p.y1+uy*26+ny*14);lab(r[3],p.x2-ux*26+nx*14,p.y2-uy*26+ny*14);
+  if(r[4]&&L>170){const t=el("text",{x:(p.x1+p.x2)/2-nx*12,y:(p.y1+p.y2)/2-ny*12+5,"text-anchor":"middle","font-size":14,fill:"#555","font-style":"italic",stroke:"#fff","stroke-width":5,"paint-order":"stroke"},grp);t.textContent=r[4]}
+  LG.push({r,ln,grp})});
+ for(const k in E){const e=E[k],d=D[e.d],h=hE(k);const n=el("g",{"data-e":k,class:"nd card-ent",transform:`translate(${e.x},${e.y})`,style:"cursor:pointer"},ng);
+  el("rect",{class:"bx",width:W,height:h,rx:12,stroke:d.c},n);
+  el("rect",{width:W,height:8,rx:4,fill:d.c,y:0},n);
+  const t=el("text",{x:14,y:34,"font-size":19,"font-weight":800,fill:"#111"},n);t.textContent=k;
+  el("line",{x1:0,x2:W,y1:46,y2:46,stroke:d.c,"stroke-width":1.2},n);
+  e.f.forEach((f,i)=>{const tt=el("text",{x:14,y:68+i*24,"font-size":15,fill:"#222","font-family":"ui-monospace,Menlo,monospace"},n);tt.textContent=f.length>24?f.slice(0,23)+"…":f;if(/ PK$/.test(f))tt.setAttribute("font-weight","800")});
+  EG[k]=n}
+})();
+(function legenda(){$("#leg").innerHTML=Object.keys(D).map(k=>`<span><span class="dot" style="background:${D[k].c}"></span>${esc(D[k].n.replace(" del giro","").replace(" del viaggiatore","").replace(" e geografia",""))}</span>`).join("")})();
+let selK=null;
+function selEnt(k,centra){selK=k;const vic=new Set([k]);LG.forEach(o=>{const on=o.r[0]===k||o.r[1]===k;if(on){vic.add(o.r[0]);vic.add(o.r[1])}o.ln.classList.toggle("hl",on);o.ln.classList.toggle("dim",!on);o.grp.classList.toggle("dim",!on)});
+ for(const n in EG)EG[n].classList.toggle("dim",!vic.has(n));
+ const e=E[k],d=D[e.d];$("#dDot").style.background=d.c;$("#dNm").textContent=k;$("#dDm").textContent=d.n+" · "+e.t;
+ const rel=R.filter(r=>r[0]===k||r[1]===k).map(r=>{const out=r[0]===k;const o=out?r[1]:r[0];const c=out?`${r[2]||"·"} → ${r[3]||"·"}`:`${r[3]||"·"} ← ${r[2]||"·"}`;return`<button class="rel" data-go="${esc(o)}"><span class="cd">${esc(c)}</span><span class="dot" style="background:${D[E[o].d].c}"></span><span><b>${esc(o)}</b>${r[4]?` <span style="color:#666">${esc(r[4])}</span>`:""}</span><span class="ar">›</span></button>`}).join("");
+ $("#dBody").innerHTML=`<h4>Campi</h4><ul>${e.f.map(f=>`<li><code>${esc(f)}</code></li>`).join("")}</ul><h4>Invarianti</h4><ul>${e.inv.map(i=>`<li>${esc(i)}</li>`).join("")}</ul><h4>Dove sta oggi</h4><div class="ln">${esc(e.w)}</div><h4>Relazioni</h4>${rel}`;
+ $("#dBody").scrollTop=0;$("#det").classList.add("on");
+ if(centra)pzE.centra(e.x+W/2,e.y+hE(k)/2,.55)}
+function chiudiDet(){selK=null;$("#det").classList.remove("on");LG.forEach(o=>{o.ln.classList.remove("hl","dim");o.grp.classList.remove("dim")});for(const n in EG)EG[n].classList.remove("dim")}
+$("#dX").addEventListener("click",chiudiDet);
+$("#dBody").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)selEnt(b.dataset.go,true)});
+
+// ===== Piano =====
+const STEPS=[
+ [0,"Rete di sicurezza","30-40 scenari golden (ora, data, GPS, profilo, giro manuale e automatico, domani, Star Ferry, Cheung Chau, chiusure) registrati con l'harness di oggi, più npm test.","girano in meno di 30 s e sono deterministici",1],
+ [1,"CSS a parte, via il codice morto","css/app.css e via SEZ, ORD, ordinaDistanza, ordinaTempo...","golden identici, screenshot a 390x844 uguale"],
+ [2,"Bundle con esbuild","lo script diventa src/legacy.js e produce app.js; shim su window; service worker aggiornato","golden identici, offline in aereo e riapertura da Home"],
+ [3,"Kernel","tempo, geo, testo; Orologio iniettato al posto di __ORA e __DATA","golden identici, test unitari del kernel"],
+ [4,"Orari senza mutazione","orariDel e intervalli(luogo, data); via oreGiorno, h0, OG","golden identici, test sul dettaglio a cavallo delle 5:00",1],
+ [5,"Destinazione HK e Spostamenti","regole fuori dagli id: traghetto e isola nei dati","golden identici"],
+ [6,"Meteo puro","adattatori e rischi.js","golden identici sulle allerte, con una previsione registrata"],
+ [7,"Pianificatore puro e motivi a codici","via le regex sui testi","golden identici, testi compresi; test Node",1],
+ [8,"Profilo e piani suggeriti come politiche","pesoCategoria, durata, maxTappe, sogliaPiedi, valore","golden identici"],
+ [9,"Store, comandi e annulla","al posto dei 10 JSON.stringify(IT); salvataggi con versione e migrazione","fai, annulla, ricarica; dati vecchi letti bene"],
+ [10,"Viste divise e iscritte allo store","via aggiornaViste, aggiornaTutto e il ridisegno ogni 60 s","prove jsdom; sul telefono sheet, riordino col dito, tab bar"],
+ [11,"Ask come modulo","usa la API dello store; via gli shim","test Ask, prova col servizio acceso"]
+];
+const RISCHI=[["Gesti","sheet, riordino, swipe e galleria non si provano in jsdom: il passo 10 va visto sul telefono, in giro-prova/."],["Versioni miste","service worker con index nuovo e app.js vecchio: versione nel nome, rete prima, version.json."],["Dati sul telefono","giro, profilo, luoghi tuoi e storia di Ask: si migra in lettura e si tengono le chiavi vecchie."],["Pianificatore uguale ma diverso","spostare il codice può cambiare l'ordine a parità di costo: i golden lo vedono, si accetta una differenza alla volta."],["Durante il viaggio","il live riceve solo correzioni, la migrazione si fa in giro-prova/."],["esbuild","uno strumento in più: binario ufficiale in lavoro/cli/bin, niente npm globale."]];
+const FUT=[["Altri viaggi","una nuova destinazione è un file più un punti.json"],["Più giorni","orari per data e un itinerario per giorno, luoghi distribuiti senza ripetersi"],["Tempi veri","cambia solo l'adattatore degli Spostamenti (routing OSM, orari MTR)"],["Giro col meteo","con il temporale alle 15 mette i luoghi al coperto a quell'ora"],["Ask che agisce","i comandi diventano strumenti: \"metti il tempio domani mattina\""],["Condividere il giro","link o sincronizzazione con il bot, che ti ricorda la prossima tappa"],["Pianificatore in un Worker","riordino e cursori fluidi anche con 150 luoghi"],["Test veloci","golden e test Node in pochi secondi prima di ogni pubblicazione"]];
+const TREE=`giro/
+  index.html  css/app.css  app.js (bundle)
+  src/
+    main.js
+    kernel/       tempo, geo, testo
+    destinazioni/ hk.js
+    luoghi/       luogo, orari, catalogo,
+                  arricchimento, galleria
+    spostamenti/  viaggio, maps
+    profilo/      profilo, visti
+    giro/         itinerario, pianificatore,
+                  motivi, adesso, piani, grigi
+    meteo/        openmeteo, hko, rischi
+    posizione/    gps, zona
+    scoperta/     ricerca, photon, ask
+    app/          store, comandi
+    ui/           shell, mappa, icone, viste/
+  test/  dominio/  golden/  harness.js`;
+const API=`pianifica({ luoghi, itinerario, profilo, visti,
+  ora, data, posizione, destinazione, seme }) → Piano
+giudizio(luogo, { ora, data, origine, ... }) → Giudizio
+includi(it, id) / escludi(it, id) / riordina(...)
+orariDel(luogo, data) → [[ini, fine]]
+viaggio(a, b, { sogliaPiedi, destinazione })
+store.dispatch({ tipo: "includi", id })
+store.annulla()   store.subscribe(fn)`;
+$("#pianoBody").innerHTML=`<h2>Migrazione a passi</h2><div style="font-size:13px;color:#555;margin-bottom:4px">Ogni passo si chiude solo con i test golden identici, e la pagina live resta sempre funzionante. Stima: passi 0-2 mezza giornata, 3-8 una giornata e mezza, 9-11 una giornata.</div>
+${STEPS.map(s=>`<div class="step${s[4]?" top":""}"><span class="num">${s[0]}</span><div><div class="t">${esc(s[1])}${s[4]?'<span class="lbl">più valore</span>':""}</div><div>${esc(s[2])}</div><div class="v">Verifica: ${esc(s[3])}</div></div></div>`).join("")}
+<h2>Rischi</h2><div class="rows">${RISCHI.map(r=>`<div class="row"><b>${esc(r[0])}</b>${esc(r[1])}</div>`).join("")}</div>
+<h2>Cartelle proposte</h2><pre>${esc(TREE)}</pre>
+<h2>Le firme che contano</h2><pre>${esc(API)}</pre>
+<h2>Cosa diventa facile</h2><div class="rows">${FUT.map((f,i)=>`<div class="row"><b>${i+1}. ${esc(f[0])}</b>${esc(f[1])}</div>`).join("")}</div>`;
+
+// ===== Bug =====
+$("#bugBody").innerHTML=`<h2>I due bug trovati</h2>
+<div class="bug"><div class="t">1. La ricerca trova un luogo eliminato</div>
+<div>L'indice di ricerca (<code>indice()</code>, riga 727) si ricostruisce solo se cambia il numero dei luoghi.</div>
+<div class="k">Come succede</div><div>Elimini un tuo luogo e ne aggiungi un altro: il numero resta uguale, quindi la ricerca trova ancora quello eliminato. Anche il testo aggiunto da Wikipedia non entra nell'indice.</div>
+<div class="k">Correzione</div><div>Un numero di versione del catalogo che sale a ogni aggiunta, eliminazione o arricchimento, e l'indice si ricostruisce quando cambia.</div></div>
+<div class="bug"><div class="t">2. Il giro di domani usa gli orari di oggi per i tuoi luoghi</div>
+<div>Per un luogo aggiunto, <code>orariOggi</code> (riga 1872) legge da OSM solo gli orari di oggi e li mette in <code>p.h</code>, senza creare gli orari della settimana (<code>hw</code>).</div>
+<div class="k">Come succede</div><div>Aggiungi un luogo chiuso il lunedì e pianifichi il giro di lunedì da domenica: il luogo entra come se fosse aperto.</div>
+<div class="k">Correzione</div><div>Il parser OSM produce tutta la settimana (<code>hw</code>), e il pianificatore usa <code>orariDel(luogo, data)</code>.</div></div>
+<h2>Altro trovato</h2><div class="rows">
+<div class="row"><b>Codice morto</b>SEZ, SEZC, ORD (657-659), ordinaDistanza 1480, ordinaTempo 1493, proxTxt 1573, breve 1285, rigaX 1642, chiusiAperti, gmAperto, il campo ora. hkgiro6-sheet viene salvato e mai riletto.</div>
+<div class="row"><b>Pianificatore lento con molti luoghi</b>costruisci prova ogni luogo in ogni posizione e simula tutto il giro ogni volta (circa n³). Con 40 luoghi va, con 150 blocca il telefono durante il trascinamento.</div>
+<div class="row"><b>Orari scritti dentro i luoghi</b>mentre si calcola il giro di domani, chi legge p.h vede domani invece di oggi (accoppiamento 1).</div></div>`;
+
+// ===== tab =====
+function vai(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===id));
+ if(id==="vDom"&&!pzD._f){pzD._f=1;requestAnimationFrame(pzD.fit)}if(id==="vER"&&!pzE._f){pzE._f=1;requestAnimationFrame(pzE.fit)}try{history.replaceState(null,"","#"+id.slice(1).toLowerCase())}catch(e){}}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>vai(b.dataset.v)));
+let rT;addEventListener("resize",()=>{clearTimeout(rT);rT=setTimeout(()=>{if(pzD._f)pzD.fit();if(pzE._f)pzE.fit()},150)});
+const h0=(location.hash||"").slice(1);vai({er:"vER",piano:"vPiano",bug:"vBug"}[h0]||"vDom");
+</script>
+</body>
+</html>
