@@ -483,6 +483,8 @@ li.xr.fk .tw{color:var(--t2)}
 
 /* ===== v16: navigazione stile iOS e PWA a tutto schermo ===== */
 html,body{background:#fff}
+@media (display-mode: standalone),(display-mode: fullscreen){html,body{height:100vh}}
+html.std,html.std body{height:100vh}
 #vhProbe{position:fixed;top:0;left:0;width:0;height:100vh;visibility:hidden;pointer-events:none}
 #bProbe{position:fixed;bottom:0;left:0;width:0;height:0;visibility:hidden;pointer-events:none}
 #map{inset:auto;top:0;left:0;right:0;height:var(--H,100%)}
@@ -648,7 +650,7 @@ button,a,[role=button]{-webkit-touch-callout:none}
 <button id="nuova">Nuova versione: tocca per aggiornare</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
-const VER=27;
+const VER=28;
 // link pulito: tolgo dalla barra ogni ?v= o ?_= (i vecchi link funzionano ancora)
 if(location.search)history.replaceState(null,"",location.pathname+location.hash);
 const HOTEL={id:"hotel",lat:22.3000,lng:114.1700,nome:"Hotel Hotel",q:"[indirizzo dell'hotel]"};
@@ -1218,7 +1220,7 @@ function vai(stato,anim=true){const prima=shStato;shStato=stato;if(prima==="alto
   body.style.overflowY=stato==="alto"?"auto":"hidden";LSS("hkgiro6-sheet",stato);posiziona(altezze()[stato],anim)}
 function campoAttivo(){const a=document.activeElement;return a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.type!=="range"&&a.type!=="checkbox"}
 function suResize(){if(campoAttivo())return;posiziona(altezze()[shStato],false);mappa.invalidateSize()}
-addEventListener("resize",suResize);if(window.visualViewport)visualViewport.addEventListener("resize",suResize);
+addEventListener("resize",suResize);[300,700,1200,2500].forEach(t=>setTimeout(()=>{try{suResize()}catch(e){}},t));if(window.visualViewport)visualViewport.addEventListener("resize",suResize);
 // trascinamento: velocità come regressione sugli ultimi 100 ms
 let tr=null;
 function trInizio(y,daTesta){tr={y0:y,h0:shH,v0:virtDaH(shH),daTesta,s0:body.scrollTop,extra:0,camp:[{y,t:performance.now()}]};fermaInerzia()}
