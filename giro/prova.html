@@ -140,8 +140,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .rapri img,.rapri .noimg{width:72px;height:72px;border-radius:12px;object-fit:cover;flex:none;background:#ddd}
 .noimg{background:linear-gradient(135deg,#264653,#2a9d8f)!important;display:flex;align-items:center;justify-content:center;color:#fff}
 .noimg svg{width:46%;height:46%}
-li.xr.fk .tcard{border-color:#e08a8a;background:#fff4f4}li.xr.fk .tw{color:#9b1111}
-li.xr.fk.man .tcard{border-color:#e3e3e3;background:#fff}li.xr.fk.man .tw{color:#777}
+li.xr.fk .tw{color:#777}
 .tratte{flex-wrap:wrap}
 .rc{flex:1;min-width:0}
 .rn{font-size:17px;font-weight:800;line-height:1.2}
@@ -912,7 +911,7 @@ function pianifica(){const S=partenza();const ini=iniM(),fine=fineM();const sel=
   let fuori=[],rest=[];
   for(const p of sel){const ap=hx(p).some(([a,c])=>a<fine&&c>ini+20);if(ap)rest.push(p);else fuori.push({p,chiuso:true,ko:"chiuso in questo orario ("+p.h.map(([a,c])=>a.replace(/^0/,"")+"-"+m2hm(hm2m(c))).join(", ")+")"})}
   if(IT.manuale){const esc0=IT.manEsclusi||[];const ordM=IT.manuale.map(id=>rest.find(p=>p.id===id)).filter(Boolean).concat(rest.filter(p=>!IT.manuale.includes(p.id)&&!esc0.includes(p.id)));
-    rest.filter(p=>esc0.includes(p.id)&&!IT.manuale.includes(p.id)).forEach(p=>fuori.push({p,ko:"fuori dal giro",man:true}));
+    rest.filter(p=>esc0.includes(p.id)&&!IT.manuale.includes(p.id)).forEach(p=>fuori.push({p,ko:"",man:true}));
     return{S,ini,fine,man:true,...simula(S,ordM,ini,fine,IT.ritorno),fuori}}
   let ord=ordinaDistanza(S,rest,IT.ritorno);
   while(ord.length&&ini+durata(ord)>fine){let best=null,bs=-1;
@@ -1001,10 +1000,8 @@ function itiRender(fit){
   const fk=pl.fuori.filter(f=>!f.chiuso),fc=pl.fuori.filter(f=>f.chiuso);
   h+=`<li class="sepd" data-sep><i></i><span>${IC.giu}</span></li>`;
   const rigaX=(p,cl,sub,btn)=>`<li class="xr ${cl}" data-id="${p.id}"><div class="tcard">${foto(p)}<button class="ti" data-apri="${p.id}"><div class="tn">${esc(p.nome)}</div>${sub?`<div class="tw">${esc(sub)}</div>`:""}</button>${btn}<div class="drag" data-drag aria-label="Trascina nel giro">${GRIP}</div></div></li>`;
-  if(fk.length){h+=`<li class="sotto">Non entrano</li>`;fk.forEach(f=>h+=rigaX(f.p,f.man?"fk man":"fk",f.ko,`<label class="tck"><input type="checkbox" checked data-tog="${f.p.id}" aria-label="Tieni in coda"></label>`))}
+  if(fk.length){h+=`<li class="sotto">In coda</li>`;fk.forEach(f=>h+=rigaX(f.p,"fk",f.man?"":f.ko,`<label class="tck"><input type="checkbox" checked data-tog="${f.p.id}" aria-label="Tieni in coda"></label>`))}
   if(fc.length){h+=`<li class="sotto"><button class="ib larga" id="vediChiusi">${fc.length} chiusi in questo orario ${chiusiAperti?"(nascondi)":"(mostra)"}</button></li>`;if(chiusiAperti)fc.forEach(f=>h+=`<li class="via" data-id="${f.p.id}"><div class="tcard">${foto(f.p)}<button class="ti" data-apri="${f.p.id}"><div class="tn">${esc(f.p.nome)}</div><div class="tw">${esc(f.ko)}</div></button><label class="tck"><input type="checkbox" checked data-tog="${f.p.id}" aria-label="Tieni in coda"></label></div></li>`)}
-  const altri=ordinati(tappeTutte().filter(p=>!inGiro(p)&&!visti[p.id])).lst;
-  if(altri.length){h+=`<li class="sotto">Altri luoghi</li>`;altri.forEach(p=>h+=rigaX(p,"alt","",`<button class="qbs" data-add="${p.id}" aria-label="Aggiungi al giro">${IC.piu}</button>`))}
   $("#iTappe").innerHTML=h;
   itiMappa(pl,fit);aggiornaTabN();mettiDot()}
 function aggiornaTabN(){const pl=piano();const n=pl?pl.out.filter(x=>!x.ko).length:0;$("#tabN").textContent=n;$("#tabN").hidden=!n}
@@ -1081,9 +1078,9 @@ addEventListener("pointermove",e=>{if(!dg||e.pointerId!==dg.id)return;e.preventD
 function dgFine(e){if(!dg)return;if(e&&e.pointerId!==undefined&&e.pointerId!==dg.id)return;const{lis,da,a}=dg;dg=null;cancelAnimationFrame(dgRaf);$("#iTappe").classList.remove("riordino");
   if(a!==da){// sopra la linea = nel giro in quest'ordine, sotto = fuori (stile coda di Spotify)
     const ids=lis.map(x=>x.dataset.id||"|");const [m]=ids.splice(da,1);ids.splice(a,0,m);const k=ids.indexOf("|");const sopra=ids.slice(0,k),sotto=ids.slice(k+1);
-    const prima=JSON.stringify(IT);const eraTp=new Set(lis.filter(x=>x.classList.contains("tp")).map(x=>x.dataset.id));let msg="";
-    sopra.forEach(id=>{const p=P.find(x=>x.id===id);if(p&&!inGiro(p)){metti(id,true);if(id===m)msg="Aggiunto al giro: "+p.nome}});
-    sotto.forEach(id=>{const p=P.find(x=>x.id===id);if(p&&eraTp.has(id)){metti(id,false);if(id===m)msg="Tolto dal giro: "+p.nome}});
+    const prima=JSON.stringify(IT);const eraTp=new Set(lis.filter(x=>x.classList.contains("tp")).map(x=>x.dataset.id));let msg="";const pm=P.find(x=>x.id===m);
+    sopra.forEach(id=>{const p=P.find(x=>x.id===id);if(p&&!inGiro(p))metti(id,true)});
+    if(pm&&eraTp.has(m)&&sotto.includes(m))msg="Spostato in coda: "+pm.nome;else if(pm&&!eraTp.has(m)&&sopra.includes(m))msg="Nel giro: "+pm.nome;
     IT.manuale=sopra;IT.manEsclusi=sotto.filter(id=>{const p=P.find(x=>x.id===id);return p&&inGiro(p)});itiSalva();invalida();
     if(msg)toast(msg,()=>{IT=JSON.parse(prima);itiSalva();invalida();aggiornaViste()})}
   itiRender(false)}
