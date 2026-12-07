@@ -13,6 +13,7 @@ header{flex:none;padding:calc(env(safe-area-inset-top) + 10px) 16px 8px;border-b
 header h1{font-size:19px;margin:0 0 4px;letter-spacing:-.2px}
 header p{margin:0;font-size:13px;line-height:1.35;color:#444}
 header p b{color:#111}
+@media (max-height:720px){header h1{font-size:17px;margin-bottom:2px}header p{font-size:12px;line-height:1.3}}
 main{flex:1;min-height:0;position:relative}
 .view{position:absolute;inset:0;display:none;flex-direction:column;overflow:hidden}
 .view.on{display:flex}
@@ -308,7 +309,7 @@ function clipBox(x1,y1,x2,y2,hw,hh,hw2,hh2){hw2=hw2||hw;hh2=hh2||hh;const dx=x2-
  $("#domList").innerHTML=h;
  $("#domList").addEventListener("click",e=>{const c=e.target.closest(".ent-chip");if(!c)return;const n=c.dataset.e;const key=Object.keys(E).find(k=>k.toLowerCase()===n.toLowerCase());if(key){vai("vER");setTimeout(()=>selEnt(key,true),60)}});
 })();
-function apriDominio(k,scroll){const c=$("#dc-"+k);if(!c)return;c.open=true;if(scroll){const L=$("#domList");L.scrollTo({top:c.offsetTop-8,behavior:"smooth"})}}
+function apriDominio(k,scroll){const c=$("#dc-"+k);if(!c)return;c.open=true;if(scroll){const L=$("#domList");L.scrollTo({top:c.offsetTop-L.offsetTop-8,behavior:"smooth"})}}
 
 // ===== vista ER =====
 const pzE=PanZoom($("#wER"),1940,1260,t=>{const n=t&&t.closest&&t.closest("[data-e]");if(n)selEnt(n.dataset.e,true);else chiudiDet()});
