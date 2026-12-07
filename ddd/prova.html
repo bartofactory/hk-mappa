@@ -359,14 +359,16 @@ function disegnaCtx(g){g.innerHTML="";const B={};
  for(const x of M.esterni)B[x.id]={id:x.id,x:x.x,y:x.y,w:XW,h:XH,x0:x,hh:18};
  const linee=el("g",{},g),scat=el("g",{},g),et=el("g",{},g);
  const lati=[];const R=M.relctx.map(r=>{const o={r,A:B[r[0]],B:B[r[1]],sa:r[4],sb:r[5]};lati.push({box:o.A,s:o.sa,altro:o.B,set:p=>o.p0=p});lati.push({box:o.B,s:o.sb,altro:o.A,set:p=>o.p1=p});return o});
- assegnaPorte(B,lati);const scatole=Object.values(B);
+ assegnaPorte(B,lati);const scatole=Object.values(B),tags=[];
  for(const o of R){const r=o.r;const acl=r[2]==="ACL";const col=acl?"#8a8a8a":"#444";
   const pts=r[6]!=null?rottaCorsie(o.p0,o.sa,o.p1,o.sb,r[6],r[7]):rotta(o.p0,o.sa,o.p1,o.sb,r[8]||0);
   const gg=el("g",{"data-a":r[0],"data-b":r[1]},linee);
   el("polyline",{points:polil(pts),fill:"none",stroke:col,"stroke-width":acl?1.4:1.8,"stroke-dasharray":acl?"5 4":null,"stroke-linejoin":"round"},gg);
   if(!acl){const lab=(p,s,t)=>{const d=DIR[s];const x=p[0]+d[0]*13+(d[1]?12:0),y=p[1]+d[1]*15+(d[0]?-7:4);tx(gg,x,y,t,{class:"rl","font-weight":"800","text-anchor":"middle"})};lab(o.p0,o.sa,"U");lab(o.p1,o.sb,"D")}
   else{const d=DIR[o.sb];const q=[o.p1[0]+d[0]*22,o.p1[1]+d[1]*14];el("rect",{x:q[0]-16,y:q[1]-8,width:32,height:16,rx:3,fill:"#fff",stroke:"#8a8a8a"},gg);tx(gg,q[0],q[1]+3.6,"ACL",{"font-size":"9.5","font-weight":"800","text-anchor":"middle",fill:"#333"})}
-  const t=acl?null:etichetta(et,pts,r[2],"rl",scatole);if(t){t.setAttribute("font-weight","700");t.setAttribute("data-a",r[0]);t.setAttribute("data-b",r[1])}o.g=gg;o.t=t;o.pts=pts}
+  if(acl){const d=DIR[o.sb];tags.push({x:o.p1[0]+d[0]*22-18,y:o.p1[1]+d[1]*14-10,w:36,h:20})}
+  o.g=gg;o.pts=pts}
+ for(const o of R){const r=o.r;if(r[2]==="ACL")continue;const t=etichetta(et,o.pts,r[2],"rl",scatole.concat(tags));if(t){t.setAttribute("font-weight","700");t.setAttribute("data-a",r[0]);t.setAttribute("data-b",r[1])}o.t=t}
  for(const k in B){const b=B[k];const G=el("g",{transform:`translate(${b.x},${b.y})`,"data-c":k},scat);b.G=G;
   if(b.kern){el("rect",{x:0,y:0,width:b.w,height:b.h,rx:12,fill:"#fff",stroke:"#111","stroke-width":1.4,"stroke-dasharray":"2 4"},G);
    tx(G,16,28,b.c.n,{class:"en"});tx(G,16,46,"KERNEL CONDIVISO · LO USANO TUTTI I CONTESTI",{class:"es","font-weight":"800","letter-spacing":".5"});
