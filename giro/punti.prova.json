@@ -59,7 +59,70 @@
    "https://www.discoverhongkong.com/us/interactive-map/sneakers-street.html",
    "https://wastereduction.gov.hk/en-hk/place/fa-yuen-street-market-fa-yuen-street-municipal-services-building-123a-fa-yuen-street-mong-kok"
   ],
-  "v": 2
+  "v": 2,
+  "perche": "È la spesa vera di Mong Kok, uno dei quartieri più fitti al mondo: banchi di frutta tropicale, vestiti e piccoli oggetti, spesso a prezzo esposto e senza contrattare. Vedi come comprano i residenti a due passi dai mercati per turisti, e puoi assaggiare frutti che in Italia non trovi.",
+  "tipico": [
+   "Frutta tropicale e verdura sui banchi in mezzo alla strada",
+   "Vestiti, bigiotteria e giocattoli economici a prezzo fisso",
+   "Frutta secca e dolciumi cinesi",
+   "Mercato coperto nel palazzo municipale al 123A"
+  ],
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Mercato di strada; molti banchi hanno il prezzo esposto",
+   "url": null
+  },
+  "orari_note": "Orari indicativi: ogni banco apre e chiude per conto suo",
+  "fonti_orari": [
+   "https://en.wikipedia.org/wiki/Fa_Yuen_Street",
+   "https://blog.wego.com/midnight-shopping-in-hong-kong/"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "10:30",
+     "22:30"
+    ]
+   ],
+   "1": [
+    [
+     "10:30",
+     "22:30"
+    ]
+   ],
+   "2": [
+    [
+     "10:30",
+     "22:30"
+    ]
+   ],
+   "3": [
+    [
+     "10:30",
+     "22:30"
+    ]
+   ],
+   "4": [
+    [
+     "10:30",
+     "22:30"
+    ]
+   ],
+   "5": [
+    [
+     "10:30",
+     "22:30"
+    ]
+   ],
+   "6": [
+    [
+     "10:30",
+     "22:30"
+    ]
+   ]
+  }
  },
  {
   "id": "sneakers",
@@ -121,7 +184,70 @@
    "https://en.wikipedia.org/wiki/Fa_Yuen_Street",
    "https://travel2next.com/shopping-in-hong-kong-mongkok-markets/"
   ],
-  "v": 1
+  "v": 1,
+  "perche": "In un solo isolato decine di negozi di scarpe sportive uno attaccato all'altro: in mezz'ora confronti modelli, colori ed edizioni pensate per il mercato asiatico, che in Europa spesso non arrivano. Ai piani alti dei palazzi si nascondono i negozi delle edizioni limitate.",
+  "tipico": [
+   "Edizioni limitate ai piani alti, come Shoelaxe al 2° piano del 43B",
+   "Runderful al numero 95, il negozio dei runner di Hong Kong",
+   "432Hz ai numeri 75-77, con un piccolo caffè dentro",
+   "Abbigliamento sportivo, orologi e borse"
+  ],
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Negozi: carte quasi ovunque, a volte con spesa minima; i resi di rado",
+   "url": null
+  },
+  "orari_note": "Ogni negozio ha il suo orario: molti aprono verso le 11",
+  "fonti_orari": [
+   "https://blog.wego.com/midnight-shopping-in-hong-kong/",
+   "https://en.wikipedia.org/wiki/Fa_Yuen_Street"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "10:00",
+     "23:00"
+    ]
+   ],
+   "1": [
+    [
+     "10:00",
+     "23:00"
+    ]
+   ],
+   "2": [
+    [
+     "10:00",
+     "23:00"
+    ]
+   ],
+   "3": [
+    [
+     "10:00",
+     "23:00"
+    ]
+   ],
+   "4": [
+    [
+     "10:00",
+     "23:00"
+    ]
+   ],
+   "5": [
+    [
+     "10:00",
+     "23:00"
+    ]
+   ],
+   "6": [
+    [
+     "10:00",
+     "23:00"
+    ]
+   ]
+  }
  },
  {
   "id": "ladies",
@@ -184,7 +310,69 @@
    "https://travel2next.com/shopping-in-hong-kong-mongkok-markets/",
    "https://www.thestandard.com.hk/news/article/330125/Four-arrested-as-customs-seizes-11m-in-counterfeit-goods-from-Ladies-Market"
   ],
-  "v": 2.5
+  "v": 2.5,
+  "perche": "Su circa un chilometro di Tung Choi Street più di cento bancarelle dove si contratta su tutto: è il posto per i souvenir a tema Hong Kong a pochi dollari e per vedere la Mong Kok più affollata. Dietro i banchi ci sono negozi fissi e posti per mangiare al volo.",
+  "tipico": [
+   "Souvenir a tema Hong Kong, magneti e magliette",
+   "Maglie da calcio, borse e bigiotteria da contrattare",
+   "Egg waffle, polpette di pesce al curry e calamari fritti",
+   "Goldfish Street, oltre Bute Street, con i pesci d'acquario"
+  ],
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Si contratta: confronta due o tre banchi prima di comprare",
+   "url": null
+  },
+  "orari_note": "Orario autorizzato dei banchi 12-23; alcuni smontano prima",
+  "fonti_orari": [
+   "https://www.legco.gov.hk/yr16-17/english/hc/sub_com/hs02/papers/hs0220170121cb1-450-1-e.pdf"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "12:00",
+     "23:00"
+    ]
+   ],
+   "1": [
+    [
+     "12:00",
+     "23:00"
+    ]
+   ],
+   "2": [
+    [
+     "12:00",
+     "23:00"
+    ]
+   ],
+   "3": [
+    [
+     "12:00",
+     "23:00"
+    ]
+   ],
+   "4": [
+    [
+     "12:00",
+     "23:00"
+    ]
+   ],
+   "5": [
+    [
+     "12:00",
+     "23:00"
+    ]
+   ],
+   "6": [
+    [
+     "12:00",
+     "23:00"
+    ]
+   ]
+  }
  },
  {
   "id": "tinhau",
@@ -249,7 +437,70 @@
    "https://www.scmp.com/lifestyle/travel-leisure/article/1925189/hong-kongs-best-kept-secrets-tin-hau-temple-yau-ma-tei",
    "https://hongkongfp.com/2018/12/31/video-hong-kong-humans-young-hongkongers-seek-answers-temple-streets-fortune-tellers/"
   ],
-  "v": 1.5
+  "v": 1.5,
+  "perche": "È il tempio che ha dato il nome a Temple Street: finito nel 1878 sulla riva per i pescatori, oggi sta a tre chilometri dal mare per i riempimenti. Dentro ci sono le spirali d'incenso e sul tetto statuine di ceramica del 1914; la sera, nella piazza, lavorano gli indovini.",
+  "tipico": [
+   "Spirali d'incenso appese sopra gli altari",
+   "Statuine in ceramica di Shiwan del 1914 sul colmo del tetto",
+   "Indovini in piazza: mano, viso, astrologia cinese, tarocchi",
+   "I banyan di Yung Shue Tau, la piazza davanti al tempio"
+  ],
+  "sito": "https://temples.tungwahcsd.org/tin-hau-temple-yaumatei?_lang=en",
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Gli indovini si pagano a parte: chiedi prima il prezzo",
+   "url": null
+  },
+  "orari_note": "Il tempio chiude alle 17; la piazza con gli indovini si anima la sera",
+  "fonti_orari": [
+   "https://temples.tungwahcsd.org/tin-hau-temple-yaumatei?_lang=en"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "08:00",
+     "17:00"
+    ]
+   ],
+   "1": [
+    [
+     "08:00",
+     "17:00"
+    ]
+   ],
+   "2": [
+    [
+     "08:00",
+     "17:00"
+    ]
+   ],
+   "3": [
+    [
+     "08:00",
+     "17:00"
+    ]
+   ],
+   "4": [
+    [
+     "08:00",
+     "17:00"
+    ]
+   ],
+   "5": [
+    [
+     "08:00",
+     "17:00"
+    ]
+   ],
+   "6": [
+    [
+     "08:00",
+     "17:00"
+    ]
+   ]
+  }
  },
  {
   "id": "temple",
@@ -319,7 +570,70 @@
    ]
   ],
   "v": 3,
-  "pasto": true
+  "pasto": true,
+  "perche": "La via di tanti film di Hong Kong, la sera piena di bancarelle illuminate, cibo da strada e indovini. Ci vieni per mangiare ai tavolini all'aperto, comprare souvenir contrattando e vedere la sera popolare di Kowloon, a volte con chi canta opera cantonese in strada.",
+  "tipico": [
+   "Claypot rice, polpette di pesce e siu mai vicino all'arco",
+   "Souvenir, vintage e artigianato da contrattare",
+   "Mido Cafe, cha chaan teng del 1950 su Public Square Street",
+   "Opera cantonese improvvisata e indovini vicino al tempio"
+  ],
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Si contratta come in tutti i mercati di strada",
+   "url": null
+  },
+  "orari_note": "Banchi autorizzati 14-23; il mercato si anima dopo il tramonto",
+  "fonti_orari": [
+   "https://www.legco.gov.hk/yr16-17/english/hc/sub_com/hs02/papers/hs0220170121cb1-450-1-e.pdf",
+   "https://www.thestandard.com.hk/section-news/section/11/258820/Food-stalls-to-light-up-night-market"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "14:00",
+     "23:00"
+    ]
+   ],
+   "1": [
+    [
+     "14:00",
+     "23:00"
+    ]
+   ],
+   "2": [
+    [
+     "14:00",
+     "23:00"
+    ]
+   ],
+   "3": [
+    [
+     "14:00",
+     "23:00"
+    ]
+   ],
+   "4": [
+    [
+     "14:00",
+     "23:00"
+    ]
+   ],
+   "5": [
+    [
+     "14:00",
+     "23:00"
+    ]
+   ],
+   "6": [
+    [
+     "14:00",
+     "23:00"
+    ]
+   ]
+  }
  },
  {
   "id": "hingkee",
@@ -386,7 +700,97 @@
     "21:30"
    ]
   ],
-  "v": 2.5
+  "v": 2.5,
+  "perche": "Il riso cotto sul fuoco nella pentola di terracotta, con la crosta croccante sul fondo: a Hong Kong è il piatto dell'inverno, e dicembre è la stagione giusta. È uno degli indirizzi storici di Temple Street, aperto da quasi quarant'anni, con decine di combinazioni.",
+  "tipico": [
+   "Claypot rice con costine e salsiccia cinese (lap cheong)",
+   "Anguilla bianca e pollo, la scelta della chef Vicky Lau",
+   "Torta di ostriche fritta, piccola o grande",
+   "Tè al latte freddo alla maniera di Hong Kong"
+  ],
+  "ingresso": {
+   "tipo": "consumazione",
+   "prezzo": "HK$51-100 a testa (OpenRice)",
+   "note": "Contanti, Visa, Master, AlipayHK, PayMe. Spesso c'è coda per sedersi",
+   "url": null
+  },
+  "orari_note": "Cerca l'insegna 興記 al 15 di Temple Street: in zona ci sono imitazioni",
+  "fonti_orari": [
+   "https://www.openrice.com/en/hongkong/r-hing-kee-restaurant-yau-ma-tei-guangdong-r10680/"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "13:30",
+     "15:30"
+    ],
+    [
+     "17:30",
+     "23:00"
+    ]
+   ],
+   "1": [
+    [
+     "13:30",
+     "15:30"
+    ],
+    [
+     "17:30",
+     "23:00"
+    ]
+   ],
+   "2": [
+    [
+     "13:30",
+     "15:30"
+    ],
+    [
+     "17:30",
+     "23:00"
+    ]
+   ],
+   "3": [
+    [
+     "13:30",
+     "15:30"
+    ],
+    [
+     "17:30",
+     "23:00"
+    ]
+   ],
+   "4": [
+    [
+     "13:30",
+     "15:30"
+    ],
+    [
+     "17:30",
+     "23:00"
+    ]
+   ],
+   "5": [
+    [
+     "13:30",
+     "15:30"
+    ],
+    [
+     "17:30",
+     "23:00"
+    ]
+   ],
+   "6": [
+    [
+     "13:30",
+     "15:30"
+    ],
+    [
+     "17:30",
+     "23:00"
+    ]
+   ]
+  }
  },
  {
   "id": "mtr",
@@ -475,7 +879,70 @@
    ]
   ],
   "v": 2,
-  "pasto": true
+  "pasto": true,
+  "perche": "Pochi vicoli in salita dove dagli anni Ottanta si concentra la notte di Central: più di cento tra bar, club e ristoranti, con la gente che beve in strada. È il posto per un bicchiere fino a tardi in mezzo alla folla, a cinque minuti a piedi dalla metro di Central.",
+  "tipico": [
+   "Birra presa al 7-Eleven e bevuta in strada, il “Club 7-Eleven”",
+   "Happy hour presto, poi club nei seminterrati",
+   "Wine bar ai piani alti dei grattacieli",
+   "A dicembre animazioni di Natale in strada (Santa Squad, flash mob)"
+  ],
+  "sito": "https://lankwaifong.com/",
+  "ingresso": {
+   "tipo": "consumazione",
+   "prezzo": null,
+   "note": "La strada è libera, si paga da bere; nei 7-Eleven la birra costa molto meno",
+   "url": null
+  },
+  "orari_note": "Ogni locale ha il suo orario. Eventi di Natale in strada ven-sab e il 24-25 dicembre",
+  "fonti_orari": [
+   "https://lankwaifong.com/pages/christmas-at-lan-kwai-fong-2026"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "17:00",
+     "27:00"
+    ]
+   ],
+   "1": [
+    [
+     "17:00",
+     "27:00"
+    ]
+   ],
+   "2": [
+    [
+     "17:00",
+     "27:00"
+    ]
+   ],
+   "3": [
+    [
+     "17:00",
+     "27:00"
+    ]
+   ],
+   "4": [
+    [
+     "17:00",
+     "27:00"
+    ]
+   ],
+   "5": [
+    [
+     "17:00",
+     "27:00"
+    ]
+   ],
+   "6": [
+    [
+     "17:00",
+     "27:00"
+    ]
+   ]
+  }
  },
  {
   "id": "soho",
@@ -544,7 +1011,69 @@
    ]
   ],
   "v": 2,
-  "pasto": true
+  "pasto": true,
+  "perche": "Sopra Lan Kwai Fong, il quartiere dei cocktail bar e dei bistrot nato con la scala mobile del 1993: vie ripide dove la gente beve sul marciapiede, con un'aria più tranquilla. Ci vieni per un ultimo bicchiere in un bar piccolo e per salire sulla scala mobile all'aperto che attraversa la collina.",
+  "tipico": [
+   "Cocktail bar nascosti su Elgin, Staunton e Shelley Street",
+   "Scala mobile Central-Mid-Levels: 800 metri, 135 di salita",
+   "Bistrot, steakhouse e panetterie di cucine da tutto il mondo",
+   "La casa del poliziotto 663 di Hong Kong Express (Wong Kar-wai)"
+  ],
+  "ingresso": {
+   "tipo": "consumazione",
+   "prezzo": null,
+   "note": "Le vie sono libere, si paga solo da bere",
+   "url": null
+  },
+  "orari_note": "Scala mobile in salita 10-24, poi ferma: per scendere usa le scale accanto",
+  "fonti_orari": [
+   "https://en.wikipedia.org/wiki/Central%E2%80%93Mid-Levels_escalator_and_walkway_system"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "17:00",
+     "26:00"
+    ]
+   ],
+   "1": [
+    [
+     "17:00",
+     "26:00"
+    ]
+   ],
+   "2": [
+    [
+     "17:00",
+     "26:00"
+    ]
+   ],
+   "3": [
+    [
+     "17:00",
+     "26:00"
+    ]
+   ],
+   "4": [
+    [
+     "17:00",
+     "26:00"
+    ]
+   ],
+   "5": [
+    [
+     "17:00",
+     "26:00"
+    ]
+   ],
+   "6": [
+    [
+     "17:00",
+     "26:00"
+    ]
+   ]
+  }
  },
  {
   "id": "barsyp",
@@ -611,7 +1140,68 @@
     "25:00"
    ]
   ],
-  "v": 1.5
+  "v": 1.5,
+  "perche": "due vie in pendenza dove, dopo l'arrivo della metro nel 2015, vecchie botteghe hanno lasciato spazio a bar, wine bar e caffè. L'aria è da bar di quartiere, senza la ressa di Lan Kwai Fong: va bene per un ultimo bicchiere a pochi minuti a piedi dall'albergo.",
+  "tipico": [
+   "Ping Pong 129: gin bar in un'ex sala da ping pong, 129 Second St",
+   "Gin spagnoli difficili da trovare, con tapas e salumi",
+   "Brut!, wine bar senza carta al numero 1 di Second Street"
+  ],
+  "ingresso": {
+   "tipo": "consumazione",
+   "prezzo": null,
+   "note": "Si paga solo da bere; i locali cambiano spesso, controlla che siano aperti",
+   "url": null
+  },
+  "orari_note": "Orario tipico della zona: ogni bar ha il suo, nel weekend alcuni fanno più tardi",
+  "fonti_orari": [
+   "https://thebeat.asia/hong-kong/nomads/neighborhood-guide/sai-ying-pun/drink/ping-pong-129"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "17:00",
+     "25:00"
+    ]
+   ],
+   "1": [
+    [
+     "17:00",
+     "25:00"
+    ]
+   ],
+   "2": [
+    [
+     "17:00",
+     "25:00"
+    ]
+   ],
+   "3": [
+    [
+     "17:00",
+     "25:00"
+    ]
+   ],
+   "4": [
+    [
+     "17:00",
+     "25:00"
+    ]
+   ],
+   "5": [
+    [
+     "17:00",
+     "25:00"
+    ]
+   ],
+   "6": [
+    [
+     "17:00",
+     "25:00"
+    ]
+   ]
+  }
  },
  {
   "id": "rientro",
@@ -693,7 +1283,90 @@
    "https://www.amo.gov.hk/en/historic-buildings/monuments/new-territories/monuments_75/index.html",
    "https://en.wikipedia.org/wiki/Tsui_Sing_Lau_Pagoda",
    "https://www.frommers.com/destinations/hong-kong/side-trips/the-new-territories/west-new-territories/"
-  ]
+  ],
+  "perche": "È l'unica pagoda antica di Hong Kong, del tardo Trecento: il clan Tang la alzò per il feng shui e per aiutare i suoi giovani a passare gli esami imperiali. In venti minuti vedi un pezzo di Cina dei Ming a due passi dalla stazione di Tin Shui Wai, all'inizio del percorso tra i villaggi.",
+  "tipico": [
+   "Fui Shing, il dio degli esami, all'ultimo piano",
+   "Scritte augurali: “Sopra la Via Lattea” in cima",
+   "Cornicioni di mattoni a zig zag tra un piano e l'altro",
+   "Prima tappa del Ping Shan Heritage Trail"
+  ],
+  "sito": "https://www.amo.gov.hk/en/historic-buildings/monuments/new-territories/monuments_75/index.html",
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Ingresso libero",
+   "url": null
+  },
+  "orari_note": "Chiusa martedì (salvo festivi), 25-26 dic, 1° gen e primi 3 giorni del Capodanno cinese",
+  "fonti_orari": [
+   "https://www.amo.gov.hk/en/historic-buildings/monuments/new-territories/monuments_75/index.html",
+   "https://www.frommers.com/destinations/hong-kong/side-trips/the-new-territories/west-new-territories/"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "09:00",
+     "13:00"
+    ],
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "1": [
+    [
+     "09:00",
+     "13:00"
+    ],
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "2": [],
+   "3": [
+    [
+     "09:00",
+     "13:00"
+    ],
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "4": [
+    [
+     "09:00",
+     "13:00"
+    ],
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "5": [
+    [
+     "09:00",
+     "13:00"
+    ],
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "6": [
+    [
+     "09:00",
+     "13:00"
+    ],
+    [
+     "14:00",
+     "17:00"
+    ]
+   ]
+  }
  },
  {
   "id": "tang",
@@ -763,7 +1436,100 @@
    "https://en.wikipedia.org/wiki/Ping_Shan_Heritage_Trail",
    "https://en.wikipedia.org/wiki/Tang_Ancestral_Hall_(Ping_Shan)",
    "https://www.frommers.com/destinations/hong-kong/side-trips/the-new-territories/west-new-territories/"
-  ]
+  ],
+  "perche": "È la sala degli antenati del clan Tang, a Ping Shan dal XII secolo: circa 700 anni, tre sale e due cortili, ancora usata per culto e feste del clan. Il percorso a piedi tra villaggi, pozzi e sale di studio mostra come vivevano i Nuovi Territori prima dei grattacieli.",
+  "tipico": [
+   "Tavolette degli antenati nella sala di fondo",
+   "Camminamento di arenaria rossa, segno di un alto funzionario",
+   "Pesci drago e leoni in ceramica di Shiwan sui tetti",
+   "Yu Kiu Ancestral Hall, accanto, dei primi del Cinquecento"
+  ],
+  "sito": "https://www.amo.gov.hk/en/historic-buildings/monuments/new-territories/monuments_73/index.html",
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Ingresso libero; se c'è una cerimonia del clan guarda da fuori",
+   "url": null
+  },
+  "orari_note": "Chiusa i primi 3 giorni del Capodanno cinese. Piccoli restauri in corso, resta aperta",
+  "fonti_orari": [
+   "https://www.amo.gov.hk/en/historic-buildings/monuments/new-territories/monuments_73/index.html",
+   "https://www.amo.gov.hk/en/heritage-trails/ping-shan-heritage-trail/tang-ancestral-hall/index.html",
+   "https://www.frommers.com/destinations/hong-kong/side-trips/the-new-territories/west-new-territories/"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "09:00",
+     "13:00"
+    ],
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "1": [
+    [
+     "09:00",
+     "13:00"
+    ],
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "2": [
+    [
+     "09:00",
+     "13:00"
+    ],
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "3": [
+    [
+     "09:00",
+     "13:00"
+    ],
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "4": [
+    [
+     "09:00",
+     "13:00"
+    ],
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "5": [
+    [
+     "09:00",
+     "13:00"
+    ],
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "6": [
+    [
+     "09:00",
+     "13:00"
+    ],
+    [
+     "14:00",
+     "17:00"
+    ]
+   ]
+  }
  },
  {
   "id": "taiwingwah",
@@ -835,7 +1601,70 @@
     "18:00",
     "21:00"
    ]
-  ]
+  ],
+  "perche": "Dal 1950 cucina i piatti dei villaggi murati intorno a Yuen Long, più rustici della cantonese di città, ed è Bib Gourmand Michelin. È il pranzo giusto dopo i villaggi del clan Tang: pollo ai cinque sapori, anatra con pasta di soia e dim sum in una sala rossa e oro d'altri tempi.",
+  "tipico": [
+   "Pollo ai cinque sapori, il piatto simbolo",
+   "Anatra arrosto con pasta di soia e coriandolo",
+   "Cefalo al vapore con limone salato",
+   "Ma lai go, il pan di Spagna al vapore"
+  ],
+  "ingresso": {
+   "tipo": "consumazione",
+   "prezzo": "HK$101-200 a testa (OpenRice)",
+   "note": "Contanti, Visa, Master. Sala al 2° piano, 2-6 On Ning Road",
+   "url": null
+  },
+  "orari_note": "Dim sum a mezzogiorno; prima delle 12 si evita il pieno del pranzo",
+  "fonti_orari": [
+   "https://guide.michelin.com/hk/en/hong-kong-region/hong-kong/restaurant/tai-wing-wah",
+   "https://www.openrice.com/en/hongkong/r-tai-wing-wah-restaurant-yuen-long-hong-kong-style-dim-sum-r6952"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ],
+   "1": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ],
+   "2": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ],
+   "3": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ],
+   "4": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ],
+   "5": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ],
+   "6": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ]
+  }
  },
  {
   "id": "kathing",
@@ -897,7 +1726,25 @@
    "https://www.corkdigitalarchive.ie.corklocalstudies.ie/items/show/257",
    "https://hkintexts.histsyn.com/series/histsyn-rashkb-journal-engine/items/RAS-1973?p=48",
    "https://www.visitourchina.com/hong-kong/attraction/kim-tin-walled-village.html"
-  ]
+  ],
+  "perche": "Un villaggio murato del clan Tang ancora abitato, con mura di mattoni blu, torri d'angolo e resti del fossato del Seicento. Le porte di ferro, portate via dagli inglesi nel 1899 e finite in Irlanda, tornarono nel 1925: le vedi all'ingresso, dove una lapide racconta la resistenza.",
+  "tipico": [
+   "Il portone di ferro, con le due ante diverse",
+   "La lapide sulla resistenza del 1899 accanto al portone",
+   "Via centrale e vicoli strettissimi fino al santuario in fondo",
+   "Mura, torri d'angolo e resti del fossato visti da fuori"
+  ],
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Si lascia una piccola offerta nella cassetta all'ingresso",
+   "url": null
+  },
+  "orari_note": "Villaggio abitato senza orari ufficiali: visita di giorno, con voce bassa",
+  "fonti_orari": [
+   "https://www.visitourchina.com/hong-kong/attraction/kim-tin-walled-village.html"
+  ],
+  "verificato": "2026-12-07"
  },
  {
   "id": "taifutai",
@@ -964,7 +1811,98 @@
    "https://gwulo.com/node/37829",
    "https://learning.hku.hk/ccch9051/group-36/items/show/59",
    "https://www.amo.gov.hk/en/historic-buildings/monuments/new-territories/monuments_19/index.html"
-  ]
+  ],
+  "perche": "Una casa di funzionario Qing del 1865 rimasta com'era, in un villaggio dei Nuovi Territori lontano dai grattacieli. Sui tetti ci sono figure di ceramica di Shiwan, dentro intagli dorati e due lunette in stile europeo. In mezz'ora vedi come viveva un clan ricco prima della città moderna.",
+  "tipico": [
+   "Figure di ceramica di Shiwan sui colmi dei tetti",
+   "Tavola d'onore imperiale scritta in cinese e mancese",
+   "Lunette in stucco in stile europeo nel cortile interno",
+   "Cucina e latrina originali dell'ala ovest"
+  ],
+  "sito": "https://www.amo.gov.hk/en/historic-buildings/monuments/new-territories/monuments_32/index.html",
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Ingresso libero secondo le guide; il sito AMO non parla di biglietti",
+   "url": null
+  },
+  "orari_note": "Chiusa 25 e 26 dicembre, 1° gennaio e i primi 3 giorni del Capodanno cinese",
+  "fonti_orari": [
+   "https://www.amo.gov.hk/en/historic-buildings/monuments/new-territories/monuments_32/index.html"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "08:00",
+     "13:00"
+    ],
+    [
+     "14:00",
+     "18:00"
+    ]
+   ],
+   "1": [
+    [
+     "08:00",
+     "13:00"
+    ],
+    [
+     "14:00",
+     "18:00"
+    ]
+   ],
+   "2": [
+    [
+     "08:00",
+     "13:00"
+    ],
+    [
+     "14:00",
+     "18:00"
+    ]
+   ],
+   "3": [
+    [
+     "08:00",
+     "13:00"
+    ],
+    [
+     "14:00",
+     "18:00"
+    ]
+   ],
+   "4": [
+    [
+     "08:00",
+     "13:00"
+    ],
+    [
+     "14:00",
+     "18:00"
+    ]
+   ],
+   "5": [
+    [
+     "08:00",
+     "13:00"
+    ],
+    [
+     "14:00",
+     "18:00"
+    ]
+   ],
+   "6": [
+    [
+     "08:00",
+     "13:00"
+    ],
+    [
+     "14:00",
+     "18:00"
+    ]
+   ]
+  }
  },
  {
   "id": "ssp",
@@ -1039,7 +1977,71 @@
    ]
   ],
   "v": 1.8,
-  "pasto": true
+  "pasto": true,
+  "perche": "È il quartiere dove Hong Kong compra stoffe, bottoni, cavi e telefoni usati, una via per ogni mestiere, a prezzi da residenti. A cena mangi in locali minuscoli segnalati dalla Michelin, come il tofu fatto in casa dal 1893 e i noodles lavorati con la canna di bambù, spendendo poco.",
+  "tipico": [
+   "Dau fu fa, budino di tofu dolce, da Kung Wo in Pei Ho Street",
+   "Noodles con wonton di gamberi da Lau Sum Kee, Fuk Wing Street",
+   "Bancarelle di elettronica nuova e usata su Apliu Street",
+   "Vie a tema: bottoni in Ki Lung St, perline in Yu Chau St"
+  ],
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Il giro è libero; locali economici, porta contanti (Lau Sum Kee prende solo quelli)",
+   "url": null
+  },
+  "orari_note": "Apliu Street pedonale 12-21; Kung Wo aperto 7-21; Lau Sum Kee 12-22",
+  "fonti_orari": [
+   "https://www.td.gov.hk/en/transport_in_hong_kong/pedestrians/pedestrianisation/sham_shui_po/index.html",
+   "https://guide.michelin.com/hk/en/hong-kong-region/hong-kong/restaurant/kung-wo-tofu",
+   "https://guide.michelin.com/en/hong-kong-region/hong-kong/restaurant/lau-sum-kee-fuk-wing-street"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "12:00",
+     "22:00"
+    ]
+   ],
+   "1": [
+    [
+     "12:00",
+     "22:00"
+    ]
+   ],
+   "2": [
+    [
+     "12:00",
+     "22:00"
+    ]
+   ],
+   "3": [
+    [
+     "12:00",
+     "22:00"
+    ]
+   ],
+   "4": [
+    [
+     "12:00",
+     "22:00"
+    ]
+   ],
+   "5": [
+    [
+     "12:00",
+     "22:00"
+    ]
+   ],
+   "6": [
+    [
+     "12:00",
+     "22:00"
+    ]
+   ]
+  }
  },
  {
   "id": "linheung",
@@ -1108,7 +2110,72 @@
     "14:30"
    ]
   ],
-  "v": 2.5
+  "v": 2.5,
+  "perche": "Una delle ultime sale da tè dove i dim sum girano ancora sui carrelli: ti alzi, guardi nei cestelli e prendi quello che vuoi, seduto accanto a sconosciuti. Tavoli, bollitori e tazze vengono dalla vecchia sala di Central, aperta negli anni Venti. È lo yum cha di quartiere, non quello degli hotel.",
+  "tipico": [
+   "Dai bao: panino al vapore con pollo, funghi e tuorlo salato",
+   "Siu mai, anche nella versione con il fegato",
+   "Panino dolce alla pasta di semi di loto, il nome della casa",
+   "Tè nella tazza grande col coperchio, bevuto in quella piccola"
+  ],
+  "sito": "http://www.linheunghk.com",
+  "ingresso": {
+   "tipo": "consumazione",
+   "prezzo": "HK$101-200 a persona (fascia OpenRice)",
+   "note": "Ti siedi dove trovi posto; servizio 10%; carte, Octopus e contanti",
+   "url": null
+  },
+  "orari_note": "Dall'11 maggio 2026 è al 249-253 di Des Voeux Road Central, uscita B MTR Sheung Wan",
+  "fonti_orari": [
+   "https://www.openrice.com/en/hongkong/r-lin-heung-lau-central-guangdong-dim-sum-r1128979/",
+   "https://www.timeout.com/hong-kong/restaurants/lin-heung-lau",
+   "http://www.linheunghk.com"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "09:00",
+     "23:00"
+    ]
+   ],
+   "1": [
+    [
+     "09:00",
+     "23:00"
+    ]
+   ],
+   "2": [
+    [
+     "09:00",
+     "23:00"
+    ]
+   ],
+   "3": [
+    [
+     "09:00",
+     "23:00"
+    ]
+   ],
+   "4": [
+    [
+     "09:00",
+     "23:00"
+    ]
+   ],
+   "5": [
+    [
+     "09:00",
+     "23:00"
+    ]
+   ],
+   "6": [
+    [
+     "09:00",
+     "23:00"
+    ]
+   ]
+  }
  },
  {
   "id": "wts",
@@ -1173,7 +2240,71 @@
    "https://www.lonelyplanet.com/pois/364221",
    "https://www.chinadailyhk.com/article/628065"
   ],
-  "v": 2.5
+  "v": 2.5,
+  "perche": "Qui vedi la religione popolare di Hong Kong mentre si pratica: gente di ogni età accende l'incenso e scuote i bastoncini della fortuna per una domanda su lavoro, salute o amore. Taoismo, buddhismo e confucianesimo convivono nello stesso complesso, all'uscita della metro.",
+  "tipico": [
+   "Kau cim: scuoti il cilindro di bambù finché cade un bastoncino",
+   "Indovini al piano sotto che leggono il responso, a pagamento",
+   "Good Wish Garden con laghetti, cascata e muro dei nove draghi",
+   "Sala di Yue Lao, dio dell'amore, riaperta a gennaio 2026"
+  ],
+  "sito": "https://www.wongtaisintemple.org.hk/en",
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Ingresso libero; offerta al giardino; dall'indovino chiedi il prezzo prima",
+   "url": null
+  },
+  "orari_note": "Orari diversi e più lunghi a Capodanno cinese; molto affollato nei weekend",
+  "fonti_orari": [
+   "https://www.hk01.com/食玩買/60317791/農曆新年2026-香港13大廟宇開放時間-地點一覽-黃大仙祠-車公廟",
+   "https://timeout.com/hong-kong/things-to-do/wong-tai-sin-temple"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "07:30",
+     "16:30"
+    ]
+   ],
+   "1": [
+    [
+     "07:30",
+     "16:30"
+    ]
+   ],
+   "2": [
+    [
+     "07:30",
+     "16:30"
+    ]
+   ],
+   "3": [
+    [
+     "07:30",
+     "16:30"
+    ]
+   ],
+   "4": [
+    [
+     "07:30",
+     "16:30"
+    ]
+   ],
+   "5": [
+    [
+     "07:30",
+     "16:30"
+    ]
+   ],
+   "6": [
+    [
+     "07:30",
+     "16:30"
+    ]
+   ]
+  }
  },
  {
   "id": "apliu",
@@ -1235,7 +2366,69 @@
    "https://www.discoverhongkong.com/in/explore/neighbourhoods/sham-shui-po/uncovering-hidden-gems.html",
    "https://www.emsd.gov.hk/en/electricity_safety/publications/guidance_notes_guidelines/outline_of_electrical_products_safety_regulation/index.html"
   ],
-  "v": 1.2
+  "v": 1.2,
+  "perche": "Un mercato all'aperto di elettronica nuova e usata: cavi, batterie, radio d'epoca, macchine fotografiche a pellicola e ricambi che altrove non trovi, a prezzi bassi e trattabili. Dalle 12 alle 21 la via è chiusa alle auto e le bancarelle occupano la strada, con i negozi ai lati.",
+  "tipico": [
+   "Macchine fotografiche a pellicola e obiettivi usati",
+   "Cavi, adattatori, batterie e accessori per il telefono",
+   "Radio e macchine da scrivere d'epoca",
+   "Golden Shopping Arcade, di fronte, per computer e videogiochi"
+  ],
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Si contratta; prova l'oggetto prima di pagare; prese inglesi, serve un adattatore",
+   "url": null
+  },
+  "orari_note": "Pedonale 12-21 ogni giorno; la mattina passano le auto e i banchi si montano",
+  "fonti_orari": [
+   "https://www.td.gov.hk/en/transport_in_hong_kong/pedestrians/pedestrianisation/sham_shui_po/index.html"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "12:00",
+     "21:00"
+    ]
+   ],
+   "1": [
+    [
+     "12:00",
+     "21:00"
+    ]
+   ],
+   "2": [
+    [
+     "12:00",
+     "21:00"
+    ]
+   ],
+   "3": [
+    [
+     "12:00",
+     "21:00"
+    ]
+   ],
+   "4": [
+    [
+     "12:00",
+     "21:00"
+    ]
+   ],
+   "5": [
+    [
+     "12:00",
+     "21:00"
+    ]
+   ],
+   "6": [
+    [
+     "12:00",
+     "21:00"
+    ]
+   ]
+  }
  },
  {
   "id": "tram",
@@ -1295,7 +2488,76 @@
    "https://www.nextstophongkong.com/trams/",
    "https://hktramways.com/en/notice-to-passengers"
   ],
-  "v": 3
+  "v": 3,
+  "perche": "Con una tariffa unica di HK$3,30 attraversi la costa nord dell'isola su un tram a due piani, la flotta di questo tipo più grande al mondo ancora in servizio. Dal piano di sopra, in prima fila, passi in mezzo a insegne, mercati e palazzi di Sheung Wan, Central, Wan Chai e Causeway Bay.",
+  "tipico": [
+   "Prima fila al piano di sopra, partendo dal capolinea Western Market",
+   "Tram per North Point dentro il mercato di Chun Yeung Street",
+   "Il doppio colpo di campanello che gli dà il nome, Ding Ding",
+   "Anello intorno all'ippodromo di Happy Valley"
+  ],
+  "sito": "https://www.hktramways.com/en/",
+  "ingresso": {
+   "tipo": "pagamento",
+   "prezzo": "HK$3,30 adulti, HK$1,60 bambini 3-11, HK$1,50 over 65",
+   "note": "Tariffa unica, si paga scendendo: Octopus, carta contactless o monete esatte",
+   "url": "https://www.hktramways.com/en/schedules-fares"
+  },
+  "orari_note": "Primo tram verso le 5, ultimo verso le 00:45: cambia per linea e capolinea",
+  "fonti_orari": [
+   "https://www.hktramways.com/en/schedules-fares"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "05:00",
+     "24:45"
+    ]
+   ],
+   "1": [
+    [
+     "05:00",
+     "24:45"
+    ]
+   ],
+   "2": [
+    [
+     "05:00",
+     "24:45"
+    ]
+   ],
+   "3": [
+    [
+     "05:00",
+     "24:45"
+    ]
+   ],
+   "4": [
+    [
+     "05:00",
+     "24:45"
+    ]
+   ],
+   "5": [
+    [
+     "05:00",
+     "24:45"
+    ]
+   ],
+   "6": [
+    [
+     "05:00",
+     "24:45"
+    ]
+   ]
+  },
+  "pref": [
+   [
+    "07:00",
+    "22:30"
+   ]
+  ]
  },
  {
   "id": "starferry",
@@ -1370,7 +2632,71 @@
     "22:30"
    ]
   ],
-  "v": 3
+  "v": 3,
+  "perche": "Per pochi dollari fai la traversata più famosa del porto su traghetti che hanno in media più di sessant'anni. In meno di dieci minuti vedi lo skyline dell'isola con la Peak alle spalle e, davanti, la torre dell'orologio e il Cultural Centre di Tsim Sha Tsui che si avvicinano.",
+  "tipico": [
+   "Ponte superiore per le foto, quello inferiore è più vicino all'acqua",
+   "Traversata al tramonto, quando si accendono i grattacieli",
+   "Harbour Tour di un'ora della stessa compagnia",
+   "Torre dell'orologio e Cultural Centre all'arrivo a Tsim Sha Tsui"
+  ],
+  "sito": "https://www.starferry.com.hk/en",
+  "ingresso": {
+   "tipo": "pagamento",
+   "prezzo": "Ponte sopra HK$5 feriali, HK$6,5 weekend; sotto HK$4 e HK$5,6",
+   "note": "Octopus, contanti o carta alle macchinette; tariffe in aumento dal 25 gennaio 2027",
+   "url": "https://www.starferry.com.hk/en/service"
+  },
+  "orari_note": "Una corsa ogni 6-8 minuti di giorno, ogni 10-12 la sera tardi",
+  "fonti_orari": [
+   "https://www.starferry.com.hk/en/service",
+   "https://www.chinadailyhk.com/article/641486"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "06:30",
+     "23:30"
+    ]
+   ],
+   "1": [
+    [
+     "06:30",
+     "23:30"
+    ]
+   ],
+   "2": [
+    [
+     "06:30",
+     "23:30"
+    ]
+   ],
+   "3": [
+    [
+     "06:30",
+     "23:30"
+    ]
+   ],
+   "4": [
+    [
+     "06:30",
+     "23:30"
+    ]
+   ],
+   "5": [
+    [
+     "06:30",
+     "23:30"
+    ]
+   ],
+   "6": [
+    [
+     "06:30",
+     "23:30"
+    ]
+   ]
+  }
  },
  {
   "id": "taikwun",
@@ -1431,7 +2757,72 @@
    "https://www.cathaypacific.com/cx/en_HK/inspiration/hong-kong/8-great-finds-tai-kwun-hong-kongs-new-art-heritage-space.html",
    "https://www.localiiz.com/post/inside-tai-kwun-centre-for-heritage-arts-culture"
   ],
-  "v": 2.5
+  "v": 2.5,
+  "perche": "In un isolato di Central giri dentro la prima prigione di Hong Kong, in funzione fino al 2006, con celle originali, cortili e il vecchio tribunale coloniale. Accanto, due edifici di Herzog & de Meuron ospitano mostre d'arte contemporanea. Il complesso è gratuito e la sera i cortili si riempiono di bar.",
+  "tipico": [
+   "Celle della Victoria Prison con numeri e serrature originali",
+   "Parade Ground con il grande albero di mango",
+   "Mostre d'arte in JC Contemporary, di Herzog & de Meuron",
+   "Un drink nei bar intorno ai cortili, la sera"
+  ],
+  "sito": "https://www.taikwun.hk/en/",
+  "ingresso": {
+   "tipo": "misto",
+   "prezzo": "Complesso gratis; mostra Anne Imhof HK$50, ridotto HK$40",
+   "note": "Mostra fino al 3 gennaio 2027, biglietti su Art-mate o alla reception di JC Contemporary",
+   "url": "https://www.taikwun.hk/en/visit/visiting_information"
+  },
+  "orari_note": "Gallerie d'arte 11-19, chiuse il lunedì; sale storiche circa 10-19",
+  "fonti_orari": [
+   "https://www.taikwun.hk/en/visit/visiting_information",
+   "https://www.taikwun.hk/en/programme/detail/heritage-storytelling-spaces/33",
+   "https://www.e-flux.com/directory/200951/tai-kwun-contemporary"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "08:00",
+     "23:00"
+    ]
+   ],
+   "1": [
+    [
+     "08:00",
+     "23:00"
+    ]
+   ],
+   "2": [
+    [
+     "08:00",
+     "23:00"
+    ]
+   ],
+   "3": [
+    [
+     "08:00",
+     "23:00"
+    ]
+   ],
+   "4": [
+    [
+     "08:00",
+     "23:00"
+    ]
+   ],
+   "5": [
+    [
+     "08:00",
+     "23:00"
+    ]
+   ],
+   "6": [
+    [
+     "08:00",
+     "23:00"
+    ]
+   ]
+  }
  },
  {
   "id": "pmq",
@@ -1491,7 +2882,71 @@
    "https://www.cathaypacific.com/cx/en_IN/inspiration/hong-kong/pmq-hong-kongs-creative-arts-dining-hub.html",
    "https://www.pmq.org.hk/"
   ],
-  "v": 1.5
+  "v": 1.5,
+  "perche": "In un ex condominio della polizia degli anni Cinquanta ogni vecchio appartamento è lo studio di un designer di Hong Kong: gioielli, pelle dipinta a mano, libri, oggetti per la casa. Compri cose fatte in città e non in serie, e in alcuni studi puoi seguire un laboratorio. Tai Kwun è a due passi.",
+  "tipico": [
+   "Gioielli e pelletteria dipinta a mano di designer locali",
+   "Resti della Central School e fondamenta del Victoria College",
+   "Giardino pensile al quarto piano",
+   "Laboratori di gioielleria in alcuni studi"
+  ],
+  "sito": "https://www.pmq.org.hk/",
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Ingresso libero; il sito ufficiale non parla di biglietti",
+   "url": null
+  },
+  "orari_note": "Bar e ristoranti 9-23; ogni negozio ha il suo orario sul sito",
+  "fonti_orari": [
+   "https://www.pmq.org.hk/",
+   "https://www.pmq.org.hk/tourist-information/explore-pmq/"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "12:00",
+     "19:00"
+    ]
+   ],
+   "1": [
+    [
+     "12:00",
+     "19:00"
+    ]
+   ],
+   "2": [
+    [
+     "12:00",
+     "19:00"
+    ]
+   ],
+   "3": [
+    [
+     "12:00",
+     "19:00"
+    ]
+   ],
+   "4": [
+    [
+     "12:00",
+     "19:00"
+    ]
+   ],
+   "5": [
+    [
+     "12:00",
+     "19:00"
+    ]
+   ],
+   "6": [
+    [
+     "12:00",
+     "19:00"
+    ]
+   ]
+  }
  },
  {
   "id": "graham",
@@ -1552,7 +3007,71 @@
    "https://www.devb.gov.hk/filemanager/en/content_1044/20190728_06.html",
    "https://www.misstamchiak.com/sing-heung-yuen-hong-kong/"
   ],
-  "v": 1.5
+  "v": 1.5,
+  "perche": "Un mercato di strada attivo dall'Ottocento in mezzo agli uffici di Central: banchi di frutta, verdura, tofu, uova d'anatra e salse fermentate lungo una via ripida. In venti minuti vedi dove fanno la spesa gli abitanti, e Tai Kwun e PMQ sono a pochi passi a piedi.",
+  "tipico": [
+   "Frutta, verdura e tofu fresco sui banchi in salita",
+   "Uova d'anatra, fagioli fermentati e salse in Gage Street",
+   "Zuppa di pomodoro con maccheroni da Sing Heung Yuen",
+   "Panino croccante con limone e miele, sempre da Sing Heung Yuen"
+  ],
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Giro libero; Sing Heung Yuen apre 8-15:30, chiuso la domenica",
+   "url": null
+  },
+  "orari_note": "Orario indicativo, ogni banco ha il suo: il mercato è più vivo la mattina",
+  "fonti_orari": [
+   "https://www.devb.gov.hk/filemanager/en/content_1044/20190728_06.html",
+   "https://openrice.com/en/hongkong/restaurant/central-sing-heung-yuen/10577?tc=article",
+   "https://thebeat.asia/hong-kong/nomads/neighborhood-guide/central/eat/sing-heung-yuen"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "08:00",
+     "18:00"
+    ]
+   ],
+   "1": [
+    [
+     "08:00",
+     "18:00"
+    ]
+   ],
+   "2": [
+    [
+     "08:00",
+     "18:00"
+    ]
+   ],
+   "3": [
+    [
+     "08:00",
+     "18:00"
+    ]
+   ],
+   "4": [
+    [
+     "08:00",
+     "18:00"
+    ]
+   ],
+   "5": [
+    [
+     "08:00",
+     "18:00"
+    ]
+   ],
+   "6": [
+    [
+     "08:00",
+     "18:00"
+    ]
+   ]
+  }
  },
  {
   "id": "seafood",
@@ -1618,7 +3137,70 @@
    "https://www.cathaypacific.com/cx/en_IE/inspiration/hong-kong/sheung-wan-guide.html",
    "https://en.wikipedia.org/wiki/Nam_Pak_Hong"
   ],
-  "v": 2
+  "v": 2,
+  "perche": "Qui il commercio cinese all'ingrosso funziona ancora come un secolo fa: più di 200 botteghe vendono a peso abalone, cetrioli di mare, capesante secche, nidi di rondine ed erbe medicinali. La mattina vedi i facchini scaricare i camion e i cesti di pesce messi a seccare sul marciapiede, a pochi passi dall'hotel.",
+  "tipico": [
+   "Abalone, fish maw e capesante secche venduti a catty (600 g)",
+   "Nidi di rondine e ginseng in Wing Lok Street",
+   "Erbe della medicina cinese dai grossisti di Ko Shing Street",
+   "Il gatto di bottega che dorme tra la merce"
+  ],
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Giro libero; fotografa con discrezione, alcuni negozi lo vietano",
+   "url": null
+  },
+  "orari_note": "Orario indicativo, ogni negozio ha il suo; la mattina c'è più movimento",
+  "fonti_orari": [
+   "https://www.timeout.com/hong-kong/shopping/dried-seafood-market",
+   "https://www.discoverhongkong.com/eng/interactive-map/dried-seafood-street-and-tonic-food-street.html"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "1": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "2": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "3": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "4": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "5": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "6": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ]
+  }
  },
  {
   "id": "hkpark",
@@ -1681,7 +3263,72 @@
    "https://en.wikipedia.org/wiki/Flagstaff_House,_Hong_Kong",
    "https://hk.art.museum/en/web/ma/mt-permanent-exhibition.html"
   ],
-  "v": 1.5
+  "v": 1.5,
+  "perche": "Una valle verde tra i grattacieli di Admiralty dove cammini su una passerella sospesa tra le chiome, dentro una voliera con centinaia di uccelli tropicali. Nello stesso parco c'è l'edificio coloniale più antico della città, con un piccolo museo sulla storia del tè cinese. Tutto gratis.",
+  "tipico": [
+   "Passerella tra gli alberi nella voliera Edward Youde",
+   "Teiere dalla dinastia Zhou al Novecento nel museo del tè",
+   "Vantage Point, torre di 30 metri sopra il parco",
+   "Laghetto con la cascata e serra Forsgate"
+  ],
+  "sito": "https://hkp.lcsd.gov.hk/en/",
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Parco, voliera, serra e museo gratis; K.S. Lo Gallery chiusa fino a marzo 2027",
+   "url": "https://hkp.lcsd.gov.hk/en/visit"
+  },
+  "orari_note": "Parco 6-23; voliera e serra 9-17; museo 10-18, chiuso il martedì",
+  "fonti_orari": [
+   "https://hkp.lcsd.gov.hk/en/visit",
+   "https://hk.art.museum/en_US/web/ma/opening-hours.html",
+   "https://hk.art.museum/en/web/ma/mt-permanent-exhibition.html"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "1": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "2": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "3": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "4": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "5": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "6": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ]
+  }
  },
  {
   "id": "bluehouse",
@@ -1742,7 +3389,71 @@
    "https://www.vivabluehouse.hk/en/",
    "https://en.wikipedia.org/wiki/Wan_Chai_Pak_Tai_Temple"
   ],
-  "v": 1.5
+  "v": 1.5,
+  "perche": "Una delle poche case a ringhiera degli anni Venti rimaste in città, ancora abitata: il restauro ha lasciato nelle case gli inquilini e ha vinto un premio UNESCO. Al piano terra un piccolo museo racconta la vita di Wan Chai, e a due minuti c'è un tempio taoista del 1863 con una statua in bronzo del 1603.",
+  "tipico": [
+   "Scale di legno e balconi della casa blu, visti da fuori",
+   "Mostre sulla vita del quartiere nella House of Stories",
+   "Statua in bronzo di Pak Tai del 1603, alta circa 3 metri",
+   "Yellow House e Orange House, le case accanto"
+  ],
+  "sito": "https://www.vivabluehouse.hk/en/",
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Museo e tempio senza biglietto; nelle case vive gente, non salire ai piani",
+   "url": "https://www.vivabluehouse.hk/en/menu/27"
+  },
+  "orari_note": "House of Stories 10-18, chiusa il mercoledì e il 25-26 dicembre; tempio Pak Tai 8-17",
+  "fonti_orari": [
+   "https://www.vivabluehouse.hk/en/menu/27",
+   "https://ctc.vicosys.com.hk/en/?p=13101"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "08:00",
+     "18:00"
+    ]
+   ],
+   "1": [
+    [
+     "08:00",
+     "18:00"
+    ]
+   ],
+   "2": [
+    [
+     "08:00",
+     "18:00"
+    ]
+   ],
+   "3": [
+    [
+     "08:00",
+     "17:00"
+    ]
+   ],
+   "4": [
+    [
+     "08:00",
+     "18:00"
+    ]
+   ],
+   "5": [
+    [
+     "08:00",
+     "18:00"
+    ]
+   ],
+   "6": [
+    [
+     "08:00",
+     "18:00"
+    ]
+   ]
+  }
  },
  {
   "id": "storia",
@@ -1803,7 +3514,65 @@
    "https://www.thestandard.com.hk/news/article/328102/Hong-Kong-Story-exhibition-at-Museum-of-History-to-reopen-April-1",
    "https://en.wikipedia.org/wiki/Hong_Kong_Museum_of_History"
   ],
-  "v": 1.8
+  "v": 1.8,
+  "perche": "In un'ora e mezza capisci da dove viene la città che stai girando: reperti preistorici, guerra dell'oppio, colonia, fino alle strade ricostruite a grandezza naturale con il tram, la farmacia cinese e le insegne al neon. La mostra è stata rifatta e ha riaperto ad aprile 2026, ed è gratis.",
+  "tipico": [
+   "Strada anni Trenta a grandezza naturale con il tram a due piani n. 50",
+   "Mini appartamenti delle case popolari anni Settanta",
+   "Via al neon con cinema, edicola e tabellone dei voli di Kai Tak",
+   "Statua di Lin Zexu e la pietra di confine del 1899"
+  ],
+  "sito": "https://hk.history.museum/",
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Ingresso libero a Hong Kong Story e alle altre mostre in corso",
+   "url": "https://hk.history.museum/en_US/web/mh/plan-your-visit/admission.html"
+  },
+  "orari_note": "Martedì chiuso salvo festivi. 24/12 fino alle 17. Chiuso 2 giorni a Capodanno cinese",
+  "fonti_orari": [
+   "https://hk.history.museum/en_US/web/mh/plan-your-visit/admission.html"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "10:00",
+     "19:00"
+    ]
+   ],
+   "1": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "2": [],
+   "3": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "4": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "5": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "6": [
+    [
+     "10:00",
+     "19:00"
+    ]
+   ]
+  }
  },
  {
   "id": "tstprom",
@@ -1873,7 +3642,71 @@
     "22:30"
    ]
   ],
-  "v": 2.5
+  "v": 2.5,
+  "perche": "È il punto da cui si vede tutto lo skyline dell'isola, da Central a Wan Chai con la Peak dietro. In una passeggiata gratuita hai la torre dell'orologio del 1915, l'Avenue of Stars con Bruce Lee e lo Star Ferry che attracca accanto. Al tramonto e con le luci accese dà il meglio.",
+  "tipico": [
+   "Skyline dell'isola al tramonto e con i grattacieli illuminati",
+   "Statua di Bruce Lee e targhe delle star sull'Avenue of Stars",
+   "Torre dell'orologio del 1915 che batte di nuovo le ore",
+   "Traversata in Star Ferry fino a Central dal molo accanto"
+  ],
+  "sito": "https://www.avenueofstars.com.hk/en/",
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Lungomare pubblico, si passeggia liberamente",
+   "url": null
+  },
+  "orari_note": "Avenue of Stars in parte chiusa dalle 21 del 9/12 alle 6 dell'11/12 per un evento",
+  "fonti_orari": [
+   "https://www.avenueofstars.com.hk/en/",
+   "https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3374950/end-era-hong-kongs-symphony-lights-goes-out-bang"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "00:00",
+     "24:00"
+    ]
+   ],
+   "1": [
+    [
+     "00:00",
+     "24:00"
+    ]
+   ],
+   "2": [
+    [
+     "00:00",
+     "24:00"
+    ]
+   ],
+   "3": [
+    [
+     "00:00",
+     "24:00"
+    ]
+   ],
+   "4": [
+    [
+     "00:00",
+     "24:00"
+    ]
+   ],
+   "5": [
+    [
+     "00:00",
+     "24:00"
+    ]
+   ],
+   "6": [
+    [
+     "00:00",
+     "24:00"
+    ]
+   ]
+  }
  },
  {
   "id": "kwcp",
@@ -1941,7 +3774,70 @@
    "https://www.thestandard.com.hk/arts-and-culture/article/303143/Hong-Kongs-iconic-Walled-City-lives-again-in-new-film-exhibition",
    "https://www.news.gov.hk/eng/2025/05/20250523/20250523_180145_576.html"
   ],
-  "v": 1.5
+  "v": 1.5,
+  "perche": "Qui c'era la Città Murata, il quartiere senza legge con 33.000 abitanti demolito nel 1993. Restano lo yamen con i cannoni e le fondamenta della porta sud, dentro un giardino cinese tranquillo. Fino al 2028 nello yamen ci sono i set del film Twilight of the Warriors: Walled In. Tutto gratis.",
+  "tipico": [
+   "Lo yamen, unico edificio della città murata rimasto",
+   "Set del film Walled In: barbiere, dentista, polpette di pesce",
+   "Fondamenta della Porta Sud e modellino in bronzo dei palazzi",
+   "Mosaico di cocci e bottiglie nel giardino delle quattro stagioni"
+  ],
+  "sito": "https://www.lcsd.gov.hk/en/parks/kwcp/index.html",
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Mostra nello yamen: biglietto gratis al banco davanti, max 60 persone alla volta",
+   "url": "https://www.lcsd.gov.hk/en/parks/kwcp/opening.html"
+  },
+  "orari_note": "Orari del parco. La mostra nello yamen è aperta ogni giorno 9-19",
+  "fonti_orari": [
+   "https://www.lcsd.gov.hk/en/parks/kwcp/opening.html"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "06:30",
+     "23:00"
+    ]
+   ],
+   "1": [
+    [
+     "06:30",
+     "23:00"
+    ]
+   ],
+   "2": [
+    [
+     "06:30",
+     "23:00"
+    ]
+   ],
+   "3": [
+    [
+     "06:30",
+     "23:00"
+    ]
+   ],
+   "4": [
+    [
+     "06:30",
+     "23:00"
+    ]
+   ],
+   "5": [
+    [
+     "06:30",
+     "23:00"
+    ]
+   ],
+   "6": [
+    [
+     "06:30",
+     "23:00"
+    ]
+   ]
+  }
  },
  {
   "id": "chilin",
@@ -2011,7 +3907,71 @@
    "https://www.info.gov.hk/gia/general/200611/10/P200611100285.htm",
    "https://thehoneycombers.com/hong-kong/chi-lin-nunnery-nan-lian-garden/"
   ],
-  "v": 2
+  "v": 2,
+  "perche": "È l'unico complesso in stile dinastia Tang di Hong Kong: sale in legno di cipresso montate a incastro, senza un chiodo, con statue del Buddha e di Guanyin. Con una passerella passi in un giardino classico con laghetto, pini e padiglione dorato, con i grattacieli sullo sfondo. Ingresso libero.",
+  "tipico": [
+   "Sale in legno a incastro senza chiodi, in silenzio e senza foto",
+   "Ponte rosso e padiglione dorato nel Nan Lian Garden",
+   "Dim sum vegetariani al Chi Lin Vegetarian, dietro la cascata",
+   "Tè alla casa da tè Song Cha Xie nel giardino"
+  ],
+  "sito": "https://en.chilin.org/",
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Nei weekend e festivi a volte biglietti gratuiti all'ingresso per gestire la folla",
+   "url": null
+  },
+  "orari_note": "Orari del monastero. Il Nan Lian Garden è aperto 7-21 tutti i giorni",
+  "fonti_orari": [
+   "https://en.chilin.org/news-en/contact-zp.html",
+   "https://www.lcsd.gov.hk/en/parks/nlg/index.html"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "09:00",
+     "16:30"
+    ]
+   ],
+   "1": [
+    [
+     "09:00",
+     "16:30"
+    ]
+   ],
+   "2": [
+    [
+     "09:00",
+     "16:30"
+    ]
+   ],
+   "3": [
+    [
+     "09:00",
+     "16:30"
+    ]
+   ],
+   "4": [
+    [
+     "09:00",
+     "16:30"
+    ]
+   ],
+   "5": [
+    [
+     "09:00",
+     "16:30"
+    ]
+   ],
+   "6": [
+    [
+     "09:00",
+     "16:30"
+    ]
+   ]
+  }
  },
  {
   "id": "uccelli",
@@ -2075,7 +4035,71 @@
    "https://en.wikipedia.org/wiki/Tung_Choi_Street",
    "https://www.discoverhongkong.com/ca/interactive-map/goldfish-market.html"
   ],
-  "v": 2
+  "v": 2,
+  "perche": "È la Hong Kong di quartiere che nei centri commerciali non vedi: la mattina gli anziani portano gli uccelli canori nelle gabbie di bambù e chiacchierano tra loro. Poi cammini tra orchidee e alberelli di agrumi in Flower Market Road fino alla via dei pesci rossi, con i sacchetti appesi ai muri.",
+  "tipico": [
+   "Anziani con gli uccelli canori nelle gabbie di bambù, la mattina",
+   "Gabbie fatte a mano e grilli vivi venduti come mangime",
+   "Orchidee, piante grasse e alberelli di agrumi in Flower Market Road",
+   "Muri di sacchetti con i pesci rossi in Tung Choi Street"
+  ],
+  "sito": "https://www.lcsd.gov.hk/en/parks/ypsbg/",
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Giardino pubblico e strade di negozi, si entra liberamente",
+   "url": null
+  },
+  "orari_note": "Giardino degli uccelli 7-20. I negozi di fiori e pesci aprono verso le 9:30-10",
+  "fonti_orari": [
+   "https://lcsd.gov.hk/en/parks/ypsbg/opening.html",
+   "https://sassyhongkong.com/hong-kong-flower-market-guide-style"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "07:00",
+     "19:00"
+    ]
+   ],
+   "1": [
+    [
+     "07:00",
+     "19:00"
+    ]
+   ],
+   "2": [
+    [
+     "07:00",
+     "19:00"
+    ]
+   ],
+   "3": [
+    [
+     "07:00",
+     "19:00"
+    ]
+   ],
+   "4": [
+    [
+     "07:00",
+     "19:00"
+    ]
+   ],
+   "5": [
+    [
+     "07:00",
+     "19:00"
+    ]
+   ],
+   "6": [
+    [
+     "07:00",
+     "19:00"
+    ]
+   ]
+  }
  },
  {
   "id": "leiyuemun",
@@ -2147,7 +4171,71 @@
     "21:00"
    ]
   ],
-  "v": 1.5
+  "v": 1.5,
+  "perche": "Qui il pesce lo scegli vivo nelle vasche, lo fai pesare e un ristorante del vicolo te lo cucina: un sistema rimasto uguale dagli anni Cinquanta. Prima di cena arrivi a piedi al tempio di Tin Hau del 1753 e al faro sugli scogli, sullo stretto all'ingresso est del porto, tra le case della vecchia cava.",
+  "tipico": [
+   "Scegliere pesce e crostacei vivi al banco e farli cucinare",
+   "Canocchie fritte con sale e pepe",
+   "Cernia al vapore e ostriche saltate",
+   "Tempio di Tin Hau tra i massi e il faro con la bassa marea"
+  ],
+  "ingresso": {
+   "tipo": "consumazione",
+   "prezzo": null,
+   "note": "Chiedi prima il prezzo al catty (600 g) e quanto costa la cottura per piatto",
+   "url": null
+  },
+  "orari_note": "Orari da ristorante a ristorante: di solito circa 11-23",
+  "fonti_orari": [
+   "https://www.openrice.com/zh/hongkong/r-%E6%B8%AF%E9%BE%8D%E6%B5%B7%E9%AE%AE%E9%85%92%E5%AE%B6-%E9%AF%89%E9%AD%9A%E9%96%80-%E7%B2%B5%E8%8F%9C-%E5%BB%A3%E6%9D%B1-%E6%B5%B7%E9%AE%AE-r1717",
+   "https://openrice.com/en/hongkong/restaurant/lei-yue-mun-sea-king-garden-restaurant/3053",
+   "https://guide.michelin.com/my/en/best-of/best-seafood-restaurant-hong-kong"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "11:30",
+     "22:30"
+    ]
+   ],
+   "1": [
+    [
+     "11:30",
+     "22:30"
+    ]
+   ],
+   "2": [
+    [
+     "11:30",
+     "22:30"
+    ]
+   ],
+   "3": [
+    [
+     "11:30",
+     "22:30"
+    ]
+   ],
+   "4": [
+    [
+     "11:30",
+     "22:30"
+    ]
+   ],
+   "5": [
+    [
+     "11:30",
+     "22:30"
+    ]
+   ],
+   "6": [
+    [
+     "11:30",
+     "22:30"
+    ]
+   ]
+  }
  },
  {
   "id": "palace",
@@ -2212,7 +4300,66 @@
    "https://www.hkpm.org.hk/en/exhibition",
    "https://www.hkpm.org.hk/en/about/press-release/hong-kong-palace-museum-unveils-exciting-2026-exhibition-lineup-with-nine-new-exhibitions-showcasing-chinese-treasures-and-world-art-masterpieces"
   ],
-  "v": 2
+  "v": 2,
+  "perche": "Vedi i tesori della Città Proibita di Pechino senza andare a Pechino: oltre 900 pezzi tra porcellane, dipinti e oggetti di corte, molti mai esposti prima a Hong Kong. Dagli atri vetrati dell'edificio guardi lo skyline dell'isola. Dall'11 dicembre c'è una mostra sull'arte buddista lungo la Via della Seta.",
+  "tipico": [
+   "Porcellane, dipinti e oggetti della corte imperiale",
+   "Atri vetrati con vista sullo skyline e su Lantau",
+   "Dall'11/12: arte buddista lungo la Via della Seta (galleria 8)",
+   "Passeggiata nel parco di West Kowloon sul mare, dopo la visita"
+  ],
+  "sito": "https://www.hkpm.org.hk/en/",
+  "ingresso": {
+   "tipo": "pagamento",
+   "prezzo": "HK$70 adulti, HK$35 ridotto; con mostra speciale HK$150/75",
+   "note": "Meglio online con data e ora (Cityline); alla cassa solo i posti rimasti",
+   "url": "https://www.hkpm.org.hk/en/visit/ticket"
+  },
+  "orari_note": "Martedì chiuso salvo festivi. 24-27/12 aperto 10-20. Cassa chiude 1 ora prima",
+  "fonti_orari": [
+   "https://www.hkpm.org.hk/en/visit/plan-your-visit",
+   "https://www.hkpm.org.hk/en/visit/ticket"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "1": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "2": [],
+   "3": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "4": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "5": [
+    [
+     "10:00",
+     "20:00"
+    ]
+   ],
+   "6": [
+    [
+     "10:00",
+     "20:00"
+    ]
+   ]
+  }
  },
  {
   "id": "stanley",
@@ -2274,7 +4421,71 @@
    "https://en.wikipedia.org/wiki/Blake_Pier_at_Stanley",
    "https://www.discoverhongkong.com/eng/place-to-go/travel.guide-stanley-market.html"
   ],
-  "v": 1.5
+  "v": 1.5,
+  "perche": "In un pomeriggio hai mare, mercato e storia coloniale lontano dai grattacieli. La Murray House è una caserma del 1846 smontata a Central e rimontata qui blocco per blocco; accanto ci sono il mercato e un lungomare di bar e ristoranti. Il viaggio in bus al piano di sopra, tra le baie, vale già la gita.",
+  "tipico": [
+   "Timbri cinesi con il nome inciso, souvenir e vestiti al mercato",
+   "Murray House, caserma del 1846 rimontata pietra per pietra",
+   "Pranzo o birra sul lungomare di Stanley Main Street",
+   "Tempio di Tin Hau con la campana fusa nel 1767"
+  ],
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Mercato, lungomare e Murray House liberi; dentro la Murray House ristoranti e negozi",
+   "url": null
+  },
+  "orari_note": "Orari dei banchi del mercato, ognuno fa il suo. Lungomare e ristoranti anche la sera",
+  "fonti_orari": [
+   "https://www.nextstophongkong.com/stanley-market",
+   "https://www.klook.com/en-PH/blog/shopping-districts-hong-kong/",
+   "https://hong-kong-traveller.com/stanley-market-hong-kong.html"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "1": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "2": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "3": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "4": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "5": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "6": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ]
+  }
  },
  {
   "id": "aberdeen",
@@ -2345,7 +4556,70 @@
     "17:15"
    ]
   ],
-  "v": 2
+  "v": 2,
+  "perche": "È l'ultimo pezzo della Hong Kong che viveva sull'acqua: per mezz'ora una signora tanka ti porta in sampan tra pescherecci, case galleggianti e yacht, sotto il ponte di Ap Lei Chau. Vedi da vicino un porto che lavora ancora, con il mercato all'ingrosso del pesce più grande della città.",
+  "tipico": [
+   "Giro in sampan tra pescherecci e case galleggianti",
+   "Noodles in brodo di pesce sulla barca cucina di Lau Kee",
+   "Noodles con polpette di pesce da Nam Kee, nato qui",
+   "Kaito di 4 minuti per Ap Lei Chau e il tempio di Hung Shing"
+  ],
+  "ingresso": {
+   "tipo": "pagamento",
+   "prezzo": null,
+   "note": "Si paga a bordo: concorda prezzo e durata prima di salire",
+   "url": null
+  },
+  "orari_note": "Orario indicativo degli imbarchi sul lungomare (Aberdeen Promenade)",
+  "fonti_orari": [
+   "https://www.afar.com/places/sampan-ride-hong-kong",
+   "https://www.td.gov.hk/en/transport_in_hong_kong/public_transport/ferries/kaito_services_map/service_details/index.html"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "09:00",
+     "20:00"
+    ]
+   ],
+   "1": [
+    [
+     "09:00",
+     "20:00"
+    ]
+   ],
+   "2": [
+    [
+     "09:00",
+     "20:00"
+    ]
+   ],
+   "3": [
+    [
+     "09:00",
+     "20:00"
+    ]
+   ],
+   "4": [
+    [
+     "09:00",
+     "20:00"
+    ]
+   ],
+   "5": [
+    [
+     "09:00",
+     "20:00"
+    ]
+   ],
+   "6": [
+    [
+     "09:00",
+     "20:00"
+    ]
+   ]
+  }
  },
  {
   "id": "dragon",
@@ -2410,7 +4684,72 @@
    "https://www.lcsd.gov.hk/en/healthy/hiking/road_sky/road_sky1.html",
    "https://www.hiking.gov.hk/news"
   ],
-  "v": 1.8
+  "v": 1.8,
+  "perche": "A 25 minuti di bus da Shau Kei Wan cammini su una cresta con il mare da due lati: Shek O, Big Wave Bay e le isole da una parte, la baia di Tai Tam dall'altra. È l'ultima tappa dell'Hong Kong Trail: dopo la prima salita, faticosa, si va in cresta e si scende alla spiaggia dei surfisti di Big Wave Bay.",
+  "tipico": [
+   "Cresta con vista su Shek O, Big Wave Bay e Tung Lung Chau",
+   "Parapendii che volano sopra la cresta",
+   "Arrivo alla spiaggia dei surfisti di Big Wave Bay",
+   "Al ritorno cha chaan teng e waffle all'uovo a Shau Kei Wan"
+  ],
+  "sito": "https://www.afcd.gov.hk/english/country/cou_vis/cou_vis_cou/cou_vis_cou_so/cou_vis_cou_so.html",
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Country park, nessun biglietto. Lungo il sentiero niente negozi: porta acqua",
+   "url": null
+  },
+  "orari_note": "Sentiero sempre aperto: parti entro le 13 per finire con la luce (tramonto alle 17:40)",
+  "fonti_orari": [
+   "https://www.afcd.gov.hk/english/country/cou_vis/cou_vis_cou/cou_vis_cou_so/cou_vis_cou_so.html",
+   "https://www.hiking.gov.hk/news",
+   "https://www.scmp.com/news/hong-kong/society/article/3375806/dawn-dusk-why-hong-kongs-early-sunsets-beat-winter-solstice"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "08:00",
+     "16:30"
+    ]
+   ],
+   "1": [
+    [
+     "08:00",
+     "16:30"
+    ]
+   ],
+   "2": [
+    [
+     "08:00",
+     "16:30"
+    ]
+   ],
+   "3": [
+    [
+     "08:00",
+     "16:30"
+    ]
+   ],
+   "4": [
+    [
+     "08:00",
+     "16:30"
+    ]
+   ],
+   "5": [
+    [
+     "08:00",
+     "16:30"
+    ]
+   ],
+   "6": [
+    [
+     "08:00",
+     "16:30"
+    ]
+   ]
+  }
  },
  {
   "id": "ktown",
@@ -2425,7 +4764,7 @@
   "modo": "transit",
   "h": [
    [
-    "16:30",
+    "17:10",
     "18:15"
    ]
   ],
@@ -2479,7 +4818,72 @@
     "18:00"
    ]
   ],
-  "v": 2
+  "v": 2,
+  "perche": "È il tramonto dei residenti, non dei turisti: dalla passerella di Belcher Bay guardi il sole scendere sul porto ovest, dietro Green Island e il ponte di Stonecutters. Ci arrivi in tram fino al capolinea e dopo resti a cena in un quartiere di cha chaan teng e locali nuovi, come il riso in coccio di Sheung Hei.",
+  "tipico": [
+   "Tramonto dietro Green Island e il ponte di Stonecutters",
+   "Onde che schizzano sul muro della New Praya nei giorni di vento",
+   "Riso in casseruola di coccio cotto sul carbone da Sheung Hei",
+   "Tempio di Lo Pan, patrono di muratori e carpentieri"
+  ],
+  "sito": "https://www.hfc.org.hk/en/hss/belcher-bay-promenade-kennedy-town",
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Lungomare pubblico aperto giorno e notte, con panche coperte e bagni",
+   "url": null
+  },
+  "orari_note": "Fascia del tramonto (verso le 17:40). La passerella è aperta 24 ore",
+  "fonti_orari": [
+   "https://www.hfc.org.hk/en/hss/belcher-bay-promenade-kennedy-town",
+   "https://www.scmp.com/news/hong-kong/society/article/3375806/dawn-dusk-why-hong-kongs-early-sunsets-beat-winter-solstice",
+   "https://timeout.com/hong-kong/restaurants/sheung-hei-claypot-rice"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "17:10",
+     "18:15"
+    ]
+   ],
+   "1": [
+    [
+     "17:10",
+     "18:15"
+    ]
+   ],
+   "2": [
+    [
+     "17:10",
+     "18:15"
+    ]
+   ],
+   "3": [
+    [
+     "17:10",
+     "18:15"
+    ]
+   ],
+   "4": [
+    [
+     "17:10",
+     "18:15"
+    ]
+   ],
+   "5": [
+    [
+     "17:10",
+     "18:15"
+    ]
+   ],
+   "6": [
+    [
+     "17:10",
+     "18:15"
+    ]
+   ]
+  }
  },
  {
   "id": "cheungchau",
@@ -2548,6 +4952,70 @@
    "https://en.wikipedia.org/wiki/Cheung_Chau_Bun_Festival",
    "https://en.wikipedia.org/wiki/Yuk_Hui_Temple"
   ],
-  "v": 1.8
+  "v": 1.8,
+  "perche": "Con un'ora o meno di traghetto da Central sei in un paese di pescatori senza auto, con il porto pieno di barche, templi e banchi di strada. In una giornata vedi il tempio di Pak Tai del 1783, la spiaggia di Tung Wan e il sentiero sulla costa tra massi enormi fino alla grotta del pirata Cheung Po Tsai.",
+  "tipico": [
+   "Polpette di pesce giganti dai banchi vicino al molo",
+   "Mochi al mango; pasta di gamberi come souvenir",
+   "Mini Great Wall: sentiero sulla costa tra massi in bilico",
+   "Grotta del pirata Cheung Po Tsai, con la torcia"
+  ],
+  "ingresso": {
+   "tipo": "gratis",
+   "prezzo": null,
+   "note": "Traghetto da Central lun-sab: HK$16,7 lento, 26,1 deluxe, 32,9 veloce; domenica di più",
+   "url": "https://www.td.gov.hk/filemanager/en/content_13/Traffic%20Advice%20Service%20and%20Fare%20Adjustments%20of%20Six%20Major%20Outlying%20Island%20Ferry%20Routes%201%20Apr%202026%20English.pdf"
+  },
+  "orari_note": "Isola sempre aperta: fascia per la gita. Tempio di Pak Tai 7-17. Traghetti fino a notte",
+  "fonti_orari": [
+   "https://www.td.gov.hk/filemanager/en/content_13/Traffic%20Advice%20Service%20and%20Fare%20Adjustments%20of%20Six%20Major%20Outlying%20Island%20Ferry%20Routes%201%20Apr%202026%20English.pdf",
+   "https://www.td.gov.hk/datagovhk_td/ferry-tt-ft/resources/en/ferry_central_cc_timetable_eng.csv",
+   "https://ctc.vicosys.com.hk/en/?p=13151"
+  ],
+  "verificato": "2026-12-07",
+  "hw": {
+   "0": [
+    [
+     "07:00",
+     "18:00"
+    ]
+   ],
+   "1": [
+    [
+     "07:00",
+     "18:00"
+    ]
+   ],
+   "2": [
+    [
+     "07:00",
+     "18:00"
+    ]
+   ],
+   "3": [
+    [
+     "07:00",
+     "18:00"
+    ]
+   ],
+   "4": [
+    [
+     "07:00",
+     "18:00"
+    ]
+   ],
+   "5": [
+    [
+     "07:00",
+     "18:00"
+    ]
+   ],
+   "6": [
+    [
+     "07:00",
+     "18:00"
+    ]
+   ]
+  }
  }
 ]
