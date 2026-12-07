@@ -124,13 +124,12 @@ button{font:inherit;cursor:pointer;color:inherit}
 .dcome{font-size:16px;line-height:1.4;margin:0 0 8px;color:#123}
 .dcons{font-size:15px;line-height:1.4;color:#444;border-left:4px solid #ffd400;padding-left:10px;margin:0 0 10px}
 .dorari{font-size:15px;color:#333;background:#f7f7f7;border-radius:12px;padding:10px 12px}
-.dmeteo{font-size:15px;color:#333;background:#eef4fb;border-radius:12px;padding:10px 12px;margin-top:8px;line-height:1.4}
 .fonti{font-size:12px;color:#777;padding:14px 16px 10px;line-height:1.5}
 .fonti a{color:#555}
 /* meteo */
 .wxb{display:block;margin-top:5px}
-.wxr{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;overflow:hidden}
-.wxi{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:30px;min-width:30px;padding:0 6px;border-radius:15px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wxr{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;overflow:hidden;padding:2px}
+.wxi{border:0;font:inherit;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:30px;min-width:30px;padding:0 6px;border-radius:15px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .wxi svg{width:18px;height:18px;flex:none}
 .wxi span{font-size:14px;font-weight:800}
 .wxi.l0{background:#eef4fb;color:#1e4fa0}
@@ -142,6 +141,10 @@ button{font:inherit;cursor:pointer;color:inherit}
 .wxd[hidden]{display:none}
 .wxd b{font-weight:800}
 .dmet{margin-top:10px}
+.tcard{flex-wrap:wrap}
+.tcard>.wxb{flex-basis:100%;margin:-4px 0 0}
+.tcard>.wxb .wxr{padding-left:94px}
+.tcard>.wxb .wxd{margin:6px 4px 0 0}
 li.sg .tx .wxb{display:inline;margin:0}
 li.sg .tx .wxr{display:inline-flex;vertical-align:middle;margin-left:6px}
 li.sg .tx .wxi{height:24px;min-width:24px;padding:0 4px}
@@ -427,7 +430,7 @@ function offDom(){return domani()?1440:0}
 // alert su una tappa per tutto l'intervallo di visita
 function alertTappa(p,ini,fine,conAlt,offF){if(!WX)return null;const off=offF==null?offDom():offF;let peg=null,wpeg=null,mpeg=null;const by={};
   for(let m=Math.floor(ini/60)*60;m<fine;m+=60){const w=wxIn(p,m+off);if(!w)continue;const pr=problemi(p,w);if(!pr.length)continue;const pg=peggiore(pr);
-    pr.forEach(z=>{const o=by[z.tipo];if(!o||z.lvl>o.lvl)by[z.tipo]={...z,m,w}});
+    pr.forEach(z=>{const o=by[z.tipo];if(!o||z.lvl>o.lvl)by[z.tipo]={...z,m:Math.max(m,ini),w}});
     if(!peg||pg.lvl>peg.lvl||(pg.lvl===peg.lvl&&PRI.indexOf(pg.tipo)<PRI.indexOf(peg.tipo))){peg=pg;wpeg=w;mpeg=m}}
   const lst=PRI.filter(t=>by[t]&&!(t==="pioggia"&&by.temporale)).map(t=>by[t]);
   const hk=hkoAttivi().filter(k=>k==="WTS"||k==="WRAIN");
@@ -435,7 +438,7 @@ function alertTappa(p,ini,fine,conAlt,offF){if(!WX)return null;const off=offF==n
     if(conAlt)z.alt=alternativa(p,{tipo:"temporale"},ini,fine);
     return{tipo:"temporale",lvl:3,ic:z.ic,nome:z.nome,lst:[z].concat(lst.filter(x=>x.tipo!=="temporale"&&x.tipo!=="pioggia"))}}
   if(!peg)return null;
-  const r={...peg,m:mpeg,w:wpeg,lst};
+  const r={...peg,m:Math.max(mpeg,ini),w:wpeg,lst};
   if(conAlt){const alt=alternativa(p,peg,ini,fine);const z=lst.find(x=>x.tipo===peg.tipo);if(z&&alt)z.alt=alt}
   return r}
 // alternativa solo se esiste: un'ora buona entro l'apertura e il tuo orario, oppure un posto al coperto in coda
@@ -448,19 +451,20 @@ function alternativa(p,peg,ini,fine){const off=offDom(),fm=fineM();
     :(peg.tipo==="pioggia"||peg.tipo==="temporale"?"Porta un ombrello o spostala a un'altra ora.":"")}
 // avvisi meteo: una riga di icone; il tocco su un'icona apre il dettaglio sotto (WXO = aperti, WXA = dati per chiave)
 const WXO={},WXA={};
-function wxHtml(a,key){if(!a||!a.lst||!a.lst.length)return"";WXA[key]=a;const ap=a.lst.some(z=>z.tipo===WXO[key])?WXO[key]:null;
-  return`<span class="wxb" data-wxk="${esc(key)}"><span class="wxr">${a.lst.map(z=>`<span class="wxi l${z.lvl}${ap===z.tipo?" on":""}" role="button" tabindex="0" data-wx="${z.tipo}" aria-label="${esc(z.nome)}: tocca per i dettagli">${IC[z.ic]}${z.lab?`<span>${esc(z.lab)}</span>`:""}</span>`).join("")}</span><span class="wxd"${ap?"":" hidden"}>${ap?wxDet(a,ap):""}</span></span>`}
+const METND=`<div class="dmet"><span class="wxr"><span class="wxi l0" style="cursor:default" role="img" aria-label="Meteo non disponibile">${IC.nuvola}<span>n.d.</span></span></span></div>`;
+function wxId(key){return"wxd-"+String(key).replace(/[^a-zA-Z0-9_-]/g,"_")}
+function wxHtml(a,key){if(!a||!a.lst||!a.lst.length)return"";WXA[key]=a;const ap=a.lst.some(z=>z.tipo===WXO[key])?WXO[key]:null;const id=wxId(key);
+  return`<span class="wxb" data-wxk="${esc(key)}"><span class="wxr">${a.lst.map(z=>`<button type="button" class="wxi l${z.lvl}${ap===z.tipo?" on":""}" data-wx="${z.tipo}" aria-expanded="${ap===z.tipo}" aria-controls="${id}" aria-label="${esc(z.nome)}${z.lab?" "+esc(z.lab):""}: dettagli">${IC[z.ic]}${z.lab?`<span>${esc(z.lab)}</span>`:""}</button>`).join("")}</span><span class="wxd" id="${id}"${ap?"":" hidden"}>${ap?wxDet(a,ap):""}</span></span>`}
 function wxDet(a,tipo){const z=a.lst.find(x=>x.tipo===tipo);if(!z)return"";
   let s=`<b>${esc(z.nome)}${z.m!=null?" alle "+m2hm(z.m):""}</b>`;
   if(z.det)s+=": "+esc(z.det)+".";else if(z.w)s+=": "+esc(wxTxt(z.w))+".";
   if(z.extra)s+=" "+esc(z.extra);if(z.alt)s+=" "+esc(z.alt);return s}
-function wxClick(e){const t=e.target.closest("[data-wx]"),d=e.target.closest(".wxd");if(!t&&!d)return false;e.stopPropagation();e.preventDefault();
-  const b=(t||d).closest(".wxb");if(!b)return true;const k=b.dataset.wxk,a=WXA[k];const tipo=t&&WXO[k]!==t.dataset.wx?t.dataset.wx:null;
+function wxClick(e){const t=e.target.closest("[data-wx]");if(!t)return;e.stopPropagation();
+  const b=t.closest(".wxb");if(!b)return;const k=b.dataset.wxk,a=WXA[k];const tipo=WXO[k]!==t.dataset.wx?t.dataset.wx:null;
   if(tipo)WXO[k]=tipo;else delete WXO[k];
-  b.querySelectorAll("[data-wx]").forEach(x=>x.classList.toggle("on",x.dataset.wx===tipo));
-  const dd=b.querySelector(".wxd");dd.innerHTML=tipo&&a?wxDet(a,tipo):"";dd.hidden=!tipo;return true}
-document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("[data-wx],.wxd")))return;const nc=[head,body].some(x=>x._noclick&&performance.now()-x._noclick<300);if(!nc)wxClick(e)},true);
-document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest("[data-wx]"))wxClick(e)},true);
+  b.querySelectorAll("[data-wx]").forEach(x=>{const on=x.dataset.wx===tipo;x.classList.toggle("on",on);x.setAttribute("aria-expanded",on)});
+  const dd=b.querySelector(".wxd");dd.innerHTML=tipo&&a?wxDet(a,tipo):"";dd.hidden=!tipo}
+document.addEventListener("click",wxClick);
 function meteoOra(){if(!WX)return WXerr?"meteo non disponibile":"";const pt=io?io:HOTEL;const T=adesso(),off=0;const w=wxIn(pt,T+off);if(!w)return"meteo non disponibile";
   let s=Math.round(w.T)+"°";if(w.AT>=31)s+=", percepiti "+Math.round(w.AT)+"°";
   const piove=m=>{const x=wxIn({...pt,ar:"fuori"},m);return x&&problemi({...pt,ar:"fuori"},x).some(z=>z.tipo==="pioggia"||z.tipo==="temporale")};
@@ -660,10 +664,10 @@ function renderDett(){const d=$("#tDett");const id=dettId;if(!id)return;
   // meteo: all'ora del giro se è una tappa, altrimenti adesso
   const pl=piano();const x=pl&&pl.out.find(x=>!x.ko&&x.p.id===p.id);let met="";
   if(WX&&p.h){const ini=x?x.ini:adesso(),fi=x?x.fine:adesso()+p.dur,off=x?offDom():0;const a=alertTappa(p,ini,fi,true,off);const m0=Math.floor(ini/60)*60;const w0=wxIn(p,m0+off);
-    if(w0){const bag=a&&a.lst?a.lst:[],gia=bag.some(z=>z.tipo==="temporale"||z.tipo==="pioggia"||z.tipo==="hko");const base={tipo:"base",lvl:0,ic:!gia&&w0.WC>=95?"fulmine":!gia&&w0.WC>=51?"pioggia":w0.WC<=1&&w0.ora>=7&&w0.ora<18?"sole":"nuvola",lab:Math.round(w0.T)+"°",nome:x?"Meteo quando ci arrivi":"Meteo adesso",m:x?m0:null,w:w0,
+    if(w0){const bag=a&&a.lst?a.lst:[],gia=bag.some(z=>z.tipo==="temporale"||z.tipo==="pioggia"||z.tipo==="hko");const base={tipo:"base",lvl:0,ic:!gia&&w0.WC>=95?"fulmine":!gia&&w0.WC>=51?"pioggia":w0.WC<=1&&w0.ora>=7&&w0.ora<18?"sole":"nuvola",lab:Math.round(w0.T)+"°",nome:x?"Meteo quando ci arrivi":"Meteo adesso",m:x?ini:null,w:w0,
       extra:p.ar==="dentro"?"Posto al coperto.":p.ar==="misto"?"In parte al coperto.":""};
-      met=`<div class="dmet">${wxHtml({lst:[base].concat(a&&a.lst?a.lst:[])},"d:"+p.id)}</div>`}}
-  else if(WXerr)met=`<div class="dmet"><span class="wxi l0" style="cursor:default">${IC.nuvola}<span>n.d.</span></span></div>`;
+      met=`<div class="dmet">${wxHtml({lst:[base].concat(a&&a.lst?a.lst:[])},"d:"+p.id)}</div>`}else met=METND}
+  else if(WXerr)met=METND;
   d.innerHTML=back+`<div class="dsez" style="margin-top:2px"><i style="background:${SEZC[p.s]}"></i>${SEZ[p.s]}${p.dur?" · visita "+fmtMin(p.dur):""}${s==="giro"&&x?" · nel giro alle "+m2hm(x.ini):""}</div><h2>${esc(p.nome)}</h2>
    ${visti[p.id]?'<span class="lab k-visto">Visto</span> ':""}<span class="lab k-${g.k}">${esc(g.t)}</span>
    <div class="ddist">${w.min>900?`<div><b>${kmTxt(w.d)}</b>${daTxt()}, dall'altra parte del porto</div>`:`<div><b>${fmtMin(w.min)}</b>a piedi ${daTxt()}, ${kmTxt(w.d*1.3)}</div>`}<div><b>${w.min<=8?"Non serve":"circa "+fmtMin(m)}</b>${w.min<=8?"coi mezzi: vai a piedi":esc(p.mezzo||"coi mezzi")+(w.min>900?" (MTR o Star Ferry)":"")}</div></div>
@@ -827,7 +831,7 @@ function linkGm(pl){const nodi=[{q:q(pl.S),nome:pl.S.gps?"la tua posizione":pl.S
 const GRIP='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/></svg>';
 // segmento di spostamento nella timeline
 function segHtml(a,b,v,parti){const mz=mezzo(a,b,v,parti);const d=v.w?v.d*1.3:v.d;let pio="";
-  if(v.w&&v.min>=10&&WX){const w=wxIn({...a,ar:"fuori"},Math.floor(parti/60)*60+offDom());const z=w&&problemi({...a,ar:"fuori"},w).find(z=>z.tipo==="temporale"||z.tipo==="pioggia");if(z)pio=wxHtml({lst:[{...z,nome:z.nome+" sul tratto a piedi",m:Math.floor(parti/60)*60,w,alt:"Meglio coi mezzi o in taxi."}]},"s:"+(a.id||"p")+">"+(b.id||"h"))}
+  if(v.w&&v.min>=10&&WX){const w=wxIn({...a,ar:"fuori"},Math.floor(parti/60)*60+offDom());const z=w&&problemi({...a,ar:"fuori"},w).find(z=>z.tipo==="temporale"||z.tipo==="pioggia");if(z)pio=wxHtml({lst:[{...z,nome:z.nome+" sul tratto a piedi",m:parti,w,alt:"Meglio coi mezzi o in taxi."}]},"s:"+(a.id||"p")+">"+(b.id||"h"))}
   return`<li class="sg${v.w?"":" mezzi"}"><span class="ln"><i></i></span><span class="ic">${IC[mz.ic]}</span><span class="tx"><b>${fmtMin(v.min)}</b> ${esc(mz.t)} · ${v.w?"":"circa "}${kmTxt(d)}${pio}</span></li>`}
 let impAperto=false,gmAperto=false;
 function itiRender(fit){
@@ -857,8 +861,8 @@ function itiRender(fit){
     if(!x.ko)h+=segHtml(x.da,x.ent||p,x.v,x.parti);
     const a=x.ko?null:alertTappa(p,x.ini,x.fine,true);const qui=!x.ko&&nx&&nx.p.id===p.id&&nx.qui;
     h+=`<li class="tp${x.ko?" ko":""}${qui?" qui":""}" data-id="${p.id}"><div class="tcard"><span class="tnum">${x.ko?"!":n}</span>${foto(p)}
-     <button class="ti" data-apri="${p.id}"><div class="tora">${x.ko?"Non entra":m2hm(x.ini)+"-"+m2hm(x.fine)}${qui?" · sei qui":""}</div><div class="tn">${esc(p.nome)}</div>${x.w>5?`<div class="tw">Aspetti ${Math.round(x.w)} min: apre alle ${m2hm(x.ini)}</div>`:""}${p.altro&&!x.ko?`<div class="tw" style="color:#0a6b50">Traversata da ${esc(x.ent.nome)} a ${esc(x.usc.nome)}, ogni 8-20 min, si paga con Octopus</div>`:""}${x.ko?`<div class="tw">${esc(x.ko)}</div>`:""}${wxHtml(a,"i:"+p.id)}</button>
-     <label class="tck"><input type="checkbox" checked data-tog="${p.id}" aria-label="Tieni nel giro"></label><div class="drag" data-drag aria-label="Trascina per spostare">${GRIP}</div></div></li>`});
+     <button class="ti" data-apri="${p.id}"><div class="tora">${x.ko?"Non entra":m2hm(x.ini)+"-"+m2hm(x.fine)}${qui?" · sei qui":""}</div><div class="tn">${esc(p.nome)}</div>${x.w>5?`<div class="tw">Aspetti ${Math.round(x.w)} min: apre alle ${m2hm(x.ini)}</div>`:""}${p.altro&&!x.ko?`<div class="tw" style="color:#0a6b50">Traversata da ${esc(x.ent.nome)} a ${esc(x.usc.nome)}, ogni 8-20 min, si paga con Octopus</div>`:""}${x.ko?`<div class="tw">${esc(x.ko)}</div>`:""}</button>
+     <label class="tck"><input type="checkbox" checked data-tog="${p.id}" aria-label="Tieni nel giro"></label><div class="drag" data-drag aria-label="Trascina per spostare">${GRIP}</div>${wxHtml(a,"i:"+p.id)}</div></li>`});
   if(pl.rit){h+=segHtml(pl.rit.da,HOTEL,pl.rit.v,pl.rit.parti);h+=`<li class="tl-n tl-e"><span class="np">H</span><span><b>${m2hm(pl.rit.arr)}</b> · Rientro in hotel</span></li>`}
   else if(ok.length)h+=`<li class="tl-n tl-e"><span class="np" style="background:#555">F</span><span><b>${m2hm(pl.fineT)}</b> · Fine del giro</span></li>`;
   const fk=pl.fuori.filter(f=>!f.chiuso),fc=pl.fuori.filter(f=>f.chiuso);
@@ -881,7 +885,7 @@ function itiMappa(pl,fit){lIti.clearLayers();const pts=[[pl.S.lat,pl.S.lng]];
   let prev=pl.S,n=0;
   pl.out.filter(x=>!x.ko).forEach(x=>{n++;const p=x.ent||x.p;const a=alertTappa(x.p,x.ini,x.fine,false);
     L.polyline([[prev.lat,prev.lng],[p.lat,p.lng]],{color:x.v.w?"#1e74ff":"#e63946",weight:5,opacity:.85,dashArray:x.v.w?null:"9 9"}).addTo(lIti);
-    const mk=L.marker([p.lat,p.lng],{icon:L.divIcon({className:"",html:`<div class="npin" style="background:${SEZC[x.p.s]}">${n}${a&&!a.nota&&a.lvl>=2?"<b></b>":""}</div>`,iconSize:[28,28],iconAnchor:[14,14]}),zIndexOffset:100+n}).addTo(lIti);
+    const mk=L.marker([p.lat,p.lng],{icon:L.divIcon({className:"",html:`<div class="npin" style="background:${SEZC[x.p.s]}">${n}${a&&a.lvl>=2?"<b></b>":""}</div>`,iconSize:[28,28],iconAnchor:[14,14]}),zIndexOffset:100+n}).addTo(lIti);
     mk.on("click",()=>apriDett(x.p.id));pts.push([p.lat,p.lng]);
     if(x.usc&&x.usc!==x.ent){L.polyline([[p.lat,p.lng],[x.usc.lat,x.usc.lng]],{color:"#0a8f6a",weight:5,opacity:.9,dashArray:"2 8"}).addTo(lIti);pts.push([x.usc.lat,x.usc.lng])}
     prev=x.usc||p});
