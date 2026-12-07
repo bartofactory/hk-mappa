@@ -172,7 +172,10 @@ li.xr.fk .tw{color:#777}
 .dtesto p{font-size:17px;line-height:1.5;margin:0 0 12px;color:#1a1a1a}
 .dtit,.dsx{font-size:19px;font-weight:700;color:#111;letter-spacing:-.2px;line-height:1.25;margin:24px 0 8px}.dtesto .dsx:first-child{margin-top:6px}.dtesto ul{margin:0 0 14px;padding-left:22px}.dtesto li{font-size:17px;line-height:1.45;margin:0 0 8px;color:#1a1a1a}.dtesto li::marker{color:#999}.dwlink{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:#111;text-decoration:none;border-bottom:1px solid #ccc;padding-bottom:1px;margin:2px 0 6px}.dwlink svg{width:16px;height:16px}
 .dfonti{font-size:12px;color:#888;margin-top:14px;line-height:1.5;word-break:break-word}
-.dpq{margin:0}h3.dpq{margin:14px 0 6px}p.dpq{font-size:17px;line-height:1.45;color:#111;margin:0 0 10px}
+.dpq{margin:0}p.dpq{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}p.dpq.aperto{display:block}
+.qb.on.coda{background:#fff;color:#111;border-style:dashed}
+li.grx{margin:2px 0 10px}li.grx button{width:100%;border:1.5px dashed #d6d6d6;background:#fafafa;color:#666;border-radius:14px;padding:12px;font:inherit;font-size:15px;font-weight:600}
+.tratte a.lungo{min-width:52px;width:auto;padding:0 10px}h3.dpq{margin:14px 0 6px}p.dpq{font-size:17px;line-height:1.45;color:#111;margin:0 0 10px}
 .doi{margin:2px 0 6px}.doi>span{background:#fff!important;border:1px solid #e3e3e3}
 .dsett{border:1px solid #eee;border-radius:12px;overflow:hidden}.dsett div{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;font-size:15px;color:#444;border-top:1px solid #f2f2f2}.dsett div:first-child{border-top:0}.dsett div.oggi{font-weight:800;color:#111;background:#f7f7f7}
 .dnota{font-size:14px;color:#666;margin-top:6px;line-height:1.4}
@@ -542,7 +545,7 @@ html:not(.std) #tabbar{top:auto;bottom:0}
 .ozero{display:flex;flex-direction:column;justify-content:center;padding-bottom:80px}
 .obig{font-size:42px;line-height:1.05;font-weight:800;letter-spacing:-1px}.otit{font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.6px;margin:6px 0 6px}
 .osub{font-size:17px;line-height:1.35;color:#8e8e93;margin:6px 0 18px}
-.ogr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ol1{display:grid;gap:10px}.ogf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ogr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ol1{display:grid;gap:10px}.ogf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.oc,.ocf{min-width:0}
 .oc,.ocf{position:relative;border:1px solid #e5e5ea;background:#fff;color:#111;border-radius:14px;display:flex;align-items:center;gap:10px;text-align:left;min-height:60px;padding:10px 34px 10px 12px;font:inherit;animation:onbIn 280ms cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*30ms + 40ms);transition:transform 80ms,border-color 120ms,color 120ms}
 .oc:active,.ocf:active{transform:scale(.96)}
 .oc .oci{flex:none;width:26px;height:26px;display:flex}.oc .oci svg{width:26px;height:26px}
@@ -623,7 +626,7 @@ html:not(.std) #tabbar{top:auto;bottom:0}
 <button id="nuova">Nuova versione: tocca per aggiornare</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
-const VER=21;
+const VER=22;
 // link pulito: tolgo dalla barra ogni ?v= o ?_= (i vecchi link funzionano ancora)
 if(location.search)history.replaceState(null,"",location.pathname+location.hash);
 const HOTEL={id:"hotel",lat:22.3000,lng:114.1700,nome:"Hotel Hotel",q:"[indirizzo dell'hotel]"};
@@ -695,7 +698,7 @@ const IC={
 function norm(t){return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9\u3400-\u9fff]+/g," ").trim()}
 function parole(t){return[...new Set(norm(t).split(" ").filter(Boolean))]}
 function quartiereDi(p){let b=null,bd=1e9;for(const z of ZONE){const d=km(p,{lat:z[1],lng:z[2]});if(d<bd){bd=d;b=z}}return b&&bd<2.5?b[0]:""}
-function testoDi(p){const a=[p.perche,p.info,p.cons,[].concat(p.tipico||[]).join(". ")];for(const z of p.scheda||[]){if(typeof z==="string")a.push(z);else{a.push(z.t||"");a.push(...[].concat(z.p||[]));a.push(...[].concat(z.l||[]))}}return a.filter(Boolean).join(" ")}
+function testoDi(p){const a=[p.perche,p.info,p.cons,[].concat(p.tipico||[]).join(". ")];for(const z of p.scheda||[]){if(typeof z==="string")a.push(z);else{a.push(...[].concat(z.p||[]));a.push(...[].concat(z.l||[]))}}return a.filter(Boolean).join(" ")}
 let IDX=null,IDXn=0;
 function indice(){const ps=posti();if(IDX&&IDXn===ps.length)return IDX;IDXn=ps.length;
   return IDX=ps.map(p=>{const raw=testoDi(p);return{p,n:norm(p.nome),nw:parole(p.nome),cw:parole((CAT[catOf(p)]||[""])[0]),zw:parole(quartiereDi(p)),gw:parole(p.gm),tw:parole(raw),raw}})}
@@ -703,7 +706,7 @@ function lev(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;let pr=Arr
   for(let i=1;i<=a.length;i++){const cu=[i];let mn=i;for(let j=1;j<=b.length;j++){cu[j]=Math.min(pr[j]+1,cu[j-1]+1,pr[j-1]+(a[i-1]===b[j-1]?0:1));if(cu[j]<mn)mn=cu[j]}if(mn>max)return max+1;pr=cu}return pr[b.length]}
 // quanto una parola cercata somiglia alle parole di un campo: uguale 1, inizio 0,8, dentro 0,5, con un errore 0,4
 function somiglia(k,ws){let b=0;for(const w of ws){if(w===k)return 1;if(w.startsWith(k)){b=Math.max(b,.8);continue}if(k.length>=4&&w.includes(k)){b=Math.max(b,.5);continue}
-  if(k.length>=4&&b<.4){const m=k.length>=7?2:1;if(lev(k,w,m)<=m||(w.length>k.length&&lev(k,w.slice(0,k.length),m)<=m))b=.4}}return b}
+  if(k.length>=5&&b<.4){const m=k.length>=8?2:1;if(lev(k,w,m)<=m||(w.length>k.length&&lev(k,w.slice(0,k.length),m)<=m))b=.4}}return b}
 // sinonimi italiano-inglese (molti nomi dei posti sono in inglese) e radice delle parole lunghe (mercato/mercati)
 const SIN={mercato:["market"],mercati:["market"],tempio:["temple"],templi:["temple"],museo:["museum"],musei:["museum"],parco:["park"],giardino:["garden"],isola:["island"],villaggio:["village"],strada:["street"],via:["street","road"],porto:["harbour","pier"],traghetto:["ferry"],monastero:["nunnery"],sentiero:["trail"],spiaggia:["beach"],pesce:["fish","seafood"],uccelli:["bird"],fiori:["flower"],notte:["night"],polizia:["police"],tramonto:["sunset"],lungomare:["promenade"]};
 function varianti(k){const v=[[k,1]];for(const s of SIN[k]||[])v.push([s,.9]);if(k.length>=5)v.push([k.slice(0,-1),.85]);return v}
@@ -712,7 +715,8 @@ function cercaLocale(q){const Q=norm(q);if(!Q)return[];let ks=Q.split(" ").filte
   for(const x of indice()){let s=0,tit=0,ok=true;
     for(const v of V){const a=sc(v,x.nw)*10,m=Math.max(a,sc(v,x.cw)*4,sc(v,x.zw)*4,sc(v,x.gw)*3,sc(v,x.tw)*1.5);if(!m){ok=false;break}s+=m;if(a)tit++}
     if(!ok)continue;if(x.n.includes(Q))s+=8;if(x.n.startsWith(Q))s+=4;if(tit===ks.length)s+=4;r.push({p:x.p,s,x,ks})}
-  return r.sort((a,b)=>b.s-a.s).slice(0,8)}
+  r.sort((a,b)=>b.s-a.s);const top=r.length?r[0].s:0;return r.filter(x=>x.s>=top*.4).slice(0,8)}
+function inInglese(t){return norm(t).split(" ").map(k=>(SIN[k]||[k])[0]).join(" ")}
 // mette in evidenza le parole trovate
 function evid(t,ks){return String(t).split(/([A-Za-z0-9\u00c0-\u024f\u3400-\u9fff]+)/).map(w=>{const n=norm(w);return n&&ks.some(k=>n===k||n.startsWith(k)||(k.length>=4&&n.includes(k)))?`<mark>${esc(w)}</mark>`:esc(w)}).join("")}
 // la frase del testo che contiene la parola cercata, corta
@@ -738,7 +742,7 @@ function profDef(){return{cat:[],ritmo:"giusto",mezzi:"misto",fasce:[],cibo:"mez
 function prof(){return PROF||profDef()}
 function wCat(c){const p=prof();return!p.cat||!p.cat.length||p.cat.includes(c)?1:.35}
 function durP(p){return Math.round(p.dur*({tranquillo:1.3,intenso:.8}[prof().ritmo]||1))}
-function capTappe(){return{tranquillo:6,giusto:12}[prof().ritmo]||99}
+function capTappe(){return{tranquillo:6,giusto:14}[prof().ritmo]||99}
 function sogliaPiedi(){return{piedi:25,poco:8}[prof().mezzi]||20}
 function profSalva(nuovo){PROF=Object.assign(prof(),nuovo||{});LSS(PK,PROF);_VG=new WeakMap();SEME=null;invalida()}
 const OI={
@@ -776,8 +780,9 @@ function calcPiano(m){const ora=Math.ceil(adesso()/5)*5;const dom=m.fine-Math.ma
   finally{oreGiorno(dataLogica())}return r}
 function pianiPerTe(){const p=prof();const L=[];for(const m of MODELLI){if(m.poco===false&&p.mezzi==="poco")continue;const r=calcPiano(m);if(r&&r.ord.length>=3)L.push(r)}
   // pesa il profilo: categorie scelte e fasce
-  const fa=p.fasce||[];L.forEach(r=>{r.s=r.v+(fa.length&&fa.some(f=>FASCE[f][0]<r.a&&FASCE[f][1]>r.da)?2:0)});
-  return L.sort((a,b)=>b.s-a.s).slice(0,4)}
+  const fa=p.fasce||[],cs=p.cat||[];L.forEach(r=>{const n=r.ord.length;r.s=r.v/n*3+Math.min(n,8)*.3+(cs.length?r.m.cat.filter(c=>cs.includes(c)).length*1.5:0)+(fa.length&&fa.some(f=>FASCE[f][0]<r.a&&FASCE[f][1]>r.da)?1.5:0)});
+  L.sort((a,b)=>b.s-a.s);const out=[];for(const r of L){const ids=new Set(r.ord.map(x=>x.id));if(out.some(o=>o.ord.filter(x=>ids.has(x.id)).length>Math.min(o.ord.length,r.ord.length)*.5))continue;out.push(r);if(out.length===4)break}
+  return out}
 function pianoCard(r,i){const fo=r.ord.filter(p=>p.foto).slice(0,3).map(p=>`<img src="img/${p.foto[0]}.jpg?v=${VER}" alt="" loading="lazy">`).join("");
   const pc=(prof().cat||[]).filter(c=>r.m.cat.includes(c)).map(c=>CAT[c][0].toLowerCase());
   return`<button class="pcard" data-piano="${r.m.id}" style="--i:${i}"><div class="pct"><span class="pci">${IC[r.m.ic]||IC.altro}</span><b>${esc(r.m.t)}</b></div>
@@ -789,7 +794,7 @@ function applicaPiano(id){const m=MODELLI.find(x=>x.id===id);const r=m&&calcPian
   itiSalva();SEME=null;invalida();chiudiOnb(true);setTab("iti");if(shStato==="basso")vai("meta");body.scrollTop=0;itiRender(true);
   toast("Piano: "+m.t,()=>{IT=JSON.parse(prima);itiSalva();invalida();aggiornaViste()})}
 function lasciaFare(){const prima=JSON.stringify(IT);IT.sez=["stasera","citta","alt"];IT.inc={};IT.off={};IT.manuale=null;IT.manEsclusi=null;IT.ini=null;IT.fine=null;IT.giorno=null;
-  itiSalva();SEME=null;invalida();chiudiOnb(true);setTab("iti");if(shStato==="basso")vai("meta");itiRender(true);toast("Giro automatico con i tuoi gusti",()=>{IT=JSON.parse(prima);itiSalva();invalida();aggiornaViste()})}
+  itiSalva();SEME=null;invalida();chiudiOnb(true);setTab("iti");if(shStato==="basso")vai("meta");body.scrollTop=0;itiRender(true);toast("Giro automatico con i tuoi gusti",()=>{IT=JSON.parse(prima);itiSalva();invalida();aggiornaViste()})}
 
 // ===== onboarding: una domanda per schermata, chips con icone, dissolvenze =====
 let ONB=null;
@@ -797,18 +802,18 @@ function apriOnb(passo){ONB={p:Math.max(0,Math.min(passo||0,DOM.length+1))};let 
   if(!o){o=document.createElement("div");o.id="onb";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");document.body.appendChild(o);
     o.addEventListener("click",onbClick)}
   o.hidden=false;o.classList.remove("via");onbRender(0)}
-function chiudiOnb(fatto){const o=$("#onb");if(!o||o.hidden)return;if(fatto!==false)profSalva({fatto:true});o.classList.add("via");setTimeout(()=>{o.hidden=true;o.innerHTML=""},220);ONB=null;if(tab==="prof")profRender()}
+function chiudiOnb(fatto){const o=$("#onb");if(!o||o.hidden)return;if(window.__gpsDopo){window.__gpsDopo=false;setTimeout(()=>gpsOn(false),400)}if(fatto!==false)profSalva({fatto:true});o.classList.add("via");setTimeout(()=>{o.hidden=true;o.innerHTML=""},220);ONB=null;if(tab==="prof")profRender()}
 function chipsHtml(d,sel,cls){return d.o.map((x,i)=>{const on=d.multi?(sel||[]).includes(x[0]):sel===x[0];
   if(d.foto){const p=P.find(q=>q.id===x[0]);if(!p)return"";return`<button class="ocf${on?" on":""}" data-v="${x[0]}" style="--i:${i}" aria-pressed="${on}">${p.foto?`<img src="img/${p.foto[0]}.jpg?v=${VER}" alt="">`:`<span class="noimg">${IC[catOf(p)]}</span>`}<span>${esc(p.nome.split(/[,(]/)[0])}</span><i>${IC.spunta}</i></button>`}
   return`<button class="oc${x[3]?" lunga":""}${on?" on":""}" data-v="${x[0]}" style="--i:${i}" aria-pressed="${on}"><span class="oci">${OI[x[2]]||IC[x[2]]||""}</span><span class="oct"><b>${esc(x[1])}</b>${x[3]?`<small>${esc(x[3])}</small>`:""}</span><i class="ok">${IC.spunta}</i></button>`}).join("")}
 function selDi(d){const p=prof();if(d.k==="visti")return Object.keys(visti).filter(id=>visti[id]);return p[d.k]}
-function onbRender(dir){const o=$("#onb");if(!o||!ONB)return;const n=ONB.p,tot=DOM.length;let h="";
+function onbRender(dir){const o=$("#onb");if(!o||!ONB)return;if(!P.length&&ONB.p>0){setTimeout(()=>onbRender(0),150);return}const n=ONB.p,tot=DOM.length;let h="";
   const prog=n>=1&&n<=tot?`<div class="oprog">${DOM.map((_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</div>`:"";
-  const top=`<div class="otop">${n>=1&&n<=tot?`<button class="oback" data-o="indietro" aria-label="Indietro">${OI.indietro}</button>`:"<span></span>"}${prog}${n<=tot?`<button class="oskip" data-o="salta">Salta</button>`:"<span></span>"}</div>`;
+  const top=`<div class="otop">${n>=1?`<button class="oback" data-o="indietro" aria-label="Indietro">${OI.indietro}</button>`:"<span></span>"}${prog}${n<=tot?`<button class="oskip" data-o="salta">Salta</button>`:`<button class="oskip" data-o="chiudi">Chiudi</button>`}</div>`;
   if(n===0)h=`<div class="ocorpo ozero"><div class="obig">Hong Kong,<br>a modo tuo</div><div class="osub">Sei domande, mezzo minuto.<br>Poi il giro è pronto.</div></div><div class="opie"><button class="obtn" data-o="avanti">Inizia</button></div>`;
   else if(n<=tot){const d=DOM[n-1],sel=selDi(d);
     h=`<div class="ocorpo"><div class="otit">${esc(d.t)}</div>${d.s?`<div class="osub">${esc(d.s)}</div>`:""}<div class="${d.foto?"ogf":d.o[0][3]?"ol1":"ogr"}" data-k="${d.k}">${chipsHtml(d,sel)}</div></div>`
-      +(d.multi?`<div class="opie"><button class="obtn" data-o="avanti">${(sel||[]).length?"Avanti":"Salta"}</button></div>`:"")}
+      +(d.multi?`<div class="opie"><button class="obtn" data-o="avanti">Avanti</button></div>`:"")}
   else{const L=pianiPerTe();const p=prof();const ch=(p.cat||[]).map(c=>`<span class="oico">${IC[c]}</span>`).join("");
     const fr=[(p.cat||[]).map(c=>CAT[c][0].toLowerCase()).join(", "),(p.fasce||[]).map(f=>FASCE[f][2].toLowerCase()).join(", "),"ritmo "+{tranquillo:"tranquillo",giusto:"giusto",intenso:"intenso"}[p.ritmo]].filter(Boolean).join(" · ");
     h=`<div class="ocorpo"><div class="oprof">${ch}</div><div class="otit">Piani per te</div><div class="osub">${esc(fr)}</div><div class="opiani">${L.map(pianoCard).join("")||`<div class="osub">Oggi non trovo piani adatti: lascia fare a me.</div>`}</div></div>
@@ -819,13 +824,13 @@ function onbRender(dir){const o=$("#onb");if(!o||!ONB)return;const n=ONB.p,tot=D
 function onbVai(n,dir){if(!ONB)return;ONB.p=n;if(n<=DOM.length)profSalva({passo:n});onbRender(dir)}
 function onbClick(e){const t=e.target;if(!ONB)return;
   const b=t.closest("[data-o]");if(b){const a=b.dataset.o;
-    if(a==="avanti")onbVai(ONB.p+1,1);else if(a==="indietro")onbVai(ONB.p-1,-1);else if(a==="salta")onbVai(DOM.length+1,1);else if(a==="auto")lasciaFare();return}
+    if(a==="avanti")onbVai(ONB.p+1,1);else if(a==="indietro")onbVai(ONB.p-1,-1);else if(a==="salta")onbVai(DOM.length+1,1);else if(a==="auto")lasciaFare();else if(a==="chiudi")chiudiOnb(true);return}
   const pc=t.closest("[data-piano]");if(pc){applicaPiano(pc.dataset.piano);return}
   const c=t.closest("[data-v]");if(!c)return;const d=DOM[ONB.p-1];if(!d)return;const v=c.dataset.v;
   if(d.k==="visti"){if(visti[v])delete visti[v];else visti[v]=true;LSS("hkgiro-visto",visti);invalida();c.classList.toggle("on",!!visti[v]);c.setAttribute("aria-pressed",!!visti[v]);
-    const bt=$("#onb .obtn");if(bt)bt.textContent=Object.keys(visti).length?"Avanti":"Salta";return}
+    return}
   if(d.multi){const L=(prof()[d.k]||[]).slice();const i=L.indexOf(v);if(i<0)L.push(v);else L.splice(i,1);profSalva({[d.k]:L});c.classList.toggle("on",i<0);c.setAttribute("aria-pressed",i<0);
-    const bt=$("#onb .obtn");if(bt)bt.textContent=L.length?"Avanti":"Salta";return}
+    return}
   profSalva({[d.k]:v});$$("#onb [data-v]").forEach(x=>{x.classList.toggle("on",x===c);x.setAttribute("aria-pressed",x===c)});setTimeout(()=>{if(ONB&&ONB.p===DOM.indexOf(d)+1)onbVai(ONB.p+1,1)},300)}
 
 // ===== vista Profilo: gli stessi gusti, modificabili sul posto, e i piani =====
@@ -1406,7 +1411,7 @@ function mettiIo(){if(!io)return;
     ioMarker=L.marker([io.lat,io.lng],{icon:L.divIcon({className:"",html:'<div class="io"></div>',iconSize:[20,20],iconAnchor:[10,10]}),zIndexOffset:2000,interactive:false}).addTo(mappa)}}
 $("#loc").onclick=()=>{if(io){inquadra([[io.lat,io.lng]],16);return}gpsNegato=false;avviso("");gpsOff();gpsOn(true)};
 (async()=>{let st="prompt";try{if(navigator.permissions)st=(await navigator.permissions.query({name:"geolocation"})).state}catch(e){}
-  if(st==="denied"){gpsNegato=true;avviso(msgNegato(),true);renderZona();return}gpsOn(false)})();
+  if(st==="denied"){gpsNegato=true;avviso(msgNegato(),true);renderZona();return}if(!prof().fatto&&st!=="granted"){window.__gpsDopo=true;return}gpsOn(false)})();
 
 // ===== Itinerario =====
 const IK="hkgiro6-iti";
@@ -1502,7 +1507,7 @@ function costruisci(S,cand,ini,fine,rit,seme){const ok=o=>{const s=simula(S,o,in
       if(best&&bc<cb-1){metti(best);lib.delete(q);lib.add(bp);fatto=true;break}}
     if(!fatto)break;migliora();inserisci()}
   // motivo per chi resta fuori: l'orario del posto solo se da solo non ci starebbe; altrimenti manca il tempo
-  const scarto=new Map();for(const p of lib)scarto.set(p,motivoFuori(S,p,ini,fine));
+  const scarto=new Map();for(const p of lib){const m=motivoFuori(S,p,ini,fine);scarto.set(p,m==="il tempo non basta"&&ord.length>=capTappe()?"ritmo "+prof().ritmo+": al massimo "+capTappe()+" tappe":m)}
   return{ord,sm,scarto}}
 let SEME=null;
 // perché una tappa resta fuori: l'orario solo se il posto non è mai aperto nella finestra del giro (anche aspettando); altrimenti manca il tempo
@@ -1585,8 +1590,8 @@ function itiRender(fit){
     // in cima: solo la prossima tappa con Naviga (niente riepiloghi o note del giorno)
   const nx=prossima(pl);let top="";
   if(nx&&!domani())top+=adviceHtml();
-  const L1=ok.length?linkGm(pl):[];
-  if(L1.length)top+=`<div class="gmrow"><a class="big giallo" data-nav href="${L1[0].u}" target="_blank" rel="noopener">${IC.mappa}<span>Apri in Google Maps</span></a></div>`+(L1.length>1?`<div class="tratte" style="margin-top:8px">${L1.map((l,k)=>`<a class="${k===0?"on":""}" data-nav href="${l.u}" target="_blank" rel="noopener" aria-label="Tratta ${k+1}: ${esc(daL(l.da))} a ${esc(l.a)}, ${esc(l.modo)}">${k+1}</a>`).join("")}</div>`:"");
+  const L1=ok.length?linkGm(pl):[];const numDi=new Map();ok.forEach((x,i)=>{[x.p,x.ent,x.usc].forEach(y=>{if(y&&y.nome&&!numDi.has(y.nome))numDi.set(y.nome,i+1)})});
+  if(L1.length)top+=`<div class="gmrow"><a class="big giallo" data-nav href="${L1[0].u}" target="_blank" rel="noopener">${IC.mappa}<span>Apri in Google Maps</span></a></div>`+(L1.length>1?`<div class="tratte" style="margin-top:8px">${L1.map((l,k)=>{const nd=numDi.get(l.a);const lab=nd?(l.tappe>0&&nd-l.tappe>=1?(nd-l.tappe)+"-"+nd:String(nd)):/hotel|des voeux/i.test(l.a)?"H":String(k+1);return`<a class="${k===0?"on":""}${lab.length>2?" lungo":""}" data-nav href="${l.u}" target="_blank" rel="noopener" aria-label="Tratta ${k+1}: ${esc(daL(l.da))} a ${esc(l.a)}, ${esc(l.modo)}">${lab}</a>`}).join("")}</div>`:"");
   if(!ok.length)top+=`<div class="nota0">Con questi orari non entra nessuna tappa: allarga l'orario o aggiungi posti dai Luoghi.</div>`;
   $("#iTop").innerHTML=top;
   $("#iRicalcola").hidden=!pl.man;
@@ -1594,7 +1599,8 @@ function itiRender(fit){
   let h=pl.S.gps?`<li class="tl-n ioS"><span class="np io2"></span><span><b>${m2hm(pl.ini)}</b> · Sei qui, a <b id="ioZ">${esc(zona().n)}</b><span class="iov" id="ioV">${esc(doveTxt(true))}</span></span></li>`:`<li class="tl-n"><span class="np">${pl.S.hotel?"H":"P"}</span><span><b>${m2hm(pl.ini)}</b> · Partenza ${esc(partT)}</span></li>`,n=0;
   const GR=posGrigi(pl);const rigaG=f=>{const m=motivo(f)||{ic:"orologio",t:"Non c'è tempo",d:""},p=f.p;
     return`<li class="tp gr" data-id="${p.id}"><div class="tcard"><span class="tnum">${IC.orologio}</span>${foto(p)}<button class="ti" data-apri="${p.id}"><div class="tn">${esc(p.nome)}</div><div class="tw why" data-why="${esc(m.d)}">${IC[m.ic]||""}<span>${esc(m.t)}</span></div></button><label class="tck"><input type="checkbox" checked data-tog="${p.id}" aria-label="Tieni in coda"></label>${f.chiuso?'<div class="drag" aria-hidden="true"></div>':`<div class="drag" data-drag aria-label="Trascina nel giro">${GRIP}</div>`}</div></li>`};
-  const grigi=k=>(GR.get(k)||[]).map(rigaG).join("");
+  const vis=new Set(pl.fuori.filter(f=>!f.chiuso&&f._c!=null).sort((a,b)=>a._c-b._c).slice(0,3));const nasc=pl.fuori.filter(f=>!vis.has(f)).length;
+  const grigi=k=>(GR.get(k)||[]).filter(f=>GRtutti||vis.has(f)).map(rigaG).join("");
   h+=grigi(0);
   pl.out.forEach(x=>{const p=x.p;if(!x.ko)n++;
     if(!x.ko)h+=segHtml(x.da,x.ent||p,x.v,x.parti,p.id);
@@ -1603,23 +1609,29 @@ function itiRender(fit){
      <button class="ti" data-apri="${p.id}"><div class="tora">${x.ko?"Non entra":m2hm(x.ini)+"-"+m2hm(x.fine)}${qui?" · sei qui":""}</div><div class="tn">${esc(p.nome)}</div>${x.w>5?`<div class="tw">Aspetti ${Math.round(x.w)} min: apre alle ${m2hm(x.ini)}</div>`:""}${p.altro&&!x.ko?`<div class="tw">Traversata da ${esc(x.ent.nome)} a ${esc(x.usc.nome)}, ogni 8-20 min, si paga con Octopus</div>`:""}${x.ko?`<div class="tw">${esc(x.ko)}</div>`:""}</button>
      <label class="tck"><input type="checkbox" checked data-tog="${p.id}" aria-label="Tieni nel giro"></label><div class="drag" data-drag aria-label="Trascina per spostare">${GRIP}</div>${wxHtml(a,"i:"+p.id)}</div></li>`;
     if(!x.ko&&n>0)h+=grigi(n)});
+  if(nasc)h+=`<li class="grx"><button data-grx>${GRtutti?"Nascondi i posti fuori dal giro":"Altri "+nasc+" posti fuori dal giro"}</button></li>`;
   if(pl.rit){h+=segHtml(pl.rit.da,HOTEL,pl.rit.v,pl.rit.parti,"rit");h+=`<li class="tl-n tl-e"><span class="np">H</span><span><b>${m2hm(pl.rit.arr)}</b> · Rientro in hotel</span></li>`}
   else if(ok.length)h+=`<li class="tl-n tl-e"><span class="np" style="background:#555">F</span><span><b>${m2hm(pl.fineT)}</b> · Fine del giro</span></li>`;
 
   const rigaX=(p,cl,sub,btn,nodrag)=>`<li class="xr ${cl}" data-id="${p.id}"><div class="tcard">${foto(p)}<button class="ti" data-apri="${p.id}"><div class="tn">${esc(p.nome)}</div>${sub||""}</button>${btn}${nodrag?'<div class="drag" aria-hidden="true"></div>':`<div class="drag" data-drag aria-label="Trascina nel giro">${GRIP}</div>`}</div></li>`;
 
   $("#iTappe").innerHTML=h;
+  const nt=$("#iNota");if(nt)nt.textContent=(pl.man?"Ordine scelto da te: trascina per cambiarlo.":"Ordine automatico per distanza, orari e gusti: trascina per cambiarlo.")+" Tempi stimati: a piedi fino a "+sogliaPiedi()+" minuti, poi mezzi. Orari da verificare su Google Maps.";
   itiMappa(pl,fit);aggiornaTabN();mettiDot()}
 // dove mettere nella timeline una tappa che non entra: il punto con la deviazione minore, dove il posto è aperto; le chiuse in fondo
+let GRtutti=false;
+$("#iTappe").addEventListener("click",e=>{if(e.target.closest("[data-grx]")){GRtutti=!GRtutti;itiRender(false)}});
+document.addEventListener("click",e=>{const q=e.target.closest&&e.target.closest("p.dpq");if(q)q.classList.toggle("aperto")});
 function posGrigi(pl){const ok=pl.out.filter(x=>!x.ko),slot=new Map(),add=(k,f)=>{if(!slot.has(k))slot.set(k,[]);slot.get(k).push(f)};
   for(const f of pl.fuori){if(f.chiuso||!f.p.lat){add(ok.length,f);continue}let bk=ok.length,bc=1e9;
     for(let k=0;k<=ok.length;k++){const a=k?(ok[k-1].usc||ok[k-1].p):pl.S,b=k<ok.length?(ok[k].ent||ok[k].p):(pl.rit?HOTEL:null),t=k?ok[k-1].fine:pl.ini;
       const va=viaggio(a,f.p).min;let c=va+(b?viaggio(f.p,b).min-viaggio(a,b).min:0);if(!hx(f.p).some(([o,cl])=>t+va>=o-30&&t+va<cl))c+=90;if(c<bc){bc=c;bk=k}}
-    add(bk,f)}
+    f._c=bc;add(bk,f)}
   return slot}
 // motivo breve per cui una tappa resta in coda; il testo lungo si vede toccandolo
 function motivo(f){if(f.man&&f.ci)return{ic:"piu",t:"Ci sta: trascinala nel giro",d:"C'è tempo per questa tappa: trascinala nel punto del giro in cui la vuoi."};const t=f.ko||"";const d=t?t.charAt(0).toUpperCase()+t.slice(1)+".":"";
   if(f.chiuso)return{ic:"chiuso",t:/chiuso oggi/.test(t)?"Chiuso oggi":"Chiuso a quest'ora",d};
+  if(/^ritmo/.test(t))return{ic:"orologio",t:"Ritmo "+prof().ritmo,d:"Con il ritmo "+prof().ritmo+" il giro tiene al massimo "+capTappe()+" tappe: lo cambi nel Profilo."};
   if(/vicino alla chiusura/.test(t))return{ic:"orologio",t:"Chiude presto",d};
   const ap=t.match(/apre alle (\d+:\d+)/);if(ap)return{ic:"orologio",t:"Apre alle "+ap[1],d};
   if(/chius/.test(t))return{ic:"chiuso",t:"Chiuso quando arrivi",d};
@@ -1802,8 +1814,8 @@ function cercaInput(){const t=$("#cercaT").value;$("#cercaX").hidden=!t;clearTim
   if(/https?:\/\/|\n/.test(t)||/^\s*-?\d{1,2}\.\d+\s*,\s*-?\d{2,3}\.\d+\s*$/.test(t)){cercaLoc=[];incolla(t,n);return}
   cercaLoc=t.trim().length>=2?cercaLocale(t):[];
   if(t.trim().length<3){if(cercaLoc.length)cercaRender([],"");else{$("#cercaR").hidden=true;cercaRis=[]}return}
-  cercaRender([],"");
-  cercaTo=setTimeout(async()=>{try{const l=(await photon(t.trim())).filter(x=>!giaC(x)||!cercaLoc.some(r=>r.p===giaC(x)));if(n===cercaN)cercaRender(l,l.length||cercaLoc.length?"":"Nessun posto trovato")}catch(e){if(n===cercaN)cercaRender([],cercaLoc.length?"":"Ricerca non disponibile: sei offline?")}},350)}
+  cercaRender([],"");if(cercaLoc.filter(r=>r.s>=8).length>=3)return;
+  cercaTo=setTimeout(async()=>{try{const l=(await photon(inInglese(t.trim()))).filter(x=>!giaC(x)||!cercaLoc.some(r=>r.p===giaC(x)));if(n===cercaN)cercaRender(l,l.length||cercaLoc.length?"":"Nessun posto trovato")}catch(e){if(n===cercaN)cercaRender([],cercaLoc.length?"":"Ricerca non disponibile: sei offline?")}},350)}
 async function incolla(t,n){const x=leggiIncolla(t);const nome=x.nome||x.righe[0]||"";
   try{
     if(x.lat!=null){let base=null;
@@ -1861,7 +1873,7 @@ $("#cercaT").addEventListener("paste",e=>{const t=e.clipboardData&&e.clipboardDa
 $("#cercaT").addEventListener("focus",()=>{setTimeout(renderZona,0);if(shStato!=="alto")vai("alto");setTimeout(()=>{const c=$("#cerca");if(c.offsetTop<body.scrollTop)body.scrollTop=Math.max(0,c.offsetTop-8)},50)});
 $("#cercaT").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#cercaT").blur()}});
 $("#cercaX").onclick=chiudiCerca;
-$("#cercaR").addEventListener("click",e=>{const lb=e.target.closest("[data-loc]");if(lb){const id=lb.dataset.loc;chiudiCerca();apriDett(id,true);return}const b=e.target.closest("[data-cr]");if(b){const x=cercaRis[+b.dataset.cr];if(x)aggiungi(x)}});
+$("#cercaR").addEventListener("click",e=>{const lb=e.target.closest("[data-loc]");if(lb){$("#cercaT").blur();apriDett(lb.dataset.loc,true);return}const b=e.target.closest("[data-cr]");if(b){const x=cercaRis[+b.dataset.cr];if(x)aggiungi(x)}});
 
 // ===== aggiornamenti =====
 let ultimoQui=false;
@@ -1884,6 +1896,7 @@ checkVer();setInterval(checkVer,120000);setInterval(()=>{meteoAggiorna(true);car
 if(history.state&&history.state.dett)history.back();
 $("#cercaT").addEventListener("blur",()=>setTimeout(renderZona,150));
 orologio();renderZona();posiziona(altezze()[shStato],false);body.style.overflowY=shStato==="alto"?"auto":"hidden";
+if(!prof().fatto)apriOnb(PROF&&PROF.passo||0);
 (async()=>{
   try{const r=await fetch("punti.json?v="+VER,{cache:"no-store"});P=await r.json();P=P.concat(LSG(MK,[]).filter(p=>p&&p.id&&p.lat!=null&&!P.some(q=>q.id===p.id)))}catch(e){$("#sugg").innerHTML='<div class="st">Errore</div><button class="sn">Non riesco a caricare i posti: ricarica la pagina.</button>';return}
   if(filtro!=="tutte"&&!CAT[filtro])filtro="tutte";
@@ -1892,7 +1905,6 @@ orologio();renderZona();posiziona(altezze()[shStato],false);body.style.overflowY
   posiziona(altezze()[shStato],false);
   if(tab==="iti")itiRender(true);else setTimeout(()=>{if(!io)vistaTutti()},50);
   meteoAggiorna(false);caricaHKO();
-  if(!prof().fatto)setTimeout(()=>apriOnb(PROF&&PROF.passo||0),350);
 })();
 // app installabile: service worker per l'uso offline (si aggiorna da solo a ogni versione)
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});
@@ -1996,6 +2008,6 @@ function galApplica(mv){if(!galZ)return;const z=galZ;
 
 $("#galX").innerHTML=IC.x;
 </script>
-<script src="ask.js?v=21"></script>
+<script src="ask.js?v=22"></script>
 </body>
 </html>
