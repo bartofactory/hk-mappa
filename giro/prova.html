@@ -660,7 +660,7 @@ function renderDett(){const d=$("#tDett");const id=dettId;if(!id)return;
   // meteo: all'ora del giro se è una tappa, altrimenti adesso
   const pl=piano();const x=pl&&pl.out.find(x=>!x.ko&&x.p.id===p.id);let met="";
   if(WX&&p.h){const ini=x?x.ini:adesso(),fi=x?x.fine:adesso()+p.dur,off=x?offDom():0;const a=alertTappa(p,ini,fi,true,off);const m0=Math.floor(ini/60)*60;const w0=wxIn(p,m0+off);
-    if(w0){const base={tipo:"base",lvl:0,ic:w0.WC>=95?"fulmine":w0.WC>=51?"pioggia":w0.WC<=1&&w0.ora>=7&&w0.ora<18?"sole":"nuvola",lab:Math.round(w0.T)+"°",nome:x?"Meteo quando ci arrivi":"Meteo adesso",m:x?m0:null,w:w0,
+    if(w0){const bag=a&&a.lst?a.lst:[],gia=bag.some(z=>z.tipo==="temporale"||z.tipo==="pioggia"||z.tipo==="hko");const base={tipo:"base",lvl:0,ic:!gia&&w0.WC>=95?"fulmine":!gia&&w0.WC>=51?"pioggia":w0.WC<=1&&w0.ora>=7&&w0.ora<18?"sole":"nuvola",lab:Math.round(w0.T)+"°",nome:x?"Meteo quando ci arrivi":"Meteo adesso",m:x?m0:null,w:w0,
       extra:p.ar==="dentro"?"Posto al coperto.":p.ar==="misto"?"In parte al coperto.":""};
       met=`<div class="dmet">${wxHtml({lst:[base].concat(a&&a.lst?a.lst:[])},"d:"+p.id)}</div>`}}
   else if(WXerr)met=`<div class="dmet"><span class="wxi l0" style="cursor:default">${IC.nuvola}<span>n.d.</span></span></div>`;
