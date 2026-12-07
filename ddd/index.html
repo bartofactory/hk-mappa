@@ -66,7 +66,7 @@ pre{font-size:11.5px;line-height:1.4;overflow-x:auto;background:none;border:1px 
 .bug .t{font-weight:700;font-size:16px;margin-bottom:6px}
 .bug .k{font-size:12px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.4px;margin-top:10px}
 /* pannello dettaglio ER */
-#det{position:absolute;left:0;right:0;bottom:0;max-height:58%;background:#fff;border-top:1px solid #ccc;border-radius:16px 16px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.08);transform:translateY(105%);transition:transform .25s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;z-index:5}
+#det{position:absolute;left:0;right:0;bottom:0;max-height:46%;background:#fff;border-top:1px solid #ccc;border-radius:16px 16px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.08);transform:translateY(105%);transition:transform .25s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;z-index:5}
 #det.on{transform:none}
 #det .dh{display:flex;align-items:center;gap:10px;padding:12px 8px 8px 16px;flex:none}
 #det .dh .nm{font-size:18px;font-weight:700}
@@ -271,7 +271,7 @@ function PanZoom(wrap,W0,H0,onTap){
  svg.addEventListener("wheel",e=>{e.preventDefault();const p=loc(e);zoomAt(Math.exp(-e.deltaY*.002),p.x,p.y)},{passive:false});
  wrap.querySelectorAll(".zb button").forEach(b=>b.addEventListener("click",()=>{const r=wrap.getBoundingClientRect();
   if(b.dataset.z==="fit")fit();else zoomAt(b.dataset.z==="in"?1.5:1/1.5,r.width/2,r.height/2,true)}));
- return{svg,g,fit,centra(cx,cy,kk){const r=wrap.getBoundingClientRect();const nk=Math.max(k,kk||0);const t0=performance.now(),k0=k,x0=x,y0=y,x1=r.width/2-cx*nk,y1=r.height*.28-cy*nk;
+ return{svg,g,fit,centra(cx,cy,kk){const r=wrap.getBoundingClientRect();const nk=Math.max(k,kk||0);const t0=performance.now(),k0=k,x0=x,y0=y,x1=r.width/2-cx*nk,y1=r.height*.27-cy*nk;
    const step=t=>{const p=Math.min(1,(t-t0)/260),e=1-Math.pow(1-p,3);k=k0+(nk-k0)*e;x=x0+(x1-x0)*e;y=y0+(y1-y0)*e;ap();if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}};
 }
 
@@ -311,7 +311,7 @@ function clipBox(x1,y1,x2,y2,hw,hh,hw2,hh2){hw2=hw2||hw;hh2=hh2||hh;const dx=x2-
 function apriDominio(k,scroll){const c=$("#dc-"+k);if(!c)return;c.open=true;if(scroll){const L=$("#domList");L.scrollTo({top:c.offsetTop-8,behavior:"smooth"})}}
 
 // ===== vista ER =====
-const pzE=PanZoom($("#wER"),1940,1260,t=>{const n=t&&t.closest&&t.closest("[data-e]");if(n)selEnt(n.dataset.e);else chiudiDet()});
+const pzE=PanZoom($("#wER"),1940,1260,t=>{const n=t&&t.closest&&t.closest("[data-e]");if(n)selEnt(n.dataset.e,true);else chiudiDet()});
 const EG={},LG=[];
 (function disegnaER(){const g=pzE.g;const eg=el("g",{},g),ng=el("g",{},g),lg=el("g",{},g);
  R.forEach((r,i)=>{const A=E[r[0]],B=E[r[1]];const ax=A.x+W/2,ay=A.y+hE(r[0])/2,bx=B.x+W/2,by=B.y+hE(r[1])/2;
