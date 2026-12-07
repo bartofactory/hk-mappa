@@ -429,7 +429,7 @@ function alertTappa(p,ini,fine,conAlt,offF){if(!WX)return null;const off=offF==n
   for(let m=Math.floor(ini/60)*60;m<fine;m+=60){const w=wxIn(p,m+off);if(!w)continue;const pr=problemi(p,w);if(!pr.length)continue;const pg=peggiore(pr);
     pr.forEach(z=>{const o=by[z.tipo];if(!o||z.lvl>o.lvl)by[z.tipo]={...z,m,w}});
     if(!peg||pg.lvl>peg.lvl||(pg.lvl===peg.lvl&&PRI.indexOf(pg.tipo)<PRI.indexOf(peg.tipo))){peg=pg;wpeg=w;mpeg=m}}
-  const lst=PRI.filter(t=>by[t]).map(t=>by[t]);
+  const lst=PRI.filter(t=>by[t]&&!(t==="pioggia"&&by.temporale)).map(t=>by[t]);
   const hk=hkoAttivi().filter(k=>k==="WTS"||k==="WRAIN");
   if(hk.length&&!domani()&&p.ar!=="dentro"&&ini<adesso()+180){const z={tipo:"hko",lvl:3,ic:hk.includes("WTS")?"fulmine":"pioggia",nome:"Avviso ufficiale HKO",det:hk.map(k=>HKO[k].name||k).join(", ")};
     if(conAlt)z.alt=alternativa(p,{tipo:"temporale"},ini,fine);
