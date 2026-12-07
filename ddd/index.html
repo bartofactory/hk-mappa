@@ -14,7 +14,7 @@ header h1{font-size:19px;margin:0 0 4px;letter-spacing:-.2px}
 header p{margin:0;font-size:13px;line-height:1.35;color:#444}
 header p b{color:#111}
 main{flex:1;min-height:0;position:relative}
-.view{position:absolute;inset:0;display:none;flex-direction:column}
+.view{position:absolute;inset:0;display:none;flex-direction:column;overflow:hidden}
 .view.on{display:flex}
 .scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 16px 24px}
 nav{flex:none;display:flex;border-top:.5px solid #d8d8d8;padding-bottom:env(safe-area-inset-bottom);background:#fff}
@@ -22,12 +22,12 @@ nav button{flex:1;border:0;background:none;padding:8px 0 6px;font:600 11px syste
 nav button svg{width:25px;height:25px}
 nav button.on{color:#111}
 /* viewer */
-.viewer{position:relative;flex:none;height:46%;min-height:240px;border-bottom:.5px solid #ddd;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.viewer{position:relative;flex:none;height:52%;min-height:240px;border-bottom:.5px solid #ddd;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 #vER .viewer{flex:1;height:auto;border-bottom:0}
 .viewer svg{width:100%;height:100%;display:block}
-.zb{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:8px;z-index:2}
-.zb button{width:44px;height:44px;border-radius:12px;border:1px solid #ccc;background:#fff;font:600 22px system-ui;color:#111;display:flex;align-items:center;justify-content:center;padding:0}
-.zb button.fit{font-size:12px}
+.zb{position:absolute;right:8px;bottom:8px;display:flex;gap:6px;z-index:2}
+.zb button{min-width:44px;height:44px;border-radius:12px;border:1px solid #ccc;background:#fff;font:600 22px system-ui;color:#111;display:flex;align-items:center;justify-content:center;padding:0}
+.zb button.fit{font-size:13px;padding:0 10px}
 .hint{position:absolute;left:10px;top:8px;font-size:11px;color:#888;pointer-events:none}
 /* svg testo */
 .nd text{font-family:system-ui,-apple-system,sans-serif}
@@ -118,42 +118,42 @@ function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.set
 
 // ===== DOMINI =====
 const D={
- giro:{n:"Pianificazione del giro",tg:"CORE",c:"#d62828",x:450,y:420,
+ giro:{n:"Pianificazione del giro",tg:"CORE",c:"#d62828",x:450,y:390,
   r:"Con i luoghi scelti, gli orari, i gusti e la partenza costruisce la giornata (ordine, orari, spostamenti, rientro) e spiega perché una tappa resta fuori.",
   ent:["Itinerario","Partenza","Piano","Tappa","Tappa scartata","Piano suggerito","Giudizio"],
   fn:[["piano()","1448","piano con cache"],["pianifica","1546","chiusi, ordine manuale o automatico"],["costruisci","1516","inserimento, 2-opt, scambi, riempimento"],["simula","1472","percorre un ordine"],["costoSim","1504","viaggi, attese, porto, pasti"],["finestra","1467","apertura utile per la visita"],["motivoFuori","1540","perché resta fuori"],["controllaGiorno","1455","invarianti dell'itinerario"],["giudizio","1139","Conviene ora, Chiude fra..."],["pianiPerTe","805","piani suggeriti dal profilo"]],
   pb:["I motivi di scarto sono frasi rilette con regex (1557, 1565, 1658)","Annulla copiato a mano in 10 punti","Chiama direttamente toast, tab e sheet"]},
- tempo:{n:"Tempo",tg:"KERNEL",c:"#555",x:450,y:90,
+ tempo:{n:"Tempo",tg:"KERNEL",c:"#555",x:450,y:70,
   r:"Ora di Hong Kong e giornata logica dalle 5:00 alle 5:00: dopo mezzanotte valgono gli orari della sera.",
   ent:["Giornata logica","Minuto della giornata","Durata"],
   fn:[["oraHK","877","sempre fuso Asia/Hong_Kong"],["adesso","878","minuti 300..1740"],["dataLogica","880","data HK di adesso meno 5 h"],["hm2m / m2hm","881","conversioni"],["fmtMin","883","1 ora e 20"]],
   pb:["Orologio di prova via window.__ORA e __DATA: va iniettato"]},
- catalogo:{n:"Catalogo luoghi",tg:"ACL OSM, Wikipedia",c:"#1f6feb",x:130,y:300,
+ catalogo:{n:"Catalogo luoghi",tg:"ACL OSM, Wikipedia",c:"#1f6feb",x:140,y:230,
   r:"I 40 luoghi curati più i tuoi: dati, orari della settimana, schede, ingresso, foto e galleria. Arricchisce i luoghi aggiunti da OSM, Wikidata e Wikipedia.",
   ent:["Luogo","Luogo mio","Categoria","Orari settimana","Sezione scheda","Foto","Alloggio"],
   fn:[["punti.json + hkgiro-miei","1927","caricamento"],["hx(p)","888","intervalli oggi + domani"],["oreGiorno","887","scrive gli orari del giorno nei luoghi"],["aggiungi / eliminaMio","1858","luoghi tuoi"],["arricchisci","1885","OSM, Wikidata, Wikipedia"],["schedaHtml","1385","sezioni della scheda"]],
   pb:["oreGiorno modifica p.h di tutti i luoghi: chi legge in quel momento vede un altro giorno","Hotel è una costante, non un'entità"]},
- meteo:{n:"Meteo",tg:"ACL Open-Meteo, HKO",c:"#0e8fa8",x:770,y:300,
+ meteo:{n:"Meteo",tg:"ACL Open-Meteo, HKO",c:"#0e8fa8",x:760,y:230,
   r:"Previsioni orarie per 4 punti di Hong Kong, soglie di rischio, allerte sulle tappe e sui tratti a piedi, avvisi ufficiali HKO.",
   ent:["Previsione","Punto meteo","Condizione oraria","Allerta","Avviso HKO"],
   fn:[["caricaMeteo","944","Open-Meteo, cache 1 h"],["problemi / peggiore","963","rischi con le soglie"],["alertTappa","978","allerta su tappa"],["alternativa","992","più tardi o al coperto"],["caricaHKO","950","avvisi ufficiali"]],
   pb:["alternativa legge ultimoPiano globale","renderHKO riposiziona lo sheet","pannello meteo: 115 righe di sola interfaccia"]},
- spost:{n:"Spostamenti e geografia",tg:"config HK",c:"#1a8f5a",x:650,y:620,
+ spost:{n:"Spostamenti e geografia",tg:"config HK",c:"#1a8f5a",x:670,y:560,
   r:"Tempi a piedi e coi mezzi, mezzo suggerito, porto e traversate, zone e quartieri, link Google Maps.",
   ent:["Viaggio","Mezzo","Zona"],
   fn:[["viaggio / viaggio0","899","con cache"],["aPiedi / coiMezzi","893","12 min + 2,4 min/km"],["isola","895","lato del porto con tre rette"],["estremi","896","entrata e uscita Star Ferry"],["mezzo","904","MTR, tram, taxi notturno"],["navUrl / linkGm","1580","tratte Google Maps"]],
   pb:["Regole riconosciute dall'id (cheungchau in 5 punti)","Cache WeakMap: dalla partenza non si riusa mai"]},
- profilo:{n:"Profilo del viaggiatore",tg:"+ Visti",c:"#7048e8",x:250,y:620,
+ profilo:{n:"Profilo del viaggiatore",tg:"+ Visti",c:"#7048e8",x:230,y:560,
   r:"Gusti, ritmo, mezzi, fasce orarie e cibo. Da qui escono le politiche per il pianificatore: peso delle categorie, durata, tappe massime, soglia a piedi.",
   ent:["Profilo","Visto"],
   fn:[["prof / profSalva","765","hkgiro-profilo"],["wCat","767","peso categoria"],["durP","768","durata per ritmo"],["capTappe","769","6, 14, senza limite"],["sogliaPiedi","770","25, 20, 8 min"],["valore","1503","valore del luogo"],["DOM / onboarding","780","6 domande"]],
   pb:["visti è scritto in 4 punti diversi","profSalva svuota le cache del pianificatore"]},
- pos:{n:"Posizione",tg:"GPS",c:"#c77700",x:450,y:780,
+ pos:{n:"Posizione",tg:"GPS",c:"#c77700",x:450,y:700,
   r:"GPS, permesso e istruzioni, zona e via a parole, dove sei rispetto al giro.",
   ent:["Posizione"],
   fn:[["gpsOn / gpsOff","1419","watch e permesso"],["origine","910","GPS o hotel"],["doveCerca","1774","Nominatim ogni 20 s"],["doveSono","1751","tappa o tratto"]],
   pb:[]},
- scoperta:{n:"Scoperta",tg:"ricerca, incolla, Ask",c:"#c2255c",x:130,y:470,
+ scoperta:{n:"Scoperta",tg:"ricerca, incolla, Ask",c:"#c2255c",x:140,y:420,
   r:"Ricerca locale con errori e sinonimi, ricerca su OpenStreetMap, incolla da Google Maps, Ask con risposta breve e card aggiungibili.",
   ent:["Risposta Ask","Proposta"],
   fn:[["cercaLocale","738","punteggio con Levenshtein"],["indice","727","indice di ricerca"],["photon","1826","ricerca OSM"],["leggiIncolla","1832","link e coordinate"],["askContesto","ask:44","contesto per il servizio"],["askLocale","ask:75","senza servizio"]],
@@ -277,7 +277,7 @@ function PanZoom(wrap,W0,H0,onTap){
 
 // ===== vista Domini =====
 const BW=250,BH=96;
-const pzD=PanZoom($("#wDom"),900,1010,t=>{const n=t&&t.closest&&t.closest("[data-d]");if(n)apriDominio(n.dataset.d,true)});
+const pzD=PanZoom($("#wDom"),900,915,t=>{const n=t&&t.closest&&t.closest("[data-d]");if(n)apriDominio(n.dataset.d,true)});
 (function disegnaDomini(){const g=pzD.g;
  const defs=el("defs",{},pzD.svg);const mk=el("marker",{id:"ar",viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"9",markerHeight:"9",orient:"auto-start-reverse"},defs);el("path",{d:"M0 0L10 5L0 10z",fill:"#777"},mk);
  const eg=el("g",{},g);
@@ -291,7 +291,7 @@ const pzD=PanZoom($("#wDom"),900,1010,t=>{const n=t&&t.closest&&t.closest("[data
   if(l2){const t2=el("text",{x:38,y:62,"font-size":22,"font-weight":700,fill:"#111"},n);t2.textContent=l2}
   const tg=el("text",{x:38,y:l2?85:66,"font-size":15,fill:d.c,"font-weight":600},n);tg.textContent=d.tg}
  // fasce Interfaccia e Piattaforma
- const fy=[880,950];[[UIL,"#333"],[PIA,"#999"]].forEach(([o,c],i)=>{const n=el("g",{class:"nd"},g);el("rect",{x:20,y:fy[i],width:860,height:52,rx:12,fill:"#fff",stroke:c,"stroke-width":2,"stroke-dasharray":"6 5"},n);
+ const fy=[790,855];[[UIL,"#333"],[PIA,"#999"]].forEach(([o,c],i)=>{const n=el("g",{class:"nd"},g);el("rect",{x:20,y:fy[i],width:860,height:52,rx:12,fill:"#fff",stroke:c,"stroke-width":2,"stroke-dasharray":"6 5"},n);
   const t=el("text",{x:40,y:fy[i]+33,"font-size":19,"font-weight":700,fill:"#111"},n);t.textContent=o.n+(i?": sotto a tutti (salvataggi, rete, PWA)":": legge tutti e manda comandi")});
 })();
 function clipBox(x1,y1,x2,y2,hw,hh,hw2,hh2){hw2=hw2||hw;hh2=hh2||hh;const dx=x2-x1,dy=y2-y1;
