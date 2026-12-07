@@ -268,7 +268,7 @@ li.ko,li.via{margin-bottom:8px}
       <ol id="iTappe"></ol>
       <button class="riga2" id="iGmBtn"><span><b>Tutto il giro in Google Maps</b> <span id="iGmN"></span></span><span class="fr">&rsaquo;</span></button>
       <div id="iGm" hidden></div>
-      <div class="isez"><div class="inota" id="iNota">Tempi e chilometri stimati dalla distanza in linea d'aria: a piedi fino a 20 minuti, altrimenti MTR, tram, bus o traghetto. Orari del lunedì 7 dicembre, controllati il 6/12. Meteo da Open-Meteo e avvisi dall'Osservatorio di Hong Kong. Per il percorso preciso usa Google Maps. I posti aggiunti si scelgono dai Luoghi con il tasto +.</div></div>
+      <div class="isez"><div class="inota" id="iNota">Ordine automatico per distanza e orari di apertura, trascina per cambiarlo. Tempi stimati in linea d'aria: a piedi fino a 20 minuti, poi mezzi. Orari da verificare su Google Maps.</div></div>
     </section>
   </div>
 </div>
@@ -276,7 +276,7 @@ li.ko,li.via{margin-bottom:8px}
 <button id="nuova">Nuova versione: tocca per aggiornare</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const VER=8;
+const VER=9;
 // link pulito: tolgo dalla barra ogni ?v= o ?_= (i vecchi link funzionano ancora)
 if(location.search)history.replaceState(null,"",location.pathname+location.hash);
 const HOTEL={id:"hotel",lat:22.3000,lng:114.1700,nome:"Hotel Hotel",q:"[indirizzo dell'hotel]"};
@@ -790,19 +790,12 @@ function itiRender(fit){
   $("#iImpT").innerHTML=`<b>${domani()?"Domani ":""}${m2hm(i0)}-${m2hm(f0)}</b>, ${esc(partT)}${IT.ritorno?", fine in hotel":""}`;
   $("#iImpBtn").classList.toggle("aperta",impAperto);$("#iImp").hidden=!impAperto;
   const ok=pl.out.filter(x=>!x.ko);
-  const nk=pl.fuori.filter(f=>!f.chiuso).length,nc=pl.fuori.filter(f=>f.chiuso).length;
-  // in cima: prossima tappa con Naviga, riepilogo, meteo
+    // in cima: solo la prossima tappa con Naviga (niente riepiloghi o note del giorno)
   const nx=prossima(pl);let top="";
   if(nx&&!domani()){const v=nx.qui?null:viaggio(origine(),nx.x.ent||nx.p);
     top+=`<div class="prox"><div class="pt">${nx.qui?"Sei qui":"Prossima tappa"}</div><div class="pn">${esc(nx.p.nome)}</div><div class="pd">${nx.qui?"Quando hai finito tocca Fatto.":esc(proxTxt(nx))}</div>`+
       (nx.qui?`<button class="big giallo" data-fatto="${nx.p.id}">Fatto, prossima tappa</button>`:`<a class="big giallo" data-nav href="${navUrl(nx)}" target="_blank" rel="noopener">Naviga in Google Maps</a>`)+`</div>`}
-  else if(nx&&domani())top+=`<div class="nota0">Il giro è per domani: la navigazione si apre domani. Intanto puoi vedere le tratte in fondo.</div>`;
-  top+=`<div id="iRiep">${ok.length?`<b>${ok.length} ${ok.length===1?"tappa":"tappe"}</b> ${domani()?"domani ":""}dalle ${m2hm(pl.ini)}, ${pl.rit?"in hotel alle "+m2hm(pl.fineT):"finisci alle "+m2hm(pl.fineT)}.${nk?` ${nk} in coda non ${nk===1?"entra":"entrano"}.`:""}${nc?` ${nc} ${nc===1?"è chiuso":"sono chiusi"} a quest'ora.`:""}${pl.man?" Ordine fissato da te.":""}`:"Con questi orari non entra nessuna tappa: allarga l'orario o aggiungi posti dai Luoghi."}</div>`;
-  if(WXerr&&!WX)top+=`<div class="nota0">Meteo non disponibile: gli alert sulle tappe non ci sono.</div>`;
-  const alTutti=ok.map(x=>({x,a:alertTappa(x.p,x.ini,x.fine,true)}));const al=alTutti.filter(z=>z.a&&!z.a.nota);const npio=alTutti.filter(z=>z.a&&z.a.nota).length;
-  if(al.length){const per={};al.forEach(z=>{(per[z.a.nome]=per[z.a.nome]||[]).push(z.x)});top+=`<div class="wxsum">Meteo: ${Object.entries(per).map(([n,xs])=>n.toLowerCase()+" su "+xs.length+" "+(xs.length===1?"tappa":"tappe")+" ("+xs.map(x=>m2hm(x.ini)).join(", ")+")").join("; ")}. Dettagli sulle tappe.</div>`}
-  if(npio)top+=`<div class="nota0">Pioviggine possibile su ${npio} ${npio===1?"tappa":"tappe"} all'aperto: un ombrellino basta.</div>`;
-  if(dataLogica()!=="2026-12-07"||domani())top+=`<div class="nota0">Orari controllati per lunedì 7/12: ${domani()?"domani":"oggi"} possono essere diversi, verifica su Google Maps prima di andare.</div>`;
+  if(!ok.length)top+=`<div class="nota0">Con questi orari non entra nessuna tappa: allarga l'orario o aggiungi posti dai Luoghi.</div>`;
   $("#iTop").innerHTML=top;
   $("#iRicalcola").hidden=!pl.man;
   // timeline
