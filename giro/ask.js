@@ -79,10 +79,12 @@ function askLocale(q) {
   const parole = t.split(/[^a-z0-9]+/).filter(w => w.length >= 4);
   const perNome = typeof cercaLocale === "function" ? cercaLocale(q).filter(r => r.s >= 8).map(r => r.p) : P.filter(p => p.tappa !== false && parole.some(w => askNorm(p.nome).includes(w)));
   let cand = P.filter(p => p.tappa !== false && p.h && !visti[p.id] && (!cats.length || cats.includes(catOf(p))) && (!dentro || p.ar !== "fuori"));
+  const vicino = /vicin|qui|near|here|附近|nearby/.test(t);
+  if (vicino && io) { const v = cand.filter(p => km(io, p) < 1.5); if (v.length) cand = v; }
   const {lst, G} = ordinati(cand);
   const buoni = lst.filter(p => ["ok", "chiude"].includes(G.get(p.id).k));
   const scelti = [...new Set([...perNome, ...(buoni.length ? buoni : lst)])].slice(0, 4);
-  const nomeCat = cats.length === 1 ? " di " + CAT[cats[0]][0].toLowerCase() : "";
+  const nomeCat = "";
   return {
     demo: true,
     r: scelti.length ? (buoni.length ? `Tra i tuoi luoghi${nomeCat}, questi convengono adesso.` : `Tra i tuoi luoghi${nomeCat}, i più comodi.`)
