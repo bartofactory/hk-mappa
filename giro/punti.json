@@ -122,7 +122,30 @@
      "22:30"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Fa_Yuen_Street_Market.jpg/1280px-Fa_Yuen_Street_Market.jpg",
+    "autore": "STTolkien",
+    "licenza": "CC0",
+    "link": "https://commons.wikimedia.org/wiki/File:Fa_Yuen_Street_Market.jpg",
+    "did": "Le bancarelle sotto gli ombrelloni di Fa Yuen Street"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/HK_Mong_Kok_Fa_Yuen_Street_evening_view_Sept-2012.JPG/1280px-HK_Mong_Kok_Fa_Yuen_Street_evening_view_Sept-2012.JPG",
+    "autore": "Popesalamiad",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_Mong_Kok_Fa_Yuen_Street_evening_view_Sept-2012.JPG",
+    "did": "Fa Yuen Street all'imbrunire, tra bancarelle e palazzi"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Fa_Yuen_Street_near_Nullah_Road_%28Hong_Kong%29.jpg/1280px-Fa_Yuen_Street_near_Nullah_Road_%28Hong_Kong%29.jpg",
+    "autore": "Mk2010",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Fa_Yuen_Street_near_Nullah_Road_(Hong_Kong).jpg",
+    "did": "Il mercato nel tratto vicino a Nullah Road"
+   }
+  ]
  },
  {
   "id": "sneakers",
@@ -247,7 +270,30 @@
      "23:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Fa_Yuen_Street%2C_Mong_Kok%2C_Hongkong_3.jpg/1280px-Fa_Yuen_Street%2C_Mong_Kok%2C_Hongkong_3.jpg",
+    "autore": "ThomasMomas",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Fa_Yuen_Street,_Mong_Kok,_Hongkong_3.jpg",
+    "did": "Le vetrine dei negozi di sneakers su Fa Yuen Street"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/HK_MK_%E6%97%BA%E8%A7%92_Mong_Kok_%E5%A5%B6%E8%B7%AF%E8%87%A3%E8%A1%97_Nelson_Street_May_2022_Px3_12_shoe_shop.jpg/1280px-HK_MK_%E6%97%BA%E8%A7",
+    "autore": "Shekwu Tamadouw SAMRLLP",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mong_Kok_%E5%A5%B6%E8%B7%AF%E8%87%A3%E8%A1%97_Nelson_Street_May_2022_Px3_12_shoe_shop.jpg",
+    "did": "Pareti di scarpe da ginnastica in un negozio della zona"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Fa_Yuen_Street_at_night.JPG/1280px-Fa_Yuen_Street_at_night.JPG",
+    "autore": "BrokenSphere",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Fa_Yuen_Street_at_night.JPG",
+    "did": "Il tratto delle sneakers di sera, tra neon e negozi"
+   }
+  ]
  },
  {
   "id": "ladies",
@@ -372,7 +418,37 @@
      "23:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Tung_Choi_Street_market_of_summer_night.JPG/1280px-Tung_Choi_Street_market_of_summer_night.JPG",
+    "autore": "Sakaori",
+    "licenza": "CC BY 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Tung_Choi_Street_market_of_summer_night.JPG",
+    "did": "Il Ladies' Market in una sera d'estate"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Tung_Choi_Street_Kowloon_Hong_Kong_-_panoramio.jpg/1280px-Tung_Choi_Street_Kowloon_Hong_Kong_-_panoramio.jpg",
+    "autore": "Hiroki Ogawa",
+    "licenza": "CC BY 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Tung_Choi_Street_Kowloon_Hong_Kong_-_panoramio.jpg",
+    "did": "Bancarelle di vestiti e borse su Tung Choi Street"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Tung_Choi_Street_201705.JPG/1280px-Tung_Choi_Street_201705.JPG",
+    "autore": "Wpcpey",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Tung_Choi_Street_201705.JPG",
+    "did": "Giocattoli e souvenir sulle bancarelle di giorno"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Mong_Kok_Road_and_Tung_Choi_Street_%28Hong_Kong%29.jpg/1280px-Mong_Kok_Road_and_Tung_Choi_Street_%28Hong_Kong%29.jpg",
+    "autore": "Mk2010",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Mong_Kok_Road_and_Tung_Choi_Street_(Hong_Kong).jpg",
+    "did": "L'incrocio con Mong Kok Road visto dalla passerella"
+   }
+  ]
  },
  {
   "id": "tinhau",
@@ -500,7 +576,44 @@
      "17:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Tin_Hau_Temple_at_Tin_Hau_Temple_Complex%2C_Yau_Ma_Tei_04.jpg/1280px-Tin_Hau_Temple_at_Tin_Hau_Temple_Complex%2C_Yau_Ma_Tei_04.jpg",
+    "autore": "Underwaterbuffalo",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Tin_Hau_Temple_at_Tin_Hau_Temple_Complex,_Yau_Ma_Tei_04.jpg",
+    "did": "Le spirali d'incenso appese nel tempio di Tin Hau"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Tin_Hau_Temple_at_Tin_Hau_Temple_Complex%2C_Yau_Ma_Tei_03.jpg/1280px-Tin_Hau_Temple_at_Tin_Hau_Temple_Complex%2C_Yau_Ma_Tei_03.jpg",
+    "autore": "Underwaterbuffalo",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Tin_Hau_Temple_at_Tin_Hau_Temple_Complex,_Yau_Ma_Tei_03.jpg",
+    "did": "Le statue delle divinità dentro il tempio"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Hsu_Yuen_in_Tin_Hau_Temple_Complex%2C_Yau_Ma_Tei_04.jpg/1280px-Hsu_Yuen_in_Tin_Hau_Temple_Complex%2C_Yau_Ma_Tei_04.jpg",
+    "autore": "Underwaterbuffalo",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Hsu_Yuen_in_Tin_Hau_Temple_Complex,_Yau_Ma_Tei_04.jpg",
+    "did": "Il cortile dello Hsu Yuen con le lanterne rosse"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Kwun_Yum_Temple_in_Tin_Hau_Temple_Complex%2C_Yau_Ma_Tei_05.jpg/1280px-Kwun_Yum_Temple_in_Tin_Hau_Temple_Complex%2C_Yau_Ma_Tei_05.jpg",
+    "autore": "Underwaterbuffalo",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Kwun_Yum_Temple_in_Tin_Hau_Temple_Complex,_Yau_Ma_Tei_05.jpg",
+    "did": "Il tempio di Kwun Yum, accanto a quello di Tin Hau"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Tin_Hau_Temple_Complex_in_Yau_Ma_Tei_202005.jpg/1280px-Tin_Hau_Temple_Complex_in_Yau_Ma_Tei_202005.jpg",
+    "autore": "Wpcpey",
+    "licenza": "CC BY 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Tin_Hau_Temple_Complex_in_Yau_Ma_Tei_202005.jpg",
+    "did": "La piazza con i grandi banyan davanti al complesso"
+   }
+  ]
  },
  {
   "id": "temple",
@@ -633,7 +746,37 @@
      "23:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Colorful_Asian_street_market_%28Unsplash%29.jpg/1280px-Colorful_Asian_street_market_%28Unsplash%29.jpg",
+    "autore": "Steven Wei stevenwei",
+    "licenza": "CC0",
+    "link": "https://commons.wikimedia.org/wiki/File:Colorful_Asian_street_market_(Unsplash).jpg",
+    "did": "Il mercato notturno visto dall'alto, con il portale"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/HK_Yau_Ma_Tei_%E5%BB%9F%E8%A1%99_%E5%A4%9C%E5%B8%82_Temple_Street_night_market_08_gate_Apr-2013.JPG/1280px-HK_Yau_Ma_Tei_%E5%BB%9F%E8%A1%99_%E5",
+    "autore": "Marim68821",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_Yau_Ma_Tei_%E5%BB%9F%E8%A1%99_%E5%A4%9C%E5%B8%82_Temple_Street_night_market_08_gate_Apr-2013.JPG",
+    "did": "Il portale rosso di Temple Street di sera"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/2015-01-22_Temple_Street%2C_Hong_Kong.jpg/1280px-2015-01-22_Temple_Street%2C_Hong_Kong.jpg",
+    "autore": "Jan Bockaert",
+    "licenza": "CC BY-SA 2.0",
+    "link": "https://commons.wikimedia.org/wiki/File:2015-01-22_Temple_Street,_Hong_Kong.jpg",
+    "did": "Bancarelle illuminate lungo Temple Street"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/HK_Yau_Ma_Tei_%E5%BB%9F%E8%A1%99_%E5%A4%9C%E5%B8%82_%E6%94%A4%E8%B2%A9_Temple_Street_night_09_stall_Apr-2013_visitors.JPG/1280px-HK_Yau_Ma_Tei_",
+    "autore": "Marim68821",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_Yau_Ma_Tei_%E5%BB%9F%E8%A1%99_%E5%A4%9C%E5%B8%82_%E6%94%A4%E8%B2%A9_Temple_Street_night_09_stall_Apr-2013_visitors.JPG",
+    "did": "Tra le bancarelle di souvenir e vestiti"
+   }
+  ]
  },
  {
   "id": "hingkee",
@@ -790,7 +933,30 @@
      "23:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E5%BB%9F%E8%A1%97_Temple_Street_%E6%B0%B8%E6%98%9F%E9%87%8C_Wing_Sing_Lane_shop_%E8%88%88%E8%A8%",
+    "autore": "FONO 25 RUOQWM SAXM",
+    "licenza": "CC0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E5%BB%9F%E8%A1%97_Temple_Street_%E6%B0%B8%E6%98%9F%E9%87%8C_Wing_Sing_Lane_shop_%E8%88%88%E8%A8%98%E8%8F%9C%E9%A4",
+    "did": "Hing Kee di sera, con i tavolini sulla strada"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E5%BB%9F%E8%A1%97_Temple_Street_%E6%B0%B8%E6%98%9F%E9%87%8C_Wing_Sing_Lane_shop_%E8%88%88%E8%A8%",
+    "autore": "FONO 25 RUOQWM SAXM",
+    "licenza": "CC0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E5%BB%9F%E8%A1%97_Temple_Street_%E6%B0%B8%E6%98%9F%E9%87%8C_Wing_Sing_Lane_shop_%E8%88%88%E8%A8%98%E8%8F%9C%E9%A4",
+    "did": "La coda per un tavolo lungo Temple Street"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E5%BB%9F%E8%A1%97_Temple_Street_%E6%B0%B8%E6%98%9F%E9%87%8C_Wing_Sing_Lane_shop_%E8%88%88%E8%A8%",
+    "autore": "FONO 25 RUOQWM SAXM",
+    "licenza": "CC0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_YMT_%E6%B2%B9%E9%BA%BB%E5%9C%B0_Yau_Ma_Tei_%E5%BB%9F%E8%A1%97_Temple_Street_%E6%B0%B8%E6%98%9F%E9%87%8C_Wing_Sing_Lane_shop_%E8%88%88%E8%A8%98%E8%8F%9C%E9%A4",
+    "did": "L'insegna di Hing Kee e la fila davanti al locale"
+   }
+  ]
  },
  {
   "id": "mtr",
@@ -942,7 +1108,44 @@
      "27:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/D%27aguilar_street_sat_night.jpg/1280px-D%27aguilar_street_sat_night.jpg",
+    "autore": "Chrishyli",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:D%27aguilar_street_sat_night.jpg",
+    "did": "D'Aguilar Street il sabato sera, tra neon e taxi"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/HK_Central_LKF_night_Carlifornia_Tower_Lan_Kwai_Fong_Street_32_D%27Aguilar_Street_June_2015_PM.JPG/1280px-HK_Central_LKF_night_Carlifornia_Towe",
+    "autore": "KSLEeyulum",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_Central_LKF_night_Carlifornia_Tower_Lan_Kwai_Fong_Street_32_D%27Aguilar_Street_June_2015_PM.JPG",
+    "did": "Le vie dei bar di Lan Kwai Fong di notte"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/HK_Central_LKF_night_Carlifornia_Tower_base_32_D%27Aguilar_Street_Lan_Kwai_Fong_Jun_2015_PM.JPG/1280px-HK_Central_LKF_night_Carlifornia_Tower_b",
+    "autore": "KSLEeyulum",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_Central_LKF_night_Carlifornia_Tower_base_32_D%27Aguilar_Street_Lan_Kwai_Fong_Jun_2015_PM.JPG",
+    "did": "Locali e gente ai piedi della California Tower"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/HK_Central_Night_Lan_Kwai_Fong_2008_D%27Aguilar_Street_1.JPG/1280px-HK_Central_Night_Lan_Kwai_Fong_2008_D%27Aguilar_Street_1.JPG",
+    "autore": "GoT2008",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_Central_Night_Lan_Kwai_Fong_2008_D%27Aguilar_Street_1.JPG",
+    "did": "Festa in strada su D'Aguilar Street"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Lan_Kwai_Fong_27-12-2023%281%29.jpg/1280px-Lan_Kwai_Fong_27-12-2023%281%29.jpg",
+    "autore": "LN9267",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Lan_Kwai_Fong_27-12-2023(1).jpg",
+    "did": "Lan Kwai Fong di giorno, tra bar e ristoranti"
+   }
+  ]
  },
  {
   "id": "soho",
@@ -1073,7 +1276,37 @@
      "26:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/HK_Shelley_Street_Central-Mid-Levels_escalators_n_Elgin_Street_a.jpg",
+    "autore": "Maucaine",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_Shelley_Street_Central-Mid-Levels_escalators_n_Elgin_Street_a.jpg",
+    "did": "Le scale mobili di Mid-Levels lungo Shelley Street"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/HK_SOHO_60310_16.jpg",
+    "autore": "CITYHK310",
+    "licenza": "CC BY-SA 2.5",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_SOHO_60310_16.jpg",
+    "did": "SoHo di sera, tra scalinate e locali"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/HK_Central_SoHo_%E4%BA%9B%E5%88%A9%E8%A1%97_Shelley_Street_Elgin_Street_shop_August_2020_SS2_08.jpg/1280px-HK_Central_SoHo_%E4%BA%9B%E5%88%A9%E",
+    "autore": "Kam LAOU 312 332",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_Central_SoHo_%E4%BA%9B%E5%88%A9%E8%A1%97_Shelley_Street_Elgin_Street_shop_August_2020_SS2_08.jpg",
+    "did": "Negozi e caffè all'angolo tra Shelley ed Elgin Street"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/HK_Central_Peel_Street_near_Elgin_Street.JPG",
+    "autore": "Henry Fat Elgin",
+    "licenza": "CC BY-SA 2.5",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_Central_Peel_Street_near_Elgin_Street.JPG",
+    "did": "Peel Street vicino a Elgin Street"
+   }
+  ]
  },
  {
   "id": "barsyp",
@@ -1201,7 +1434,37 @@
      "25:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/HK_SYP_Sai_Ying_Pun_Second_Street_LN_Coffee_July_2024_R12S.jpg/1280px-HK_SYP_Sai_Ying_Pun_Second_Street_LN_Coffee_July_2024_R12S.jpg",
+    "autore": "DAISVC ssP roeskd",
+    "licenza": "CC0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_SYP_Sai_Ying_Pun_Second_Street_LN_Coffee_July_2024_R12S.jpg",
+    "did": "LN Coffee, uno dei caffè di Second Street"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/HK_SYP_Sai_Ying_Pun_Water_Street_n_Third_Street_buildings_July_2025_N13P_01.jpg/1280px-HK_SYP_Sai_Ying_Pun_Water_Street_n_Third_Street_building",
+    "autore": "DskoShieng KuaomeN",
+    "licenza": "CC0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_SYP_Sai_Ying_Pun_Water_Street_n_Third_Street_buildings_July_2025_N13P_01.jpg",
+    "did": "Palazzi tra Water Street e Third Street"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Junction_of_Eastern_Street%2C_Sai_Ying_Pun_%26_Third_Street%2C_Sai_Ying_Pun_in_January_2022.jpg/1280px-Junction_of_Eastern_Street%2C_Sai_Ying_P",
+    "autore": "姒姓賢寧",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Junction_of_Eastern_Street,_Sai_Ying_Pun_%26_Third_Street,_Sai_Ying_Pun_in_January_2022.jpg",
+    "did": "L'incrocio tra Eastern Street e Third Street, con un banyan"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Eastern_Street_201408.jpg/1280px-Eastern_Street_201408.jpg",
+    "autore": "Wing1990hk",
+    "licenza": "CC BY 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Eastern_Street_201408.jpg",
+    "did": "Eastern Street, una delle vie ripide del quartiere"
+   }
+  ]
  },
  {
   "id": "rientro",
@@ -1366,7 +1629,37 @@
      "17:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/HK_TSW_%E5%A4%A9%E6%B0%B4%E5%9C%8D_Tin_Shui_Wai_%E5%B1%8F%E5%B1%B1%E6%96%87%E7%89%A9%E5%BE%91_Ping_Shan_Heritage_Trail_%E8%81%9A%E6%98%9F%E6%A8",
+    "autore": "Husyewl Lmsiuyu RAUOM",
+    "licenza": "CC0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_TSW_%E5%A4%A9%E6%B0%B4%E5%9C%8D_Tin_Shui_Wai_%E5%B1%8F%E5%B1%B1%E6%96%87%E7%89%A9%E5%BE%91_Ping_Shan_Heritage_Trail_%E8%81%9A%E6%98%9F%E6%A8%93_Tsui_Sing_Lau",
+    "did": "La pagoda a tre piani tra i palazzi di Tin Shui Wai"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Tsui_Sing_Lau_Pagoda%2C_Ping_Shan_Heritage_Trail.jpg",
+    "autore": "Baycrest",
+    "licenza": "CC BY-SA 2.5",
+    "link": "https://commons.wikimedia.org/wiki/File:Tsui_Sing_Lau_Pagoda,_Ping_Shan_Heritage_Trail.jpg",
+    "did": "La pagoda vista dal Ping Shan Heritage Trail"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Tsui_Sing_Lau_Pagoda_part_8_in_November_2023.jpg/1280px-Tsui_Sing_Lau_Pagoda_part_8_in_November_2023.jpg",
+    "autore": "姒姓賢寧",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Tsui_Sing_Lau_Pagoda_part_8_in_November_2023.jpg",
+    "did": "La base in mattoni grigi della pagoda"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/TsuiSingLauPagoda05.jpg",
+    "autore": "Hkchan123",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:TsuiSingLauPagoda05.jpg",
+    "did": "L'altare all'interno della pagoda"
+   }
+  ]
  },
  {
   "id": "tang",
@@ -1529,7 +1822,30 @@
      "17:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Tang_Ancestral_Hall_Ping_Shan_20240205_01.jpg/1280px-Tang_Ancestral_Hall_Ping_Shan_20240205_01.jpg",
+    "autore": "Cypp0847",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Tang_Ancestral_Hall_Ping_Shan_20240205_01.jpg",
+    "did": "L'interno della Tang Ancestral Hall"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Ping_Shan_walled_road_20240205.jpg/1280px-Ping_Shan_walled_road_20240205.jpg",
+    "autore": "Cypp0847",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Ping_Shan_walled_road_20240205.jpg",
+    "did": "Un vicolo tra i muri antichi del villaggio"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/An_old_house_in_Ping_Shan%2C_NT%2C_HK.jpg/1280px-An_old_house_in_Ping_Shan%2C_NT%2C_HK.jpg",
+    "autore": "Kaap bij Sneeuw",
+    "licenza": "CC0",
+    "link": "https://commons.wikimedia.org/wiki/File:An_old_house_in_Ping_Shan,_NT,_HK.jpg",
+    "did": "La porta di una vecchia casa a Ping Shan"
+   }
+  ]
  },
  {
   "id": "taiwingwah",
@@ -1664,7 +1980,44 @@
      "22:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/A_Building_of_Yuen_Long_Town.jpg/1280px-A_Building_of_Yuen_Long_Town.jpg",
+    "autore": "Peachyeung316",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:A_Building_of_Yuen_Long_Town.jpg",
+    "did": "Il palazzo di Yuen Long dove si trova Tai Wing Wah, di sera"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Pork_with_salted_fish.jpg/1280px-Pork_with_salted_fish.jpg",
+    "autore": "Peachyeung316",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Pork_with_salted_fish.jpg",
+    "did": "Maiale al vapore con pesce salato, piatto dei villaggi"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Village_pork_belly_rice_in_Tai_Wing_Wah.jpg/1280px-Village_pork_belly_rice_in_Tai_Wing_Wah.jpg",
+    "autore": "Peachyeung316",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Village_pork_belly_rice_in_Tai_Wing_Wah.jpg",
+    "did": "Riso con pancetta di maiale in stile villaggio"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Peach_bun_in_Tai_Wing_Wah.jpg/1280px-Peach_bun_in_Tai_Wing_Wah.jpg",
+    "autore": "Peachyeung316",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Peach_bun_in_Tai_Wing_Wah.jpg",
+    "did": "I panini a forma di pesca della casa"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Fired_Nian_Gao_from_Tai_Wing_Wah.jpg/1280px-Fired_Nian_Gao_from_Tai_Wing_Wah.jpg",
+    "autore": "Peachyeung316",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Fired_Nian_Gao_from_Tai_Wing_Wah.jpg",
+    "did": "Nian gao fritto, il dolce di riso del Capodanno"
+   }
+  ]
  },
  {
   "id": "kathing",
@@ -1744,7 +2097,37 @@
   "fonti_orari": [
    "https://www.visitourchina.com/hong-kong/attraction/kim-tin-walled-village.html"
   ],
-  "verificato": "2026-12-07"
+  "verificato": "2026-12-07",
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/HK_KatHingWai_EntranceGate.JPG/1280px-HK_KatHingWai_EntranceGate.JPG",
+    "autore": "Chong Fat",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_KatHingWai_EntranceGate.JPG",
+    "did": "La porta d'ingresso nelle mura di mattoni"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/%E5%90%89%E6%85%B6%E5%9C%8D_%284%29.JPG/1280px-%E5%90%89%E6%85%B6%E5%9C%8D_%284%29.JPG",
+    "autore": "Project 1444",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:%E5%90%89%E6%85%B6%E5%9C%8D_(4).JPG",
+    "did": "Gli anelli della cancellata di ferro all'ingresso"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/%E5%90%89%E6%85%B6%E5%9C%8D_2.JPG/1280px-%E5%90%89%E6%85%B6%E5%9C%8D_2.JPG",
+    "autore": "Project 1444",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:%E5%90%89%E6%85%B6%E5%9C%8D_2.JPG",
+    "did": "Un vicolo stretto dentro le mura"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Kat_Hing_Wai982_%28brighter_and_cropped%29.jpg/1280px-Kat_Hing_Wai982_%28brighter_and_cropped%29.jpg",
+    "autore": "Matthias Süßen",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Kat_Hing_Wai982_(brighter_and_cropped).jpg",
+    "did": "L'angolo delle mura con una casa del villaggio"
+   }
+  ]
  },
  {
   "id": "taifutai",
@@ -1902,7 +2285,44 @@
      "18:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Dai_Fu_Tai_Mansion_%28Yuen_Long%2C_Hong_Kong%29.jpg/1280px-Dai_Fu_Tai_Mansion_%28Yuen_Long%2C_Hong_Kong%29.jpg",
+    "autore": "Mk2010",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Dai_Fu_Tai_Mansion_(Yuen_Long,_Hong_Kong).jpg",
+    "did": "Il portale decorato sopra l'ingresso"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Tai_Fu_Tai_Mansion%2C_New_Territories%2C_Hong_Kong_%283%29_%2832536342830%29.jpg/1280px-Tai_Fu_Tai_Mansion%2C_New_Territories%2C_Hong_Kong_%283",
+    "autore": "Richard Mortel",
+    "licenza": "CC BY 2.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Tai_Fu_Tai_Mansion,_New_Territories,_Hong_Kong_(3)_(32536342830).jpg",
+    "did": "La facciata della residenza vista dal cortile"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Tai_Fu_Tai_Mansion%2C_New_Territories%2C_Hong_Kong_%2811%29_%2832915738475%29.jpg/1280px-Tai_Fu_Tai_Mansion%2C_New_Territories%2C_Hong_Kong_%28",
+    "autore": "Richard Mortel",
+    "licenza": "CC BY 2.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Tai_Fu_Tai_Mansion,_New_Territories,_Hong_Kong_(11)_(32915738475).jpg",
+    "did": "Il cortile interno e la sala d'ingresso"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Tai_Fu_Tai_Mansion%2C_New_Territories%2C_Hong_Kong_%2816%29_%2832100821433%29.jpg/1280px-Tai_Fu_Tai_Mansion%2C_New_Territories%2C_Hong_Kong_%28",
+    "autore": "Richard Mortel",
+    "licenza": "CC BY 2.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Tai_Fu_Tai_Mansion,_New_Territories,_Hong_Kong_(16)_(32100821433).jpg",
+    "did": "Porte di legno intagliato all'interno"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Tai_Fu_Tai_Mansion%2C_New_Territories%2C_Hong_Kong_%288%29_%2832535911040%29.jpg/1280px-Tai_Fu_Tai_Mansion%2C_New_Territories%2C_Hong_Kong_%288",
+    "autore": "Richard Mortel",
+    "licenza": "CC BY 2.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Tai_Fu_Tai_Mansion,_New_Territories,_Hong_Kong_(8)_(32535911040).jpg",
+    "did": "Le figure in ceramica sul fregio del tetto"
+   }
+  ]
  },
  {
   "id": "ssp",
@@ -2041,7 +2461,44 @@
      "22:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Pei_Ho_Street.jpg/1280px-Pei_Ho_Street.jpg",
+    "autore": "HenryLi",
+    "licenza": "CC BY-SA 2.5",
+    "link": "https://commons.wikimedia.org/wiki/File:Pei_Ho_Street.jpg",
+    "did": "Il mercato di Pei Ho Street, tra vestiti e ombrelloni"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Ki_Lung_Street%2C_looking_west_from_Wong_Chuk_Street_%28Hong_Kong%29.jpg/1280px-Ki_Lung_Street%2C_looking_west_from_Wong_Chuk_Street_%28Hong_Ko",
+    "autore": "Mk2010",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Ki_Lung_Street,_looking_west_from_Wong_Chuk_Street_(Hong_Kong).jpg",
+    "did": "I negozi di stoffe di Ki Lung Street"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/HK_SSP_%E6%B7%B1%E6%B0%B4%E5%9F%97_Sham_Shui_Po_%E5%9F%BA%E9%9A%86%E8%A1%97_Ki_Lung_Street_food_shop_January_2022_Px3_market.jpg/1280px-HK_SSP_",
+    "autore": "ADEUCKLWAIHOI 20M62",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_SSP_%E6%B7%B1%E6%B0%B4%E5%9F%97_Sham_Shui_Po_%E5%9F%BA%E9%9A%86%E8%A1%97_Ki_Lung_Street_food_shop_January_2022_Px3_market.jpg",
+    "did": "Un negozio di alimentari affollato su Ki Lung Street"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Fuk_Wing_Street%2C_looking_south_east_from_Pei_Ho_Street_%28Hong_Kong%29.jpg/1280px-Fuk_Wing_Street%2C_looking_south_east_from_Pei_Ho_Street_%2",
+    "autore": "Mk2010",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Fuk_Wing_Street,_looking_south_east_from_Pei_Ho_Street_(Hong_Kong).jpg",
+    "did": "Bancarelle lungo Fuk Wing Street"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/HK_Sham_Shui_Po_2009.jpg/1280px-HK_Sham_Shui_Po_2009.jpg",
+    "autore": "WiNG",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_Sham_Shui_Po_2009.jpg",
+    "did": "Sham Shui Po dall'alto, un quartiere fittissimo"
+   }
+  ]
  },
  {
   "id": "linheung",
@@ -2175,7 +2632,44 @@
      "23:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Vouex_Road_Central_n_%E7%A6%A7%E5%88%A9%E8%A1%97_Hillier_Street_Tu",
+    "autore": "LION DIOR 2008 MEN",
+    "licenza": "CC0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Vouex_Road_Central_n_%E7%A6%A7%E5%88%A9%E8%A1%97_Hillier_Street_Tung_Ning_Building_",
+    "did": "La nuova sede di Lin Heung Lau su Des Voeux Road Central"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Hillier_Street_Tung_Ning_Building_%E8%93%AE%E9%A6%99%E8%8C%B6%E6%A8%93_Lin_Heung_Restaurant_in_June_2026_N1",
+    "autore": "LION DIOR 2008 MEN",
+    "licenza": "CC0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Hillier_Street_Tung_Ning_Building_%E8%93%AE%E9%A6%99%E8%8C%B6%E6%A8%93_Lin_Heung_Restaurant_in_June_2026_N13P_307.jpg",
+    "did": "La sala piena all'ora del dim sum"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Hong_Kong_2026_-_Lin_Heung_Lau_05.jpg/1280px-Hong_Kong_2026_-_Lin_Heung_Lau_05.jpg",
+    "autore": "Xuthoria",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Hong_Kong_2026_-_Lin_Heung_Lau_05.jpg",
+    "did": "Dim sum sul tavolo, con tè e salse"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Hillier_Street_Tung_Ning_Building_%E8%93%AE%E9%A6%99%E8%8C%B6%E6%A8%93_Lin_Heung_Restaurant_in_June_2026_N1",
+    "autore": "LION DIOR 2008 MEN",
+    "licenza": "CC0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Hillier_Street_Tung_Ning_Building_%E8%93%AE%E9%A6%99%E8%8C%B6%E6%A8%93_Lin_Heung_Restaurant_in_June_2026_N13P_301.jpg",
+    "did": "Il bancone della sala da tè"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Lin_Heung_Tea_House_%2820180911164351%29.jpg/1280px-Lin_Heung_Tea_House_%2820180911164351%29.jpg",
+    "autore": "N509FZ",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Lin_Heung_Tea_House_(20180911164351).jpg",
+    "did": "La vecchia sede di Wellington Street, chiusa nel 2022"
+   }
+  ]
  },
  {
   "id": "wts",
@@ -2304,7 +2798,44 @@
      "16:30"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Wong_Tai_Sin_Temple_Night_view_202103.jpg/1280px-Wong_Tai_Sin_Temple_Night_view_202103.jpg",
+    "autore": "Wpcpey",
+    "licenza": "CC BY 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Wong_Tai_Sin_Temple_Night_view_202103.jpg",
+    "did": "Il tempio di Wong Tai Sin illuminato di notte"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/HK_WongTaiSinTemple.JPG/1280px-HK_WongTaiSinTemple.JPG",
+    "autore": "Chong Fat",
+    "licenza": "Pubblico dominio",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_WongTaiSinTemple.JPG",
+    "did": "L'ingresso principale con le colonne rosse"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Sik_Sik_Yuen_Wong_Tai_Sin_Temple_%2853629121611%29.jpg/1280px-Sik_Sik_Yuen_Wong_Tai_Sin_Temple_%2853629121611%29.jpg",
+    "autore": "Raita Futo",
+    "licenza": "CC BY 2.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Sik_Sik_Yuen_Wong_Tai_Sin_Temple_(53629121611).jpg",
+    "did": "Tetti e padiglioni del tempio tra i grattacieli"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Confucian_Hall_%28Wong_Tai_Sin_Temple%2C_Hong_Kong%29_03.jpg/1280px-Confucian_Hall_%28Wong_Tai_Sin_Temple%2C_Hong_Kong%29_03.jpg",
+    "autore": "Underwaterbuffalo",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Confucian_Hall_(Wong_Tai_Sin_Temple,_Hong_Kong)_03.jpg",
+    "did": "La Confucian Hall, con i tetti rossi e verdi"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Wong_Tai_Sin_Temple%2C_Hong_Kong_01.jpg/1280px-Wong_Tai_Sin_Temple%2C_Hong_Kong_01.jpg",
+    "autore": "Underwaterbuffalo",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Wong_Tai_Sin_Temple,_Hong_Kong_01.jpg",
+    "did": "Un padiglione decorato del tempio davanti ai palazzi"
+   }
+  ]
  },
  {
   "id": "apliu",
@@ -2428,7 +2959,37 @@
      "21:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Ap_Liu_St_%2812051292744%29.jpg/1280px-Ap_Liu_St_%2812051292744%29.jpg",
+    "autore": "Karen Clarke Ng",
+    "licenza": "CC BY 2.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Ap_Liu_St_(12051292744).jpg",
+    "did": "Le bancarelle di Apliu Street la sera"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Market_of_Apliu_Street.jpg/1280px-Market_of_Apliu_Street.jpg",
+    "autore": "HenryLi",
+    "licenza": "CC BY-SA 2.5",
+    "link": "https://commons.wikimedia.org/wiki/File:Market_of_Apliu_Street.jpg",
+    "did": "La folla tra le bancarelle del mercato"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Apliu_Street_Shops_201506.jpg/1280px-Apliu_Street_Shops_201506.jpg",
+    "autore": "Wing1990hk",
+    "licenza": "CC BY 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Apliu_Street_Shops_201506.jpg",
+    "did": "Negozi di elettronica e telefonia su Apliu Street"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Flea_market.._Sham_Shui_Po_Hong_Kong_%2815888325029%29.jpg/1280px-Flea_market.._Sham_Shui_Po_Hong_Kong_%2815888325029%29.jpg",
+    "autore": "Bernard Spragg",
+    "licenza": "CC0",
+    "link": "https://commons.wikimedia.org/wiki/File:Flea_market.._Sham_Shui_Po_Hong_Kong_(15888325029).jpg",
+    "did": "Attrezzi usati in vendita al mercatino delle pulci"
+   }
+  ]
  },
  {
   "id": "tram",
@@ -2557,6 +3118,43 @@
     "07:00",
     "22:30"
    ]
+  ],
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Hong_Tramways_68_TramOramic_Tour_04-10-2018.jpg/1280px-Hong_Tramways_68_TramOramic_Tour_04-10-2018.jpg",
+    "autore": "LN9267",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Hong_Tramways_68_TramOramic_Tour_04-10-2018.jpg",
+    "did": "Il tram scoperto TramOramic, per i giri turistici"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Des_Voeux_Road_Central_tram_terminus_November_2021_SS2_01.jpg/1280px-HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_De",
+    "autore": "Simiaxmhwua 00",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Des_Voeux_Road_Central_tram_terminus_November_2021_SS2_01.jpg",
+    "did": "Un tram colorato al capolinea di Sheung Wan"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Hong_Kong_Tramways_95%28110%29_Shau_Kei_Wan_to_Sheung_Wan%28Western_Market%29_06-06-2016.jpg/1280px-Hong_Kong_Tramways_95%28110%29_Shau_Kei_Wan",
+    "autore": "LN9267",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Tramways_95(110)_Shau_Kei_Wan_to_Sheung_Wan(Western_Market)_06-06-2016.jpg",
+    "did": "Un tram con la livrea pubblicitaria a Wan Chai"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_Central_Tram_terminus_Morrison_Street_November_2022_Px3",
+    "autore": "SUNGANEUNG HUM",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_Central_Tram_terminus_Morrison_Street_November_2022_Px3_02.jpg",
+    "did": "Un tram che passa tra i grattacieli"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/HK_Sheung_Wan_Tram_Station_KMBus_914_Des_Voeux_Road_Central.jpg/1280px-HK_Sheung_Wan_Tram_Station_KMBus_914_Des_Voeux_Road_Central.jpg",
+    "autore": "Shanglimsua",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_Sheung_Wan_Tram_Station_KMBus_914_Des_Voeux_Road_Central.jpg",
+    "did": "La fermata dei tram di Sheung Wan"
+   }
   ]
  },
  {
@@ -2696,7 +3294,37 @@
      "23:30"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Day_Star_Star_Ferry_Central_to_Tsim_Sha_Tsui_07-04-2023.jpg/1280px-Day_Star_Star_Ferry_Central_to_Tsim_Sha_Tsui_07-04-2023.jpg",
+    "autore": "LN9267",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Day_Star_Star_Ferry_Central_to_Tsim_Sha_Tsui_07-04-2023.jpg",
+    "did": "Il traghetto Day Star al molo di Central"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Star_ferry_Day_star.jpg/1280px-Star_ferry_Day_star.jpg",
+    "autore": "Thehistorianisaac",
+    "licenza": "CC0",
+    "link": "https://commons.wikimedia.org/wiki/File:Star_ferry_Day_star.jpg",
+    "did": "Il molo dello Star Ferry di sera"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Central_Star_Ferry_Pier_201105.JPG/1280px-Central_Star_Ferry_Pier_201105.JPG",
+    "autore": "圍棋一級",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Central_Star_Ferry_Pier_201105.JPG",
+    "did": "Il molo di Central con i grattacieli dietro"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Far_view_of_Central_Star_Ferry_Pier_and_Hong_Kong_Observation_Wheel.JPG/1280px-Far_view_of_Central_Star_Ferry_Pier_and_Hong_Kong_Observation_Wh",
+    "autore": "Ceeseven",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Far_view_of_Central_Star_Ferry_Pier_and_Hong_Kong_Observation_Wheel.JPG",
+    "did": "Il molo di Central e la ruota panoramica"
+   }
+  ]
  },
  {
   "id": "taikwun",
@@ -2822,7 +3450,37 @@
      "23:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/HK_Central_%E4%B8%AD%E7%92%B0%E5%A4%A7%E9%A4%A8_Tai_Kwun_night_August_2018_SSG_03.jpg/1280px-HK_Central_%E4%B8%AD%E7%92%B0%E5%A4%A7%E9%A4%A8_Ta",
+    "autore": "Douobleyenalio",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0%E5%A4%A7%E9%A4%A8_Tai_Kwun_night_August_2018_SSG_03.jpg",
+    "did": "Il Barrack Block illuminato di sera"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Tai_Kwun_Parade_Ground_201806.jpg/1280px-Tai_Kwun_Parade_Ground_201806.jpg",
+    "autore": "Wpcpey",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Tai_Kwun_Parade_Ground_201806.jpg",
+    "did": "La Parade Ground, il grande cortile dell'ex stazione"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/A_view_of_Tai_Kwun.jpg/1280px-A_view_of_Tai_Kwun.jpg",
+    "autore": "Peachyeung316",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:A_view_of_Tai_Kwun.jpg",
+    "did": "Il cortile visto attraverso gli archi"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/HK_%E4%B8%AD%E7%92%B0_Central_%E5%A4%A7%E9%A4%A8_Tai_Kwun_%E6%88%B6%E5%A4%96%E5%BB%A3%E5%A0%B4_outdoor_parade_square_February_2023_Px3_01.jpg/1",
+    "autore": "Dorefuom 993",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E5%A4%A7%E9%A4%A8_Tai_Kwun_%E6%88%B6%E5%A4%96%E5%BB%A3%E5%A0%B4_outdoor_parade_square_February_2023_Px3_01.jpg",
+    "did": "Il grande albero nel cortile della Parade Ground"
+   }
+  ]
  },
  {
   "id": "pmq",
@@ -2946,7 +3604,37 @@
      "19:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/HK_Sheung_Wan_PMQ_facade_exterior_night_courtyard_Dec-2015_DSC_001.JPG/1280px-HK_Sheung_Wan_PMQ_facade_exterior_night_courtyard_Dec-2015_DSC_00",
+    "autore": "Lizatanmenhua",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_Sheung_Wan_PMQ_facade_exterior_night_courtyard_Dec-2015_DSC_001.JPG",
+    "did": "Il cortile e le facciate del PMQ di sera"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/PMQ_building_in_Sheung_Wan.jpg/1280px-PMQ_building_in_Sheung_Wan.jpg",
+    "autore": "Gloriouschan",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:PMQ_building_in_Sheung_Wan.jpg",
+    "did": "I due blocchi del PMQ, uno di fronte all'altro"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Granite_steps_of_the_Central_School_2014.jpg/1280px-Granite_steps_of_the_Central_School_2014.jpg",
+    "autore": "Wing1990hk",
+    "licenza": "CC BY 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Granite_steps_of_the_Central_School_2014.jpg",
+    "did": "Le scale di granito della vecchia Central School"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/HK_Sheung_Wan_PMQ_terrace_garden_night_Dec-2015_DSC.JPG/1280px-HK_Sheung_Wan_PMQ_terrace_garden_night_Dec-2015_DSC.JPG",
+    "autore": "Lizatanmenhua",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_Sheung_Wan_PMQ_terrace_garden_night_Dec-2015_DSC.JPG",
+    "did": "La terrazza giardino illuminata di sera"
+   }
+  ]
  },
  {
   "id": "graham",
@@ -3071,7 +3759,37 @@
      "18:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/HK_Central_Wellington_Street_Graham_Street_fruit_stall_market_Nov-2012.JPG/1280px-HK_Central_Wellington_Street_Graham_Street_fruit_stall_market",
+    "autore": "Ghitangshenho",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_Central_Wellington_Street_Graham_Street_fruit_stall_market_Nov-2012.JPG",
+    "did": "Bancarelle di frutta all'angolo con Wellington Street"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/HK_%E4%B8%AD%E7%92%B0_Central_%E7%B5%90%E5%BF%97%E8%A1%97_Gage_Street_%E5%98%89%E5%92%B8%E8%A1%97_Graham_Street_%E8%A1%97%E5%B8%82_Market_April",
+    "autore": "Kwong Chomil Da",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%B5%90%E5%BF%97%E8%A1%97_Gage_Street_%E5%98%89%E5%92%B8%E8%A1%97_Graham_Street_%E8%A1%97%E5%B8%82_Market_April_2020_SS2_09.jpg",
+    "did": "Il mercato all'incrocio tra Graham e Gage Street"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Graham_Street_Food_Market_IMG_5281.JPG/1280px-Graham_Street_Food_Market_IMG_5281.JPG",
+    "autore": "deror_avi",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Graham_Street_Food_Market_IMG_5281.JPG",
+    "did": "Pesce fresco su un banco del mercato"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/HK_%E4%B8%AD%E7%92%B0_Central_%E5%98%89%E5%92%B8%E8%A1%97_Graham_Street_market_July_2022_Px3_06.jpg/1280px-HK_%E4%B8%AD%E7%92%B0_Central_%E5%98",
+    "autore": "Darifengm 092 Shtiah",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E5%98%89%E5%92%B8%E8%A1%97_Graham_Street_market_July_2022_Px3_06.jpg",
+    "did": "Un banco di frutta secca e legumi"
+   }
+  ]
  },
  {
   "id": "seafood",
@@ -3200,7 +3918,44 @@
      "18:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%BE%B7%E8%BC%94%E9%81%93%E8%A5%BF_Des_Voeux_Road_West_dried_seafood_shop_interior_August_2019_SSG_06.jpg",
+    "autore": "WO hgks Tongaoi",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%BE%B7%E8%BC%94%E9%81%93%E8%A5%BF_Des_Voeux_Road_West_dried_seafood_shop_interior_August_2019_SSG_06.jpg",
+    "did": "Dentro un grossista di pesce essiccato"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/HK_SYP_%E8%A5%BF%E7%92%B0_Sai_Ying_Pun_%E5%BE%B7%E8%BC%94%E9%81%93%E8%A5%BF_Des_Voeux_Road_West_%E5%92%B8%E9%AD%9A%E8%A1%97_dried_food_n_seafoo",
+    "autore": "SONNIEAL WANGRUB 93",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_SYP_%E8%A5%BF%E7%92%B0_Sai_Ying_Pun_%E5%BE%B7%E8%BC%94%E9%81%93%E8%A5%BF_Des_Voeux_Road_West_%E5%92%B8%E9%AD%9A%E8%A1%97_dried_food_n_seafood_%E4%B9%BE%E6%9B",
+    "did": "Frutti di mare stesi a seccare sul marciapiede"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/HK_SYP_%E8%A5%BF%E7%87%9F%E7%9B%A4_Sai_Ying_Pun_%E5%BE%B7%E8%BC%94%E9%81%93%E8%A5%BF_Des_Voeux_Road_West_shop_%E6%B5%B7%E5%91%B3%E4%B9%BE%E8%B2",
+    "autore": "JiayouMei XueAm",
+    "licenza": "CC0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_SYP_%E8%A5%BF%E7%87%9F%E7%9B%A4_Sai_Ying_Pun_%E5%BE%B7%E8%BC%94%E9%81%93%E8%A5%BF_Des_Voeux_Road_West_shop_%E6%B5%B7%E5%91%B3%E4%B9%BE%E8%B2%A8_dried_seafood",
+    "did": "Un negozio di pesce essiccato su Des Voeux Road West"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/HK_SYP_%E8%A5%BF%E7%87%9F%E7%9B%A4_Sai_Ying_Pun_%E5%BE%B7%E8%BC%94%E9%81%93%E8%A5%BF_Des_Voeux_Road_West_shop_%E6%B5%B7%E5%91%B3%E4%B9%BE%E8%B2",
+    "autore": "JiayouMei XueAm",
+    "licenza": "CC0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_SYP_%E8%A5%BF%E7%87%9F%E7%9B%A4_Sai_Ying_Pun_%E5%BE%B7%E8%BC%94%E9%81%93%E8%A5%BF_Des_Voeux_Road_West_shop_%E6%B5%B7%E5%91%B3%E4%B9%BE%E8%B2%A8_dried_seafood",
+    "did": "Calamari e pesci essiccati in vendita"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/HK_Sai_Ying_Pun_Des_Voeux_Road_West_152_%E5%90%88%E5%88%A9%E5%92%B8%E9%AD%9A_Dried_seafood_shop.JPG/1280px-HK_Sai_Ying_Pun_Des_Voeux_Road_West_",
+    "autore": "Vinnyauria",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_Sai_Ying_Pun_Des_Voeux_Road_West_152_%E5%90%88%E5%88%A9%E5%92%B8%E9%AD%9A_Dried_seafood_shop.JPG",
+    "did": "Pesce salato appeso in una bottega storica"
+   }
+  ]
  },
  {
   "id": "hkpark",
@@ -3328,7 +4083,44 @@
      "18:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Hong_Kong_Park%2C_Hong_Kong_%2827176439799%29.jpg/1280px-Hong_Kong_Park%2C_Hong_Kong_%2827176439799%29.jpg",
+    "autore": "Mikel Santamaria",
+    "licenza": "CC BY-SA 2.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Park,_Hong_Kong_(27176439799).jpg",
+    "did": "Il laghetto del parco tra i grattacieli"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/DSC_2687_-_Flickr_-_lwtt93.jpg/1280px-DSC_2687_-_Flickr_-_lwtt93.jpg",
+    "autore": "lwtt93",
+    "licenza": "CC BY 2.0",
+    "link": "https://commons.wikimedia.org/wiki/File:DSC_2687_-_Flickr_-_lwtt93.jpg",
+    "did": "La cascata che scende nel laghetto"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Edward_Youde_Aviary_2.JPG/1280px-Edward_Youde_Aviary_2.JPG",
+    "autore": "HK Arun",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Edward_Youde_Aviary_2.JPG",
+    "did": "La rete della voliera Edward Youde e i grattacieli"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Edward_Youde_Aviary_5.JPG/1280px-Edward_Youde_Aviary_5.JPG",
+    "autore": "HK Arun",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Edward_Youde_Aviary_5.JPG",
+    "did": "La passerella sospesa dentro la voliera"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Parrot_in_Edward_Youde_Aviary_in_Hong_Kong_Park.jpg/1280px-Parrot_in_Edward_Youde_Aviary_in_Hong_Kong_Park.jpg",
+    "autore": "Tim Adams",
+    "licenza": "CC BY 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Parrot_in_Edward_Youde_Aviary_in_Hong_Kong_Park.jpg",
+    "did": "Un pappagallo nella voliera"
+   }
+  ]
  },
  {
   "id": "bluehouse",
@@ -3453,7 +4245,37 @@
      "18:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Blue_House_in_February_2025.jpg/1280px-Blue_House_in_February_2025.jpg",
+    "autore": "姒姓賢寧",
+    "licenza": "CC BY 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Blue_House_in_February_2025.jpg",
+    "did": "La Blue House e la Yellow House su Stone Nullah Lane"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E7%9F%B3%E6%B0%B4%E6%B8%A0%E8%A1%97_Stone_Nullah_Street_%E8%8F%AF%E9%99%80%E9%86%AB%E9%99%A2_blue_house_clin",
+    "autore": "Sguidu Faiem Saegoum",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E7%9F%B3%E6%B0%B4%E6%B8%A0%E8%A1%97_Stone_Nullah_Street_%E8%8F%AF%E9%99%80%E9%86%AB%E9%99%A2_blue_house_clinic_January_2021_S",
+    "did": "Al piano terra della Blue House, una vecchia clinica"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Wan_Chai_Pak_Tai_Temple_-_27-12-2006_1-37-28.jpg/1280px-Wan_Chai_Pak_Tai_Temple_-_27-12-2006_1-37-28.jpg",
+    "autore": "Stewart~惡龍",
+    "licenza": "CC BY-SA 2.5",
+    "link": "https://commons.wikimedia.org/wiki/File:Wan_Chai_Pak_Tai_Temple_-_27-12-2006_1-37-28.jpg",
+    "did": "L'ingresso del Pak Tai Temple in cima alla scalinata"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Pak_Tai_Temple%2C_Wan_Chai_02.jpg/1280px-Pak_Tai_Temple%2C_Wan_Chai_02.jpg",
+    "autore": "Jnzl's Photos",
+    "licenza": "CC BY 2.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Pak_Tai_Temple,_Wan_Chai_02.jpg",
+    "did": "Spirali d'incenso dentro il Pak Tai Temple"
+   }
+  ]
  },
  {
   "id": "storia",
@@ -3572,7 +4394,37 @@
      "19:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/%E5%B0%96%E6%B2%99%E5%92%80%E6%9D%B1%E9%A6%99%E6%B8%AF%E6%AD%B7%E5%8F%B2%E5%8D%9A%E7%89%A9%E9%A4%A8_Hong_Kong_Museum_of_History_%E9%A6%99%E6%B8",
+    "autore": "姒姓賢寧",
+    "licenza": "CC BY 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:%E5%B0%96%E6%B2%99%E5%92%80%E6%9D%B1%E9%A6%99%E6%B8%AF%E6%AD%B7%E5%8F%B2%E5%8D%9A%E7%89%A9%E9%A4%A8_Hong_Kong_Museum_of_History_%E9%A6%99%E6%B8%AF%E6%95%85%E4%B",
+    "did": "Un tram storico nella mostra sulla storia della città"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/HK_Museum_of_History-Birth_and_Early_Growth_of_the_City_2020.jpg/1280px-HK_Museum_of_History-Birth_and_Early_Growth_of_the_City_2020.jpg",
+    "autore": "Wpcpey",
+    "licenza": "CC BY 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_Museum_of_History-Birth_and_Early_Growth_of_the_City_2020.jpg",
+    "did": "La sala sulla nascita e la crescita della città"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/HK_Museum_of_History_The_Opium_Wars_%26_the_Cession_of_Hong_Kong_2020.jpg/1280px-HK_Museum_of_History_The_Opium_Wars_%26_the_Cession_of_Hong_Ko",
+    "autore": "Wpcpey",
+    "licenza": "CC BY 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_Museum_of_History_The_Opium_Wars_%26_the_Cession_of_Hong_Kong_2020.jpg",
+    "did": "La sala sulle Guerre dell'oppio"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/HK_YTMD_%E5%B0%96%E6%B2%99%E5%92%80%E6%9D%B1_TST_East_HKMH_%E9%A6%99%E6%B8%AF%E6%AD%B7%E5%8F%B2%E5%8D%9A%E7%89%A9%E9%A4%A8_Hong_Kong_Museum_of_",
+    "autore": "CUSP18LEE DEE ZHANGUOt",
+    "licenza": "CC0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_YTMD_%E5%B0%96%E6%B2%99%E5%92%80%E6%9D%B1_TST_East_HKMH_%E9%A6%99%E6%B8%AF%E6%AD%B7%E5%8F%B2%E5%8D%9A%E7%89%A9%E9%A4%A8_Hong_Kong_Museum_of_History_%E9%A6%99",
+    "did": "Vetrine della mostra Hong Kong Story"
+   }
+  ]
  },
  {
   "id": "tstprom",
@@ -3706,7 +4558,37 @@
      "24:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Hong_Kong_night_skyline_during_Symphony_of_Lights_from_Tsim_Sha_Tsui.jpg/1280px-Hong_Kong_night_skyline_during_Symphony_of_Lights_from_Tsim_Sha",
+    "autore": "Daniel Case",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Hong_Kong_night_skyline_during_Symphony_of_Lights_from_Tsim_Sha_Tsui.jpg",
+    "did": "Lo spettacolo Symphony of Lights visto da Tsim Sha Tsui"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Avenue_of_Stars_201901.jpg/1280px-Avenue_of_Stars_201901.jpg",
+    "autore": "Wpcpey",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Avenue_of_Stars_201901.jpg",
+    "did": "La nuova Avenue of Stars sul lungomare"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Avenue_of_Stars_Bruce_Lee_sculpture_201901.jpg/1280px-Avenue_of_Stars_Bruce_Lee_sculpture_201901.jpg",
+    "autore": "Wpcpey",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Avenue_of_Stars_Bruce_Lee_sculpture_201901.jpg",
+    "did": "La statua di Bruce Lee sull'Avenue of Stars"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_front_square_Harbour_City_night_view_Victoria_Harbour_near_Star_Ferry_Piers_July_2020_SS2_01.j",
+    "autore": "Comma Papana BS200",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_front_square_Harbour_City_night_view_Victoria_Harbour_near_Star_Ferry_Piers_July_2020_SS2_01.jpg",
+    "did": "Lo skyline di Hong Kong Island di notte dal lungomare"
+   }
+  ]
  },
  {
   "id": "kwcp",
@@ -3837,7 +4719,37 @@
      "23:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/2024-12-28_Kowloon_Walled_City_Park.jpg/1280px-2024-12-28_Kowloon_Walled_City_Park.jpg",
+    "autore": "Alexkom000",
+    "licenza": "CC BY 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:2024-12-28_Kowloon_Walled_City_Park.jpg",
+    "did": "I giardini del parco con i bonsai"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Kowloon_Walled_City_2019_03_26_%282%29.jpg/1280px-Kowloon_Walled_City_2019_03_26_%282%29.jpg",
+    "autore": "永愛所有小貓咪",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_2019_03_26_(2).jpg",
+    "did": "Edifici tradizionali tra gli alberi del parco"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Hong_Kong_street_01.jpg/1280px-Hong_Kong_street_01.jpg",
+    "autore": "Wilfredo Rodríguez (Wilfredor)",
+    "licenza": "CC0",
+    "link": "https://commons.wikimedia.org/wiki/File:Hong_Kong_street_01.jpg",
+    "did": "Un padiglione cinese nel parco"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Kowloon_Walled_City_-_1989_Aerial.jpg/1280px-Kowloon_Walled_City_-_1989_Aerial.jpg",
+    "autore": "Ian Lambot",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_-_1989_Aerial.jpg",
+    "did": "La Città Murata nel 1989, prima della demolizione"
+   }
+  ]
  },
  {
   "id": "chilin",
@@ -3971,7 +4883,44 @@
      "16:30"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Chi_Lin_Nunnery%2C_Hong_Kong_%286993834543%29.jpg/1280px-Chi_Lin_Nunnery%2C_Hong_Kong_%286993834543%29.jpg",
+    "autore": "Michal Osmenda",
+    "licenza": "CC BY 2.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery,_Hong_Kong_(6993834543).jpg",
+    "did": "Il laghetto davanti alle sale del monastero"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Nan_Lian_Garden_7645432.jpg/1280px-Nan_Lian_Garden_7645432.jpg",
+    "autore": "Molly Mazilu",
+    "licenza": "CC BY 2.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Nan_Lian_Garden_7645432.jpg",
+    "did": "Il padiglione dorato e il ponte rosso del Nan Lian Garden"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Nan_Lian_Garden_View_5.jpg/1280px-Nan_Lian_Garden_View_5.jpg",
+    "autore": "WiNG",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Nan_Lian_Garden_View_5.jpg",
+    "did": "Il laghetto del Nan Lian Garden e i palazzi intorno"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Nan_Lian_Garden_2.JPG/1280px-Nan_Lian_Garden_2.JPG",
+    "autore": "Clément Bucco-Lechat",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Nan_Lian_Garden_2.JPG",
+    "did": "Un padiglione in legno tra il verde del giardino"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Chi_Lin_Nunnery_IMG_4906.JPG/1280px-Chi_Lin_Nunnery_IMG_4906.JPG",
+    "autore": "Deror Avi",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Chi_Lin_Nunnery_IMG_4906.JPG",
+    "did": "Fontane e ninfee in una vasca del monastero"
+   }
+  ]
  },
  {
   "id": "uccelli",
@@ -4099,7 +5048,44 @@
      "19:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/13-08-11-hongkong-50mm-53.jpg/1280px-13-08-11-hongkong-50mm-53.jpg",
+    "autore": "Ralf Roletschek",
+    "licenza": "CC BY 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:13-08-11-hongkong-50mm-53.jpg",
+    "did": "Gabbie di bambù appese al Bird Garden"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/13-08-11-hongkong-50mm-55.jpg/1280px-13-08-11-hongkong-50mm-55.jpg",
+    "autore": "Ralf Roletschek",
+    "licenza": "CC BY 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:13-08-11-hongkong-50mm-55.jpg",
+    "did": "Un uccellino in una gabbia di bambù"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Wikimania_HongKong_2013_by_Olaf_KosinskyDSCF7105.JPG/1280px-Wikimania_HongKong_2013_by_Olaf_KosinskyDSCF7105.JPG",
+    "autore": "Olaf Kosinsky",
+    "licenza": "CC BY-SA 3.0 de",
+    "link": "https://commons.wikimedia.org/wiki/File:Wikimania_HongKong_2013_by_Olaf_KosinskyDSCF7105.JPG",
+    "did": "Flower Market Road, la via dei fiorai"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Flower_Market_Road_IMG_5504.JPG/1280px-Flower_Market_Road_IMG_5504.JPG",
+    "autore": "deror_avi",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Flower_Market_Road_IMG_5504.JPG",
+    "did": "Mazzi di fiori in vendita sul marciapiede"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Flower_Market_Road_IMG_5507.JPG/1280px-Flower_Market_Road_IMG_5507.JPG",
+    "autore": "deror_avi",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Flower_Market_Road_IMG_5507.JPG",
+    "did": "Orchidee davanti a un negozio di fiori"
+   }
+  ]
  },
  {
   "id": "leiyuemun",
@@ -4235,7 +5221,51 @@
      "22:30"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/1_lei_yue_mun_aerial_pano_2016.jpg/1280px-1_lei_yue_mun_aerial_pano_2016.jpg",
+    "autore": "Chensiyuan",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:1_lei_yue_mun_aerial_pano_2016.jpg",
+    "did": "Il villaggio e il porticciolo di Lei Yue Mun dall'alto"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/HK_KTD_%E6%B2%B9%E5%A1%98_Yau_Tong_%E9%AF%89%E9%AD%9A%E9%96%80%E6%B5%B7%E6%BF%B1%E9%81%93_Lei_Yue_Mun_Praya_Road_0942am_December_2025_N13P_242.",
+    "autore": "HPPWOidoieE 8883 seemd",
+    "licenza": "CC0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_KTD_%E6%B2%B9%E5%A1%98_Yau_Tong_%E9%AF%89%E9%AD%9A%E9%96%80%E6%B5%B7%E6%BF%B1%E9%81%93_Lei_Yue_Mun_Praya_Road_0942am_December_2025_N13P_242.jpg",
+    "did": "Aragoste vive nelle vasche dei ristoranti"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/HK_KTD_%E6%B2%B9%E5%A1%98_Yau_Tong_%E9%AF%89%E9%AD%9A%E9%96%80%E6%B5%B7%E6%BF%B1%E9%81%93_Lei_Yue_Mun_Praya_Road_0942am_December_2025_N13P_243.",
+    "autore": "HPPWOidoieE 8883 seemd",
+    "licenza": "CC0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_KTD_%E6%B2%B9%E5%A1%98_Yau_Tong_%E9%AF%89%E9%AD%9A%E9%96%80%E6%B5%B7%E6%BF%B1%E9%81%93_Lei_Yue_Mun_Praya_Road_0942am_December_2025_N13P_243.jpg",
+    "did": "Conchiglie e molluschi nelle vasche dei banchi"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/HK_Lei_Yue_Mun_Praya_Road_West_Seafood_Restaurant_Wa.JPG/1280px-HK_Lei_Yue_Mun_Praya_Road_West_Seafood_Restaurant_Wa.JPG",
+    "autore": "Masanchuen",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_Lei_Yue_Mun_Praya_Road_West_Seafood_Restaurant_Wa.JPG",
+    "did": "Il vicolo dei banchi di pesce, tra vasche e insegne"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/HK_Lei_Yue_Mun_Village_%E9%AF%89%E9%AD%9A%E9%96%80%E6%9D%91_Chinese_Restaurant_seafood_fish_Nov-2013_SPK.jpg/1280px-HK_Lei_Yue_Mun_Village_%E9%",
+    "autore": "Sirlsmaialinoe",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_Lei_Yue_Mun_Village_%E9%AF%89%E9%AD%9A%E9%96%80%E6%9D%91_Chinese_Restaurant_seafood_fish_Nov-2013_SPK.jpg",
+    "did": "Pesce al vapore in un ristorante del villaggio"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/HK_Lei_Yue_Mun_Coast_Lighthouse_Evening_3.JPG/1280px-HK_Lei_Yue_Mun_Coast_Lighthouse_Evening_3.JPG",
+    "autore": "Masanchuen",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_Lei_Yue_Mun_Coast_Lighthouse_Evening_3.JPG",
+    "did": "Il faro sugli scogli di Lei Yue Mun al tramonto"
+   }
+  ]
  },
  {
   "id": "palace",
@@ -4359,7 +5389,44 @@
      "20:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Hong_Kong_Palace_Museum_14-01-2023%282%29.jpg/1280px-Hong_Kong_Palace_Museum_14-01-2023%282%29.jpg",
+    "autore": "LN9267",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Palace_Museum_14-01-2023(2).jpg",
+    "did": "Il museo visto dal porto di Victoria"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/20250702_atrium.jpg/1280px-20250702_atrium.jpg",
+    "autore": "Wombatjpw",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:20250702_atrium.jpg",
+    "did": "L'atrio con la grande scalinata"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/HK_%E9%A6%99%E6%B8%AF%E6%95%85%E5%AE%AE%E6%96%87%E5%8C%96%E5%8D%9A%E7%89%A9%E9%A4%A8_Hong_Kong_Palace_Museum_July_2022_003.jpg/1280px-HK_%E9%A6",
+    "autore": "Francis Chan Sau Yam",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E6%95%85%E5%AE%AE%E6%96%87%E5%8C%96%E5%8D%9A%E7%89%A9%E9%A4%A8_Hong_Kong_Palace_Museum_July_2022_003.jpg",
+    "did": "Statue buddhiste in bronzo in una sala"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/HK_Palace_Museum_Gallery_7_on_2023-02-09.jpg/1280px-HK_Palace_Museum_Gallery_7_on_2023-02-09.jpg",
+    "autore": "P．汶",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_Palace_Museum_Gallery_7_on_2023-02-09.jpg",
+    "did": "Porcellane bianche sospese in una sala espositiva"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/HK_%E9%A6%99%E6%B8%AF%E6%95%85%E5%AE%AE%E6%96%87%E5%8C%96%E5%8D%9A%E7%89%A9%E9%A4%A8_Hong_Kong_Palace_Museum_July_2022_001.jpg/1280px-HK_%E9%A6",
+    "autore": "Francis Chan Sau Yam",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E6%95%85%E5%AE%AE%E6%96%87%E5%8C%96%E5%8D%9A%E7%89%A9%E9%A4%A8_Hong_Kong_Palace_Museum_July_2022_001.jpg",
+    "did": "Un orologio dorato delle collezioni imperiali"
+   }
+  ]
  },
  {
   "id": "stanley",
@@ -4485,7 +5552,44 @@
      "18:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Murray_House_at_Stanley_%287937643402%29.jpg/1280px-Murray_House_at_Stanley_%287937643402%29.jpg",
+    "autore": "shankar s",
+    "licenza": "CC BY 2.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Murray_House_at_Stanley_(7937643402).jpg",
+    "did": "Murray House illuminata al tramonto"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Stanley_Coast_near_Murray_House.jpg/1280px-Stanley_Coast_near_Murray_House.jpg",
+    "autore": "Ceeseven",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Stanley_Coast_near_Murray_House.jpg",
+    "did": "La costa di Stanley accanto a Murray House"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Blake_Pier_and_Murray_House_in_Stanley_January_2026.jpg/1280px-Blake_Pier_and_Murray_House_in_Stanley_January_2026.jpg",
+    "autore": "Nick-D",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Blake_Pier_and_Murray_House_in_Stanley_January_2026.jpg",
+    "did": "Blake Pier e Murray House sul lungomare"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Stanley_Market%2C_Stanley_-_panoramio.jpg",
+    "autore": "tsechanwah",
+    "licenza": "CC BY 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Stanley_Market,_Stanley_-_panoramio.jpg",
+    "did": "Le bancarelle del mercato di Stanley"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Street_Market_in_Stanley_hong_kong.JPG/1280px-Street_Market_in_Stanley_hong_kong.JPG",
+    "autore": "Fahad Faisal",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Street_Market_in_Stanley_hong_kong.JPG",
+    "did": "Un vicolo coperto del mercato"
+   }
+  ]
  },
  {
   "id": "aberdeen",
@@ -4619,7 +5723,44 @@
      "20:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/BM10176A_Big_Bus_Tours_Aberdeen_Sampan_Ride_22-04-2019.jpg/1280px-BM10176A_Big_Bus_Tours_Aberdeen_Sampan_Ride_22-04-2019.jpg",
+    "autore": "LN9267",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:BM10176A_Big_Bus_Tours_Aberdeen_Sampan_Ride_22-04-2019.jpg",
+    "did": "Un sampan turistico con le bandiere nel porto"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Noodle_Boat_in_Aberdeen_Promenade.JPG/1280px-Noodle_Boat_in_Aberdeen_Promenade.JPG",
+    "autore": "Ceeseven",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Noodle_Boat_in_Aberdeen_Promenade.JPG",
+    "did": "La barca dei noodles sul lungomare, di sera"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Aberdeen_Typhoon_Shelter_2022_05_part1.jpg/1280px-Aberdeen_Typhoon_Shelter_2022_05_part1.jpg",
+    "autore": "Qwer132477",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Aberdeen_Typhoon_Shelter_2022_05_part1.jpg",
+    "did": "Il porto rifugio di Aberdeen pieno di barche"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Aberdeen_Harbour_%282751581604%29.jpg/1280px-Aberdeen_Harbour_%282751581604%29.jpg",
+    "autore": "RAF-YYC",
+    "licenza": "CC BY-SA 2.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Aberdeen_Harbour_(2751581604).jpg",
+    "did": "Una giunca tra i grattacieli di Aberdeen"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Aberdeen_Typhoon_Shelter_near_Sham_Wan.jpg/1280px-Aberdeen_Typhoon_Shelter_near_Sham_Wan.jpg",
+    "autore": "Ceeseven",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Aberdeen_Typhoon_Shelter_near_Sham_Wan.jpg",
+    "did": "Barche da pesca ormeggiate nel porto rifugio"
+   }
+  ]
  },
  {
   "id": "dragon",
@@ -4749,7 +5890,44 @@
      "16:30"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Dragons-Back-Northwards.jpg/1280px-Dragons-Back-Northwards.jpg",
+    "autore": "Bjørn Christian Tørrissen",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Dragons-Back-Northwards.jpg",
+    "did": "Il sentiero sulla cresta visto dal punto più alto"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/%E9%BE%99%E8%84%8A%E5%BE%84_-_Dragon%27s_Back_Trail_-_2015.01_-_panoramio.jpg/1280px-%E9%BE%99%E8%84%8A%E5%BE%84_-_Dragon%27s_Back_Trail_-_2015",
+    "autore": "rheins",
+    "licenza": "CC BY 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:%E9%BE%99%E8%84%8A%E5%BE%84_-_Dragon%27s_Back_Trail_-_2015.01_-_panoramio.jpg",
+    "did": "La discesa verso Shek O e le isole"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/DragonsBack.jpg/1280px-DragonsBack.jpg",
+    "autore": "Nhk9",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:DragonsBack.jpg",
+    "did": "Il mare e le colline viste dal sentiero"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Dragon%27s_Back_viewed_from_Mount_Parker_in_the_evening.jpg/1280px-Dragon%27s_Back_viewed_from_Mount_Parker_in_the_evening.jpg",
+    "autore": "Starcopter",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Dragon%27s_Back_viewed_from_Mount_Parker_in_the_evening.jpg",
+    "did": "Il Dragon's Back visto da Mount Parker la sera"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Dragons_Back_%284610752238%29.jpg/1280px-Dragons_Back_%284610752238%29.jpg",
+    "autore": "DearEdward",
+    "licenza": "CC BY 2.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Dragons_Back_(4610752238).jpg",
+    "did": "Il crinale verde del Dragon's Back"
+   }
+  ]
  },
  {
   "id": "ktown",
@@ -4883,7 +6061,37 @@
      "18:15"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Belcher_Bay_Promenade_22-09-2021%282%29.jpg/1280px-Belcher_Bay_Promenade_22-09-2021%282%29.jpg",
+    "autore": "LN9267",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Belcher_Bay_Promenade_22-09-2021(2).jpg",
+    "did": "Il lungomare della Belcher Bay Promenade"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/New_Praya%2C_Kennedy_Town_2.jpg/1280px-New_Praya%2C_Kennedy_Town_2.jpg",
+    "autore": "Minghong",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:New_Praya,_Kennedy_Town_2.jpg",
+    "did": "New Praya e Green Island verso sera"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/New_Praya%2C_Kennedy_Town_22-09-2021.jpg/1280px-New_Praya%2C_Kennedy_Town_22-09-2021.jpg",
+    "autore": "LN9267",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:New_Praya,_Kennedy_Town_22-09-2021.jpg",
+    "did": "Il lungomare di New Praya all'ora del tramonto"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Shing_Sai_Road_harbourfront%2C_Kennedy_Town_%28Hong_Kong%29.jpg/1280px-Shing_Sai_Road_harbourfront%2C_Kennedy_Town_%28Hong_Kong%29.jpg",
+    "autore": "Mk2010",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Shing_Sai_Road_harbourfront,_Kennedy_Town_(Hong_Kong).jpg",
+    "did": "Panchine e alberi sul lungomare di Shing Sai Road"
+   }
+  ]
  },
  {
   "id": "cheungchau",
@@ -5016,6 +6224,50 @@
      "18:00"
     ]
    ]
-  }
+  },
+  "galleria": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Blick_%C3%BCber_Cheung_Chau.JPG/1280px-Blick_%C3%BCber_Cheung_Chau.JPG",
+    "autore": "Man77",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Blick_%C3%BCber_Cheung_Chau.JPG",
+    "did": "Cheung Chau dall'alto, con le sue due baie"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Cheung_Chau.Hong_Kong._%2817028191765%29.jpg/1280px-Cheung_Chau.Hong_Kong._%2817028191765%29.jpg",
+    "autore": "Bernard Spragg",
+    "licenza": "CC0",
+    "link": "https://commons.wikimedia.org/wiki/File:Cheung_Chau.Hong_Kong._(17028191765).jpg",
+    "did": "Sampan e barche da pesca nel porto"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/HK_Cheung_Chau_Pak_Tei_Temple_n_Stairs_1.JPG/1280px-HK_Cheung_Chau_Pak_Tei_Temple_n_Stairs_1.JPG",
+    "autore": "Hauwah",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_Cheung_Chau_Pak_Tei_Temple_n_Stairs_1.JPG",
+    "did": "La scalinata del Pak Tai Temple"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/HK_Cheung_Chau_Pak_Tei_Temple_Dragons_n_Eave_n_Blue_Sky_3.JPG/1280px-HK_Cheung_Chau_Pak_Tei_Temple_Dragons_n_Eave_n_Blue_Sky_3.JPG",
+    "autore": "Hauwah",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_Cheung_Chau_Pak_Tei_Temple_Dragons_n_Eave_n_Blue_Sky_3.JPG",
+    "did": "Draghi in ceramica sul tetto del Pak Tai Temple"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/HK_CheungChauBunFestival_2010.JPG/1280px-HK_CheungChauBunFestival_2010.JPG",
+    "autore": "Chong Fat",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:HK_CheungChauBunFestival_2010.JPG",
+    "did": "Le torri di panini della festa di Cheung Chau"
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Pak_she_praya_road.jpg/1280px-Pak_she_praya_road.jpg",
+    "autore": "WMwiki",
+    "licenza": "CC BY 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Pak_she_praya_road.jpg",
+    "did": "La passeggiata sul porto lungo Pak She Praya Road"
+   }
+  ]
  }
 ]
