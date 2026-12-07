@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <script>/* solo pagina di prova: gps, ora e js dal frammento dell'indirizzo */(function(){
-let cb=null;const P=()=>new URLSearchParams(location.hash.slice(1));
-function pos(){const g=P().get("gps");if(!g)return null;const[a,b]=g.split(",").map(Number);return{coords:{latitude:a,longitude:b,accuracy:20}}}
+let cb=null;const PH=()=>new URLSearchParams(location.hash.slice(1));
+function pos(){const g=PH().get("gps");if(!g)return null;const[a,b]=g.split(",").map(Number);return{coords:{latitude:a,longitude:b,accuracy:20}}}
 if(pos()){navigator.geolocation.watchPosition=(ok)=>{cb=ok;setTimeout(()=>{const p=pos();if(p)ok(p)},300);return 1};navigator.geolocation.getCurrentPosition=ok=>{const p=pos();if(p)ok(p)};navigator.geolocation.clearWatch=()=>{};
   if(navigator.permissions){const q=navigator.permissions.query.bind(navigator.permissions);navigator.permissions.query=d=>d&&d.name==="geolocation"?Promise.resolve({state:"granted"}):q(d)}}
-const o=P().get("ora");if(o)window.__ORA=+o;const d=P().get("data");if(d)window.__DATA=d;
+const o=PH().get("ora");if(o)window.__ORA=+o;const d=PH().get("data");if(d)window.__DATA=d;
 window.__log=[];const oe=console.error;window.addEventListener("error",e=>window.__log.push(String(e.message)));
-addEventListener("hashchange",()=>{const h=P();const p=pos();if(p&&cb)cb(p);if(h.get("ora"))window.__ORA=+h.get("ora");const js=h.get("js");if(js){try{const r=eval(js);document.title="OK "+String(r).slice(0,300)}catch(e){document.title="ERR "+e.message}}});
+addEventListener("hashchange",()=>{const h=PH();const p=pos();if(p&&cb)cb(p);if(h.get("ora"))window.__ORA=+h.get("ora");const js=h.get("js");if(js){try{const r=eval(js);document.title="OK "+String(r).slice(0,300)}catch(e){document.title="ERR "+e.message}}});
 })();</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
@@ -141,6 +141,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .noimg{background:linear-gradient(135deg,#264653,#2a9d8f)!important;display:flex;align-items:center;justify-content:center;color:#fff}
 .noimg svg{width:46%;height:46%}
 li.xr.fk .tcard{border-color:#e08a8a;background:#fff4f4}li.xr.fk .tw{color:#9b1111}
+li.xr.fk.man .tcard{border-color:#e3e3e3;background:#fff}li.xr.fk.man .tw{color:#777}
 .tratte{flex-wrap:wrap}
 .rc{flex:1;min-width:0}
 .rn{font-size:17px;font-weight:800;line-height:1.2}
@@ -874,7 +875,7 @@ function partenza(){const pt=IT.part||{tipo:"gps"};
   return{id:"hotel",lat:HOTEL.lat,lng:HOTEL.lng,nome:"Hotel",q:HOTEL.q,hotel:true}}
 function finestra(p,arr){const need=Math.min(p.dur,Math.max(20,p.dur*.6));let attesa=null;
   for(const[o,cl]of hx(p)){const ini=Math.max(arr,o);if(ini+need<=cl){const w=ini-arr;if(w>60){attesa=attesa||{o};continue}return{ini,fine:Math.min(ini+p.dur,cl),w}}}
-  if(attesa)return{ko:"apre alle "+m2hm(attesa.o)+": troppo da aspettare a quell'ora"};
+  if(attesa)return{ko:attesa.o>=1740?"ci arriveresti alle "+m2hm(arr)+", dopo la chiusura":"apre alle "+m2hm(attesa.o)+": troppo da aspettare a quell'ora"};
   const ap=hx(p).find(([a,c])=>a<=arr&&arr<c);
   return{ko:ap?"ci arriveresti alle "+m2hm(arr)+", troppo vicino alla chiusura delle "+m2hm(ap[1]):"ci arriveresti alle "+m2hm(arr)+", quando è chiuso"}}
 function simula(S,ord,ini,fine,ritorno){let t=ini,prev=S,out=[],pen=0;
@@ -910,7 +911,7 @@ function pianifica(){const S=partenza();const ini=iniM(),fine=fineM();const sel=
   let fuori=[],rest=[];
   for(const p of sel){const ap=hx(p).some(([a,c])=>a<fine&&c>ini+20);if(ap)rest.push(p);else fuori.push({p,chiuso:true,ko:"chiuso in questo orario ("+p.h.map(([a,c])=>a.replace(/^0/,"")+"-"+m2hm(hm2m(c))).join(", ")+")"})}
   if(IT.manuale){const esc0=IT.manEsclusi||[];const ordM=IT.manuale.map(id=>rest.find(p=>p.id===id)).filter(Boolean).concat(rest.filter(p=>!IT.manuale.includes(p.id)&&!esc0.includes(p.id)));
-    rest.filter(p=>esc0.includes(p.id)&&!IT.manuale.includes(p.id)).forEach(p=>fuori.push({p,ko:"messo fuori da te"}));
+    rest.filter(p=>esc0.includes(p.id)&&!IT.manuale.includes(p.id)).forEach(p=>fuori.push({p,ko:"fuori dal giro",man:true}));
     return{S,ini,fine,man:true,...simula(S,ordM,ini,fine,IT.ritorno),fuori}}
   let ord=ordinaDistanza(S,rest,IT.ritorno);
   while(ord.length&&ini+durata(ord)>fine){let best=null,bs=-1;
@@ -999,7 +1000,7 @@ function itiRender(fit){
   const fk=pl.fuori.filter(f=>!f.chiuso),fc=pl.fuori.filter(f=>f.chiuso);
   h+=`<li class="sepd" data-sep><i></i><span>${IC.giu}</span></li>`;
   const rigaX=(p,cl,sub,btn)=>`<li class="xr ${cl}" data-id="${p.id}"><div class="tcard">${foto(p)}<button class="ti" data-apri="${p.id}"><div class="tn">${esc(p.nome)}</div>${sub?`<div class="tw">${esc(sub)}</div>`:""}</button>${btn}<div class="drag" data-drag aria-label="Trascina nel giro">${GRIP}</div></div></li>`;
-  if(fk.length){h+=`<li class="sotto">Non entrano</li>`;fk.forEach(f=>h+=rigaX(f.p,"fk",f.ko,`<label class="tck"><input type="checkbox" checked data-tog="${f.p.id}" aria-label="Tieni in coda"></label>`))}
+  if(fk.length){h+=`<li class="sotto">Non entrano</li>`;fk.forEach(f=>h+=rigaX(f.p,f.man?"fk man":"fk",f.ko,`<label class="tck"><input type="checkbox" checked data-tog="${f.p.id}" aria-label="Tieni in coda"></label>`))}
   if(fc.length){h+=`<li class="sotto"><button class="ib larga" id="vediChiusi">${fc.length} chiusi in questo orario ${chiusiAperti?"(nascondi)":"(mostra)"}</button></li>`;if(chiusiAperti)fc.forEach(f=>h+=`<li class="via" data-id="${f.p.id}"><div class="tcard">${foto(f.p)}<button class="ti" data-apri="${f.p.id}"><div class="tn">${esc(f.p.nome)}</div><div class="tw">${esc(f.ko)}</div></button><label class="tck"><input type="checkbox" checked data-tog="${f.p.id}" aria-label="Tieni in coda"></label></div></li>`)}
   const altri=ordinati(tappeTutte().filter(p=>!inGiro(p)&&!visti[p.id])).lst;
   if(altri.length){h+=`<li class="sotto">Altri luoghi</li>`;altri.forEach(p=>h+=rigaX(p,"alt","",`<button class="qbs" data-add="${p.id}" aria-label="Aggiungi al giro">${IC.piu}</button>`))}
@@ -1011,7 +1012,7 @@ function itiMappa(pl,fit){lIti.clearLayers();const pts=[[pl.S.lat,pl.S.lng]];
   let prev=pl.S,n=0;
   pl.out.filter(x=>!x.ko).forEach(x=>{n++;const p=x.ent||x.p;const a=alertTappa(x.p,x.ini,x.fine,false);
     L.polyline([[prev.lat,prev.lng],[p.lat,p.lng]],{color:x.v.w?"#1e74ff":"#e63946",weight:5,opacity:.85,dashArray:x.v.w?null:"9 9"}).addTo(lIti);
-    const mk=L.marker([p.lat,p.lng],{icon:L.divIcon({className:"",html:`<div class="npin" style="background:${SEZC[x.p.s]}">${n}${a&&a.lvl>=2?"<b></b>":""}</div>`,iconSize:[28,28],iconAnchor:[14,14]}),zIndexOffset:100+n}).addTo(lIti);
+    const mk=L.marker([p.lat,p.lng],{icon:L.divIcon({className:"",html:`<div class="npin" style="background:${catCol(x.p)};color:#fff;border-color:#fff">${n}${a&&a.lvl>=2?"<b></b>":""}</div>`,iconSize:[28,28],iconAnchor:[14,14]}),zIndexOffset:100+n}).addTo(lIti);
     mk.on("click",()=>apriDett(x.p.id));pts.push([p.lat,p.lng]);
     if(x.usc&&x.usc!==x.ent){L.polyline([[p.lat,p.lng],[x.usc.lat,x.usc.lng]],{color:"#0a8f6a",weight:5,opacity:.9,dashArray:"2 8"}).addTo(lIti);pts.push([x.usc.lat,x.usc.lng])}
     prev=x.usc||p});
