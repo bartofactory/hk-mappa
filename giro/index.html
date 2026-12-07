@@ -318,6 +318,10 @@ li.sepd span{position:absolute;left:50%;top:0;transform:translateX(-50%);backgro
 .iodot{position:absolute;width:18px;height:18px;border-radius:50%;background:#1e74ff;border:3px solid #fff;box-shadow:0 0 0 5px rgba(30,116,255,.3);z-index:3;pointer-events:none}
 li.sg .ln{position:relative}
 li.sg .iodot{left:50%;transform:translate(-50%,-50%)}
+.tl-n .iov{display:block;font-size:13px;color:#666;line-height:1.3;margin-top:1px}.tl-n .iov:empty{display:none}
+.ioq{display:inline-block;font-style:normal;font-size:12px;font-weight:800;color:#fff;background:#1e74ff;border-radius:9px;padding:1px 7px;margin-right:6px;vertical-align:1px}.tora .ioq{margin:0 0 0 6px}
+li.iofar{margin-bottom:10px}
+#iTappe.riordino li.iofar,#iTappe.riordino .ioq{display:none}
 li.tp .iodot{left:-8px;top:50%;transform:translateY(-50%)}
 li.tp.iohere .tcard{border-color:#1e74ff;box-shadow:0 0 0 3px rgba(30,116,255,.2)}
 .ib{background:#fff;border:1.5px solid #ccc;border-radius:12px;padding:12px 14px;min-height:46px;font-size:15px;font-weight:700}
@@ -537,7 +541,7 @@ html:not(.std) #tabbar{top:auto;bottom:0}
 <button id="nuova">Nuova versione: tocca per aggiornare</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
-const VER=18;
+const VER=19;
 // link pulito: tolgo dalla barra ogni ?v= o ?_= (i vecchi link funzionano ancora)
 if(location.search)history.replaceState(null,"",location.pathname+location.hash);
 const HOTEL={id:"hotel",lat:22.3000,lng:114.1700,nome:"Hotel Hotel",q:"[indirizzo dell'hotel]"};
@@ -1289,7 +1293,7 @@ function itiRender(fit){
   $("#iTop").innerHTML=top;
   $("#iRicalcola").hidden=!pl.man;
   // timeline
-  let h=`<li class="tl-n"><span class="np${pl.S.gps?" io2":""}">${pl.S.gps?"":pl.S.hotel?"H":"P"}</span><span><b>${m2hm(pl.ini)}</b> · Partenza ${esc(partT)}</span></li>`,n=0;
+  let h=pl.S.gps?`<li class="tl-n ioS"><span class="np io2"></span><span><b>${m2hm(pl.ini)}</b> · Sei qui, a <b id="ioZ">${esc(zona().n)}</b><span class="iov" id="ioV">${esc(doveTxt(true))}</span></span></li>`:`<li class="tl-n"><span class="np">${pl.S.hotel?"H":"P"}</span><span><b>${m2hm(pl.ini)}</b> · Partenza ${esc(partT)}</span></li>`,n=0;
   pl.out.forEach(x=>{const p=x.p;if(!x.ko)n++;
     if(!x.ko)h+=segHtml(x.da,x.ent||p,x.v,x.parti,p.id);
     const a=x.ko?null:alertTappa(p,x.ini,x.fine,true);const qui=!x.ko&&nx&&nx.p.id===p.id&&nx.qui;
@@ -1405,10 +1409,26 @@ function doveSono(pl){if(!io||!pl||domani()||adesso()<pl.ini-15)return null;cons
   const segs=[];let prev=pl.S;ok.forEach(x=>{segs.push({a:prev,b:x.ent||x.p,k:x.p.id,t0:x.parti,t1:x.arr});prev=x.usc||x.ent||x.p});if(pl.rit)segs.push({a:prev,b:HOTEL,k:"rit",t0:pl.rit.parti,t1:pl.rit.arr});
   const T=adesso();let best=null;for(const sg of segs){const{f,d}=segD(sg.a,sg.b);if(d>=.5)continue;const fuoriOra=Math.max(0,(sg.t0||0)-T,T-(sg.t1||T));const c=d+fuoriOra/60*.5;if(!best||c<best.c)best={t:"seg",k:sg.k,f,d,c}}
   return best}
-function mettiDot(){const ol=$("#iTappe");if(!ol||tab!=="iti"||dg)return;ol.querySelectorAll(".iodot").forEach(x=>x.remove());ol.querySelectorAll("li.iohere").forEach(x=>x.classList.remove("iohere"));
-  const d=doveSono(ultimoPiano);if(!d||d.t==="start")return;
-  if(d.t==="tappa"){const li=[...ol.querySelectorAll("li.tp")].find(x=>x.dataset.id===d.id);if(li){li.classList.add("iohere");li.querySelector(".tcard").insertAdjacentHTML("beforeend",'<b class="iodot"></b>')}return}
-  const sg=[...ol.querySelectorAll("li.sg")].find(x=>x.dataset.seg===d.k);if(sg)sg.querySelector(".ln").insertAdjacentHTML("beforeend",`<b class="iodot" style="top:${(d.f*100).toFixed(1)}%"></b>`)}
+function mettiDot(){const ol=$("#iTappe");if(!ol||tab!=="iti"||dg)return;ol.querySelectorAll(".iodot,.ioq,li.iofar").forEach(x=>x.remove());ol.querySelectorAll("li.iohere").forEach(x=>x.classList.remove("iohere"));
+  const z=$("#ioZ");if(z)z.textContent=zona().n;const vv=$("#ioV");if(vv)vv.textContent=doveTxt(true);if(io&&!domani())doveCerca();
+  const pl=ultimoPiano;const d=doveSono(pl);if(d&&d.t==="start")return;
+  if(d&&d.t==="tappa"){const li=[...ol.querySelectorAll("li.tp")].find(x=>x.dataset.id===d.id);if(li){li.classList.add("iohere");li.querySelector(".tcard").insertAdjacentHTML("beforeend",'<b class="iodot"></b>');const t=li.querySelector(".tora");if(t&&!/sei qui/.test(t.textContent))t.insertAdjacentHTML("beforeend",'<em class="ioq">Sei qui</em>')}return}
+  if(d){const sg=[...ol.querySelectorAll("li.sg")].find(x=>x.dataset.seg===d.k);if(sg){sg.querySelector(".ln").insertAdjacentHTML("beforeend",`<b class="iodot" style="top:${(d.f*100).toFixed(1)}%"></b>`);sg.querySelector(".tx").insertAdjacentHTML("afterbegin",'<em class="ioq">Sei qui</em>')}return}
+  // lontano dal giro (o giro non ancora iniziato): una riga in cima che dice dove sei
+  if(!io||!pl||domani())return;const ok=pl.out.filter(x=>!x.ko);let b=null,bd=1e9;ok.forEach(x=>{const k=km(io,x.ent||x.p);if(k<bd){bd=k;b=x}});
+  const sub=[doveTxt(false),b&&bd>=.3?kmTxt(bd)+" da "+b.p.nome:""].filter(Boolean).join(" · ");
+  ol.insertAdjacentHTML("afterbegin",`<li class="tl-n iofar"><span class="np io2"></span><span>Sei a <b>${esc(zona().n)}</b><span class="iov">${esc(sub)}</span></span></li>`)}
+// dove sei, in parole: via da Nominatim (al massimo una richiesta ogni 20 s, solo se ti sei mosso di 80 m) e posto del giro vicino
+let DOVE=null,doveT=0;
+function doveTxt(conVicino){if(!io)return"";const a=[];if(DOVE&&km(DOVE,io)<.12&&DOVE.t)a.push(DOVE.t);
+  if(conVicino){let b=null,bd=1e9;for(const p of P){if(p.lat==null||p.altro)continue;const k=km(io,p);if(k<bd){bd=k;b=p}}
+    if(b&&bd<.12)a.push("a "+b.nome);else if(b&&bd<.4)a.push("vicino a "+b.nome)}
+  if(!a.length&&io.acc>150)a.push("posizione imprecisa (circa "+kmTxt(io.acc/1000)+")");
+  return a.join(" · ")}
+async function doveCerca(){if(!io||(DOVE&&km(DOVE,io)<.08))return;const t=Date.now();if(t-doveT<20000)return;doveT=t;const o={lat:io.lat,lng:io.lng};
+  const j=await jget("https://nominatim.openstreetmap.org/reverse?lat="+o.lat.toFixed(5)+"&lon="+o.lng.toFixed(5)+"&format=jsonv2&zoom=17&accept-language=en",6000);
+  if(!j||j.error)return;const ad=j.address||{};const via=ad.road||ad.pedestrian||ad.footway||ad.square||"";const nm=j.name&&j.name!==via&&j.name.length<40?j.name:"";
+  DOVE={lat:o.lat,lng:o.lng,t:[nm,via].filter(Boolean).join(", ")||ad.quarter||ad.suburb||""};mettiDot.u=null;mettiDot()}
 
 // ===== Luoghi: scorri una riga a destra per metterla nel giro, a sinistra per toglierla =====
 let sw=null;
