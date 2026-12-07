@@ -7,7 +7,7 @@
   "lat": 22.324,
   "lng": 114.1713,
   "info": "Il mercato di strada dei residenti di Mong Kok: bancarelle di vestiti, frutta e snack sotto i palazzi. Più autentico del Ladies' Market, qui fanno la spesa gli abitanti.",
-  "come": "<b>Ci sei già.</b> Cammina verso sud su Fa Yuen Street.",
+  "come": "<b>MTR fino a Mong Kok</b> o Prince Edward, poi pochi minuti a piedi.",
   "gm": "Fa Yuen Street Market Mong Kok",
   "modo": "walking",
   "foto": [
@@ -409,8 +409,8 @@
   "lat": 22.4493,
   "lng": 114.0061,
   "info": "L'unica pagoda antica rimasta a Hong Kong, costruita dal clan Tang verso la fine del Trecento. In origine aveva sette piani, oggi tre: gli altri li hanno portati via i tifoni. Dentro c'è il dio degli esami.",
-  "come": "<b>Parti dall'hotel alle 8:15:</b> MTR fino ad Admiralty, linea rossa fino a Mei Foo, poi linea Tuen Ma fino a Tin Shui Wai. Circa 1 ora. Dalla stazione 5 minuti a piedi.",
-  "cons": "Lunedì aperta 9-13 e 14-17, chiusa il martedì. Fonte: Antiquities and Monuments Office.",
+  "come": "<b>MTR fino a Tin Shui Wai</b> (linea Tuen Ma), poi 5 minuti a piedi. Dall'hotel circa 1 ora.",
+  "cons": "Aperta 9-13 e 14-17, chiusa il martedì. Fonte: Antiquities and Monuments Office.",
   "gm": "Tsui Sing Lau Pagoda",
   "modo": "transit",
   "foto": [
@@ -435,7 +435,7 @@
   "cat": "cultura",
   "scheda": [
    "Il nome vuol dire Pagoda delle stelle riunite. Secondo la genealogia del clan Tang di Ping Shan la fece costruire Tang Yin-tung, antenato della settima generazione, durante il regno Hongwu dei Ming (1368-1398). La leggenda racconta che nel 1382 Tang sognò delle stelle che cadevano proprio qui e che un maestro di feng shui gli consigliò di alzarci una pagoda: doveva tenere lontani gli spiriti cattivi del nord, frenare le inondazioni e aiutare i giovani del clan a passare gli esami imperiali. Nei secoli Ming e Qing i Tang ebbero in effetti molti letterati e funzionari. Dal 2001 è monumento dichiarato.",
-   "È esagonale, in mattoni grigi, alta circa 13 metri, e poggia su una terrazza anch'essa esagonale chiusa da un muretto. Secondo i Tang i quattro piani superiori sono crollati in due episodi diversi, probabilmente tifoni. Guarda i cornicioni di mattoni a zig zag che separano i piani e le scritte augurali: in alto c'è scritto Sopra la Via Lattea, al secondo piano Pagoda delle stelle riunite. All'ultimo piano sta la statua di Fui Shing, il dio che decide chi supera gli esami: per secoli gli studenti del villaggio sono venuti qui a chiedergli fortuna.",
+   "È esagonale, in mattoni grigi, alta circa 13 metri, e poggia su una terrazza anch'essa esagonale chiusa da un muretto. Secondo i Tang i quattro piani superiori sono crollati in due episodi diversi, probabilmente tifoni. Guarda i cornicioni di mattoni a zig zag che separano i piani e le scritte augurali: in alto c'è scritto Sopra la Via Lattea, al secondo piano Pagoda delle stelle riunite. All'ultimo piano sta la statua di Fui Shing, il dio che decide chi supera gli esami.",
    "È la prima tappa del Ping Shan Heritage Trail ed è a due passi dall'uscita E della stazione di Tin Shui Wai: conviene partire da qui e proseguire a piedi verso le sale del clan. La visita dura una ventina di minuti. È chiusa il martedì (salvo festivi) e fa una pausa a pranzo, quindi la mattina è il momento giusto. La mappa gratuita del percorso si trova negli uffici turistici dell'HKTB."
   ],
   "wiki": "https://en.wikipedia.org/wiki/Tsui_Sing_Lau_Pagoda",
@@ -452,8 +452,8 @@
   "nome": "Ping Shan Heritage Trail e Tang Ancestral Hall",
   "lat": 22.4451,
   "lng": 114.0082,
-  "info": "Un chilometro a piedi tra i villaggi del clan Tang, che vive qui dal XII secolo: pozzi antichi, santuari, sale di studio. Il cuore è la Tang Ancestral Hall, tre sale e due cortili, ancora usata per le cerimonie del clan, con accanto la Yu Kiu Ancestral Hall.",
-  "come": "<b>A piedi dalla pagoda</b>, seguendo i cartelli del sentiero.",
+  "info": "Circa 1,6 km a piedi tra i villaggi del clan Tang, che vive qui dal XII secolo: pozzi antichi, santuari, sale di studio. Il cuore è la Tang Ancestral Hall, tre sale e due cortili, ancora usata per le cerimonie del clan, con accanto la Yu Kiu Ancestral Hall.",
+  "come": "<b>MTR fino a Tin Shui Wai</b>, poi a piedi lungo il Ping Shan Heritage Trail, che parte dalla pagoda Tsui Sing Lau.",
   "cons": "Le due sale sono aperte ogni giorno 9-13 e 14-17. Fonte: Antiquities and Monuments Office.",
   "gm": "Tang Ancestral Hall Ping Shan",
   "modo": "walking",
@@ -523,8 +523,8 @@
   "cat": "cibo",
   "scheda": [
    "Tai Wing Wah ha aperto nel 1950 a Yuen Long, una cittadina che ha intorno sei villaggi murati, ed è conosciuto per la cucina di quei villaggi, il wai tau choi: piatti rustici e casalinghi, diversi dalla cantonese di città. Lo guida da decenni Leung Man-to, cuoco, autore di libri di cucina e volto televisivo, entrato qui nel 1975 vendendo dolci e prendendo ordinazioni. È stato lui a passare dai grandi banchetti ai piatti per il singolo cliente. Nella Guida Michelin 2026 è ancora Bib Gourmand, il riconoscimento per chi fa mangiare bene a prezzi contenuti.",
-   "Il piatto simbolo è il pollo ai cinque sapori, lasciato in infusione con salsa di soia di prima spremitura, anice stellato, pepe di Sichuan, scorza di mandarino, cannella e cardamomo nero. Poi l'anatra arrosto con pasta di soia fermentata e coriandolo, il cefalo al vapore con limone salato e i vermicelli saltati con gamberetti, vongole e uovo, che nei villaggi rappresentano chi è partito e chi è rimasto. Il piatto più venduto è il più semplice: riso bianco con strutto preso dalle rosticcerie di Yuen Long e salsa di soia. Per chiudere, il pan di Spagna al vapore (ma lai go), che la Michelin mette in cima ai consigli. A mezzogiorno ci sono anche i dim sum.",
-   "La sala è al secondo piano, in rosso e oro, con un'aria d'altri tempi. I piatti alla carta costano più o meno tra 50 e 100 dollari di Hong Kong, quindi in due conviene ordinarne tre o quattro e dividerli. Il locale apre presto la mattina e chiude tardi: arrivando un po' prima di mezzogiorno si evita il pieno del pranzo."
+   "Il piatto simbolo è il pollo ai cinque sapori, lasciato in infusione con salsa di soia di prima spremitura, anice stellato, pepe di Sichuan, scorza di mandarino, cannella e cardamomo nero. Poi l'anatra arrosto con pasta di soia fermentata e coriandolo, il cefalo al vapore con limone salato e i vermicelli saltati con gamberetti, vongole e uovo, un piatto di famiglia: gamberetti e vongole stanno per chi è partito dal villaggio e chi è rimasto. Il piatto più venduto è il più semplice: riso bianco con strutto preso dalle rosticcerie di Yuen Long e salsa di soia. Per chiudere, il pan di Spagna al vapore (ma lai go), che la Michelin mette in cima ai consigli. A mezzogiorno ci sono anche i dim sum.",
+   "La sala è al secondo piano, in rosso e oro, con un'aria d'altri tempi. I piatti alla carta costano più o meno tra 50 e 100 dollari di Hong Kong. Il locale apre presto la mattina e chiude tardi: arrivando un po' prima di mezzogiorno si evita il pieno del pranzo."
   ],
   "fonti": [
    "https://guide.michelin.com/hk/en/hong-kong-region/hong-kong/restaurant/tai-wing-wah",
@@ -584,7 +584,7 @@
   "lng": 114.0764,
   "info": "Residenza costruita nel 1865 per Man Chung-luen, un mandarino del clan Man. È una delle case storiche più decorate di Hong Kong: intagli in legno, ceramiche e stucchi colorati, con dettagli occidentali.",
   "come": "<b>Taxi verde dei New Territories</b> da Kam Tin, circa 15 minuti. I taxi verdi girano solo qui e costano meno di quelli rossi.",
-  "cons": "Lunedì aperta 8-13 e 14-18. Fonte: Antiquities and Monuments Office.",
+  "cons": "Aperta 8-13 e 14-18. Fonte: Antiquities and Monuments Office.",
   "gm": "Tai Fu Tai Mansion San Tin",
   "modo": "driving",
   "foto": [
@@ -609,7 +609,7 @@
   "cat": "cultura",
   "scheda": [
    "Tai Fu Tai fu costruita nel 1865, quarto anno del regno Tongzhi, come casa di Man Chung-luen, ventunesima generazione del clan Man. I Man vengono dal Sichuan, passarono per il Jiangxi e il Guangdong sotto i Song del Sud e si stabilirono a San Tin nel Quattrocento. Man Chung-luen ricevette il titolo di dafu, cioè alto funzionario, da cui il nome della casa. Per l'Antiquities and Monuments Office è un ottimo esempio di dimora della classe dei letterati funzionari del sud della Cina e uno degli edifici storici più decorati di Hong Kong.",
-   "Il corpo centrale ha due sale e tre campate, con stanze laterali intorno al cortile; a est ci sono un salotto e un cortiletto interno, a ovest, oltre un corridoio, la cucina, una stanza e la latrina, considerata la latrina privata meglio conservata dei Nuovi Territori. Guarda i colmi dei tetti della sala d'ingresso e della sala principale e le travi della facciata: le figure di ceramica vengono dalla fornace Man Yu Bik di Shiwan, a Foshan. All'ingresso c'è una tavola d'onore in cinese e mancese concessa dall'imperatore Guangxu ai genitori del proprietario, l'unica di questo tipo rimasta. Nel cortile interno nota le due lunette in stile europeo con le cornici in stucco, un dettaglio occidentale raro in una casa costruita prima dell'arrivo degli inglesi. C'è anche la stanza delle figlie non sposate.",
+   "Il corpo centrale ha due sale e tre campate, con stanze laterali intorno al cortile; a est ci sono un salotto e un cortiletto interno, a ovest, oltre un corridoio, la cucina, una stanza e la latrina, considerata la latrina privata meglio conservata dei Nuovi Territori. Guarda i colmi dei tetti della sala d'ingresso e della sala principale e le fasce sotto la gronda della facciata: le figure di ceramica vengono dalla fornace Man Yu Bik di Shiwan, a Foshan. In casa c'è anche una tavola d'onore in cinese e mancese concessa dall'imperatore Guangxu ai genitori del proprietario, considerata l'unica di questo tipo rimasta. Nel cortile interno nota le due lunette in stile europeo con le cornici in stucco, un tocco occidentale in una casa costruita più di trent'anni prima che gli inglesi prendessero i Nuovi Territori. C'è anche la stanza delle figlie non sposate.",
    "Il restauro completo è finito nel 1988, pagato con donazioni del Jockey Club; la casa è monumento dichiarato dal 1987. È aperta tutti i giorni con pausa a pranzo. Basta mezz'ora: muoviti con calma, non toccare le decorazioni e tieni la voce bassa."
   ],
   "wiki": "https://en.wikipedia.org/wiki/Tai_Fu_Tai_Mansion",
@@ -630,7 +630,7 @@
   "lat": 22.3302,
   "lng": 114.1625,
   "info": "Il quartiere più popolare e autentico di Kowloon: mercati di stoffe, di elettronica usata su Apliu Street e piccoli locali di quartiere. Qui ci vengono gli abitanti, non i turisti.",
-  "come": "<b>Da Tai Fu Tai</b> taxi fino a Sheung Shui, 15 minuti. Poi East Rail fino a Kowloon Tong, linea verde fino a Prince Edward e linea rossa fino a Sham Shui Po. Circa 1 ora.",
+  "come": "<b>MTR fino a Sham Shui Po</b> (linea rossa Tsuen Wan): mercati e locali sono intorno alla stazione.",
   "cons": "Su Pei Ho Street c'è Kung Wo Beancurd Factory, il tofu fatto a mano. Controlla gli orari su Google Maps prima di andare.",
   "gm": "Sham Shui Po MTR Station",
   "modo": "transit",
@@ -650,9 +650,9 @@
   "ar": "misto",
   "cat": "mercati",
   "scheda": [
-   "Sham Shui Po vuol dire molo dell'acqua profonda. È uno dei quartieri più densi e più poveri di Hong Kong, e la sua storia recente comincia con l'incendio di Shek Kip Mei del dicembre 1953, che lasciò senza casa migliaia di persone: qui il governo costruì i primi palazzi popolari. Di quell'epoca resta Mei Ho House, oggi ostello della gioventù con una piccola esposizione sulle case di allora. Ogni via ha ancora un suo mestiere.",
-   "Apliu Street è il mercatino dell'elettronica, nuova e usata: cavi, radio, macchine fotografiche, attrezzi, tutto sulle bancarelle in mezzo alla strada, che dopo mezzogiorno diventa pedonale. Ki Lung Street è la via dei bottoni e delle mercerie, Yu Chau Street quella delle perline, Tai Nan Street quella della pelle. Per cena il quartiere è fatto di locali piccoli ed economici, spesso solo contanti. Kung Wo Beancurd Factory, al 118 di Pei Ho Street, fa il tofu in casa dal 1893: prendi il budino di tofu dolce (dau fu fa), il latte di soia e il tofu fritto. Lau Sum Kee, all'82 di Fuk Wing Street, è un'attività di famiglia arrivata alla terza generazione: la pasta si lavora ancora a mano con una canna di bambù, e il piatto da ordinare sono i noodles con i wonton di gamberi e maiale. Sono entrambi Bib Gourmand Michelin 2026.",
-   "Arrivando verso sera, comincia da Apliu Street, che chiude prima dei ristoranti, poi spostati verso Fuk Wing Street e Pei Ho Street per mangiare. Porta contanti e scarpe comode: è un quartiere da girare a piedi, tra marciapiedi pieni e bancarelle."
+   "Sham Shui Po vuol dire molo dell'acqua profonda. È uno dei quartieri più densi e più poveri di Hong Kong. Nel dicembre 1953 l'incendio di Shek Kip Mei lasciò senza casa migliaia di persone e il governo costruì qui i palazzi di reinsediamento. Di quell'epoca resta Mei Ho House, oggi ostello della gioventù con una piccola esposizione sulle case di allora. Ogni via ha ancora un suo mestiere.",
+   "Apliu Street è il mercatino dell'elettronica, nuova e usata: attrezzi, accessori per la fotografia, gadget e oggetti di seconda mano sulle bancarelle in mezzo alla strada, che dopo mezzogiorno diventa pedonale. Ki Lung Street è la via dei bottoni e delle mercerie, Yu Chau Street quella delle perline, Tai Nan Street quella della pelle. Per cena il quartiere è fatto di locali piccoli ed economici. Kung Wo Beancurd Factory, al 118 di Pei Ho Street, fa il tofu in casa dal 1893: prendi il budino di tofu dolce (dau fu fa), il latte di soia e il tofu fritto. Lau Sum Kee, all'82 di Fuk Wing Street, è un'attività di famiglia arrivata alla terza generazione: la pasta si lavora ancora a mano con una canna di bambù, e il piatto da ordinare sono i noodles con i wonton di gamberi e maiale; qui si paga solo in contanti. Sono entrambi Bib Gourmand Michelin 2026.",
+   "Arrivando verso sera, fai prima il giro di Apliu Street e poi spostati verso Fuk Wing Street e Pei Ho Street per mangiare, senza fare troppo tardi: le bancarelle e Kung Wo non restano aperti fino a notte. Porta contanti e scarpe comode: è un quartiere da girare a piedi."
   ],
   "wiki": "https://en.wikipedia.org/wiki/Sham_Shui_Po",
   "fonti": [
@@ -678,7 +678,7 @@
   "lng": 114.1516,
   "info": "Storica sala da tè cantonese, aperta in città dagli anni '20: i dim sum passano sui carrelli e ognuno prende quello che vuole. Rumorosa, si divide il tavolo con gli sconosciuti. Nel 2026 si è spostata a Sheung Wan.",
   "come": "<b>10 minuti dall'hotel:</b> 249-253 Des Voeux Road Central.",
-  "cons": "Aperta 9-23. Fonte: Time Out Hong Kong. Dall'hotel è comoda prima di partire: se domani mattina vuoi passarci, parti più tardi.",
+  "cons": "Aperta 9-23, a 10 minuti dall'hotel. Fonte: Time Out Hong Kong.",
   "gm": "Lin Heung Lau 249 Des Voeux Road Central Sheung Wan",
   "modo": "walking",
   "foto": [
@@ -697,9 +697,9 @@
   "ar": "dentro",
   "cat": "cibo",
   "scheda": [
-   "Lin Heung nasce nel 1889 come sala da tè a Canton e arriva a Hong Kong negli anni Venti. Il nome viene dalla pasta di semi di loto, usata nei panini dolci e nelle torte della luna della casa. La sede storica di Wellington Street, a Central, compare anche in In the Mood for Love; chiusa nel 2022, ha riaperto nell'aprile 2024 con una nuova gestione e parte del vecchio personale. Nel 2026 l'edificio è destinato a essere ricostruito e la sala da tè si è trasferita: dall'11 maggio è al Tung Ning Building di Des Voeux Road Central, a Sheung Wan, accanto all'uscita B della metro.",
-   "Al primo piano hanno portato i tavoli e le sedie originali, i carrelli dei dim sum, i grandi bollitori e le tazze con il coperchio; il secondo piano è nuovo, con una sala per banchetti. Funziona come prima: nessuno ti accompagna al tavolo, ti siedi dove trovi posto, anche con sconosciuti, e ricevi una scheda. Quando passa un carrello ti alzi, guardi nei cestelli e prendi quello che vuoi; il cameriere timbra la scheda. Il tè si fa nella tazza grande e si beve in quella piccola: per farti riportare acqua calda lascia il coperchio sollevato. Da provare il dai bao, il grande panino al vapore con pollo, funghi e tuorlo d'uovo salato, il siu mai, anche nella versione con fegato di maiale, e il panino alla pasta di semi di loto.",
-   "Vai presto: i dim sum più richiesti finiscono in fretta e la sala si riempie. Non c'è molto inglese, quindi indicare i cestelli è il modo più semplice di ordinare."
+   "Lin Heung nasce nel 1889 come sala da tè a Canton e arriva a Hong Kong negli anni Venti. Il nome viene dalla pasta di semi di loto, usata nei panini dolci e nelle torte della luna della casa. La sala di Wellington Street, a Central, compare anche nel film In the Mood for Love; chiusa nel 2022, ha riaperto nell'aprile 2024 con una nuova gestione e parte del vecchio personale. Nel 2026 ha lasciato Central: dall'11 maggio è al Tung Ning Building di Des Voeux Road Central, a Sheung Wan, accanto all'uscita B della metro.",
+   "Al primo piano hanno portato i tavoli e le sedie originali, i carrelli dei dim sum, i grandi bollitori e le tazze con il coperchio; il secondo piano è nuovo, con una sala per banchetti. Il sistema è quello tradizionale: nessuno ti accompagna al tavolo, ti siedi dove trovi posto, anche con sconosciuti, e ricevi una scheda. Quando passa un carrello ti alzi, guardi nei cestelli e prendi quello che vuoi; il cameriere timbra la scheda. Il tè si fa nella tazza grande e si beve in quella piccola: per farti riportare acqua calda sposta il coperchio della tazza grande. Da provare il dai bao, il grande panino al vapore con pollo, funghi e tuorlo d'uovo salato, il siu mai, anche nella versione con il fegato, e il panino alla pasta di semi di loto.",
+   "Vai presto: i dim sum più richiesti finiscono in fretta e la sala si riempie. Indicare i cestelli è il modo più semplice di ordinare."
   ],
   "wiki": "https://en.wikipedia.org/wiki/Lin_Heung_Tea_House",
   "fonti": [
@@ -741,8 +741,8 @@
   "mezzo": "MTR Wong Tai Sin",
   "cat": "cultura",
   "scheda": [
-   "Wong Tai Sin è la forma divina di Huang Chuping, un eremita taoista del IV secolo nato vicino a Jinhua, nello Zhejiang: pastore a otto anni, secondo la leggenda imparò a trasformare le pietre in pecore ed è venerato come guaritore. Il culto lo portò a Hong Kong nel 1915 Leung Yan-am, che aprì prima un altare a Wan Chai; il tempio qui fu costruito nel 1921 ed è aperto a tutti dal 1956. Lo gestisce l'associazione Sik Sik Yuen, che con le offerte mantiene anche un ambulatorio gratuito. Il motto del tempio dice: quello che chiedi, ottieni.",
-   "Sotto i tetti dorati e le colonne rosse ci sono l'altare principale, la sala dei Tre Santi, dedicata a Lü Dongbin, Guanyin e Guan Yu, e una sala per Confucio: qui convivono taoismo, buddhismo e confucianesimo. La sala di Yue Lao, il dio dei matrimoni, ha riaperto a gennaio 2026 dopo un restauro. Dietro c'è il Good Wish Garden, con laghetti, una cascata e padiglioni tondi, quadrati, ottagonali e a ventaglio, più una copia del muro dei nove draghi di Pechino. Per il kau cim: accendi l'incenso, inginocchiati davanti all'altare, pensa a una domanda e scuoti il cilindro di bambù finché cade un bastoncino. Il numero corrisponde a un foglio con il responso, che gli indovini del piano sotto interpretano a pagamento, alcuni anche in inglese.",
+   "Wong Tai Sin è la forma divina di Huang Chuping, un eremita taoista del IV secolo nato a Lanxi, nella zona di Jinhua, nello Zhejiang: pastore a otto anni, secondo la leggenda imparò a trasformare le pietre in pecore ed è venerato come guaritore. Il culto lo portò a Hong Kong nel 1915 Leung Yan-am, che aprì prima un altare a Wan Chai; il tempio qui fu costruito nel 1921 ed è aperto a tutti dal 1956. Lo gestisce l'associazione Sik Sik Yuen, che mantiene anche un ambulatorio di medicina cinese gratuito per chi ne ha bisogno. Il motto del tempio dice: quello che chiedi, ottieni.",
+   "Sotto i tetti dorati e le colonne rosse ci sono l'altare principale, la sala dei Tre Santi, dedicata a Lü Dongbin, Guanyin e Guan Yu, e una sala per Confucio: qui convivono taoismo, buddhismo e confucianesimo. La sala di Yue Lao, il dio taoista dell'amore e dei matrimoni, ha riaperto a gennaio 2026 dopo un restauro. Dietro c'è il Good Wish Garden, con laghetti, una cascata e padiglioni tondi, quadrati, ottagonali e a ventaglio, più una copia del muro dei nove draghi di Pechino. Per il kau cim: accendi l'incenso, inginocchiati davanti all'altare, pensa a una domanda e scuoti il cilindro di bambù finché cade un bastoncino. Il numero corrisponde a un foglio con il responso, che gli indovini del piano sotto interpretano a pagamento, alcuni anche in inglese.",
    "L'ingresso è libero, al giardino si lascia una piccola offerta. Chiedi il prezzo prima di sederti dall'indovino; in alternativa il numero si può cercare sul sito del tempio, che ha le traduzioni in inglese. I giorni più affollati sono il Capodanno cinese, il compleanno di Wong Tai Sin a settembre e i fine settimana."
   ],
   "wiki": "https://en.wikipedia.org/wiki/Wong_Tai_Sin_Temple_(Hong_Kong)",
@@ -1130,7 +1130,7 @@
   "ora": "1 ora e mezza",
   "info": "La storia della città dalla preistoria a oggi, con ricostruzioni a grandezza naturale: una strada degli anni Trenta con il tram, le case popolari degli anni Settanta, una via al neon. La mostra principale \"Hong Kong Story\" ha riaperto ad aprile 2026 dopo cinque anni di lavori.",
   "come": "<b>MTR fino a Tsim Sha Tsui</b>, poi 10 minuti a piedi su Chatham Road South.",
-  "cons": "Lunedì aperto 10-18; chiuso il martedì. Fonte: LCSD, comunicato del governo del 31/3/2026.",
+  "cons": "Aperto 10-18, chiuso il martedì. Fonte: LCSD.",
   "gm": "Hong Kong Museum of History",
   "modo": "transit",
   "h": [
@@ -1213,7 +1213,7 @@
   "ora": "50 min",
   "info": "Qui c'era la Città Murata di Kowloon, il posto più densamente abitato del mondo, con 33.000 persone in un isolato di palazzi senza regole. Fu demolita nel 1993: oggi è un giardino cinese, con i resti della porta sud e del vecchio yamen.",
   "come": "<b>MTR fino a Sung Wong Toi</b> (linea Tuen Ma), uscita B3, poi 10 minuti a piedi.",
-  "cons": "Il parco è aperto 6:30-23, ingresso libero. La mostra nello yamen chiude verso le 18. Fonte: Time Out, Hong Kong Cheapo.",
+  "cons": "Il parco è aperto 6:30-23, ingresso libero. Lo yamen e le mostre 9-19. Fonte: LCSD.",
   "gm": "Kowloon Walled City Park",
   "modo": "transit",
   "h": [
@@ -1234,7 +1234,7 @@
   "mezzo": "MTR Sung Wong Toi",
   "cat": "cultura",
   "scheda": [
-   "Qui i funzionari imperiali avevano un posto di guardia già nel Quattrocento; tra il 1846 e il 1847 i Qing costruirono una città fortificata con mura di pietra, sei torri e quattro porte. Quando nel 1898 i Nuovi Territori furono dati in affitto agli inglesi, la città murata restò fuori dall'accordo; l'anno dopo gli inglesi cacciarono i funzionari cinesi e nessuno la governò più. Durante l'occupazione giapponese le mura furono smontate per allungare la pista di Kai Tak. Dopo la guerra ci crebbero palazzi senza permessi, alti fino a 13 o 14 piani per il limite degli aerei: nel 1987 un censimento contò circa 33.000 abitanti su 2,6 ettari, con bische, fumerie d'oppio e dentisti senza licenza. La demolizione durò dal 1993 all'aprile 1994; il parco, in stile giardino Jiangnan dei primi Qing, è stato inaugurato il 22 dicembre 1995.",
+   "Il luogo era usato da funzionari imperiali già nel Quattrocento e fu fortificato la prima volta nel 1668; tra il 1846 e il 1847 i Qing costruirono una città fortificata con mura di pietra, sei torri e quattro porte. Quando nel 1898 i Nuovi Territori furono dati in affitto agli inglesi, la città murata restò fuori dall'accordo; l'anno dopo gli inglesi cacciarono i funzionari cinesi e da allora restò di fatto senza governo. Durante l'occupazione giapponese le mura furono smontate per allungare la pista di Kai Tak. Dopo la guerra ci crebbero palazzi senza permessi, alti fino a 13 o 14 piani per il limite degli aerei, con bische, fumerie d'oppio e dentisti senza licenza; nel 1987 un censimento contò circa 33.000 abitanti su 2,6 ettari. La demolizione durò dal 1993 all'aprile 1994; il parco, in stile giardino Jiangnan dei primi Qing, è stato inaugurato il 22 dicembre 1995.",
    "Lo yamen, il vecchio comando militare, è l'unico edificio rimasto: sopra la porta c'è scritto ospizio, perché fu anche una casa per anziani, e davanti ci sono due cannoni del 1802. Vicino all'ingresso sud si vedono le fondamenta della vecchia Porta Sud e le due lapidi di granito ritrovate durante la demolizione, più un modellino in bronzo di un palazzo della città murata. Alcuni vialetti portano i nomi delle vecchie strade, come Guangming. Nel giardino delle quattro stagioni c'è un mosaico di cocci di porcellana e di bottiglie di birra.",
    "Dentro lo yamen c'è fino al 2028 la mostra gratuita Kowloon Walled City: A Cinematic Journey, con i set del film Twilight of the Warriors: Walled In: barbiere, dentista, fabbrica di polpette di pesce e un grande schermo sul tetto con il rumore degli aerei. Entrano al massimo 60 persone alla volta: il biglietto si ritira gratis al banco davanti allo yamen e va preso presto, perché finiscono."
   ],
@@ -1323,8 +1323,8 @@
   "ar": "fuori",
   "cat": "mercati",
   "scheda": [
-   "Fino agli anni Novanta i venditori di uccelli stavano in Hong Lok Street, la Bird Street di Mong Kok. Quando la zona fu demolita per un progetto di riqualificazione, oggi lì c'è il centro commerciale Langham Place, nel 1997 fu costruito questo giardino in Yuen Po Street, con 70 banchi per i commercianti, per conservare quella tradizione. È un giardino in stile cinese diviso in cortili da una serie di portali, a partire dal Portale della luna. Lungo il muro ci sono circa 200 lastre di marmo con uccelli scolpiti, e all'ingresso di Boundary Street un grande rilievo con oltre cento uccelli.",
-   "Il bello sono le persone: uomini per lo più anziani che portano i loro uccelli canori nelle gabbie, le appendono e chiacchierano mentre gli uccelli cantano. Le bancarelle vendono uccelli, mangime e grilli vivi, e gabbie fatte a mano che si possono far intagliare, dipingere o decorare in oro. Il giardino segna il confine est del mercato dei fiori: si esce e si cammina verso ovest lungo Flower Market Road, tra decine di negozi di orchidee, piante grasse, erbe aromatiche e alberelli di agrumi. Poi qualche isolato più a sud c'è Tung Choi Street, la via dei pesci rossi, con le pareti dei negozi coperte di sacchetti di plastica pieni d'acqua, ognuno con il nome del pesce e il prezzo.",
+   "Fino agli anni Novanta i venditori di uccelli stavano in Hong Lok Street, la Bird Street di Mong Kok. Quando la zona fu demolita per un progetto di riqualificazione, oggi lì c'è il complesso di Langham Place, nel 1997 fu costruito questo giardino in Yuen Po Street, con 70 banchi per i commercianti, per conservare quella tradizione. È un giardino in stile cinese diviso in cortili da una serie di portali, a partire dal Portale della luna. Lungo il muro ci sono circa 200 lastre di marmo con uccelli scolpiti, e all'ingresso di Boundary Street un grande rilievo con oltre cento uccelli.",
+   "Il bello sono le persone: uomini per lo più anziani che portano i loro uccelli canori nelle gabbie per mostrarli e chiacchierare tra loro. Le bancarelle vendono uccelli, mangime anche vivo, come i grilli, e gabbie fatte a mano che si possono far intagliare, dipingere o decorare in oro. Il giardino segna il confine est del mercato dei fiori: si esce e si cammina verso ovest lungo Flower Market Road, tra decine di negozi di orchidee, piante grasse, erbe aromatiche e alberelli di agrumi. Poi qualche isolato più a sud c'è Tung Choi Street, la via dei pesci rossi, con le pareti dei negozi coperte di sacchetti di plastica pieni d'acqua, ognuno con il nome del pesce e il prezzo.",
    "Il giardino è gratuito. Vai la mattina presto se vuoi vedere i padroni con gli uccelli; il mercato dei fiori si anima dopo le dieci. Aspettati rumore e un odore forte, e niente flash sui pesci."
   ],
   "wiki": "https://en.wikipedia.org/wiki/Yuen_Po_Street_Bird_Garden",
@@ -1390,7 +1390,7 @@
   "ora": "2 ore",
   "info": "Il museo aperto nel 2022 con i tesori della Città Proibita di Pechino: dipinti, porcellane e oggetti della corte imperiale. Fuori c'è il parco sul mare del West Kowloon, con la vista su Central.",
   "come": "<b>MTR fino a Kowloon</b>, uscita E5, poi 15 minuti a piedi.",
-  "cons": "Lunedì aperto 10-18; chiuso il martedì. Il biglietto si compra online. Fonte: sito ufficiale HKPM.",
+  "cons": "Aperto 10-18, chiuso il martedì. Il biglietto si compra online. Fonte: sito ufficiale HKPM.",
   "gm": "Hong Kong Palace Museum",
   "modo": "transit",
   "h": [
