@@ -2,6 +2,16 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<script>/* solo pagina di prova: gps, ora e js dal frammento dell'indirizzo */(function(){
+let cb=null;const P=()=>new URLSearchParams(location.hash.slice(1));
+function pos(){const g=P().get("gps");if(!g)return null;const[a,b]=g.split(",").map(Number);return{coords:{latitude:a,longitude:b,accuracy:20}}}
+if(pos()){navigator.geolocation.watchPosition=(ok)=>{cb=ok;setTimeout(()=>{const p=pos();if(p)ok(p)},300);return 1};navigator.geolocation.getCurrentPosition=ok=>{const p=pos();if(p)ok(p)};navigator.geolocation.clearWatch=()=>{};
+  if(navigator.permissions){const q=navigator.permissions.query.bind(navigator.permissions);navigator.permissions.query=d=>d&&d.name==="geolocation"?Promise.resolve({state:"granted"}):q(d)}}
+const o=P().get("ora");if(o)window.__ORA=+o;const d=P().get("data");if(d)window.__DATA=d;
+window.__log=[];const oe=console.error;window.addEventListener("error",e=>window.__log.push(String(e.message)));
+addEventListener("hashchange",()=>{const h=P();const p=pos();if(p&&cb)cb(p);if(h.get("ora"))window.__ORA=+h.get("ora");const js=h.get("js");if(js){try{const r=eval(js);document.title="OK "+String(r).slice(0,300)}catch(e){document.title="ERR "+e.message}}});
+})();</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <meta name="theme-color" content="#111">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
