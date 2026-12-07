@@ -469,6 +469,7 @@ html,body{background:#fff}
 #sheet{bottom:auto;top:0}
 #wxPan{inset:auto;top:0;left:0;right:0;height:var(--H,100%)}
 :root{--tbh:calc(50px + env(safe-area-inset-bottom))}
+html:not(.std) #tabbar{top:auto;bottom:0}
 #tabbar{position:fixed;left:0;right:0;top:calc(var(--H,100%) - var(--tbh));height:var(--tbh);z-index:1110;background:#fff;border-top:.5px solid #d8d8d8;display:flex;padding:0 0 env(safe-area-inset-bottom);max-width:720px;margin:0 auto;user-select:none;-webkit-user-select:none;touch-action:none}
 #tabbar button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#8e8e93;padding:5px 0 3px;min-height:50px}
 #tabbar button.on{color:#111}
@@ -536,7 +537,7 @@ html,body{background:#fff}
 <button id="nuova">Nuova versione: tocca per aggiornare</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
-const VER=17;
+const VER=18;
 // link pulito: tolgo dalla barra ogni ?v= o ?_= (i vecchi link funzionano ancora)
 if(location.search)history.replaceState(null,"",location.pathname+location.hash);
 const HOTEL={id:"hotel",lat:22.3000,lng:114.1700,nome:"Hotel Hotel",q:"[indirizzo dell'hotel]"};
@@ -899,9 +900,10 @@ function inquadra(pts,maxZoom){if(!pts.length)return;ultimaVista=[pts,maxZoom];c
 // ===== bottom sheet: basso (chiuso), metà, alto =====
 const sh=$("#sheet"),body=$("#shBody");
 let shStato="basso",shH=0;
+if(navigator.standalone===true)document.documentElement.classList.add("std");
 const standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
 // nella PWA su iOS il viewport puo' essere piu' corto dello schermo (status bar black-translucent): si prende il massimo tra viewport, 100vh e schermo
-function altoSchermo(){let H=window.visualViewport&&visualViewport.scale<1.05?Math.round(visualViewport.height):innerHeight;
+function altoSchermo(){let H=window.visualViewport&&visualViewport.scale<1.05?Math.round(visualViewport.height):innerHeight;if(navigator.standalone!==true&&!campoAttivo())H=Math.min(H,innerHeight,document.documentElement.clientHeight||H);
   if(navigator.standalone===true&&!campoAttivo()){const v=$("#vhProbe").offsetHeight||0;const port=matchMedia("(orientation: portrait)").matches;const sc=port?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);
     H=Math.max(H,v,innerHeight);if(sc&&sc>H&&sc-H<120)H=sc}
   if(altoSchermo.u!==H&&!(window.visualViewport&&innerHeight-visualViewport.height>150)){altoSchermo.u=H;document.documentElement.style.setProperty("--H",H+"px")}return H}
