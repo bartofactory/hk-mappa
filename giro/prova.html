@@ -532,7 +532,7 @@ function inerzia(v0){let v=v0*16,last=performance.now();fermaInerzia();
 function fermaInerzia(){if(inRaf){cancelAnimationFrame(inRaf);inRaf=null}}
 // testa: si trascina sempre (i tocchi senza movimento restano tocchi sui bottoni)
 const head=$("#shHead");let hp=null;
-head.addEventListener("pointerdown",e=>{hp={id:e.pointerId,y:e.clientY,mosso:false};fermaInerzia()});
+head.addEventListener("pointerdown",e=>{if(tr)trFine();hp={id:e.pointerId,y:e.clientY,mosso:false};fermaInerzia()});
 addEventListener("pointermove",e=>{if(!hp||e.pointerId!==hp.id)return;if(!hp.mosso&&Math.abs(e.clientY-hp.y)>6){hp.mosso=true;try{head.setPointerCapture(e.pointerId)}catch(x){}trInizio(hp.y,true)}if(hp.mosso&&tr)trMuovi(e.clientY)});
 function hpFine(e){if(!hp)return;if(hp.mosso&&tr){trFine();head._noclick=performance.now()}hp=null}
 addEventListener("pointerup",hpFine);addEventListener("pointercancel",hpFine);
