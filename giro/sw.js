@@ -1,6 +1,6 @@
 // service worker della pagina giro: offline per pagina, dati, foto, Leaflet e le tile già viste.
 // VER cambia a ogni rilascio: il browser vede un sw.js diverso, lo aggiorna e butta le cache vecchie.
-const VER = 22;
+const VER = 23;
 const C_APP = "giro-app-" + VER, C_IMG = "giro-img-" + VER, C_TILE = "giro-tile";
 const C_GAL = "giro-gal", MAX_GAL = 150;
 const MAX_TILE = 500;
@@ -51,7 +51,7 @@ self.addEventListener("fetch", e => {
     return; // version.json, sw.js, manifest e il resto: solo rete
   }
   if (u.hostname === "unpkg.com") { e.respondWith(cachePrima(req, C_APP)); return; }
-  if (u.hostname === "upload.wikimedia.org") { e.respondWith(cachePrima(req, C_GAL, MAX_GAL)); return; }
+  if (u.hostname === "upload.wikimedia.org" || u.hostname === "thumb.wikimedia.org") { e.respondWith(cachePrima(req, C_GAL, MAX_GAL)); return; }
   if (u.hostname === "tile.openstreetmap.org") { e.respondWith(cachePrima(req, C_TILE, MAX_TILE)); return; }
   // meteo, avvisi, ricerca, Wikipedia: solo rete (la pagina ha le sue copie)
 });
