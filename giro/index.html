@@ -391,6 +391,36 @@ li.xr.fk .tw{color:var(--t2)}
 #nuova{background:#111;color:#fff}
 #toast{background:#111}
 #toast button{background:none;color:#6ea8ff;padding:9px 6px}
+
+/* meteo nella testa e pannello previsioni */
+#zona{display:flex;align-items:flex-start;gap:8px}
+#zona .zt{flex:1;min-width:0}
+#wxBtn{flex:none;position:relative;display:flex;align-items:center;gap:4px;border:0;background:none;padding:4px 2px 4px 8px;min-height:44px;min-width:44px;color:#111;font-size:18px;font-weight:700}
+#wxBtn svg{width:26px;height:26px;color:#333}
+#wxBtn .dot{position:absolute;right:-2px;top:4px;width:9px;height:9px;border-radius:50%;background:#c62828;border:2px solid #fff}
+#wxPan{position:fixed;inset:0;z-index:1400;background:#fff;color:#111;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:env(safe-area-inset-top) 0 calc(20px + env(safe-area-inset-bottom))}
+#wxPan .wxh{position:sticky;top:0;background:#fff;display:flex;align-items:center;gap:6px;padding:8px 10px 8px 4px;border-bottom:1px solid #eee;z-index:2}
+#wxPan .wxh button{flex:none;width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1;color:#111;display:flex;align-items:center;justify-content:center}
+#wxPan .wxh div{min-width:0}#wxPan .wxh b{display:block;font-size:19px;font-weight:800}#wxPan .wxh small{display:block;font-size:13px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wn{display:flex;align-items:center;gap:14px;padding:16px 16px 6px}
+.wn svg{width:52px;height:52px;color:#333;flex:none}
+.wn .t{font-size:44px;font-weight:300;letter-spacing:-1px;line-height:1}
+.wn .d{font-size:15px;color:#444;line-height:1.35}.wn .d b{display:block;color:#111;font-size:17px}
+.wk{display:flex;flex-wrap:wrap;gap:6px 16px;padding:6px 16px 4px;font-size:14px;color:#444}
+.wk span{display:flex;align-items:center;gap:5px}.wk svg{width:17px;height:17px;color:#666}
+.whk{margin:10px 16px 0;border-top:1px solid #eee}
+.whk div{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #eee;font-size:15px;font-weight:600}
+.whk svg{width:20px;height:20px;color:#c62828;flex:none}
+.wl{font-size:12px;font-weight:800;color:#777;text-transform:uppercase;letter-spacing:.5px;padding:18px 16px 6px}
+.wt{width:calc(100% - 20px);margin:0 10px;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.wt th{font-size:11px;font-weight:700;color:#888;text-align:right;padding:4px 3px;white-space:nowrap}
+.wt th svg{width:15px;height:15px;color:#888;vertical-align:-3px}
+.wt td{text-align:right;padding:7px 3px;border-top:1px solid #f0f0f0;white-space:nowrap;color:#333}
+.wt td:first-child,.wt th:first-child{text-align:left}
+.wt td.i{text-align:center;width:28px}.wt td.i svg{width:20px;height:20px;color:#333;vertical-align:middle}
+.wt td b{color:#111}.wt .sep td{font-size:12px;font-weight:800;color:#777;text-transform:uppercase;letter-spacing:.4px;padding-top:12px}
+.wt .ora td{color:#111;font-weight:700}
+.wf{font-size:12px;color:#999;padding:14px 16px 0}
 </style>
 </head>
 <body>
@@ -401,7 +431,7 @@ li.xr.fk .tw{color:var(--t2)}
 <div id="sheet">
   <div id="shHead">
     <div class="grab"></div>
-    <div id="zona"><div id="zNome">Hong Kong</div><div id="zSub">Cerco la tua posizione...</div></div>
+    <div id="zona"><div class="zt"><div id="zNome">Hong Kong</div><div id="zSub">Cerco la tua posizione...</div></div><button id="wxBtn" hidden aria-label="Meteo: previsioni dettagliate"></button></div>
     <div id="hko" hidden></div>
     <div class="tabs"><button data-tab="posti" class="on">Luoghi</button><button data-tab="iti">Itinerario<span id="tabN" hidden></span></button></div>
   </div>
@@ -440,11 +470,12 @@ li.xr.fk .tw{color:var(--t2)}
     </section>
   </div>
 </div>
+<div id="wxPan" hidden role="dialog" aria-modal="true" aria-labelledby="wxT"><div class="wxh"><button id="wxX" aria-label="Chiudi">&lsaquo;</button><div><b id="wxT">Meteo</b><small id="wxS"></small></div></div><div id="wxC"></div></div>
 <div id="toast"><span id="toastT"></span><button id="toastU">Annulla</button></div>
 <button id="nuova">Nuova versione: tocca per aggiornare</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
-const VER=13;
+const VER=14;
 // link pulito: tolgo dalla barra ogni ?v= o ?_= (i vecchi link funzionano ancora)
 if(location.search)history.replaceState(null,"",location.pathname+location.hash);
 const HOTEL={id:"hotel",lat:22.3000,lng:114.1700,nome:"Hotel Hotel",q:"[indirizzo dell'hotel]"};
@@ -479,6 +510,8 @@ const IC={
   goccia:SV('<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>'),
   pioggia:SV('<path d="M7 15a4 4 0 0 1-.5-8A5 5 0 0 1 16 6a3.5 3.5 0 0 1 1 7"/><path d="M8 18l-1 3M12 17l-1 3M16 17l-1 3"/>'),
   fulmine:SV('<path d="M7 14a4 4 0 0 1-.5-8A5 5 0 0 1 16 5a3.5 3.5 0 0 1 1 7"/><path d="M12 12l-2 5h4l-2 5"/>'),
+  parz:SV('<path d="M8 3v1.5M3.5 8H5M4.8 4.8l1 1M12.2 4.8l-1 1"/><path d="M5.6 11a3.5 3.5 0 1 1 6.2-3"/><path d="M9 20a3.5 3.5 0 0 1-.4-7A4.5 4.5 0 0 1 17 12a3 3 0 0 1 .5 8z"/>'),
+  avviso:SV('<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>'),
   nuvola:SV('<path d="M7 18a4.5 4.5 0 0 1-.6-9A5.5 5.5 0 0 1 17 8a4 4 0 0 1 .5 10z"/>'),
   vento:SV('<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7"/>'),
   freddo:SV('<path d="M12 2v20M4 6l16 12M20 6L4 18"/>'),
@@ -549,7 +582,7 @@ function zona(){if(!io)return{n:"Hong Kong",s:gpsNegato?"posizione bloccata":"po
   if(io.acc>500)return{n:bd<2.5?b[0]:area,s:area+" · posizione imprecisa ("+kmTxt(io.acc/1000)+")"};
   if(bd>2.5)return{n:area,s:bd<6?"Hong Kong":"fuori dalle zone della mappa"};
   return{n:b[0],s:area}}
-function renderZona(){const z=zona();$("#zNome").textContent=z.n;let s=z.s;const w=meteoOra();if(w)s+=" · "+w;$("#zSub").textContent=s}
+function renderZona(){const z=zona();$("#zNome").textContent=z.n;$("#zSub").textContent=z.s;renderWxBtn();if(!$("#wxPan").hidden)renderWxPan()}
 
 // ===== meteo: Open-Meteo su 4 punti fissi, avvisi ufficiali HKO =====
 // Soglie (scelte per segnalare solo ciò che cambia la giornata di chi cammina):
@@ -563,18 +596,19 @@ function renderZona(){const z=zona();$("#zNome").textContent=z.n;let s=z.s;const
 const SOGLIE={caldo:31,caldoForte:33,afaT:28,afaDP:24,pioggiaMM:1,pioggiaPP:50,raffEsp:50,raffAltri:65,uv:8,freddo:12};
 const WXP={urb:[22.30,114.17],sud:[22.22,114.21],ntw:[22.45,114.03],cc:[22.21,114.03]};
 const WXV="temperature_2m,relative_humidity_2m,apparent_temperature,dew_point_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,uv_index";
+const WXD="weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_gusts_10m_max,uv_index_max,sunrise,sunset";
 function wxPunto(p){if(p.lng<114.09&&p.lat<22.3)return"cc";if(p.lat>22.39)return"ntw";if(p.lat<22.262)return"sud";return"urb"}
 let WX=null,WXerr=false,HKO=null;
 async function caricaMeteo(forza){
-  const c=LSG("hkgiro7-wx",null);if(!forza&&c&&Date.now()-c.ts<3600e3){WX=c;return}
-  const ks=Object.keys(WXP);const u="https://api.open-meteo.com/v1/forecast?latitude="+ks.map(k=>WXP[k][0]).join(",")+"&longitude="+ks.map(k=>WXP[k][1]).join(",")+"&hourly="+WXV+"&timezone=Asia%2FHong_Kong&past_days=1&forecast_days=3";
+  const c=LSG("hkgiro13-wx",null);if(!forza&&c&&Date.now()-c.ts<3600e3){WX=c;return}
+  const ks=Object.keys(WXP);const u="https://api.open-meteo.com/v1/forecast?latitude="+ks.map(k=>WXP[k][0]).join(",")+"&longitude="+ks.map(k=>WXP[k][1]).join(",")+"&hourly="+WXV+"&daily="+WXD+"&timezone=Asia%2FHong_Kong&past_days=1&forecast_days=5";
   try{const ac=new AbortController();const to=setTimeout(()=>ac.abort(),8000);const r=await fetch(u,{signal:ac.signal});clearTimeout(to);if(!r.ok)throw 0;let j=await r.json();if(!Array.isArray(j))j=[j];
-    const pts={};ks.forEach((k,i)=>{const h=j[i].hourly;const idx={};h.time.forEach((t,n)=>idx[t]=n);pts[k]={h,idx}});
-    WX={ts:Date.now(),pts};WXerr=false;LSS("hkgiro7-wx",WX)}catch(e){if(c){WX=c}else{WX=null;WXerr=true}}}
+    const pts={};ks.forEach((k,i)=>{const h=j[i].hourly;const idx={};h.time.forEach((t,n)=>idx[t]=n);pts[k]={h,idx,d:j[i].daily||null}});
+    WX={ts:Date.now(),pts};WXerr=false;LSS("hkgiro13-wx",WX)}catch(e){if(c){WX=c}else{WX=null;WXerr=true}}}
 async function caricaHKO(){try{const r=await fetch("https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=warnsum&lang=en",{cache:"no-store"});if(!r.ok)return;HKO=await r.json()}catch(e){}renderHKO()}
 const HKOK=["WTCSGNL","WRAIN","WTS","WMSGNL","WCOLD","WHOT","WL","WTMW"];
 function hkoAttivi(){return HKO?Object.keys(HKO).filter(k=>HKOK.includes(k)&&HKO[k]&&HKO[k].actionCode!=="CANCEL"):[]}
-function renderHKO(){const b=$("#hko");const att=hkoAttivi();
+function renderHKO(){if(typeof renderWxBtn==="function"){renderWxBtn();if(!$("#wxPan").hidden)renderWxPan()}const b=$("#hko");const att=hkoAttivi();
   if(!att.length){b.hidden=true;return}
   const nomi=att.map(k=>HKO[k].name||k);const grave=att.some(k=>/TC8|TC9|TC10|WRAINR|WRAINB/.test(HKO[k].code||""));
   b.textContent="Avviso ufficiale HKO: "+nomi.join(", ")+(grave?". Traghetti, musei e parchi possono chiudere: controlla prima di andare.":".");b.hidden=false;
@@ -641,6 +675,50 @@ function meteoOra(){if(!WX)return WXerr?"meteo non disponibile":"";const pt=io?i
   const piove=m=>{const x=wxIn({...pt,ar:"fuori"},m);return x&&problemi({...pt,ar:"fuori"},x).some(z=>z.tipo==="pioggia"||z.tipo==="temporale")};
   if(piove(T))s+=", piove adesso";else{for(let m=Math.ceil(T/60)*60;m<=T+180;m+=60)if(piove(m)){s+=", pioggia dalle "+m2hm(m);break}}
   return s}
+
+// ===== meteo adesso (icona nella testa) e previsioni (pannello) =====
+const WMO=c=>c==null?"":c===0?"Sereno":c===1?"Poco nuvoloso":c===2?"Parzialmente nuvoloso":c===3?"Coperto":c<=48?"Nebbia":c<=55?"Pioviggine":c<=57?"Pioviggine gelata":c===61?"Pioggia debole":c===63?"Pioggia":c===65?"Pioggia forte":c<=67?"Pioggia gelata":c<=77?"Neve":c===80?"Rovesci deboli":c===81?"Rovesci":c===82?"Rovesci forti":c===95?"Temporale":"Temporale con grandine";
+function wxIc(c,notte){if(c==null)return IC.nuvola;if(c>=95)return IC.fulmine;if((c>=51&&c<=67)||(c>=80&&c<=82))return IC.pioggia;if(c>=71&&c<=77)return IC.freddo;if(c<=1)return notte?IC.luna:IC.sole;if(c===2)return notte?IC.nuvola:IC.parz;return IC.nuvola}
+function wxPt(){return io&&km(io,HOTEL)<60?io:HOTEL}
+function wxSerie(){if(!WX||!WX.pts)return null;const pt=WX.pts[wxPunto(wxPt())];return pt||null}
+// è notte a quell'ora "AAAA-MM-GGTHH:00"? (alba e tramonto dai dati giornalieri, altrimenti 6-18)
+function wxNotte(t,d){const g=t.slice(0,10),h=+t.slice(11,13);if(d&&d.time){const i=d.time.indexOf(g);if(i>=0&&d.sunrise&&d.sunset){const a=+d.sunrise[i].slice(11,13),b=+d.sunset[i].slice(11,13);return h<a||h>=b}}return h<6||h>=18}
+function wxAdesso(){const S=wxSerie();if(!S)return null;const i=S.idx[oraWx(adesso())];if(i==null)return null;return{S,i}}
+function renderWxBtn(){const b=$("#wxBtn");const a=wxAdesso();if(!a){b.hidden=true;return}const h=a.S.h,i=a.i;
+  const hk=hkoAttivi();b.innerHTML=wxIc(h.weather_code[i],wxNotte(h.time[i],a.S.d))+"<span>"+Math.round(h.temperature_2m[i])+"°</span>"+(hk.length?'<i class="dot"></i>':"");
+  b.setAttribute("aria-label","Meteo: "+WMO(h.weather_code[i])+", "+Math.round(h.temperature_2m[i])+" gradi"+(hk.length?", avvisi HKO attivi":"")+". Previsioni dettagliate");b.hidden=false}
+const GG=["dom","lun","mar","mer","gio","ven","sab"];
+function ggNome(g,oggi){if(g===oggi)return"Oggi";const dt=new Date(g+"T12:00:00Z"),o=new Date(oggi+"T12:00:00Z");const n=Math.round((dt-o)/864e5);if(n===1)return"Domani";return GG[dt.getUTCDay()]+" "+dt.getUTCDate()}
+const n1=x=>String(Math.round(x*10)/10).replace(".",",");
+function renderWxPan(){const C=$("#wxC");const a=wxAdesso();const z=io?zona().n:"Hotel";$("#wxS").textContent=z;
+  if(!a){C.innerHTML='<div class="wf" style="font-size:15px;color:#666">Meteo non disponibile adesso.</div>';return}
+  const{S,i}=a,h=S.h,d=S.d;const oggi=h.time[i].slice(0,10);
+  let s=`<div class="wn">${wxIc(h.weather_code[i],wxNotte(h.time[i],d))}<span class="t">${Math.round(h.temperature_2m[i])}°</span><span class="d"><b>${esc(WMO(h.weather_code[i]))}</b>percepiti ${Math.round(h.apparent_temperature[i])}°</span></div>`;
+  s+=`<div class="wk"><span>${IC.goccia}umidità ${Math.round(h.relative_humidity_2m[i])}%</span><span>${IC.vento}${Math.round(h.wind_speed_10m[i])} km/h, raffiche ${Math.round(h.wind_gusts_10m[i])}</span><span>${IC.sole}UV ${Math.round(h.uv_index[i])}</span><span>${IC.pioggia}${Math.round(h.precipitation_probability[i]||0)}%${h.precipitation[i]>=.1?" · "+n1(h.precipitation[i])+" mm":""}</span></div>`;
+  const hk=hkoAttivi();if(hk.length)s+=`<div class="whk">${hk.map(k=>`<div>${IC.avviso}<span>${esc(HKO[k].name||k)}</span></div>`).join("")}</div>`;
+  // prossime 24 ore
+  s+=`<div class="wl">Prossime 24 ore</div><table class="wt"><thead><tr><th>Ora</th><th></th><th>°C</th><th>Perc.</th><th>${IC.pioggia}</th><th>mm</th><th>${IC.goccia}</th><th>${IC.vento}</th><th>UV</th></tr></thead><tbody>`;
+  let gPrec=oggi;
+  for(let k=i;k<Math.min(h.time.length,i+25);k++){const t=h.time[k],g=t.slice(0,10);
+    if(g!==gPrec){s+=`<tr class="sep"><td colspan="9">${esc(ggNome(g,oggi))}</td></tr>`;gPrec=g}
+    const pp=Math.round(h.precipitation_probability[k]||0),pr=h.precipitation[k]||0,uv=Math.round(h.uv_index[k]||0),rf=Math.round(h.wind_gusts_10m[k]||0);
+    s+=`<tr${k===i?' class="ora"':""}><td>${k===i?"Ora":+t.slice(11,13)+":00"}</td><td class="i">${wxIc(h.weather_code[k],wxNotte(t,d))}</td><td><b>${Math.round(h.temperature_2m[k])}°</b></td><td>${Math.round(h.apparent_temperature[k])}°</td><td>${pp>=50?"<b>"+pp+"%</b>":pp+"%"}</td><td>${pr>=.1?(pr>=1?"<b>"+n1(pr)+"</b>":n1(pr)):"–"}</td><td>${Math.round(h.relative_humidity_2m[k])}%</td><td>${rf>=50?"<b>"+rf+"</b>":rf}</td><td>${uv>=8?"<b>"+uv+"</b>":uv}</td></tr>`}
+  s+=`</tbody></table>`;
+  // prossimi giorni
+  if(d&&d.time){const rows=d.time.map((g,n)=>[g,n]).filter(([g])=>g>=oggi);
+    if(rows.length){s+=`<div class="wl">Prossimi giorni</div><table class="wt"><thead><tr><th>Giorno</th><th></th><th>Min</th><th>Max</th><th>${IC.pioggia}</th><th>mm</th><th>${IC.vento}</th><th>UV</th></tr></thead><tbody>`;
+      rows.forEach(([g,n])=>{const pp=Math.round(d.precipitation_probability_max[n]||0),pr=d.precipitation_sum[n]||0,rf=Math.round(d.wind_gusts_10m_max[n]||0),uv=Math.round(d.uv_index_max[n]||0);
+        s+=`<tr><td>${esc(ggNome(g,oggi))}</td><td class="i">${wxIc(d.weather_code[n],false)}</td><td>${Math.round(d.temperature_2m_min[n])}°</td><td><b>${Math.round(d.temperature_2m_max[n])}°</b></td><td>${pp>=50?"<b>"+pp+"%</b>":pp+"%"}</td><td>${pr>=.1?(pr>=5?"<b>"+n1(pr)+"</b>":n1(pr)):"–"}</td><td>${rf>=50?"<b>"+rf+"</b>":rf}</td><td>${uv>=8?"<b>"+uv+"</b>":uv}</td></tr>`});
+      s+=`</tbody></table>`}}
+  const ag=new Date(WX.ts);s+=`<div class="wf">Open-Meteo e Osservatorio di Hong Kong, aggiornato alle ${new Intl.DateTimeFormat("it-IT",{timeZone:"Asia/Hong_Kong",hour:"2-digit",minute:"2-digit"}).format(ag)}</div>`;
+  C.innerHTML=s}
+let wxStoria=false;
+function apriWx(){renderWxPan();$("#wxPan").hidden=false;$("#wxPan").scrollTop=0;try{history.pushState({wx:1},"");wxStoria=true}catch(e){wxStoria=false}$("#wxX").focus({preventScroll:true})}
+function chiudiWx(){if($("#wxPan").hidden)return;$("#wxPan").hidden=true;$("#wxBtn").focus({preventScroll:true})}
+$("#wxBtn").addEventListener("click",e=>{e.stopPropagation();apriWx()});
+$("#wxX").onclick=()=>{if(wxStoria&&history.state&&history.state.wx){history.back()}else chiudiWx()};
+window.addEventListener("popstate",()=>{if(!$("#wxPan").hidden){wxStoria=false;chiudiWx()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#wxPan").hidden)$("#wxX").click()});
 
 // ===== quanto conviene adesso =====
 function giudizio(p){
