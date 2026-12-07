@@ -599,6 +599,7 @@ html:not(.std) #tabbar{top:auto;bottom:0}
       <div class="fonti" id="fonti"></div>
     </section>
     <section id="tDett" hidden></section>
+    <section id="tAsk" hidden></section>
     <section id="tProf" hidden></section>
     <section id="tIti" hidden>
       <div id="iTop"></div>
@@ -625,14 +626,14 @@ html:not(.std) #tabbar{top:auto;bottom:0}
     </section>
   </div>
 </div>
-<nav id="tabbar" aria-label="Sezioni"><button data-tab="posti" class="on"><span class="tbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></span><span class="tbl">Luoghi</span></button><button data-tab="iti"><span class="tbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.4"/><circle cx="18" cy="5" r="2.4"/><path d="M8.4 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.6"/></svg><b id="tabN" hidden></b></span><span class="tbl">Itinerario</span></button><button data-tab="prof"><span class="tbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.2-3.6 4.2-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg></span><span class="tbl">Profilo</span></button></nav><div id="vhProbe"></div><div id="bProbe"></div>
+<nav id="tabbar" aria-label="Sezioni"><button data-tab="posti" class="on"><span class="tbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></span><span class="tbl">Luoghi</span></button><button data-tab="iti"><span class="tbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.4"/><circle cx="18" cy="5" r="2.4"/><path d="M8.4 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.6"/></svg><b id="tabN" hidden></b></span><span class="tbl">Itinerario</span></button><button data-tab="ask"><span class="tbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span class="tbl">Ask</span></button><button data-tab="prof"><span class="tbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.2-3.6 4.2-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg></span><span class="tbl">Profilo</span></button></nav><div id="vhProbe"></div><div id="bProbe"></div>
 <div id="wxPan" hidden role="dialog" aria-modal="true" aria-labelledby="wxT"><div class="wxh"><button id="wxX" aria-label="Chiudi">&lsaquo;</button><div><b id="wxT">Meteo</b><small id="wxS"></small></div></div><div id="wxC"></div></div>
 <div id="gal" hidden role="dialog" aria-modal="true" aria-label="Foto"><div class="gh"><button id="galX" aria-label="Chiudi"></button><span class="gn" id="galN"></span></div><div class="gt" id="galT"></div><div class="gf" id="galF"></div></div>
 <div id="toast"><span id="toastT"></span><button id="toastU">Annulla</button></div>
 <button id="nuova">Nuova versione: tocca per aggiornare</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
-const VER=20;
+const VER=21;
 // link pulito: tolgo dalla barra ogni ?v= o ?_= (i vecchi link funzionano ancora)
 if(location.search)history.replaceState(null,"",location.pathname+location.hash);
 const HOTEL={id:"hotel",lat:22.3000,lng:114.1700,nome:"Hotel Hotel",q:"[indirizzo dell'hotel]"};
@@ -739,7 +740,7 @@ function ingLungo(i){if(!i)return"";return i.tipo==="gratis"?"Ingresso gratis":i
 function dataIt(d){const m=String(d||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?(+m[3])+"/"+(+m[2])+"/"+m[1]:""}
 
 // ===== profilo dei gusti: pesa sul giro (categorie, ritmo, quanto camminare, fasce, dove mangiare) =====
-const VX={prof:{sez:"tProf",render:()=>profRender()}};
+const VX={ask:{sez:"tAsk",render:()=>{if(window.askRender)askRender()}},prof:{sez:"tProf",render:()=>profRender()}};
 const PK="hkgiro-profilo";let PROF=LSG(PK,null);
 const FASCE={mattina:[540,780,"Mattina","9-13"],pomeriggio:[780,1080,"Pomeriggio","13-18"],sera:[1080,1380,"Sera","18-23"],notte:[1320,1560,"Notte","22-2"]};
 const CIBO_ST=["hingkee","ssp","temple"],CIBO_LX=["leiyuemun","soho","lkf"];
@@ -2005,5 +2006,6 @@ function galApplica(mv){if(!galZ)return;const z=galZ;
 
 $("#galX").innerHTML=IC.x;
 </script>
+<script src="ask.js?v=21"></script>
 </body>
 </html>
