@@ -489,7 +489,7 @@ html,body{background:#fff}
 #sheet{bottom:auto;top:0}
 #wxPan{inset:auto;top:0;left:0;right:0;height:var(--H,100%)}
 :root{--tbh:calc(50px + env(safe-area-inset-bottom))}
-#tabbar{top:auto!important;bottom:0}html.std #tabbar{top:calc(var(--H,100%) - var(--tbh))!important;bottom:auto}
+#tabbar{top:auto!important;bottom:0}
 #tabbar{position:fixed;left:0;right:0;top:calc(var(--H,100%) - var(--tbh));height:var(--tbh);z-index:1110;background:#fff;border-top:.5px solid #d8d8d8;display:flex;padding:0 0 env(safe-area-inset-bottom);max-width:720px;margin:0 auto;user-select:none;-webkit-user-select:none;touch-action:none}
 #tabbar button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#8e8e93;padding:5px 0 3px;min-height:50px}
 #tabbar button.on{color:#111}
@@ -648,7 +648,7 @@ button,a,[role=button]{-webkit-touch-callout:none}
 <button id="nuova">Nuova versione: tocca per aggiornare</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
-const VER=26;
+const VER=27;
 // link pulito: tolgo dalla barra ogni ?v= o ?_= (i vecchi link funzionano ancora)
 if(location.search)history.replaceState(null,"",location.pathname+location.hash);
 const HOTEL={id:"hotel",lat:22.3000,lng:114.1700,nome:"Hotel Hotel",q:"[indirizzo dell'hotel]"};
@@ -1180,8 +1180,18 @@ const standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").ma
 // nella PWA su iOS il viewport puo' essere piu' corto dello schermo (status bar black-translucent): si prende il massimo tra viewport, 100vh e schermo
 function altoSchermo(){let H=window.visualViewport&&visualViewport.scale<1.05?Math.round(visualViewport.height):innerHeight;if(navigator.standalone!==true&&!campoAttivo())H=Math.min(H,innerHeight,document.documentElement.clientHeight||H);
   if(navigator.standalone===true&&!campoAttivo())H=Math.max(innerHeight,document.documentElement.clientHeight||0);
-  if(navigator.standalone===true&&!campoAttivo()){const S=Math.max(screen.height||0,screen.width||0);if(S>H&&S-H<140&&innerWidth<innerHeight+1)H=S}
   if(altoSchermo.u!==H&&!(window.visualViewport&&innerHeight-visualViewport.height>150)){altoSchermo.u=H;document.documentElement.style.setProperty("--H",H+"px")}return H}
+
+// diagnostica del bordo basso (solo nel Profilo): righe sul bordo del viewport e misure
+(function(){const d=document.createElement("div");d.id="dbgL";d.style.cssText="position:fixed;left:0;right:0;bottom:0;height:0;z-index:99999;pointer-events:none;display:none";
+ d.innerHTML='<div style="position:absolute;left:0;right:0;bottom:0;height:5px;background:#e00"></div><div id="dbgT" style="position:absolute;left:8px;right:8px;bottom:60px;background:#fff;border:1px solid #e00;border-radius:8px;padding:6px 8px;font:11px/1.35 monospace;color:#111;white-space:pre-wrap"></div>';
+ const s2=document.createElement("div");s2.id="dbgS";s2.style.cssText="position:fixed;left:0;width:0;height:0;padding-bottom:env(safe-area-inset-bottom);visibility:hidden";
+ const sc=document.createElement("div");sc.id="dbgB";sc.style.cssText="position:fixed;left:0;right:0;top:calc(100vh - 5px);height:5px;background:#06f;z-index:99999;pointer-events:none;display:none";
+ document.body.append(d,s2,sc);
+ function g(){const on=(typeof tab!=="undefined"&&tab==="prof");d.style.display=sc.style.display=on?"block":"none";if(!on)return;
+  const vv=window.visualViewport;
+  $("#dbgT").textContent=["inner "+innerWidth+"x"+innerHeight,"client "+document.documentElement.clientHeight,"vv "+(vv?Math.round(vv.height)+" sc"+vv.scale:"-"),"screen "+screen.width+"x"+screen.height,"avail "+screen.availHeight,"safeB "+s2.offsetHeight,"std "+navigator.standalone,"dpr "+devicePixelRatio,"tabbar top "+Math.round($("#tabbar").getBoundingClientRect().top)+" h "+$("#tabbar").offsetHeight,"H "+altoSchermo(),"rossa = bottom:0, blu = 100vh"].join("\n")}
+ setInterval(g,600)})();
 function tbH(){return $("#tabbar").offsetHeight||50}
 // dove finisce davvero bottom:0 (su iOS standalone puo' stare sopra il bordo dello schermo)
 function offB(){const r=$("#bProbe").getBoundingClientRect().top;return Math.max(0,altoSchermo()-r)}
