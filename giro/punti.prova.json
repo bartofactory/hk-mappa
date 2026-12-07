@@ -58,7 +58,8 @@
    "https://travel2next.com/shopping-in-hong-kong-mongkok-markets/",
    "https://www.discoverhongkong.com/us/interactive-map/sneakers-street.html",
    "https://wastereduction.gov.hk/en-hk/place/fa-yuen-street-market-fa-yuen-street-municipal-services-building-123a-fa-yuen-street-mong-kok"
-  ]
+  ],
+  "v": 2
  },
  {
   "id": "sneakers",
@@ -119,7 +120,8 @@
    "https://www.discoverhongkong.com/us/interactive-map/sneakers-street.html",
    "https://en.wikipedia.org/wiki/Fa_Yuen_Street",
    "https://travel2next.com/shopping-in-hong-kong-mongkok-markets/"
-  ]
+  ],
+  "v": 1
  },
  {
   "id": "ladies",
@@ -181,7 +183,8 @@
    "https://en.wikipedia.org/wiki/Mong_Kok",
    "https://travel2next.com/shopping-in-hong-kong-mongkok-markets/",
    "https://www.thestandard.com.hk/news/article/330125/Four-arrested-as-customs-seizes-11m-in-counterfeit-goods-from-Ladies-Market"
-  ]
+  ],
+  "v": 2.5
  },
  {
   "id": "tinhau",
@@ -245,7 +248,8 @@
    "https://temples.tungwahcsd.org/tin-hau-temple-yaumatei?_lang=en",
    "https://www.scmp.com/lifestyle/travel-leisure/article/1925189/hong-kongs-best-kept-secrets-tin-hau-temple-yau-ma-tei",
    "https://hongkongfp.com/2018/12/31/video-hong-kong-humans-young-hongkongers-seek-answers-temple-streets-fortune-tellers/"
-  ]
+  ],
+  "v": 1.5
  },
  {
   "id": "temple",
@@ -307,7 +311,15 @@
    "https://www.thestandard.com.hk/news/article/211472/Temple-Street-night-market-shines-spotlight-back-on-hidden-gems-to-attract-not-only-tourists-but-also-locals",
    "https://thestandard.com.hk/section-news/section/47404796/258820/Food-stalls-to-light-up-night-market",
    "https://en.wikipedia.org/wiki/Mido_Cafe"
-  ]
+  ],
+  "pref": [
+   [
+    "19:00",
+    "23:30"
+   ]
+  ],
+  "v": 3,
+  "pasto": true
  },
  {
   "id": "hingkee",
@@ -367,7 +379,14 @@
    "https://guide.michelin.com/hk/en/article/features/claypot-rice-recommendations-michelin-restaurants-chefs-hong-kong-autumn-winter",
    "https://www.zoytotheworld.com/blog/hong-kong-food-trip-hing-kee-restaurant",
    "https://www.thestandard.com.hk/food-and-wine/article/348520/Seventeen-must-try-claypot-rice-spots-in-Hong-Kong-as-cooler-weather-arrives"
-  ]
+  ],
+  "pref": [
+   [
+    "18:00",
+    "21:30"
+   ]
+  ],
+  "v": 2.5
  },
  {
   "id": "mtr",
@@ -448,7 +467,15 @@
    "https://punchdrink.com/articles/hong-kongs-hottest-new-nightclub-7-eleven/",
    "https://shroffed.com/2026/04/24/nightlife2026/",
    "https://www.thestandard.com.hk/hong-kong-news/article/320509/LKF-reports-90pc-New-Years-Eve-bookings-amid-conservative-pricing-strategy"
-  ]
+  ],
+  "pref": [
+   [
+    "21:00",
+    "26:00"
+   ]
+  ],
+  "v": 2,
+  "pasto": true
  },
  {
   "id": "soho",
@@ -509,7 +536,15 @@
    "https://www.discoverhongkong.com/eng/place-to-go/travel.guide-soho.html",
    "https://en.wikipedia.org/wiki/Central%E2%80%93Mid-Levels_escalator_and_walkway_system",
    "https://en.wikipedia.org/wiki/Wyndham_Street"
-  ]
+  ],
+  "pref": [
+   [
+    "20:00",
+    "26:00"
+   ]
+  ],
+  "v": 2,
+  "pasto": true
  },
  {
   "id": "barsyp",
@@ -569,7 +604,14 @@
    "https://www.discoverhongkong.com/hk-eng/interactive-map/ping-pong-gintoneria.html",
    "https://thehoneycombers.com/hong-kong/complete-guide-to-sai-ying-pun/",
    "https://shroffed.com/2026/04/24/nightlife2026/"
-  ]
+  ],
+  "pref": [
+   [
+    "20:30",
+    "25:00"
+   ]
+  ],
+  "v": 1.5
  },
  {
   "id": "rientro",
@@ -783,6 +825,16 @@
    "https://guide.michelin.com/hk/en/article/features/walled-village-poon-choi-disappearing-tradition-hong-kong",
    "https://guide.michelin.com/hk/en/article/michelin-guide-ceremony/hong-kong-macau-full-list",
    "https://www.yonder.fr/cityguides/hong-kong/restaurants/tai-wing-wah"
+  ],
+  "pref": [
+   [
+    "11:30",
+    "14:30"
+   ],
+   [
+    "18:00",
+    "21:00"
+   ]
   ]
  },
  {
@@ -979,7 +1031,15 @@
    "https://www.scmp.com/news/hong-kong/society/article/3364167/bead-streets-fraying-legacy-craft-hub-faces-uncertain-future-shops-bow-out",
    "https://www.timeout.com/hong-kong/news/sham-shui-pos-iconic-fabric-market-is-closing-at-end-of-january-011823",
    "https://www.timeout.com/hong-kong/restaurants/kwan-kee-store"
-  ]
+  ],
+  "pref": [
+   [
+    "17:30",
+    "21:30"
+   ]
+  ],
+  "v": 1.8,
+  "pasto": true
  },
  {
   "id": "linheung",
@@ -1041,7 +1101,14 @@
    "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/05/11/teahouses-dim-sum-raves-aimed-at-reviving-hong-kongs-appeal-for-the-younger-generation",
    "https://www.afoodieworld.com/?p=103825",
    "https://www.frommers.com/destinations/hong-kong/restaurants/lin-heung-tea-house"
-  ]
+  ],
+  "pref": [
+   [
+    "08:00",
+    "14:30"
+   ]
+  ],
+  "v": 2.5
  },
  {
   "id": "wts",
@@ -1105,7 +1172,8 @@
    "https://www.frommers.com/destinations/hong-kong/attractions/wong-tai-sin",
    "https://www.lonelyplanet.com/pois/364221",
    "https://www.chinadailyhk.com/article/628065"
-  ]
+  ],
+  "v": 2.5
  },
  {
   "id": "apliu",
@@ -1166,7 +1234,8 @@
    "https://www.scmp.com/magazines/hk-magazine/article/2035849/second-hand-goods-apliu-street-sham-shui-po",
    "https://www.discoverhongkong.com/in/explore/neighbourhoods/sham-shui-po/uncovering-hidden-gems.html",
    "https://www.emsd.gov.hk/en/electricity_safety/publications/guidance_notes_guidelines/outline_of_electrical_products_safety_regulation/index.html"
-  ]
+  ],
+  "v": 1.2
  },
  {
   "id": "tram",
@@ -1225,7 +1294,8 @@
    "https://www.lonelyplanet.com/points-of-interest/chun-yeung-street-market/1336417",
    "https://www.nextstophongkong.com/trams/",
    "https://hktramways.com/en/notice-to-passengers"
-  ]
+  ],
+  "v": 3
  },
  {
   "id": "starferry",
@@ -1293,7 +1363,14 @@
    "https://www.starferry.com.hk/en/service",
    "https://en.wikipedia.org/wiki/Star_Ferry",
    "https://www.chinadailyhk.com/article/641486"
-  ]
+  ],
+  "pref": [
+   [
+    "16:30",
+    "22:30"
+   ]
+  ],
+  "v": 3
  },
  {
   "id": "taikwun",
@@ -1353,7 +1430,8 @@
    "https://en.wikipedia.org/wiki/Tai_Kwun",
    "https://www.cathaypacific.com/cx/en_HK/inspiration/hong-kong/8-great-finds-tai-kwun-hong-kongs-new-art-heritage-space.html",
    "https://www.localiiz.com/post/inside-tai-kwun-centre-for-heritage-arts-culture"
-  ]
+  ],
+  "v": 2.5
  },
  {
   "id": "pmq",
@@ -1412,7 +1490,8 @@
    "https://en.wikipedia.org/wiki/PMQ_(Hong_Kong)",
    "https://www.cathaypacific.com/cx/en_IN/inspiration/hong-kong/pmq-hong-kongs-creative-arts-dining-hub.html",
    "https://www.pmq.org.hk/"
-  ]
+  ],
+  "v": 1.5
  },
  {
   "id": "graham",
@@ -1472,7 +1551,8 @@
    "https://www.lonelyplanet.com/points-of-interest/graham-street-market/1337389",
    "https://www.devb.gov.hk/filemanager/en/content_1044/20190728_06.html",
    "https://www.misstamchiak.com/sing-heung-yuen-hong-kong/"
-  ]
+  ],
+  "v": 1.5
  },
  {
   "id": "seafood",
@@ -1537,7 +1617,8 @@
    "https://hongkongcheapo.com/place/dried-seafood-street",
    "https://www.cathaypacific.com/cx/en_IE/inspiration/hong-kong/sheung-wan-guide.html",
    "https://en.wikipedia.org/wiki/Nam_Pak_Hong"
-  ]
+  ],
+  "v": 2
  },
  {
   "id": "hkpark",
@@ -1599,7 +1680,8 @@
    "https://hkp.lcsd.gov.hk/en/facilities/vantage-point",
    "https://en.wikipedia.org/wiki/Flagstaff_House,_Hong_Kong",
    "https://hk.art.museum/en/web/ma/mt-permanent-exhibition.html"
-  ]
+  ],
+  "v": 1.5
  },
  {
   "id": "bluehouse",
@@ -1659,7 +1741,8 @@
    "https://www.devb.gov.hk/en/home/my_blog/index_id_375.html",
    "https://www.vivabluehouse.hk/en/",
    "https://en.wikipedia.org/wiki/Wan_Chai_Pak_Tai_Temple"
-  ]
+  ],
+  "v": 1.5
  },
  {
   "id": "storia",
@@ -1719,7 +1802,8 @@
    "https://www.info.gov.hk/gia/general/202603/31/P2026033100465.htm",
    "https://www.thestandard.com.hk/news/article/328102/Hong-Kong-Story-exhibition-at-Museum-of-History-to-reopen-April-1",
    "https://en.wikipedia.org/wiki/Hong_Kong_Museum_of_History"
-  ]
+  ],
+  "v": 1.8
  },
  {
   "id": "tstprom",
@@ -1782,7 +1866,14 @@
    "https://en.wikipedia.org/wiki/Avenue_of_Stars,_Hong_Kong",
    "https://en.wikipedia.org/wiki/Hong_Kong_Museum_of_Art",
    "https://www.thestandard.com.hk/explorer/article/348872/WinterFest-lights-up-five-top-photo-spots"
-  ]
+  ],
+  "pref": [
+   [
+    "17:30",
+    "22:30"
+   ]
+  ],
+  "v": 2.5
  },
  {
   "id": "kwcp",
@@ -1849,7 +1940,8 @@
    "https://en.wikipedia.org/wiki/Kowloon_Walled_City",
    "https://www.thestandard.com.hk/arts-and-culture/article/303143/Hong-Kongs-iconic-Walled-City-lives-again-in-new-film-exhibition",
    "https://www.news.gov.hk/eng/2025/05/20250523/20250523_180145_576.html"
-  ]
+  ],
+  "v": 1.5
  },
  {
   "id": "chilin",
@@ -1918,7 +2010,8 @@
    "https://www.lcsd.gov.hk/en/parks/nlg/index.html",
    "https://www.info.gov.hk/gia/general/200611/10/P200611100285.htm",
    "https://thehoneycombers.com/hong-kong/chi-lin-nunnery-nan-lian-garden/"
-  ]
+  ],
+  "v": 2
  },
  {
   "id": "uccelli",
@@ -1981,7 +2074,8 @@
    "https://thehoneycombers.com/hong-kong/guide-to-flower-market/",
    "https://en.wikipedia.org/wiki/Tung_Choi_Street",
    "https://www.discoverhongkong.com/ca/interactive-map/goldfish-market.html"
-  ]
+  ],
+  "v": 2
  },
  {
   "id": "leiyuemun",
@@ -2046,7 +2140,14 @@
    "https://www.tourism.gov.hk/LYMProject/en/ip5.html",
    "https://www.discoverhongkong.com/eng/neighbourhoods/lei-yue-mun-waterfront.html",
    "https://thehoneycombers.com/hong-kong/lei-yue-mun-fishing-village-hong-kong-seafood/"
-  ]
+  ],
+  "pref": [
+   [
+    "18:00",
+    "21:00"
+   ]
+  ],
+  "v": 1.5
  },
  {
   "id": "palace",
@@ -2110,7 +2211,8 @@
    "https://www.hkpm.org.hk/en/about/the-building",
    "https://www.hkpm.org.hk/en/exhibition",
    "https://www.hkpm.org.hk/en/about/press-release/hong-kong-palace-museum-unveils-exciting-2026-exhibition-lineup-with-nine-new-exhibitions-showcasing-chinese-treasures-and-world-art-masterpieces"
-  ]
+  ],
+  "v": 2
  },
  {
   "id": "stanley",
@@ -2171,7 +2273,8 @@
    "https://en.wikipedia.org/wiki/Murray_House",
    "https://en.wikipedia.org/wiki/Blake_Pier_at_Stanley",
    "https://www.discoverhongkong.com/eng/place-to-go/travel.guide-stanley-market.html"
-  ]
+  ],
+  "v": 1.5
  },
  {
   "id": "aberdeen",
@@ -2235,7 +2338,14 @@
    "https://www.afar.com/places/sampan-docks-hong-kong",
    "https://www.discoverhongkong.com/eng/place-to-go/travel.guide-aberdeen-harbour.html",
    "https://www.discoverhongkong.com/eng/place-to-go/travel.guide-aberdeen-promenade.html"
-  ]
+  ],
+  "pref": [
+   [
+    "09:00",
+    "17:15"
+   ]
+  ],
+  "v": 2
  },
  {
   "id": "dragon",
@@ -2299,7 +2409,8 @@
    "https://www.afcd.gov.hk/english/country/cou_vis/cou_vis_cou/cou_vis_cou_so/cou_vis_cou_so.html",
    "https://www.lcsd.gov.hk/en/healthy/hiking/road_sky/road_sky1.html",
    "https://www.hiking.gov.hk/news"
-  ]
+  ],
+  "v": 1.8
  },
  {
   "id": "ktown",
@@ -2361,7 +2472,14 @@
    "https://en.wikipedia.org/wiki/Western_District_Public_Cargo_Working_Area",
    "https://www.hfc.org.hk/en/hss/belcher-bay-promenade-kennedy-town",
    "https://www.discoverhongkong.com/eng/neighbourhoods/central-and-western-district/how-to-spend-your-day-in-kennedy-town.html"
-  ]
+  ],
+  "pref": [
+   [
+    "17:00",
+    "18:00"
+   ]
+  ],
+  "v": 2
  },
  {
   "id": "cheungchau",
@@ -2429,6 +2547,7 @@
    "https://en.wikipedia.org/wiki/Kam_Wing_Tai_Fish_Balls",
    "https://en.wikipedia.org/wiki/Cheung_Chau_Bun_Festival",
    "https://en.wikipedia.org/wiki/Yuk_Hui_Temple"
-  ]
+  ],
+  "v": 1.8
  }
 ]
