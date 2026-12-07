@@ -172,7 +172,7 @@
   "lng": 114.17,
   "info": "Il mercato notturno più famoso di Hong Kong: bancarelle sotto le luci, dai gadget all'elettronica, e i tavolini all'aperto dei piatti di strada. Percorrilo da nord verso sud, fino a Jordan.",
   "come": "<b>Comincia</b> subito a sud del Tin Hau Temple.",
-  "cons": "Le bancarelle del cibo stanno tra Jordan Road e Nanking Street e chiudono alle 23. Fonte: Time Out Hong Kong.",
+  "cons": "Le bancarelle del cibo stanno tra Jordan Road e Nanking Street e chiudono alle 23.",
   "gm": "Temple Street Night Market",
   "modo": "walking",
   "foto": [
@@ -214,7 +214,7 @@
   "lng": 114.1712,
   "info": "Il riso cotto nella pentola di terracotta sul fuoco, con la crosta croccante sul fondo: lap cheong (salsiccia cantonese), pollo o costine. Famosa anche la frittata di ostriche.",
   "come": "<b>Accanto al Tin Hau Temple</b>, all'angolo con Wing Sing Lane.",
-  "cons": "Sulla stessa via ci sono imitazioni: cerca l'insegna 興記. Aperto la sera fino a mezzanotte circa. Fonte: Zoy to the World, Autoreserve.",
+  "cons": "Sulla stessa via ci sono imitazioni: cerca l'insegna 興記. Aperto la sera fino a mezzanotte circa.",
   "gm": "Hing Kee Restaurant Temple Street Yau Ma Tei",
   "modo": "walking",
   "foto": [
@@ -410,7 +410,7 @@
   "lng": 114.0061,
   "info": "L'unica pagoda antica rimasta a Hong Kong, costruita dal clan Tang verso la fine del Trecento. In origine aveva sette piani, oggi tre: gli altri li hanno portati via i tifoni. Dentro c'è il dio degli esami.",
   "come": "<b>MTR fino a Tin Shui Wai</b> (linea Tuen Ma), poi 5 minuti a piedi. Dall'hotel circa 1 ora.",
-  "cons": "Aperta 9-13 e 14-17, chiusa il martedì. Fonte: Antiquities and Monuments Office.",
+  "cons": "Aperta 9-13 e 14-17, chiusa il martedì.",
   "gm": "Tsui Sing Lau Pagoda",
   "modo": "transit",
   "foto": [
@@ -454,7 +454,7 @@
   "lng": 114.0082,
   "info": "Circa 1,6 km a piedi tra i villaggi del clan Tang, che vive qui dal XII secolo: pozzi antichi, santuari, sale di studio. Il cuore è la Tang Ancestral Hall, tre sale e due cortili, ancora usata per le cerimonie del clan, con accanto la Yu Kiu Ancestral Hall.",
   "come": "<b>MTR fino a Tin Shui Wai</b>, poi a piedi lungo il Ping Shan Heritage Trail, che parte dalla pagoda Tsui Sing Lau.",
-  "cons": "Le due sale sono aperte ogni giorno 9-13 e 14-17. Fonte: Antiquities and Monuments Office.",
+  "cons": "Le due sale sono aperte ogni giorno 9-13 e 14-17.",
   "gm": "Tang Ancestral Hall Ping Shan",
   "modo": "walking",
   "foto": [
@@ -502,7 +502,7 @@
   "lng": 114.0285,
   "info": "Ristorante cantonese storico, segnalato come Bib Gourmand dalla Michelin, che cucina i piatti dei villaggi murati: il pollo ai cinque sapori, l'anatra arrosto con pasta di soia, il pesce con limone salato. A mezzogiorno anche dim sum.",
   "come": "<b>MTR Tuen Ma</b> da Tin Shui Wai a Yuen Long, 2 fermate, poi 5 minuti a piedi. Indirizzo: 2/F, 2-6 On Ning Road.",
-  "cons": "Aperto ogni giorno 7-22. Fonte: Guida Michelin.",
+  "cons": "Aperto ogni giorno 7-22.",
   "gm": "Tai Wing Wah Restaurant Yuen Long On Ning Road",
   "modo": "transit",
   "foto": [
@@ -543,7 +543,7 @@
   "lng": 114.064,
   "info": "Villaggio del clan Tang circondato da mura di mattoni, torri d'angolo e un fossato, ancora abitato. Nel 1899 il clan resistette agli inglesi; le porte di ferro furono portate in Irlanda e restituite nel 1925.",
   "come": "<b>MTR Tuen Ma</b> da Yuen Long a Kam Sheung Road, 1 fermata, poi 10 minuti a piedi.",
-  "cons": "È un villaggio abitato: si lascia una piccola offerta all'ingresso e non si fotografa dentro le case. Fonte: Trip.com, Visit Our China.",
+  "cons": "È un villaggio abitato: si lascia una piccola offerta all'ingresso e non si fotografa dentro le case.",
   "gm": "Kat Hing Wai Kam Tin",
   "modo": "transit",
   "foto": [
@@ -584,7 +584,7 @@
   "lng": 114.0764,
   "info": "Residenza costruita nel 1865 per Man Chung-luen, un mandarino del clan Man. È una delle case storiche più decorate di Hong Kong: intagli in legno, ceramiche e stucchi colorati, con dettagli occidentali.",
   "come": "<b>Taxi verde dei New Territories</b> da Kam Tin, circa 15 minuti. I taxi verdi girano solo qui e costano meno di quelli rossi.",
-  "cons": "Aperta 8-13 e 14-18. Fonte: Antiquities and Monuments Office.",
+  "cons": "Aperta 8-13 e 14-18.",
   "gm": "Tai Fu Tai Mansion San Tin",
   "modo": "driving",
   "foto": [
@@ -678,7 +678,7 @@
   "lng": 114.1516,
   "info": "Storica sala da tè cantonese, aperta in città dagli anni '20: i dim sum passano sui carrelli e ognuno prende quello che vuole. Rumorosa, si divide il tavolo con gli sconosciuti. Nel 2026 si è spostata a Sheung Wan.",
   "come": "<b>10 minuti dall'hotel:</b> 249-253 Des Voeux Road Central.",
-  "cons": "Aperta 9-23, a 10 minuti dall'hotel. Fonte: Time Out Hong Kong.",
+  "cons": "Aperta 9-23, a 10 minuti dall'hotel.",
   "gm": "Lin Heung Lau 249 Des Voeux Road Central Sheung Wan",
   "modo": "walking",
   "foto": [
@@ -721,7 +721,7 @@
   "lng": 114.1936,
   "info": "Il tempio taoista più frequentato di Hong Kong. La gente scuote i bastoncini della fortuna (kau cim) finché ne cade uno, e poi se lo fa interpretare.",
   "come": "<b>MTR</b> fino a Wong Tai Sin, uscita B2, poi 2 minuti a piedi.",
-  "cons": "Aperto ogni giorno dalle 7 alle 17:30 circa. Fonte: Time Out Hong Kong.",
+  "cons": "Aperto ogni giorno dalle 7 alle 17:30 circa.",
   "gm": "Wong Tai Sin Temple",
   "modo": "transit",
   "foto": [
@@ -857,7 +857,7 @@
    ]
   ],
   "dur": 30,
-  "cons": "Lo spettacolo di luci Symphony of Lights non c'è più: è finito il 18 novembre 2026. Fino al 5 gennaio sul lungomare di Tsim Sha Tsui c'è il Winter Wonderland con le luci di Natale. Fonte: The Standard, SCMP.",
+  "cons": "Si paga con la Octopus o in contanti; il ponte superiore costa poco di più e ha la vista migliore.",
   "altro": {
    "lat": 22.2935,
    "lng": 114.168,
@@ -889,7 +889,7 @@
   "ora": "1 ora",
   "info": "La stazione di polizia centrale, il tribunale e la prigione Victoria dell'epoca coloniale, costruiti dal 1841 e riaperti nel 2018 come centro di cultura. Si gira tra le celle, il cortile della parata e gli edifici in mattoni, con bar e ristoranti.",
   "come": "<b>Dall'hotel</b> 10 minuti di taxi o 25 minuti a piedi lungo Hollywood Road. Ingresso da Hollywood Road o dalla Mid-Levels Escalator.",
-  "cons": "Il complesso è aperto ogni giorno 8-23 e l'ingresso è libero. Le gallerie d'arte (JC Contemporary) il lunedì sono chiuse. Fonte: Klook, Ocula.",
+  "cons": "Il complesso è aperto ogni giorno 8-23 e l'ingresso è libero. Le gallerie d'arte (JC Contemporary) il lunedì sono chiuse.",
   "gm": "Tai Kwun 10 Hollywood Road",
   "modo": "walking",
   "h": [
@@ -928,7 +928,7 @@
   "ora": "45 min",
   "info": "Sul sito della prima scuola pubblica di Hong Kong, nel 1951 furono costruiti gli alloggi per gli agenti sposati. Oggi i vecchi appartamenti sono botteghe di designer locali, con oggetti fatti a mano che non trovi altrove.",
   "come": "<b>5 minuti a piedi da Tai Kwun</b>, su Aberdeen Street, all'angolo con Hollywood Road.",
-  "cons": "Negozi e studi 12-19, bar e ristoranti 9-23. Fonte: sito ufficiale PMQ.",
+  "cons": "Negozi e studi 12-19, bar e ristoranti 9-23.",
   "gm": "PMQ 35 Aberdeen Street Central",
   "modo": "walking",
   "h": [
@@ -967,7 +967,7 @@
   "ora": "20 min",
   "info": "Il mercato di strada più antico di Hong Kong, attivo dalla metà dell'Ottocento: banchi di frutta, verdura, tofu e pesce lungo una via in salita, tra i grattacieli di Central.",
   "come": "<b>3 minuti a piedi da PMQ</b>, scendendo verso Queen's Road Central.",
-  "cons": "Si vede meglio la mattina, quando i banchi sono pieni. Gli orari sono indicativi, controllali su Google Maps. Fonte: Discover Hong Kong.",
+  "cons": "Si vede meglio la mattina, quando i banchi sono pieni. Gli orari sono indicativi, controllali su Google Maps.",
   "gm": "Graham Street Market Central",
   "modo": "walking",
   "h": [
@@ -1007,7 +1007,7 @@
   "ora": "30 min",
   "info": "Tra Des Voeux Road West, Ko Shing Street e Wing Lok Street, i negozi all'ingrosso vendono pesce, funghi, nidi di rondine e erbe della medicina cinese, come cento anni fa. A pochi passi dall'hotel.",
   "come": "<b>A piedi</b> lungo Des Voeux Road West.",
-  "cons": "Il Western Market, l'edificio in mattoni rossi qui vicino, è chiuso per restauro fino al 2028: si vede solo da fuori. Fonte: Urban Renewal Authority, Time Out.",
+  "cons": "Il Western Market, l'edificio in mattoni rossi qui vicino, è chiuso per restauro fino al 2028: si vede solo da fuori.",
   "gm": "Ko Shing Street Sheung Wan",
   "modo": "walking",
   "h": [
@@ -1047,7 +1047,7 @@
   "ora": "1 ora",
   "info": "Un parco tra i grattacieli con una grande voliera e laghetti. Dentro c'è la Flagstaff House del 1846, l'edificio coloniale più antico rimasto, che oggi è il museo delle teiere e del tè cinese.",
   "come": "<b>MTR fino ad Admiralty</b>, uscita C1, poi 5 minuti a piedi in salita.",
-  "cons": "Il museo è aperto 10-18, chiuso il martedì, ingresso libero; la K.S. Lo Gallery (ceramiche e sigilli) è chiusa per lavori fino a marzo 2027. Fonte: Hong Kong Museum of Art (LCSD).",
+  "cons": "Il museo è aperto 10-18, chiuso il martedì, ingresso libero; la K.S. Lo Gallery (ceramiche e sigilli) è chiusa per lavori fino a marzo 2027.",
   "gm": "Flagstaff House Museum of Tea Ware",
   "modo": "transit",
   "h": [
@@ -1089,7 +1089,7 @@
   "ora": "45 min",
   "info": "Una casa a ringhiera degli anni '20, dipinta di blu, ancora abitata: al piano terra c'è la Hong Kong House of Stories, un piccolo museo della vita del quartiere. A due minuti c'è il Pak Tai Temple del 1863.",
   "come": "<b>Tram fino a Wan Chai</b> o MTR Wan Chai, uscita A3, poi 10 minuti a piedi su Stone Nullah Lane.",
-  "cons": "House of Stories 10-18, chiusa il mercoledì, ingresso libero. Fonte: sito Blue House, Time Out.",
+  "cons": "House of Stories 10-18, chiusa il mercoledì, ingresso libero.",
   "gm": "Blue House 72A Stone Nullah Lane Wan Chai",
   "modo": "transit",
   "h": [
@@ -1130,7 +1130,7 @@
   "ora": "1 ora e mezza",
   "info": "La storia della città dalla preistoria a oggi, con ricostruzioni a grandezza naturale: una strada degli anni Trenta con il tram, le case popolari degli anni Settanta, una via al neon. La mostra principale \"Hong Kong Story\" ha riaperto ad aprile 2026 dopo cinque anni di lavori.",
   "come": "<b>MTR fino a Tsim Sha Tsui</b>, poi 10 minuti a piedi su Chatham Road South.",
-  "cons": "Aperto 10-18, chiuso il martedì. Fonte: LCSD.",
+  "cons": "Aperto 10-18, chiuso il martedì.",
   "gm": "Hong Kong Museum of History",
   "modo": "transit",
   "h": [
@@ -1170,7 +1170,7 @@
   "ora": "45 min, meglio di sera",
   "info": "La torre dell'orologio del 1915 è quello che resta della vecchia stazione dei treni per Canton. Da qui parte la passeggiata sul porto, con la vista più famosa dello skyline dell'isola.",
   "come": "<b>Scendi dallo Star Ferry</b> a Tsim Sha Tsui: la torre è davanti al molo.",
-  "cons": "Fino al 5 gennaio c'è il Winter Wonderland con le luci di Natale intorno al Cultural Centre. Lo spettacolo Symphony of Lights è finito il 18/11/2026. Fonte: Discover Hong Kong, The Standard.",
+  "cons": "La sera il lungomare è il punto migliore per vedere lo skyline illuminato dell'isola.",
   "gm": "Tsim Sha Tsui Clock Tower",
   "modo": "transit",
   "h": [
@@ -1213,7 +1213,7 @@
   "ora": "50 min",
   "info": "Qui c'era la Città Murata di Kowloon, il posto più densamente abitato del mondo, con 33.000 persone in un isolato di palazzi senza regole. Fu demolita nel 1993: oggi è un giardino cinese, con i resti della porta sud e del vecchio yamen.",
   "come": "<b>MTR fino a Sung Wong Toi</b> (linea Tuen Ma), uscita B3, poi 10 minuti a piedi.",
-  "cons": "Il parco è aperto 6:30-23, ingresso libero. Lo yamen e le mostre 9-19. Fonte: LCSD.",
+  "cons": "Il parco è aperto 6:30-23, ingresso libero. Lo yamen e le mostre 9-19.",
   "gm": "Kowloon Walled City Park",
   "modo": "transit",
   "h": [
@@ -1259,7 +1259,7 @@
   "ora": "1 ora e 15",
   "info": "Un monastero buddista ricostruito nel 1998 come quelli della dinastia Tang, tutto in legno e senza un chiodo, e accanto un giardino classico con il padiglione dorato, i laghetti e i pini.",
   "come": "<b>MTR fino a Diamond Hill</b>, uscita C2, poi 5 minuti a piedi.",
-  "cons": "Monastero 9-16:30, giardino 7-21, ingresso libero. Si abbina bene con Wong Tai Sin, a una fermata. Fonte: sito ufficiale Chi Lin, Time Out.",
+  "cons": "Monastero 9-16:30, giardino 7-21, ingresso libero. Si abbina bene con Wong Tai Sin, a una fermata.",
   "gm": "Chi Lin Nunnery",
   "modo": "transit",
   "h": [
@@ -1303,7 +1303,7 @@
   "ora": "45 min",
   "info": "Tre mercati in fila a Mong Kok: il giardino degli uccelli, dove gli anziani portano a passeggio i canarini nelle gabbie di bambù, la via dei fiori e la via dei pesci rossi, con i sacchetti appesi fuori dai negozi.",
   "come": "<b>MTR fino a Prince Edward</b>, uscita B1, poi 10 minuti a piedi su Prince Edward Road West.",
-  "cons": "Giardino degli uccelli 7-20, fiori 7-19, pesci rossi circa 10-20. Meglio la mattina. Fonte: LCSD, Frommer's.",
+  "cons": "Giardino degli uccelli 7-20, fiori 7-19, pesci rossi circa 10-20. Meglio la mattina.",
   "gm": "Yuen Po Street Bird Garden",
   "modo": "transit",
   "h": [
@@ -1346,7 +1346,7 @@
   "ora": "Cena, 1 ora e mezza",
   "info": "Un vecchio villaggio di pescatori all'ingresso orientale del porto. Scegli il pesce vivo nelle vasche dei banchi e lo porti in uno dei ristoranti, che te lo cucina. Alla fine della via c'è un piccolo faro e un tempio di Tin Hau.",
   "come": "<b>MTR fino a Yau Tong</b>, uscita A2, poi 10-15 minuti a piedi in discesa.",
-  "cons": "Prima di comprare chiedi il prezzo al chilo e quanto costa la cottura. Gli orari cambiano da locale a locale. Fonte: Discover Hong Kong, Honeycombers.",
+  "cons": "Prima di comprare chiedi il prezzo al chilo e quanto costa la cottura. Gli orari cambiano da locale a locale.",
   "gm": "Lei Yue Mun Seafood Bazaar",
   "modo": "transit",
   "h": [
@@ -1390,7 +1390,7 @@
   "ora": "2 ore",
   "info": "Il museo aperto nel 2022 con i tesori della Città Proibita di Pechino: dipinti, porcellane e oggetti della corte imperiale. Fuori c'è il parco sul mare del West Kowloon, con la vista su Central.",
   "come": "<b>MTR fino a Kowloon</b>, uscita E5, poi 15 minuti a piedi.",
-  "cons": "Aperto 10-18, chiuso il martedì. Il biglietto si compra online. Fonte: sito ufficiale HKPM.",
+  "cons": "Aperto 10-18, chiuso il martedì. Il biglietto si compra online.",
   "gm": "Hong Kong Palace Museum",
   "modo": "transit",
   "h": [
@@ -1432,7 +1432,7 @@
   "ora": "2 ore",
   "info": "Un paese sul mare a sud dell'isola, con un mercato coperto, un lungomare di bar e la Murray House, una caserma inglese del 1846 smontata pietra per pietra a Central e ricostruita qui.",
   "come": "<b>Bus 6, 6X o 260</b> dal capolinea di Exchange Square a Central, circa 40 minuti, con la strada panoramica sulle baie.",
-  "cons": "Il mercato apre verso le 10 e chiude verso le 18. Il bus 6 al piano di sopra passa per le curve della Repulse Bay. Fonte: Discover Hong Kong.",
+  "cons": "Il mercato apre verso le 10 e chiude verso le 18. Il bus 6 al piano di sopra passa per le curve della Repulse Bay.",
   "gm": "Stanley Market Hong Kong",
   "modo": "transit",
   "h": [
@@ -1474,7 +1474,7 @@
   "ora": "1 ora",
   "info": "Il porto dei pescatori a sud dell'isola, dove vivevano migliaia di persone sulle barche. Dal lungomare le signore dei sampan ti portano per mezz'ora tra i pescherecci e le case galleggianti.",
   "come": "<b>Bus 70 o 73</b> da Central, oppure MTR South Island fino a Wong Chuk Hang e 15 minuti a piedi.",
-  "cons": "Circa 60-80 HKD a persona per mezz'ora: si contratta prima di salire. Imbarco dal lungomare circa 9-20. Fonte: Lonely Planet, Afar.",
+  "cons": "Circa 60-80 HKD a persona per mezz'ora: si contratta prima di salire. Imbarco dal lungomare circa 9-20.",
   "gm": "Aberdeen Promenade Hong Kong",
   "modo": "transit",
   "h": [
@@ -1518,7 +1518,7 @@
   "ora": "Mezza giornata",
   "info": "Il sentiero più famoso di Hong Kong, sulla cresta di una collina a forma di schiena di drago: vista sul mare di Shek O e sulle spiagge, tutto in mezzo al verde. Si può finire alla spiaggia di Big Wave Bay.",
   "come": "<b>MTR fino a Shau Kei Wan</b>, uscita A3, poi bus 9 fino alla fermata To Tei Wan, circa 25 minuti.",
-  "cons": "Fino a Big Wave Bay circa 8,5 km e 4 ore con calma. Parti entro le 13 per finire prima del buio (tramonto verso le 17:45). Scarpe comode e acqua. Fonte: LCSD, Discover Hong Kong.",
+  "cons": "Fino a Big Wave Bay circa 8,5 km e 4 ore con calma. Parti entro le 13 per finire prima del buio (tramonto verso le 17:45). Scarpe comode e acqua.",
   "gm": "Dragon's Back To Tei Wan Shek O Road",
   "modo": "transit",
   "h": [
@@ -1561,7 +1561,7 @@
   "ora": "30 min, al tramonto",
   "info": "Il lungomare in fondo alla linea dell'isola, a ovest dell'hotel: la gente del quartiere ci viene a guardare il sole che scende dietro le isole, dalla Belcher Bay Promenade o dal lungomare della New Praya. Intorno, bar e ristoranti di quartiere.",
   "come": "<b>10 minuti di tram</b> dall'hotel verso ovest fino al capolinea, o 2 fermate di MTR fino a Kennedy Town.",
-  "cons": "Il tramonto è verso le 17:45. Fonte: Discover Hong Kong.",
+  "cons": "Il tramonto è verso le 17:45.",
   "gm": "Kennedy Town Praya",
   "modo": "transit",
   "h": [
