@@ -491,7 +491,7 @@ html:not(.std) #tabbar{top:auto;bottom:0}
 #tabbar .tbi svg{width:27px;height:27px}
 #tabbar button.on .tbi svg{stroke-width:2.4}
 #tabbar .tbl{font-size:11px;font-weight:600;letter-spacing:.1px}
-#tabbar #tabN{position:absolute;left:19px;top:-3px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#111;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;border:1.5px solid #fff;box-sizing:content-box}
+#tabbar #tabN{position:absolute;left:21px;top:-7px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#111;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;border:1.5px solid #fff;box-sizing:content-box}
 #zona{align-items:center}
 #hBack{flex:none;width:36px;height:44px;margin:0 0 0 -8px;border:0;background:none;color:#111;display:flex;align-items:center;justify-content:center;padding:0}
 #hBack svg{width:24px;height:24px}
@@ -551,7 +551,7 @@ html:not(.std) #tabbar{top:auto;bottom:0}
 <button id="nuova">Nuova versione: tocca per aggiornare</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
-const VER=19;
+const VER=20;
 // link pulito: tolgo dalla barra ogni ?v= o ?_= (i vecchi link funzionano ancora)
 if(location.search)history.replaceState(null,"",location.pathname+location.hash);
 const HOTEL={id:"hotel",lat:22.3000,lng:114.1700,nome:"Hotel Hotel",q:"[indirizzo dell'hotel]"};
@@ -624,7 +624,10 @@ function hm2m(s){const[a,b]=s.split(":").map(Number);return a*60+b}
 function m2hm(m){m=Math.round(m);const h=Math.floor(m/60)%24;return h+":"+String(((m%60)+60)%60).padStart(2,"0")}
 function fmtMin(m){m=Math.round(m);if(m<60)return m+" min";const h=Math.floor(m/60),r=m%60;return h+(h===1?" ora":" ore")+(r?" e "+r:"")}
 const _hx={};
-function hx(p){if(_hx[p.id])return _hx[p.id];let a=p.h.map(([o,c])=>[hm2m(o),hm2m(c)]);a=a.concat(a.map(([o,c])=>[o+1440,c+1440])).sort((x,y)=>x[0]-y[0]);
+let OG=null;// giorno (AAAA-MM-GG) degli orari messi in p.h
+function wdDi(d){return new Date(d+"T12:00:00Z").getUTCDay()}
+function oreGiorno(d){if(OG===d||!P.length)return;OG=d;const wd=wdDi(d);for(const p of P){if(!p.hw)continue;if(p.h0===undefined)p.h0=p.h;const v=p.hw[wd];p.h=Array.isArray(v)?v:p.h0}for(const k in _hx)delete _hx[k]}
+function hx(p){if(_hx[p.id])return _hx[p.id];const sh=h=>(h||[]).map(([o,c])=>[hm2m(o),hm2m(c)]);let a=sh(p.h);const b=p.hw&&OG&&Array.isArray(p.hw[(wdDi(OG)+1)%7])?sh(p.hw[(wdDi(OG)+1)%7]):a;a=a.concat(b.map(([o,c])=>[o+1440,c+1440])).sort((x,y)=>x[0]-y[0]);
   const r=[];for(const x of a){const u=r[r.length-1];if(u&&x[0]<=u[1])u[1]=Math.max(u[1],x[1]);else r.push(x.slice())}return _hx[p.id]=r}
 
 // ===== distanze e tempi stimati =====
@@ -632,9 +635,11 @@ function km(a,b){const R=6371,r=x=>x*Math.PI/180;const dl=r(b.lat-a.lat),dg=r(b.
 function aPiedi(a,b){const d=km(a,b);let min=Math.max(1,Math.round(d*1.3/4.5*60));if(a.id!=="cheungchau"&&b.id!=="cheungchau"&&isola(a)!==isola(b))min+=999;return{min,d}}
 function coiMezzi(a,b){const d=km(a,b);let t=12+d*1.3*2.4;if(a.id==="cheungchau"||b.id==="cheungchau")t+=25;return Math.round(t/5)*5}
 function isola(p){if(p.lng>=114.225)return p.lat<22.2815;if(p.lng>=114.185)return p.lat<22.2985;return p.lat<22.2905}
-function estremi(p,prev){if(!p.altro)return{ent:p,usc:p};const C={id:p.id+"-c",lat:p.lat,lng:p.lng,q:p.gm,nome:p.molo||p.nome},T={id:p.id+"-t",lat:p.altro.lat,lng:p.altro.lng,q:p.altro.q,nome:p.altro.nome};
-  return isola(prev)?{ent:C,usc:T}:{ent:T,usc:C}}
-function viaggio(a,b){const w=aPiedi(a,b);const porto=a.id!=="cheungchau"&&b.id!=="cheungchau"&&isola(a)!==isola(b);if(w.min<=20&&!porto)return{min:Math.max(2,w.min),modo:"a piedi",w:true,d:w.d};
+function estremi(p,prev){if(!p.altro)return{ent:p,usc:p};const lt=isola(prev)?"i":"k";if(p._E&&p._E[lt])return p._E[lt];const C={id:p.id+"-c",lat:p.lat,lng:p.lng,q:p.gm,nome:p.molo||p.nome},T={id:p.id+"-t",lat:p.altro.lat,lng:p.altro.lng,q:p.altro.q,nome:p.altro.nome};
+  p._E=p._E||{};p._E.i={ent:C,usc:T};p._E.k={ent:T,usc:C};return p._E[lt]}
+const _VG=new WeakMap();
+function viaggio(a,b){let m=_VG.get(a);if(!m){m=new Map();_VG.set(a,m)}let r=m.get(b);if(!r){r=viaggio0(a,b);m.set(b,r)}return r}
+function viaggio0(a,b){const w=aPiedi(a,b);const porto=a.id!=="cheungchau"&&b.id!=="cheungchau"&&isola(a)!==isola(b);if(w.min<=20&&!porto)return{min:Math.max(2,w.min),modo:"a piedi",w:true,d:w.d};
   return{min:coiMezzi(a,b),modo:(a.id==="cheungchau"||b.id==="cheungchau")?"in traghetto":"coi mezzi",w:false,d:w.d}}
 // mezzo da mostrare sul segmento (stima): tram sulla fascia nord dell'isola, campo "mezzo" dei dati, altrimenti MTR
 function sulTram(p){return isola(p)&&p.lat>=22.274&&p.lat<=22.292&&p.lng>=114.127&&p.lng<=114.229}
@@ -873,7 +878,7 @@ window.addEventListener("popstate",()=>{if(!$("#wxPan").hidden){wxStoria=false;c
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#wxPan").hidden)$("#wxX").click()});
 
 // ===== quanto conviene adesso =====
-function giudizio(p){
+function giudizio(p){oreGiorno(dataLogica());
   if(!p.h)return{k:"neutro",t:"Tappa del percorso",r:9};
   const T=adesso(),v=viaggio(origine(),p),arr=T+v.min,I=hx(p);
   const need=Math.min(p.dur,Math.max(20,p.dur*.6));
@@ -1167,7 +1172,7 @@ let IT=Object.assign({sez:["stasera","citta","alt"],off:{},inc:{},part:{tipo:"gp
 function itiSalva(){LSS(IK,IT)}
 let ultimoPiano=null,pianoValido=false,ultimoGpsCalc=null,chiusiAperti=false;
 function invalida(){pianoValido=false}
-function piano(){if(!P.length)return null;if(!pianoValido||!ultimoPiano){controllaGiorno();ultimoPiano=pianifica();pianoValido=true}return ultimoPiano}
+function piano(){if(!P.length)return null;if(!pianoValido||!ultimoPiano){controllaGiorno();oreGiorno(domani()&&IT.giorno?IT.giorno:dataLogica());try{ultimoPiano=pianifica()}finally{oreGiorno(dataLogica())}pianoValido=true}return ultimoPiano}
 function tappeTutte(){return P.filter(p=>p.tappa!==false&&p.h)}
 function selezionati(){return tappeTutte().filter(inGiro)}
 function iniM(){const ora=Math.ceil(adesso()/5)*5;if(IT.ini==null)return ora;return domani()?IT.ini:Math.max(IT.ini,ora)}
@@ -1176,7 +1181,7 @@ function piuUno(d){const[y,m,g]=d.split("-").map(Number);return new Date(Date.UT
 function fissaGiorno(){IT.giorno=IT.ini==null?null:(IT.ini<adesso()-30?piuUno(dataLogica()):dataLogica())}
 function controllaGiorno(){if(IT.ini!=null&&!IT.giorno)fissaGiorno();if((IT.giorno&&IT.giorno<dataLogica())||(IT.ini!=null&&!domani()&&IT.fine!=null&&IT.fine<adesso()+30)){IT.ini=null;IT.fine=null;IT.giorno=null;IT.manuale=null;itiSalva()}}
 function domani(){return IT.ini!=null&&!!IT.giorno&&IT.giorno>dataLogica()}
-function fineDef(){const a=Math.ceil(adesso()/5)*5;return a+90<=1380?1380:Math.min(1740,Math.max(a+180,1440))}
+function fineDef(){const a=Math.ceil(adesso()/5)*5;return a+90<=1380&&a<1200?1380:Math.min(1740,Math.max(a+180,1440))}
 function fineM(){let f=IT.fine==null?fineDef():IT.fine;const i=iniM();if(f<i+60)f=Math.min(1740,i+60);return f}
 function partenza(){const pt=IT.part||{tipo:"gps"};
   if(pt.tipo!=="gps"&&!domani()){const ult=IT.ultima&&IT.ultima.g===dataLogica()?IT.ultima:null;const via=IT.ini!=null?adesso()>IT.ini+15:!!ult;
@@ -1217,6 +1222,38 @@ function ordinaTempo(S,pts,ini){const lib=pts.slice(),r=[];let t=ini,pr=S;
     for(const p of lib){const v=viaggio(pr,estremi(p,pr).ent);const f=finestra(p,t+v.min);const c=f.ko?5000+v.min:v.min+f.w*1.2;if(c<bc){bc=c;b=p;bf=f}}
     r.push(b);lib.splice(lib.indexOf(b),1);if(!bf.ko){t=bf.fine;pr=estremi(b,pr).usc}}
   return r}
+// Costo di un giro simulato (minuti virtuali): viaggi, attese, traversate del porto, tappe fuori dall'ora consigliata (pref), pasti troppo vicini.
+const PORTO=25;
+function lato(p){return p.id==="cheungchau"||/^cheungchau/.test(p.id||"")?"c":isola(p)?"i":"k"}
+function prefPen(p,ini){if(!p.pref||!p.pref.length)return 0;let d=1e9;for(const[a,b]of p.pref){const A=hm2m(a),B=hm2m(b);d=Math.min(d,ini<A?A-ini:ini>B?ini-B:0)}return Math.min(d,240)*.4}
+function valore(p){return p.v||1}
+function costoSim(S,sm){let c=0,prev=S,cross=0;const pasti=[];
+  const passa=(a,b)=>{const x=lato(a),y=lato(b);if(x!==y&&x!=="c"&&y!=="c")cross++};
+  for(const x of sm.out){if(x.ko)continue;c+=x.v.min+(x.w||0)*.5+prefPen(x.p,x.ini);passa(prev,x.ent||x.p);if(x.p.cat==="cibo"||x.p.pasto)pasti.push(x.ini);prev=x.usc||x.p}
+  if(sm.rit){c+=sm.rit.v.min;passa(prev,HOTEL)}
+  for(let i=1;i<pasti.length;i++)if(pasti[i]-pasti[i-1]<150)c+=45;
+  // un pranzo (11:30-14:30) e una cena (18:00-21:30) nel giro valgono: così i posti dove mangiare cadono all'ora giusta
+  if(pasti.some(t=>t>=690&&t<=870))c-=35;if(pasti.some(t=>t>=1080&&t<=1290))c-=35;
+  return c+cross*PORTO}
+// giro per inserimento: a ogni passo entra la tappa che costa meno rispetto al valore, nel punto migliore; poi spostamenti singoli e 2-opt
+function costruisci(S,cand,ini,fine,rit){let ord=[],sm=simula(S,ord,ini,fine,rit),cb=costoSim(S,sm);const lib=new Set(cand),scarto=new Map();
+  for(let giro=0;giro<80&&lib.size;giro++){let best=null,br=1e9,bo=null,bs=null,bc=0;
+    for(const p of lib){
+      for(let i=0;i<=ord.length;i++){const prova=ord.slice(0,i).concat([p],ord.slice(i));const s2=simula(S,prova,ini,fine,rit);if(s2.pen)continue;
+        const c2=costoSim(S,s2),r=(c2-cb+p.dur*.25+5)/valore(p);if(r<br){br=r;best=p;bo=prova;bs=s2;bc=c2}}}
+    if(!best)break;ord=bo;sm=bs;cb=bc;lib.delete(best)}
+  // le tappe che non entrano in nessun punto: il motivo è quello della posizione meno peggio
+  for(const p of lib){let why=null;for(let i=ord.length;i>=0&&!why;i--){const s1=simula(S,ord.slice(0,i).concat([p],ord.slice(i)),ini,fine,rit),x=s1.out.find(y=>y.p===p&&y.ko);if(x&&!/orario che hai scelto|non torni in hotel/.test(x.ko))why=x.ko}scarto.set(p,why||"il tempo non basta")}
+  const migliora=()=>{let meglio=true,n=0;
+    while(meglio&&n++<6){meglio=false;
+      for(let i=0;i<ord.length;i++)for(let j=0;j<ord.length;j++){if(i===j)continue;const t=ord.slice();const[m]=t.splice(i,1);t.splice(j,0,m);const s2=simula(S,t,ini,fine,rit);if(s2.pen)continue;const c2=costoSim(S,s2);if(c2<cb-.5){ord=t;sm=s2;cb=c2;meglio=true}}
+      for(let i=0;i<ord.length-1;i++)for(let k=i+1;k<ord.length;k++){const t=ord.slice(0,i).concat(ord.slice(i,k+1).reverse(),ord.slice(k+1));const s2=simula(S,t,ini,fine,rit);if(s2.pen)continue;const c2=costoSim(S,s2);if(c2<cb-.5){ord=t;sm=s2;cb=c2;meglio=true}}}};
+  migliora();
+  // dopo aver accorciato il giro forse entra un'altra tappa scartata per tempo
+  for(const [p,why] of [...scarto]){if(!/tempo non basta|orario che hai scelto|non torni in hotel/.test(why))continue;let bo=null,bc=1e9,bs=null;
+    for(let i=0;i<=ord.length;i++){const prova=ord.slice(0,i).concat([p],ord.slice(i));const s2=simula(S,prova,ini,fine,rit);if(s2.pen||s2.out.some(x=>x.w>20))continue;const c2=costoSim(S,s2);if(c2<bc){bc=c2;bo=prova;bs=s2}}
+    if(bo){ord=bo;sm=bs;cb=bc;scarto.delete(p)}}
+  return{ord,sm,scarto}}
 function pianifica(){const S=partenza();const ini=iniM(),fine=fineM();const sel=selezionati().filter(p=>p.id!==S.id);
   const fin=IT.ritorno?HOTEL:null;
   const geo=o=>{let t=0,pr=S;for(const p of o){t+=viaggio(pr,p).min;pr=p}if(fin)t+=viaggio(pr,fin).min;return t};
@@ -1228,23 +1265,9 @@ function pianifica(){const S=partenza();const ini=iniM(),fine=fineM();const sel=
     let ordOk=ordM,sm=simula(S,ordM,ini,fine,IT.ritorno);
     for(let k=0;k<20&&sm.out.some(x=>x.ko);k++){const ko=sm.out.find(x=>x.ko);fuori.push({p:ko.p,ko:ko.ko});ordOk=ordOk.filter(p=>p!==ko.p);sm=simula(S,ordOk,ini,fine,IT.ritorno)}
     return{S,ini,fine,man:true,...sm,fuori}}
-  let ord=ordinaDistanza(S,rest,IT.ritorno);
-  while(ord.length&&ini+durata(ord)>fine){let best=null,bs=-1;
-    ord.forEach((p,i)=>{const pr=i?ord[i-1]:S,nx=i<ord.length-1?ord[i+1]:fin;let sv=viaggio(pr,p).min+(nx?viaggio(p,nx).min-viaggio(pr,nx).min:0)+p.dur*.3;if(sv>bs){bs=sv;best=p}});
-    fuori.push({p:best,ko:"il tempo non basta, ed è la tappa più fuori strada"});rest=rest.filter(p=>p!==best);ord=ordinaDistanza(S,rest,IT.ritorno)}
-  const ordT=ordinaTempo(S,ord,ini);const attesa=sm=>sm.out.reduce((t,x)=>t+(x.w||0),0);
-  const valuta=sm=>sm.costo+attesa(sm)*.5;
-  let sim=simula(S,ord,ini,fine,IT.ritorno);{const s2=simula(S,ordT,ini,fine,IT.ritorno);if(valuta(s2)<valuta(sim)){ord=ordT;sim=s2}}
-  for(let giro=0;giro<4&&(sim.pen>0||sim.out.some(x=>x.w>15));giro++){let cambiato=false;const g0=geo(ord);
-    for(const x of sim.out.filter(x=>x.ko||x.w>15)){const base=ord.filter(p=>p!==x.p);let best=null,bc=valuta(sim);
-      for(let i=0;i<=base.length;i++){const prova=base.slice(0,i).concat([x.p],base.slice(i));if(geo(prova)-g0>30)continue;const s2=simula(S,prova,ini,fine,IT.ritorno);if(s2.pen<=sim.pen&&valuta(s2)<bc-1){bc=valuta(s2);best=prova}}
-      if(best){ord=best;sim=simula(S,ord,ini,fine,IT.ritorno);cambiato=true;break}}
-    if(!cambiato)break}
-  for(let k=0;k<40&&sim.pen>0;k++){const ko=sim.out.find(x=>x.ko);fuori.push({p:ko.p,ko:ko.ko});ord=ord.filter(p=>p!==ko.p);sim=simula(S,ord,ini,fine,IT.ritorno)}
-  for(const f of fuori.filter(f=>!f.chiuso)){let best=null,bc=1e9;
-    for(let i=0;i<=ord.length;i++){const prova=ord.slice(0,i).concat([f.p],ord.slice(i));const s2=simula(S,prova,ini,fine,IT.ritorno);if(s2.pen===0&&!s2.out.some(x=>x.w>20)&&valuta(s2)<bc){bc=valuta(s2);best=prova}}
-    if(best){ord=best;sim=simula(S,ord,ini,fine,IT.ritorno);fuori=fuori.filter(x=>x!==f)}}
-  return{S,ini,fine,man:false,...sim,fuori}}
+  const C=costruisci(S,rest,ini,fine,IT.ritorno);
+  for(const [p,why] of C.scarto)fuori.push({p,ko:/orario che hai scelto|non torni in hotel/.test(why)?"il tempo non basta":why});
+  return{S,ini,fine,man:false,...C.sm,fuori}}
 // con l'ordine manuale attivo, un posto aggiunto va dove costa meno
 function inserisciMeglio(p){const pl=piano();if(!pl)return;const ids=pl.out.filter(x=>!x.ko).map(x=>x.p.id).filter(id=>id!==p.id);const S=partenza();
   let best=null,bc=1e9;for(let i=0;i<=ids.length;i++){const prova=ids.slice(0,i).concat([p.id],ids.slice(i));const ord=prova.map(id=>P.find(x=>x.id===id));const s=simula(S,ord,iniM(),fineM(),IT.ritorno);if(s.costo<bc){bc=s.costo;best=prova}}
