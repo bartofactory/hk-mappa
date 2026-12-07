@@ -1,9 +1,9 @@
 // Ask: si fa una domanda e arrivano una risposta di una o due righe e le card dei posti, da aggiungere al giro con un tocco.
-// Risponde il servizio hk-ask (modello open locale, voce con faster-whisper); se non è collegato o non risponde, la pagina cerca tra i suoi luoghi.
+// Risponde il servizio Ask (modello open locale, voce con faster-whisper); se non è collegato o non risponde, la pagina cerca tra i suoi luoghi.
 // Push-to-talk: tieni premuto il microfono, parla in qualsiasi lingua, rilascia; la risposta arriva nella stessa lingua.
 // Dipende dalle funzioni della pagina (P, IT, io, aggiungere e togliere dal giro, apriDett, toast): va caricato dopo lo script principale.
 
-const AKK = "hkgiro-ask", AKS = "hkgiro-ask-storia";
+const AKK = "atlantis-ask", AKS = "atlantis-ask-storia";
 const AK = {cfg: LSG(AKK, {url: "", k: ""}), storia: LSG(AKS, []), busy: false, err: "", pan: false, aperta: null, ctrl: null};
 const AKI = {
   stelle: SV('<path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'),
@@ -42,13 +42,15 @@ function askSalva() { AK.storia = AK.storia.slice(0, 8); LSS(AKS, AK.storia); }
 
 // ---------- contesto mandato al servizio: posizione, ora, meteo, giro e luoghi già nella pagina
 function askContesto() {
-  const t = oraHK();
-  const gg = new Intl.DateTimeFormat("it-IT", {timeZone: "Asia/Hong_Kong", weekday: "long", day: "numeric", month: "long"}).format(new Date());
+  const t = oraLocale();
+  const gg = new Intl.DateTimeFormat("it-IT", {timeZone: D.timeZone, weekday: "long", day: "numeric", month: "long"}).format(new Date());
   let giro = [];
   try { const pl = piano(); if (pl) giro = pl.out.filter(x => !x.ko).map(x => m2hm(x.arr) + " " + x.p.nome); } catch (e) {}
   const prec = AK.storia.filter(e => !e.demo && !e.err).slice(0, 3).reverse()
     .map(e => ({q: e.q, r: (e.r || "") + (e.l.length ? " Posti proposti: " + e.l.map(x => x.nome).join(", ") : "")}));
   return {
+    destinazione: {nome: D.name, fuso: D.timeZone, bbox: [D.bounds.west, D.bounds.south, D.bounds.east, D.bounds.north],
+      hotel: STAY.provvisorio ? null : {lat: +STAY.lat.toFixed(4), lng: +STAY.lng.toFixed(4)}},
     pos: io ? {lat: +io.lat.toFixed(5), lng: +io.lng.toFixed(5)} : null,
     zona: zona().n,
     quando: gg + ", ore " + t.hour + ":" + t.minute + (domani() ? " (il giro salvato è per domani)" : ""),
@@ -152,7 +154,7 @@ function askAggiungi(x) {
   if (x.perche) sch.push({t: "Perché andarci", p: [x.perche]});
   (x.dettagli || []).forEach(s => s && s.p && sch.push({t: s.t || "", p: [s.p]}));
   const p = {id: "a" + Date.now().toString(36), mio: true, ai: true, s: "mio", cat, nome: x.nome + (x.nome_locale ? " " + x.nome_locale : ""),
-    lat: +(+x.lat).toFixed(6), lng: +(+x.lng).toFixed(6), gm: x.nome + (x.zona ? ", " + x.zona : "") + ", Hong Kong",
+    lat: +(+x.lat).toFixed(6), lng: +(+x.lng).toFixed(6), gm: x.nome + (x.zona ? ", " + x.zona : "") + ", " + D.name,
     info: x.perche || [x.zona, CAT[cat][0]].filter(Boolean).join(", "), scheda: sch,
     h: x.orari && x.orari.length ? x.orari : d0.h, hStim: !(x.orari && x.orari.length), dur: x.durata_min || d0.dur, ar: d0.ar, modo: "walking"};
   if (x.wikipedia) p.wiki = x.wikipedia;
@@ -189,7 +191,7 @@ function askCard(x, i, j) {
   if (aperta && !p) {
     const sez = (x.dettagli || []).map(s => `<h4>${esc(s.t)}</h4><p>${esc(s.p)}</p>`).join("");
     const orari = x.orari && x.orari.length ? `<h4>Orari di oggi</h4><p>${x.orari.map(([a, c]) => a.replace(/^0/, "") + "-" + m2hm(hm2m(c))).join(", ")}, da verificare</p>` : "";
-    const q = encodeURIComponent(x.nome + (x.zona ? ", " + x.zona : "") + ", Hong Kong");
+    const q = encodeURIComponent(x.nome + (x.zona ? ", " + x.zona : "") + ", " + D.name);
     const links = `<div class="aklk"><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${IC.mappa}Maps</a>${x.wikipedia ? `<a href="${esc(x.wikipedia)}" target="_blank" rel="noopener">${IC.wiki}Wikipedia</a>` : ""}</div>`;
     det = `<div class="akx">${sez}${orari}${links}</div>`;
   }

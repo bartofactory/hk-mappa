@@ -1,11 +1,16 @@
-// service worker della pagina giro: offline per pagina, dati, foto, Leaflet e le tile già viste.
+// service worker dell'app: offline per pagina, destinazione, foto, Leaflet e le tile già viste.
 // VER cambia a ogni rilascio: il browser vede un sw.js diverso, lo aggiorna e butta le cache vecchie.
-const VER = 29;
+const VER = 30;
 const C_APP = "giro-app-" + VER, C_IMG = "giro-img-" + VER, C_TILE = "giro-tile";
 const C_GAL = "giro-gal", MAX_GAL = 150;
 const MAX_TILE = 500;
 const BASE = new URL("./", self.location).href, BASEP = new URL(BASE).pathname;
-const PRE = ["./", "punti.json", "ask.js", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
+// the list of destinations is a page script that writes on window: here window is the worker itself
+self.window = self;
+importScripts("destinations/index.js");
+const DEST = "destinations/" + self.ATLANTIS_DESTINATIONS.default + "/";
+const PRE = ["./", "ask.js", "destinations/index.js", DEST + "destination.js", DEST + "places.json",
+  "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(C_APP).then(c => Promise.all(PRE.map(u => c.add(new Request(u, {cache: "reload"})).catch(() => {})))).then(() => self.skipWaiting()));
@@ -45,9 +50,9 @@ self.addEventListener("fetch", e => {
   if (u.href.startsWith(BASE)) {
     const p = u.pathname.slice(BASEP.length);
     if (p === "" || p === "index.html") { e.respondWith(retePrima(req, "./")); return; } // solo la pagina dell'app, non le altre della cartella
-    if (p === "punti.json") { e.respondWith(retePrima(req, "punti.json")); return; }
+    if (/^destinations\/[^/]+(\/(destination\.js|places\.json))?$|^destinations\/index\.js$/.test(p)) { e.respondWith(retePrima(req, p)); return; }
     if (p === "ask.js") { e.respondWith(retePrima(req, "ask.js")); return; }
-    if (p.startsWith("img/") || p.startsWith("icons/")) { e.respondWith(cachePrima(req, C_IMG)); return; }
+    if (/^destinations\/[^/]+\/img\//.test(p) || p.startsWith("icons/")) { e.respondWith(cachePrima(req, C_IMG)); return; }
     return; // version.json, sw.js, manifest e il resto: solo rete
   }
   if (u.hostname === "unpkg.com") { e.respondWith(cachePrima(req, C_APP)); return; }
