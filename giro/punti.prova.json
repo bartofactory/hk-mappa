@@ -577,7 +577,19 @@
   ],
   "dur": 60,
   "ar": "misto",
-  "cat": "giri"
+  "cat": "giri",
+  "scheda": [
+   "Il servizio è cominciato il 30 luglio 1904 con 26 vetture a un solo piano. I primi tram a due piani sono arrivati nel 1912, ancora scoperti: il tetto è stato aggiunto negli anni successivi, e dal 1925 sono arrivate le vetture chiuse con la livrea verde. Oggi la flotta conta circa 165 tram, tutti a due piani: è la più grande flotta di questo tipo ancora in servizio al mondo. A Hong Kong li chiamano Ding Ding, dal doppio colpo di campanello con cui avvisano i pedoni.",
+   "La linea principale corre per circa 13 chilometri lungo la costa nord dell'isola, da Kennedy Town a Shau Kei Wan, con una diramazione ad anello a Happy Valley. Il posto da prendere è al piano di sopra, in prima fila: da lì il tram sembra passare dentro le insegne e le facciate dei palazzi. Per una scena insolita prendi un tram diretto a North Point: dopo Fortress Hill entra in Chun Yeung Street, una via stretta occupata da un mercato, e verso le cinque del pomeriggio deve farsi largo tra i banchi e i carretti.",
+   "Si sale dalla porta posteriore, passando un tornello, e si scende da quella anteriore, pagando accanto al conducente. La tariffa è unica, che tu faccia una fermata o tutta la linea, e a bordo non danno resto: usa la Octopus o tieni pronti gli spiccioli esatti. Evita le ore di punta del mattino e della sera, quando i tram sono pieni di pendolari e trovare un posto davanti è difficile. A Western Market c'è un capolinea: partendo da lì è più facile prendere la prima fila prima che il tram si riempia."
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Hong_Kong_Tramways",
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Hong_Kong_Tramways",
+   "https://www.lonelyplanet.com/points-of-interest/chun-yeung-street-market/1336417",
+   "https://www.nextstophongkong.com/trams/",
+   "https://hktramways.com/en/notice-to-passengers"
+  ]
  },
  {
   "id": "starferry",
@@ -613,7 +625,19 @@
   "molo": "molo di Central",
   "ar": "misto",
   "esp": true,
-  "cat": "giri"
+  "cat": "giri",
+  "scheda": [
+   "Le origini dello Star Ferry risalgono agli anni 1880, quando Dorabjee Naorojee Mithaiwala, un cuoco parsi, cominciò a portare passeggeri da una riva all'altra del porto con un battello a vapore, il Morning Star. Nel 1898 nacque la Star Ferry Company, che prende il nome dalle sue navi: si chiamano tutte Star, come Morning Star, Night Star o Golden Star. Nel 1966 un aumento del biglietto di 5 centesimi portò un giovane a fare lo sciopero della fame al vecchio molo di Central; il suo arresto fu la scintilla dei disordini di quell'anno. La rivista National Geographic Traveler ha messo questa traversata tra i 50 posti da vedere nella vita.",
+   "Oggi i traghetti in servizio sono otto e hanno in media più di sessant'anni. La traversata da Central a Tsim Sha Tsui dura meno di dieci minuti. Il ponte superiore costa poco più di quello inferiore ed è il più consigliato per le foto; quello inferiore è più vicino all'acqua. Andando verso Kowloon, guarda indietro: lo skyline di Central e Wan Chai si allontana con la Peak alle spalle, e davanti si avvicinano la torre dell'orologio e il Cultural Centre.",
+   "L'ora migliore è il tramonto e subito dopo, quando si accendono le luci dei grattacieli; è anche l'ora con più gente. A bordo non si mangia e non si beve, sul ponte superiore non si sta in piedi e si resta seduti finché il traghetto non ha attraccato. Oltre alla Octopus, alle macchinette dei biglietti si paga con carta di credito, Alipay, WeChat Pay o contanti di piccolo taglio. Se vuoi più tempo in acqua, la stessa compagnia fa l'Harbour Tour: un'ora di giro da Tsim Sha Tsui a Central e Wan Chai e ritorno."
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Star_Ferry",
+  "fonti": [
+   "https://www.starferry.com.hk/theCompany",
+   "https://www.starferry.com.hk/en/service",
+   "https://en.wikipedia.org/wiki/Star_Ferry",
+   "https://www.chinadailyhk.com/article/641486"
+  ]
  },
  {
   "id": "taikwun",
@@ -641,7 +665,18 @@
    "https://commons.wikimedia.org/wiki/File:Tai_Kwun_Police_Headquarters_Block_201806.jpg"
   ],
   "ar": "misto",
-  "cat": "cultura"
+  "cat": "cultura",
+  "scheda": [
+   "Tai Kwun riunisce tre monumenti dichiarati: la stazione centrale di polizia, il tribunale (Central Magistracy) e la Victoria Prison. Sono 16 edifici storici costruiti tra il 1841 e il 1925, e il nome è quello con cui la gente chiamava il complesso. La prigione è stata la prima di Hong Kong e quella rimasta in funzione più a lungo, dal 1841 al 2006; tra il 1931 e il 1933 ci fu rinchiuso anche Ho Chi Minh. Il restauro, fatto con l'Hong Kong Jockey Club, è costato circa 3,8 miliardi di dollari di Hong Kong: il complesso ha riaperto il 29 maggio 2018 e nel 2019 ha ricevuto il premio di eccellenza UNESCO per la conservazione del patrimonio in Asia e Pacifico.",
+   "Comincia dal Parade Ground, il cortile delle esercitazioni, con un grande albero di mango: tra i poliziotti si diceva che un anno con molti frutti portasse tante promozioni, anche se per altri era un cattivo segno. Poi passa al Prison Yard e alle sale della prigione, dove alcune celle sono rimaste com'erano, con numeri e serrature originali. Il D Hall, del 1858, è l'edificio più antico di cui si conosca la data. I due edifici nuovi, JC Contemporary e JC Cube, sono dello studio Herzog & de Meuron: il rivestimento in alluminio riciclato riprende il disegno dei mattoni vecchi, e dentro c'è una scala a spirale in cemento alta quattro piani. Per la facciata del quartier generale della polizia sono stati fatti 15.000 mattoni rossi nuovi dalla stessa fornace inglese che aveva prodotto gli originali.",
+   "L'ingresso al complesso è libero. Di giorno si vedono meglio celle, mostre e dettagli degli edifici; la sera restano aperti bar e ristoranti intorno ai cortili. PMQ e il mercato di Graham Street sono a pochi minuti a piedi, quindi si fanno bene nello stesso giro."
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Tai_Kwun",
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Tai_Kwun",
+   "https://www.cathaypacific.com/cx/en_HK/inspiration/hong-kong/8-great-finds-tai-kwun-hong-kongs-new-art-heritage-space.html",
+   "https://www.localiiz.com/post/inside-tai-kwun-centre-for-heritage-arts-culture"
+  ]
  },
  {
   "id": "pmq",
@@ -669,7 +704,18 @@
    "https://commons.wikimedia.org/wiki/File:HK_Sheung_Wan_PMQ_mall_Hollywood_Road_night_shop_corridor_May-2014_S6_PMQ_Management_Office_001.JPG"
   ],
   "ar": "misto",
-  "cat": "cultura"
+  "cat": "cultura",
+  "scheda": [
+   "La Central School, la prima scuola pubblica di Hong Kong con un insegnamento all'occidentale, aprì nel 1862 in Gough Street. Nel 1889 si trasferì qui, in un grande edificio su Hollywood Road, con il nome di Victoria College, e nel 1894 diventò Queen's College; tra i suoi allievi ci fu Sun Yat-sen. L'edificio fu distrutto durante l'occupazione giapponese e i resti furono demoliti nel 1948. Nel 1951 al suo posto sorsero gli alloggi per gli agenti di polizia sposati, 140 appartamenti singoli e 28 doppi: ci hanno abitato anche due futuri capi del governo, Donald Tsang e Leung Chun-ying. Svuotati nel 2000, gli alloggi sono stati restaurati e hanno riaperto come PMQ nell'aprile 2014.",
+   "Oggi i due blocchi di sette piani, Staunton e Hollywood, ospitano un centinaio di studi e negozi di designer, quasi tutti di Hong Kong, ognuno in un vecchio appartamento. Si cammina lungo i corridoi che collegavano le case delle famiglie degli agenti e si entra in botteghe di gioielli, pelletteria dipinta a mano, accessori, libri e oggetti per la casa. All'ingresso si vedono ancora i resti della Central School, gradini di granito e un muro di pietra, e un tunnel permette di guardare le fondamenta del Victoria College. In mezzo c'è un cortile di circa 1.000 metri quadrati per mostre e mercati, e al quarto piano un giardino pensile.",
+   "La mattina molti negozi sono ancora chiusi: conviene vedere prima Tai Kwun o il mercato di Graham Street e arrivare qui dopo pranzo. Alcuni designer tengono laboratori, per esempio di gioielleria. PMQ ospita eventi durante tutto l'anno, tra cui deTour, il festival annuale del design: prima di andare guarda il calendario sul sito."
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/PMQ_(Hong_Kong)",
+  "fonti": [
+   "https://en.wikipedia.org/wiki/PMQ_(Hong_Kong)",
+   "https://www.cathaypacific.com/cx/en_IN/inspiration/hong-kong/pmq-hong-kongs-creative-arts-dining-hub.html",
+   "https://www.pmq.org.hk/"
+  ]
  },
  {
   "id": "graham",
@@ -697,7 +743,19 @@
    "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E5%98%89%E5%92%B8%E8%A1%97_Graham_Street_market_July_2022_Px3_03.jpg"
   ],
   "ar": "fuori",
-  "cat": "mercati"
+  "cat": "mercati",
+  "scheda": [
+   "Graham Street sale da Queen's Road Central verso le colline, e il tratto fino a Hollywood Road è occupato da un mercato che esiste da più di 160 anni: è uno dei mercati di strada più antichi di Hong Kong ancora in attività. I banchi non stanno solo su Graham Street ma si allargano a Peel Street, Gage Street e Stanley Street. Da anni la zona è al centro di un piano di rinnovo urbano dell'Urban Renewal Authority, che ha demolito parte dei vecchi palazzi; per non perdere il mercato l'ente ha previsto un edificio apposta per i negozi di alimentari freschi, dove si sono trasferiti alcuni venditori della via.",
+   "Lungo la strada trovi frutta e verdura, tofu, uova d'anatra, pesce e ogni tipo di fagioli fermentati e salse. È uno dei posti più comodi per vedere la vita di strada di Hong Kong, a pochi passi dagli uffici di Central: venditori che chiamano i clienti, cassette impilate, gente del quartiere che fa la spesa prima di andare al lavoro. Se ti viene fame, a pochi minuti, in Mee Lun Street, c'è Sing Heung Yuen, un dai pai dong (chiosco all'aperto con tavolini di plastica) famoso per la zuppa di pomodoro con maccheroni o noodles e per il panino croccante con limone e miele.",
+   "Vai la mattina, quando i banchi sono pieni; nel pomeriggio molti hanno già venduto quasi tutto. La via è stretta, in salita, e ci passano anche le auto: per guardare o fotografare fermati ai lati senza bloccare il passaggio, e chiedi prima di fotografare da vicino un venditore. Sing Heung Yuen è aperto solo di giorno. Da qui PMQ è a tre minuti a piedi, in salita."
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Graham_Street",
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Graham_Street",
+   "https://www.lonelyplanet.com/points-of-interest/graham-street-market/1337389",
+   "https://www.devb.gov.hk/filemanager/en/content_1044/20190728_06.html",
+   "https://www.discoverhongkong.com/us/place-to-go/sing-heung-yuen.html"
+  ]
  },
  {
   "id": "seafood",
@@ -725,7 +783,19 @@
    "https://commons.wikimedia.org/wiki/File:HK_Sheung_Wan_Cleverly_Street_On_Kee_Dry_Seafood_Company_shop_white_sign_Nov-2012.JPG"
   ],
   "ar": "fuori",
-  "cat": "mercati"
+  "cat": "mercati",
+  "scheda": [
+   "Dopo il 1841 gli inglesi si sistemarono a Central, mentre i mercanti cinesi aprirono le loro botteghe più a ovest, a Sheung Wan e Sai Wan, vendendo riso, erbe medicinali e pesce secco. Qui c'erano le case commerciali del Nam Pak Hong, il commercio tra il sud e il nord della Cina, che nel 1868 fondarono una loro associazione. All'inizio del Novecento la zona di Des Voeux Road West era chiamata il recinto del pesce salato; quando Hong Kong diventò più ricca, il pesce salato lasciò il posto al pesce secco pregiato, e la via divenne la strada del pesce secco, hoi mei gaai.",
+   "Oggi su Des Voeux Road West ci sono più di 200 negozi, e le botteghe continuano su Wing Lok Street e Bonham Strand West. Guarda le vetrine con abalone, cetrioli di mare, vesciche natatorie di pesce (fish maw), capesante, gamberetti e ostriche secche, e i cesti di bambù messi a seccare sul marciapiede. Wing Lok Street è detta anche la via del ginseng e dei nidi di rondine, mentre Ko Shing Street è il centro del commercio all'ingrosso delle erbe della medicina cinese. I prezzi si fanno a catty, circa 600 grammi: gli abalone giapponesi migliori superano i 30.000 dollari di Hong Kong al catty. In molti negozi vive un gatto, che di solito dorme tra i sacchi.",
+   "Vieni in mattinata, quando i facchini scaricano i camion e spingono i carrelli: fai attenzione e lascia passare. Molti negozianti non amano i turisti che fotografano davanti al negozio, e alcuni lo vietano con un cartello: se vuoi fare foto, sii discreto, soprattutto con le pinne di squalo. Le settimane prima del Capodanno cinese sono le più affollate. Il Western Market, l'edificio in mattoni rossi all'inizio della zona, è chiuso per restauro."
+  ],
+  "fonti": [
+   "https://zolimacitymag.com/a-sea-change-in-flavours-the-history-of-hong-kongs-dried-seafood-trade-part-1/",
+   "https://www.thestar.com.my/food/food-news/2023/11/03/the-allure-of-hong-kong039s-famed-dried-seafood",
+   "https://hongkongcheapo.com/place/dried-seafood-street",
+   "https://www.cathaypacific.com/cx/en_IE/inspiration/hong-kong/sheung-wan-guide.html",
+   "https://en.wikipedia.org/wiki/Nam_Pak_Hong"
+  ]
  },
  {
   "id": "hkpark",
@@ -754,7 +824,20 @@
   ],
   "ar": "misto",
   "mezzo": "MTR Admiralty",
-  "cat": "natura"
+  "cat": "natura",
+  "scheda": [
+   "Il parco è stato aperto nel maggio 1991 su 8 ettari dove c'era la Victoria Barracks, una caserma dell'esercito britannico, e conserva diversi edifici militari costruiti tra il 1842 e il 1910. Il più importante è la Flagstaff House, finita nel 1846: è l'edificio coloniale più antico rimasto a Hong Kong, in stile neoclassico, ed è stata per oltre un secolo la residenza del comandante delle forze britanniche. Dal 1984 è il Museo delle teiere: il nucleo della collezione è il dono di K.S. Lo, il fondatore della bevanda di soia Vitasoy.",
+   "Nel museo, al piano terra, la mostra permanente racconta la storia del tè in Cina con teiere e tazze dalla dinastia Zhou occidentale al Novecento; al primo piano ci sono mostre temporanee. Nel parco, la cosa più bella è la voliera Edward Youde: una rete d'acciaio di circa 3.000 metri quadrati, alta fino a 30 metri e sostenuta da quattro grandi archi, copre un'intera valle. Una passerella sopraelevata passa tra le chiome degli alberi e ci vivono più di 530 uccelli di oltre 60 specie delle foreste pluviali del sud-est asiatico. Poi ci sono la serra Forsgate, con mostre di piante che cambiano, il laghetto con la cascata costruiti dove c'era un campo da tennis della caserma, e la Vantage Point, una torre di 30 metri con 105 gradini da cui si vede tutto il parco.",
+   "L'ingresso al parco, alla voliera e al museo è libero. La voliera chiude prima del museo, nel tardo pomeriggio: se vuoi vedere entrambi, comincia dagli uccelli."
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Hong_Kong_Park",
+  "fonti": [
+   "https://hkp.lcsd.gov.hk/en/",
+   "https://hkp.lcsd.gov.hk/en/facilities/aviary",
+   "https://hkp.lcsd.gov.hk/en/facilities/vantage-point",
+   "https://en.wikipedia.org/wiki/Flagstaff_House,_Hong_Kong",
+   "https://hk.art.museum/en/web/ma/mt-permanent-exhibition.html"
+  ]
  },
  {
   "id": "bluehouse",
@@ -782,7 +865,20 @@
    "https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_Stone_Nullah_Lane_Blue_House_Wooden_Stairs_1.JPG"
   ],
   "ar": "misto",
-  "cat": "cultura"
+  "cat": "cultura",
+  "scheda": [
+   "Dove oggi c'è la Blue House, negli anni 1870 sorgeva il Wah To Hospital, il primo ospedale del quartiere, poi diventato un tempio dedicato a Wah To, il medico leggendario. Tra il 1920 e il 1922 al suo posto furono costruite quattro case a ringhiera di quattro piani, le tong lau con i balconi, oggi tra le poche rimaste in città. Al piano terra c'erano una scuola di arti marziali e uno studio per curare le ossa, tenuti da un nipote adottivo del maestro Lam Sai-wing. Il colore viene dagli anni Novanta: il governo restaurò la casa, che era grigia, e nei magazzini pubblici era avanzata soprattutto vernice blu.",
+   "La Blue House forma un piccolo gruppo con la Yellow House e la Orange House. Il restauro, chiamato Viva Blue House, ha lasciato nelle loro case gli inquilini che volevano restare, e nel 2017 ha vinto il premio di eccellenza UNESCO per la conservazione del patrimonio in Asia e Pacifico, il primo per Hong Kong. Al piano terra del numero 72A c'è la Hong Kong House of Stories, un piccolo spazio sulla storia di Wan Chai con mostre e, a volte, passeggiate guidate da abitanti del quartiere. A due minuti, all'angolo con Lung On Street, c'è il Pak Tai Temple, finito nel 1863 dagli abitanti: è il più grande tempio di Hong Kong dedicato a Pak Tai, dio taoista, e custodisce una sua statua in bronzo del 1603, alta circa 3 metri. Sul colmo del tetto guarda le figurine in ceramica di Shiwan del 1907.",
+   "Nelle case vive ancora gente: guarda le scale di legno e i balconi da fuori e non salire ai piani. Nel tempio entra in silenzio e lascia spazio a chi viene a pregare."
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Blue_House_(Hong_Kong)",
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Blue_House_(Hong_Kong)",
+   "https://www.devb.gov.hk/en/home/my_blog/index_id_277.html",
+   "https://www.devb.gov.hk/en/home/my_blog/index_id_375.html",
+   "https://www.vivabluehouse.hk/en/",
+   "https://en.wikipedia.org/wiki/Wan_Chai_Pak_Tai_Temple"
+  ]
  },
  {
   "id": "storia",
@@ -811,7 +907,18 @@
   ],
   "ar": "dentro",
   "mezzo": "MTR Tsim Sha Tsui",
-  "cat": "cultura"
+  "cat": "cultura",
+  "scheda": [
+   "Il museo è nato nel 1975 e dal 1998 sta in questo edificio su Chatham Road South. La sua mostra principale, Hong Kong Story, era chiusa dall'ottobre 2020 e ha riaperto il 1 aprile 2026, completamente rifatta. Ora occupa solo il piano terra, con 10 sale divise in quattro temi e più di 2.800 oggetti, e racconta la città dalla preistoria a oggi. Il nuovo allestimento dà più spazio alle radici cinesi di Hong Kong e alla resistenza contro il Giappone, e la stampa locale ha riportato reazioni contrastanti dei visitatori.",
+   "All'inizio ci sono i reperti archeologici, come una lama cerimoniale preistorica trovata sull'isola di Lamma e gli oggetti della tomba Han di Lei Cheng Uk. Poi la statua di Lin Zexu e la pietra di confine del 1899 raccontano le guerre dell'oppio, e c'è una banconota del 1860 della Oriental Bank, la prima banca a stampare moneta a Hong Kong. La parte più bella sono le ricostruzioni a grandezza naturale: una strada degli anni Trenta con il tram a due piani numero 50, un palazzo popolare e la farmacia cinese Shing Chai Tong; gli appartamenti minuscoli delle case popolari degli anni Settanta; una via con le insegne al neon, un caffè, un cinema, un'edicola e il tabellone a palette dei voli del vecchio aeroporto di Kai Tak.",
+   "L'ingresso alla mostra permanente è libero. Conta almeno un'ora e mezza; se hai poco tempo, vai dritto alle ricostruzioni delle strade. Di fronte c'è lo Science Museum."
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Hong_Kong_Museum_of_History",
+  "fonti": [
+   "https://www.info.gov.hk/gia/general/202603/31/P2026033100465.htm",
+   "https://www.thestandard.com.hk/news/article/328102/Hong-Kong-Story-exhibition-at-Museum-of-History-to-reopen-April-1",
+   "https://en.wikipedia.org/wiki/Hong_Kong_Museum_of_History"
+  ]
  },
  {
   "id": "tstprom",
@@ -840,7 +947,21 @@
   ],
   "ar": "fuori",
   "esp": true,
-  "cat": "natura"
+  "cat": "natura",
+  "scheda": [
+   "La torre dell'orologio fu finita nel 1915 come parte del capolinea della ferrovia Kowloon-Canton, la stazione da cui partivano i treni per Canton, inaugurata nel 1916. È alta 44 metri, più un parafulmine di 7, in mattoni rossi e granito. Quando il capolinea si spostò a Hung Hom, nel 1975, la stazione fu demolita (1978) e restò solo la torre, monumento dichiarato dal 1990. La campana, fusa in Inghilterra nel 1919, suonò per la prima volta nel 1921 e tacque dal 1950: dal 9 dicembre 2021 la torre batte di nuovo le ore, dalla mattina a mezzanotte. Al posto della stazione c'è oggi l'Hong Kong Cultural Centre, aperto nel 1989.",
+   "Dalla torre il lungomare va verso est. Passi davanti al Cultural Centre e all'Hong Kong Museum of Art, riaperto nel 2019 dopo quattro anni di lavori, con le mostre permanenti gratuite. Più avanti c'è l'Avenue of Stars, 440 metri dedicati al cinema di Hong Kong, ridisegnata e riaperta nel 2019: ci sono la statua in bronzo di Bruce Lee, quella di Anita Mui e le targhe con i nomi e le impronte delle mani degli attori. Per tutta la passeggiata hai di fronte lo skyline dell'isola, da Central a Wan Chai, con la Peak alle spalle dei grattacieli.",
+   "Vieni verso il tramonto e resta finché non si accendono le luci: è l'ora più bella e anche la più affollata. Lo Star Ferry arriva proprio davanti alla torre, quindi puoi attraversare e fare la passeggiata in un solo giro."
+  ],
+  "wiki": "https://en.wikipedia.org/wiki/Clock_Tower,_Hong_Kong",
+  "fonti": [
+   "https://www.amo.gov.hk/en/historic-buildings/monuments/kowloon/monuments_43/index.html",
+   "https://www.lcsd.gov.hk/en/hkcc/TSTClockTower/ChimingAgain.html",
+   "https://en.wikipedia.org/wiki/Clock_Tower,_Hong_Kong",
+   "https://en.wikipedia.org/wiki/Avenue_of_Stars,_Hong_Kong",
+   "https://en.wikipedia.org/wiki/Hong_Kong_Museum_of_Art",
+   "https://www.thestandard.com.hk/explorer/article/348872/WinterFest-lights-up-five-top-photo-spots"
+  ]
  },
  {
   "id": "kwcp",
