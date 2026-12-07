@@ -1088,9 +1088,8 @@ function renderDett(){const d=$("#tDett");const id=dettId;if(!id)return;
   const az=[`<a class="gm" href="${gmUrl(p)}" target="_blank" rel="noopener">${IC.mappa}Maps</a>`];
   if(s!==null)az.push(`<button class="${s==="giro"?"on":s==="coda"?"cd":""}" data-giro="${p.id}" aria-label="${s?"Togli dal giro":"Aggiungi al giro"}">${s?IC.spunta:IC.piu}${s==="giro"?"Nel giro":s==="coda"?"In coda":"Giro"}</button>`);
   az.push(`<button class="${visti[p.id]?"vs":""}" data-visto="${p.id}">${visti[p.id]?IC.spunta:IC.occhio}${visti[p.id]?"Visto":"Segna visto"}</button>`);
-  if(p.wiki)az.push(`<a href="${esc(p.wiki)}" target="_blank" rel="noopener">${IC.wiki}Wikipedia</a>`);
   const testo=schedaHtml(p)+(p.wiki?`<a class="dwlink" href="${esc(p.wiki)}" target="_blank" rel="noopener">${IC.wiki}Leggi su Wikipedia</a>`:"");
-  const visto=new Set();const fonti=(p.fonti||(p.mio&&p.wiki?[p.wiki]:[])).map(u=>{let h=u;try{h=new URL(u).hostname.replace(/^www\./,"").replace(/^(en|it)\.m\./,"$1.")}catch(e){}if(visto.has(h))return"";visto.add(h);return`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(h)}</a>`}).filter(Boolean).join(", ");
+  const visto=new Set();const fonti=(p.fonti||[]).map(u=>{let h=u;try{h=new URL(u).hostname.replace(/^www\./,"").replace(/^(en|it)\.m\./,"$1.")}catch(e){}if(visto.has(h))return"";visto.add(h);return`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(h)}</a>`}).filter(Boolean).join(", ");
   const mio=p.mio?`<div class="dtit">Categoria</div><div class="dcat">${CATO.map(k=>`<button class="${catOf(p)===k?"on":""}" style="background:${CAT[k][1]}" data-cat="${k}" aria-label="${CAT[k][0]}">${IC[k]}</button>`).join("")}</div><button class="big grigio" data-elimina="${p.id}" style="margin-top:14px">Elimina questo posto</button>`:"";
   d.innerHTML=back+fotoH+`<div class="dfatti" style="margin-top:12px">${fatti.join("")}</div><div class="dazioni" style="grid-template-columns:repeat(${az.length},1fr)">${az.join("")}</div>${met}
    <div class="dtesto" style="margin-top:12px">${testo}</div>
@@ -1101,11 +1100,11 @@ function renderDett(){const d=$("#tDett");const id=dettId;if(!id)return;
    ${fonti?`<div class="dfonti">Fonti: ${fonti}</div>`:""}`}
 // scheda: lista di sezioni {t,p:[...],l:[...]}; le schede vecchie (lista di stringhe) diventano una sezione "In breve"
 function schedaHtml(p){const s=p.scheda&&p.scheda.length?p.scheda:(p.info?[p.info]:[]);
-  const sez=s.every(x=>typeof x==="string")?(s.length?[{t:p.mio?"In breve":"",p:s}]:[]):s.filter(x=>x&&typeof x==="object");
-  return sez.map(z=>(z.t?`<h3 class="dsx">${esc(z.t)}</h3>`:"")+(Array.isArray(z.p)?z.p:[]).map(t=>`<p>${esc(t)}</p>`).join("")
-    +(Array.isArray(z.l)&&z.l.length?`<ul>${z.l.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:"")).join("")}
+  const sez=s.every(x=>typeof x==="string")?(s.length?[{t:p.mio?"In breve":"",p:s}]:[]):s.filter(Boolean).map(x=>typeof x==="string"?{p:[x]}:x);
+  return sez.map(z=>(z.t?`<h3 class="dsx">${esc(z.t)}</h3>`:"")+[].concat(z.p||[]).map(t=>`<p>${esc(t)}</p>`).join("")
+    +([].concat(z.l||[]).length?`<ul>${[].concat(z.l).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:"")).join("")}
 // testo di Wikipedia in paragrafi di 2-3 frasi
-function paragrafi(t){const fr=String(t||"").replace(/\s+/g," ").trim().match(/[^.!?]+[.!?]+(?:["”’)]+)?\s*|[^.!?]+$/g)||[];const out=[];let c="";
+function paragrafi(t){const fr=String(t||"").replace(/\s+/g," ").trim().match(/.+?(?:[.!?]+["”’)]*(?=\s+[A-ZÀ-Ý"“(]|$)|$)\s*/g)||[];const out=[];let c="";
   for(const x of fr){if(c&&(c.length+x.length>380))(out.push(c.trim()),c="");c+=x}if(c.trim())out.push(c.trim());return out}
 function gmUrl(p){const w=io?aPiedi(io,p).min<=20:true;const modo=p.modo==="driving"?"driving":(io?(w?"walking":"transit"):p.modo);
   return"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(q(p))+"&travelmode="+modo+(io?"&dir_action=navigate":"")}
