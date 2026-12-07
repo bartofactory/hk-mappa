@@ -1513,7 +1513,7 @@ checkVer();setInterval(checkVer,120000);setInterval(()=>{meteoAggiorna(true);car
 // avvio
 orologio();renderZona();posiziona(altezze()[shStato],false);body.style.overflowY=shStato==="alto"?"auto":"hidden";
 (async()=>{
-  try{const r=await fetch("punti.prova.json?v="+Date.now(),{cache:"no-store"});P=await r.json();P=P.concat(LSG(MK,[]).filter(p=>p&&p.id&&p.lat!=null&&!P.some(q=>q.id===p.id)))}catch(e){$("#sugg").innerHTML='<div class="st">Errore</div><button class="sn">Non riesco a caricare i posti: ricarica la pagina.</button>';return}
+  try{const r=await fetch("punti.json?v="+Date.now(),{cache:"no-store"});P=await r.json();P=P.concat(LSG(MK,[]).filter(p=>p&&p.id&&p.lat!=null&&!P.some(q=>q.id===p.id)))}catch(e){$("#sugg").innerHTML='<div class="st">Errore</div><button class="sn">Non riesco a caricare i posti: ricarica la pagina.</button>';return}
   if(filtro!=="tutte"&&!CAT[filtro])filtro="tutte";
   disegnaPin();renderChips();renderLista();
   const t0=LSG("hkgiro6-tab","posti");setTab(t0==="iti"?"iti":"posti");
