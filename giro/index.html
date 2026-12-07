@@ -572,21 +572,22 @@ html,body{background:#fff}
 
 /* feel da app (v24) */
 html,body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
-input,textarea,.dtesto,.akt,.akx{-webkit-user-select:text;user-select:text}
+input,textarea,.dtesto,.akt,.akx,.dcons,.dcome,.dsett,.ding,.dorari,.dnota{-webkit-user-select:text;user-select:text}
 *{scrollbar-width:none}*::-webkit-scrollbar{display:none;width:0;height:0}
 button,a,[role=button]{-webkit-touch-callout:none}
 #tabbar button,.big,.dazioni>*,.chip,.cr,.adv,.riga2,.tratte a,.oback,.oskip,.obtn,#wxBtn,#hBack,#loc,.akclr,.aks,li.grx button{transition:opacity .12s,transform .12s}
-#tabbar button:active,.big:active,.dazioni>*:active,.chip:active,.cr:active,.riga2:active,.tratte a:active,.oback:active,.oskip:active,#wxBtn:active,#hBack:active,#loc:active,.akclr:active,.aks:active,li.grx button:active{opacity:.55}
+#tabbar button:active,.big:active,.dazioni>*:active,.riga2:active,.tratte a:active,.oback:active,.oskip:active,#wxBtn:active,#hBack:active,#loc:active,.akclr:active,.aks:active,li.grx button:active{opacity:.55}
 .big:active,.obtn:active,.dazioni>*:active{transform:scale(.97)}
 #tabbar button:active .tbi{transform:scale(.9)}#tabbar .tbi{transition:transform .12s}
-.rapri:active,.ti:active{opacity:.7}
 /* scheletro mentre arrivano i posti */
-#lista:empty{min-height:420px;background:linear-gradient(90deg,#f2f2f2 0,#fafafa 40%,#f2f2f2 80%) 0 0/200% 100%;-webkit-mask:repeating-linear-gradient(#000 0 64px,transparent 64px 84px);mask:repeating-linear-gradient(#000 0 64px,transparent 64px 84px);margin:6px 0;border-radius:12px;animation:skel 1.2s linear infinite}
+#lista.carico:empty{min-height:420px;background:linear-gradient(90deg,#f2f2f2 0,#fafafa 40%,#f2f2f2 80%) 0 0/200% 100%;-webkit-mask:repeating-linear-gradient(#000 0 64px,transparent 64px 84px);mask:repeating-linear-gradient(#000 0 64px,transparent 64px 84px);margin:6px 0;border-radius:12px;animation:skel 1.2s linear infinite}
 @keyframes skel{to{background-position:-200% 0}}
-@media (prefers-reduced-motion:reduce){#lista:empty{animation:none}}
+@media (prefers-reduced-motion:reduce){#lista.carico:empty{animation:none}}
 /* transizioni tra le tab (Safari 18+): il contenuto sfuma, tab bar e testa restano ferme */
 #tabbar{view-transition-name:tabbar}#shHead{view-transition-name:testa}#shBody{view-transition-name:corpo}
-::view-transition-old(root),::view-transition-new(root){animation:none}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition{pointer-events:none}
+#toast{view-transition-name:toast}#avviso{view-transition-name:avviso}::view-transition-group(toast),::view-transition-group(avviso),::view-transition-old(toast),::view-transition-new(toast),::view-transition-old(avviso),::view-transition-new(avviso){animation:none}
 ::view-transition-old(corpo){animation:vtOut .14s cubic-bezier(.4,0,1,1) both}::view-transition-new(corpo){animation:vtIn .24s cubic-bezier(.22,1,.36,1) both}
 @keyframes vtOut{to{opacity:0}}@keyframes vtIn{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
@@ -609,7 +610,7 @@ button,a,[role=button]{-webkit-touch-callout:none}
       <div id="cerca"><span class="ci"></span><input id="cercaT" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Cerca o incolla da Google Maps" aria-label="Cerca un posto o incolla un link di Google Maps"><button id="cercaX" hidden aria-label="Cancella"></button></div>
       <div id="cercaR" hidden></div>
       <div class="chips" id="chips"></div>
-      <div id="lista"></div>
+      <div id="lista" class="carico"></div>
       <div class="fonti" id="fonti"></div>
     </section>
     <section id="tDett" hidden></section>
@@ -647,7 +648,7 @@ button,a,[role=button]{-webkit-touch-callout:none}
 <button id="nuova">Nuova versione: tocca per aggiornare</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
-const VER=24;
+const VER=25;
 // link pulito: tolgo dalla barra ogni ?v= o ?_= (i vecchi link funzionano ancora)
 if(location.search)history.replaceState(null,"",location.pathname+location.hash);
 const HOTEL={id:"hotel",lat:22.3000,lng:114.1700,nome:"Hotel Hotel",q:"[indirizzo dell'hotel]"};
@@ -1198,7 +1199,7 @@ let shP=-1;
 function setP(h,anim){const H=altoSchermo(),G=gapTop();const p=Math.max(0,Math.min(1,(h-(H-G))/G));
   const r=document.documentElement;r.classList.toggle("shanima",!!anim);if(Math.abs(p-shP)>.001){shP=p;r.style.setProperty("--p",p.toFixed(3))}
   $("#topbar").classList.toggle("via",p>.5);$("#avviso").classList.toggle("via",p>0);
-  const pieno=p>.5;if(pieno!==setP.pieno){setP.pieno=pieno;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=pieno?"#ffffff":"#111111"}}
+  const pieno=p>.5;if(pieno!==setP.pieno){setP.pieno=pieno;const m=document.querySelector('meta[name=theme-color]');if(m)m.content="#ffffff"}}
 function visibile(){return shH||altezze()[shStato]}
 function posiziona(h,anim){const A=altezze();shH=h;setP(h,anim);sh.style.height=A.alto+"px";sh.classList.toggle("anima",!!anim);sh.style.transform=`translateY(${A.alto-h}px)`;
   body.style.paddingBottom=`${Math.max(0,A.alto-h)+20+tbH()}px`;$("#loc").style.bottom=(h+14-offB())+"px";$("#loc").style.display=h>altoSchermo()*.7?"none":"flex";posToast()}
@@ -1262,9 +1263,9 @@ function setTab(t){const prima=tab;tab=t;
   if(vIti){mappa.removeLayer(lPin);lIti.addTo(mappa)}else{mappa.removeLayer(lIti);lPin.addTo(mappa)}
   if(t!=="dett"&&dettId){dettId=null;aggiornaPin()}
   LSS("hkgiro6-tab",t==="dett"?dettDa:t);renderZona()}
-document.querySelectorAll("#tabbar button").forEach(b=>b.onclick=()=>{const t=b.dataset.tab;vib();if(tab==="dett"&&t===dettDa){tornaIndietro();return}if(shStato==="basso")vai("meta");
+document.querySelectorAll("#tabbar button").forEach(b=>b.onclick=()=>{const t=b.dataset.tab;vib();if(tab==="dett"&&t===dettDa){tornaIndietro();return}const eraBasso=shStato==="basso";if(eraBasso)vai("meta");
   const fai=()=>{setTab(t);body.scrollTop=0;if(t==="iti")itiRender(true);else if(VX[t])VX[t].render();else{renderLista();if(filtro==="tutte")vistaTutti();else vistaSezione()}};
-  if(document.startViewTransition&&t!==tab&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.startViewTransition(fai);else fai()});
+  if(document.startViewTransition&&t!==tab&&!eraBasso&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.startViewTransition(fai);else fai()});
 function vib(){try{if(navigator.vibrate)navigator.vibrate(8)}catch(e){}}
 
 // ===== Luoghi: la coda =====
@@ -1283,7 +1284,7 @@ function breve(p){const m=p.info.match(/^.*?[.!?](\s|$)/);let t=m?m[0].trim():p.
 function statoCoda(p){if(!p.h||visti[p.id])return null;if(!inGiro(p))return"";const pl=piano();return pl&&pl.out.some(x=>!x.ko&&x.p.id===p.id)?"giro":"coda"}
 function qbHtml(p){const s=statoCoda(p);if(s===null)return"";
   return`<button class="qb${s==="giro"?" on":s==="coda"?" coda":""}" data-q="${p.id}" aria-label="${s?"Togli dall'itinerario":"Aggiungi all'itinerario"}">${s?IC.spunta:IC.piu}</button>`}
-function renderLista(){const{lst,G}=ordinati(lista());
+function renderLista(){$("#lista").classList.remove("carico");const{lst,G}=ordinati(lista());
   $("#lista").innerHTML=lst.map(p=>{const g=G.get(p.id);const s=statoCoda(p);
     return`<div class="riga${visti[p.id]?" visto":""}" data-id="${p.id}"><span class="swb"><i class="l">${IC.piu}</i><i class="r">${IC.x}</i></span><button class="rapri" data-apri="${p.id}">${foto(p)}<div class="rc"><div class="rn"><span class="rcat" style="background:${catCol(p)}">${IC[catOf(p)]}</span>${esc(p.nome)}</div>
     <div class="rl">${visti[p.id]?'<span class="lab k-visto">Visto</span>':`<span class="lab k-${g.k}">${esc(g.t)}</span>`}<span class="rd">${esc(tempoTxt(g))}</span></div>
@@ -2030,6 +2031,6 @@ function galApplica(mv){if(!galZ)return;const z=galZ;
 
 $("#galX").innerHTML=IC.x;
 </script>
-<script src="ask.js?v=24"></script>
+<script src="ask.js?v=25"></script>
 </body>
 </html>
