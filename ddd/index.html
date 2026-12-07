@@ -8,23 +8,23 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#fff;color:#111;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior:none}
-body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+html{height:auto}body{height:auto;min-height:100dvh;overflow-x:hidden;padding-bottom:calc(56px + env(safe-area-inset-bottom))}
 header{flex:none;padding:calc(env(safe-area-inset-top) + 10px) 16px 8px;border-bottom:.5px solid #ddd}
 header h1{font-size:19px;margin:0 0 4px;letter-spacing:-.2px}
 header p{margin:0;font-size:13px;line-height:1.35;color:#444}
 header p b{color:#111}
 @media (max-height:720px){header h1{font-size:17px;margin-bottom:2px}header p{font-size:12px;line-height:1.3}}
-main{flex:1;min-height:0;position:relative}
-.view{position:absolute;inset:0;display:none;flex-direction:column;overflow:hidden}
-.view.on{display:flex}
-.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 16px 24px}
-nav{flex:none;display:flex;border-top:.5px solid #d8d8d8;padding-bottom:env(safe-area-inset-bottom);background:#fff}
+main{position:static}
+.view{display:none}
+.view.on{display:block}
+.scroll{padding:12px 16px 24px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;border-top:.5px solid #d8d8d8;padding-bottom:env(safe-area-inset-bottom);background:#fff}
 nav button{flex:1;border:0;background:none;padding:8px 0 6px;font:600 11px system-ui,-apple-system,sans-serif;color:#8e8e93;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px}
 nav button svg{width:25px;height:25px}
 nav button.on{color:#111}
 /* viewer */
-.viewer{position:relative;flex:none;height:52%;min-height:240px;border-bottom:.5px solid #ddd;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-#vER .viewer{flex:1;height:auto;border-bottom:0}
+.viewer{position:relative;height:58dvh;min-height:300px;border-bottom:.5px solid #ddd;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#vER .viewer{height:68dvh}
 .viewer svg{width:100%;height:100%;display:block}
 .zb{position:absolute;right:8px;bottom:8px;display:flex;gap:6px;z-index:2}
 .zb button{min-width:44px;height:44px;border-radius:12px;border:1px solid #ccc;background:#fff;font:600 22px system-ui;color:#111;display:flex;align-items:center;justify-content:center;padding:0}
@@ -67,13 +67,13 @@ pre{font-size:11.5px;line-height:1.4;overflow-x:auto;background:none;border:1px 
 .bug .t{font-weight:700;font-size:16px;margin-bottom:6px}
 .bug .k{font-size:12px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.4px;margin-top:10px}
 /* pannello dettaglio ER */
-#det{position:absolute;left:0;right:0;bottom:0;max-height:46%;background:#fff;border-top:1px solid #ccc;border-radius:16px 16px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.08);transform:translateY(105%);transition:transform .25s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;z-index:5}
-#det.on{transform:none}
+#det{display:none;background:#fff;border-top:1px solid #ccc;flex-direction:column;scroll-margin-top:8px}
+#det.on{display:flex}
 #det .dh{display:flex;align-items:center;gap:10px;padding:12px 8px 8px 16px;flex:none}
 #det .dh .nm{font-size:18px;font-weight:700}
 #det .dh .dm{font-size:12px;color:#666;font-weight:600}
 #det .dh button{margin-left:auto;width:44px;height:44px;border:0;background:none;font-size:26px;color:#666}
-#det .db{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px 16px;font-size:14px;line-height:1.45}
+#det .db{padding:0 16px 24px;font-size:14px;line-height:1.45}
 #det h4{margin:10px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:#666}
 #det ul{margin:0;padding-left:18px}
 .rel{display:flex;align-items:center;gap:8px;width:100%;border:0;border-bottom:1px solid #eee;background:none;padding:10px 0;font:inherit;text-align:left;color:#111;min-height:44px}
@@ -309,7 +309,7 @@ function clipBox(x1,y1,x2,y2,hw,hh,hw2,hh2){hw2=hw2||hw;hh2=hh2||hh;const dx=x2-
  $("#domList").innerHTML=h;
  $("#domList").addEventListener("click",e=>{const c=e.target.closest(".ent-chip");if(!c)return;const n=c.dataset.e;const key=Object.keys(E).find(k=>k.toLowerCase()===n.toLowerCase());if(key){vai("vER");setTimeout(()=>selEnt(key,true),60)}});
 })();
-function apriDominio(k,scroll){const c=$("#dc-"+k);if(!c)return;c.open=true;if(scroll){const L=$("#domList");L.scrollTo({top:c.offsetTop-L.offsetTop-8,behavior:"smooth"})}}
+function apriDominio(k,scroll){const c=$("#dc-"+k);if(!c)return;c.open=true;if(scroll){c.scrollIntoView({behavior:"smooth",block:"start"})}}
 
 // ===== vista ER =====
 const pzE=PanZoom($("#wER"),1940,1260,t=>{const n=t&&t.closest&&t.closest("[data-e]");if(n)selEnt(n.dataset.e,true);else chiudiDet()});
@@ -339,7 +339,7 @@ function selEnt(k,centra){selK=k;const vic=new Set([k]);LG.forEach(o=>{const on=
  const e=E[k],d=D[e.d];$("#dDot").style.background=d.c;$("#dNm").textContent=k;$("#dDm").textContent=d.n+" · "+e.t;
  const rel=R.filter(r=>r[0]===k||r[1]===k).map(r=>{const out=r[0]===k;const o=out?r[1]:r[0];const c=out?`${r[2]||"·"} → ${r[3]||"·"}`:`${r[3]||"·"} ← ${r[2]||"·"}`;return`<button class="rel" data-go="${esc(o)}"><span class="cd">${esc(c)}</span><span class="dot" style="background:${D[E[o].d].c}"></span><span><b>${esc(o)}</b>${r[4]?` <span style="color:#666">${esc(r[4])}</span>`:""}</span><span class="ar">›</span></button>`}).join("");
  $("#dBody").innerHTML=`<h4>Campi</h4><ul>${e.f.map(f=>`<li><code>${esc(f)}</code></li>`).join("")}</ul><h4>Invarianti</h4><ul>${e.inv.map(i=>`<li>${esc(i)}</li>`).join("")}</ul><h4>Dove sta oggi</h4><div class="ln">${esc(e.w)}</div><h4>Relazioni</h4>${rel}`;
- $("#dBody").scrollTop=0;$("#det").classList.add("on");
+ $("#dBody").scrollTop=0;$("#det").classList.add("on");setTimeout(()=>$("#det").scrollIntoView({behavior:"smooth",block:"start"}),60);
  if(centra)pzE.centra(e.x+W/2,e.y+hE(k)/2,.55)}
 function chiudiDet(){selK=null;$("#det").classList.remove("on");LG.forEach(o=>{o.ln.classList.remove("hl","dim");o.grp.classList.remove("dim")});for(const n in EG)EG[n].classList.remove("dim")}
 $("#dX").addEventListener("click",chiudiDet);
@@ -411,7 +411,7 @@ $("#bugBody").innerHTML=`<h2>I due bug trovati</h2>
 <div class="row"><b>Orari scritti dentro i luoghi</b>mentre si calcola il giro di domani, chi legge p.h vede domani invece di oggi (accoppiamento 1).</div></div>`;
 
 // ===== tab =====
-function vai(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===id));
+function vai(id){window.scrollTo(0,0);document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===id));
  if(id==="vDom"&&!pzD._f){pzD._f=1;requestAnimationFrame(pzD.fit)}if(id==="vER"&&!pzE._f){pzE._f=1;requestAnimationFrame(pzE.fit)}try{history.replaceState(null,"","#"+id.slice(1).toLowerCase())}catch(e){}}
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>vai(b.dataset.v)));
 let rT;addEventListener("resize",()=>{clearTimeout(rT);rT=setTimeout(()=>{if(pzD._f)pzD.fit();if(pzE._f)pzE.fit()},150)});
