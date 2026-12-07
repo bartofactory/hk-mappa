@@ -124,17 +124,31 @@ button{font:inherit;cursor:pointer;color:inherit}
 .dcome{font-size:16px;line-height:1.4;margin:0 0 8px;color:#123}
 .dcons{font-size:15px;line-height:1.4;color:#444;border-left:4px solid #ffd400;padding-left:10px;margin:0 0 10px}
 .dorari{font-size:15px;color:#333;background:#f7f7f7;border-radius:12px;padding:10px 12px}
-.dmeteo{font-size:15px;color:#333;background:#eef4fb;border-radius:12px;padding:10px 12px;margin-top:8px;line-height:1.4}
 .fonti{font-size:12px;color:#777;padding:14px 16px 10px;line-height:1.5}
 .fonti a{color:#555}
 /* meteo */
-.wx{display:flex;gap:8px;align-items:flex-start;margin-top:6px;font-size:13px;line-height:1.3;border-radius:10px;padding:6px 8px}
-.wx svg{flex:none;width:20px;height:20px}
-.wx.l2,.wx.l3{background:#fff1e0;color:#7a3e00}
-.wx.l3{background:#ffe1e1;color:#8b0d0d}
-.wx.l1{background:#fff8d6;color:#6b5600}
-.wx b{font-weight:800}
-.wxn{font-size:12px;color:#777;margin-top:4px}
+.wxb{display:block;margin-top:5px}
+.wxr{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;overflow:hidden;padding:2px}
+.wxi{border:0;font:inherit;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:30px;min-width:30px;padding:0 6px;border-radius:15px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wxi svg{width:18px;height:18px;flex:none}
+.wxi span{font-size:14px;font-weight:800}
+.wxi.l0{background:#eef4fb;color:#1e4fa0}
+.wxi.l1{background:#fff8d6;color:#7a6200}
+.wxi.l2{background:#ffeedb;color:#b45a00}
+.wxi.l3{background:#ffe1e1;color:#c01818}
+.wxi.on{box-shadow:inset 0 0 0 2px currentColor}
+.wxd{display:block;font-size:13px;line-height:1.35;color:#333;background:#f5f5f5;border-radius:10px;padding:6px 8px;margin-top:6px;font-weight:400}
+.wxd[hidden]{display:none}
+.wxd b{font-weight:800}
+.dmet{margin-top:10px}
+.tcard{flex-wrap:wrap}
+.tcard>.wxb{flex-basis:100%;margin:-4px 0 0}
+.tcard>.wxb .wxr{padding-left:94px}
+.tcard>.wxb .wxd{margin:6px 4px 0 0}
+li.sg .tx .wxb{display:inline;margin:0}
+li.sg .tx .wxr{display:inline-flex;vertical-align:middle;margin-left:6px}
+li.sg .tx .wxi{height:24px;min-width:24px;padding:0 4px}
+li.sg .tx .wxi svg{width:15px;height:15px}
 /* itinerario */
 #tIti{padding:0 0 20px}
 #iTop{padding:0 14px}
@@ -217,7 +231,7 @@ li.ko .tora{color:#9b1111}
 li.ko .tw{color:#9b1111}
 .drag{flex:none;width:46px;height:54px;display:flex;align-items:center;justify-content:center;touch-action:none;color:#777;cursor:grab;user-select:none;-webkit-user-select:none}
 .drag svg{width:24px;height:24px}
-#iTappe.riordino li.sg,#iTappe.riordino .tw,#iTappe.riordino .wx,#iTappe.riordino .wxn,#iTappe.riordino li.sotto,#iTappe.riordino li.via,#iTappe.riordino li.tl-e,#iTappe.riordino li.ko:not(.tp){display:none}
+#iTappe.riordino li.sg,#iTappe.riordino .tw,#iTappe.riordino .wxb,#iTappe.riordino li.sotto,#iTappe.riordino li.via,#iTappe.riordino li.tl-e,#iTappe.riordino li.ko:not(.tp){display:none}
 #iTappe.riordino li.tp{margin-bottom:8px}
 li.trascino{z-index:5}
 li.trascino .tcard{box-shadow:0 10px 28px rgba(0,0,0,.35);border-color:#111;transform:scale(1.02)}
@@ -284,7 +298,7 @@ li.ko,li.via{margin-bottom:8px}
 <button id="nuova">Nuova versione: tocca per aggiornare</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const VER=10;
+const VER=11;
 // link pulito: tolgo dalla barra ogni ?v= o ?_= (i vecchi link funzionano ancora)
 if(location.search)history.replaceState(null,"",location.pathname+location.hash);
 const HOTEL={id:"hotel",lat:22.3000,lng:114.1700,nome:"Hotel Hotel",q:"[indirizzo dell'hotel]"};
@@ -314,6 +328,7 @@ const IC={
   goccia:SV('<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>'),
   pioggia:SV('<path d="M7 15a4 4 0 0 1-.5-8A5 5 0 0 1 16 6a3.5 3.5 0 0 1 1 7"/><path d="M8 18l-1 3M12 17l-1 3M16 17l-1 3"/>'),
   fulmine:SV('<path d="M7 14a4 4 0 0 1-.5-8A5 5 0 0 1 16 5a3.5 3.5 0 0 1 1 7"/><path d="M12 12l-2 5h4l-2 5"/>'),
+  nuvola:SV('<path d="M7 18a4.5 4.5 0 0 1-.6-9A5.5 5.5 0 0 1 17 8a4 4 0 0 1 .5 10z"/>'),
   vento:SV('<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7"/>'),
   freddo:SV('<path d="M12 2v20M4 6l16 12M20 6L4 18"/>'),
   piu:SV('<path d="M12 5v14M5 12h14"/>',' stroke-width="2.6"'),
@@ -413,14 +428,18 @@ function peggiore(lst){return lst.slice().sort((a,b)=>b.lvl-a.lvl||PRI.indexOf(a
 function wxTxt(w){let s=Math.round(w.T)+"°, umidità "+Math.round(w.RH)+"%";if(w.AT>=w.T+3||w.AT>=31)s+=", percepiti "+Math.round(w.AT)+"°";if(w.PP>=30)s+=", pioggia "+Math.round(w.PP)+"%"+(w.PR>=.1?" ("+String(Math.round(w.PR*10)/10).replace(".",",")+" mm)":"");if(w.WG>=40)s+=", raffiche "+Math.round(w.WG)+" km/h";return s}
 function offDom(){return domani()?1440:0}
 // alert su una tappa per tutto l'intervallo di visita
-function alertTappa(p,ini,fine,conAlt,offF){if(!WX)return null;const off=offF==null?offDom():offF;let peg=null,wpeg=null,mpeg=null,piov=false;
-  for(let m=Math.floor(ini/60)*60;m<fine;m+=60){const w=wxIn(p,m+off);if(!w)continue;if(w.WC>=51&&w.WC<=55&&w.PP>=40)piov=true;const pr=problemi(p,w);if(!pr.length)continue;const pg=peggiore(pr);
+function alertTappa(p,ini,fine,conAlt,offF){if(!WX)return null;const off=offF==null?offDom():offF;let peg=null,wpeg=null,mpeg=null;const by={};
+  for(let m=Math.floor(ini/60)*60;m<fine;m+=60){const w=wxIn(p,m+off);if(!w)continue;const pr=problemi(p,w);if(!pr.length)continue;const pg=peggiore(pr);
+    pr.forEach(z=>{const o=by[z.tipo];if(!o||z.lvl>o.lvl)by[z.tipo]={...z,m:Math.max(m,ini),w}});
     if(!peg||pg.lvl>peg.lvl||(pg.lvl===peg.lvl&&PRI.indexOf(pg.tipo)<PRI.indexOf(peg.tipo))){peg=pg;wpeg=w;mpeg=m}}
+  const lst=PRI.filter(t=>by[t]&&!(t==="pioggia"&&by.temporale)).map(t=>by[t]);
   const hk=hkoAttivi().filter(k=>k==="WTS"||k==="WRAIN");
-  if(hk.length&&!domani()&&p.ar!=="dentro"&&ini<adesso()+180)return{tipo:"temporale",lvl:3,ic:hk.includes("WTS")?"fulmine":"pioggia",nome:"Avviso HKO",testo:"Avviso ufficiale: "+hk.map(k=>HKO[k].name||k).join(", ")+".",alt:conAlt?alternativa(p,{tipo:"temporale"},ini,fine):""};
-  if(!peg)return piov&&p.ar!=="dentro"?{nota:"pioviggine"}:null;
-  const r={...peg,testo:peg.nome+" alle "+m2hm(mpeg)+": "+wxTxt(wpeg)+"."};
-  if(conAlt)r.alt=alternativa(p,peg,ini,fine);
+  if(hk.length&&!domani()&&p.ar!=="dentro"&&ini<adesso()+180){const z={tipo:"hko",lvl:3,ic:hk.includes("WTS")?"fulmine":"pioggia",nome:"Avviso ufficiale HKO",det:hk.map(k=>HKO[k].name||k).join(", ")};
+    if(conAlt)z.alt=alternativa(p,{tipo:"temporale"},ini,fine);
+    return{tipo:"temporale",lvl:3,ic:z.ic,nome:z.nome,lst:[z].concat(lst.filter(x=>x.tipo!=="temporale"&&x.tipo!=="pioggia"))}}
+  if(!peg)return null;
+  const r={...peg,m:Math.max(mpeg,ini),w:wpeg,lst};
+  if(conAlt){const alt=alternativa(p,peg,ini,fine);const z=lst.find(x=>x.tipo===peg.tipo);if(z&&alt)z.alt=alt}
   return r}
 // alternativa solo se esiste: un'ora buona entro l'apertura e il tuo orario, oppure un posto al coperto in coda
 function alternativa(p,peg,ini,fine){const off=offDom(),fm=fineM();
@@ -430,8 +449,22 @@ function alternativa(p,peg,ini,fine){const off=offDom(),fm=fineM();
   const dentro=P.filter(x=>x.ar==="dentro"&&x.id!==p.id&&x.h&&!visti[x.id]&&!giaNelGiro.has(x.id)&&hx(x).some(([a,c])=>a<=ini&&ini+30<=c)&&km(p,x)<4).sort((a,b)=>km(p,a)-km(p,b))[0];
   return dentro?"Oppure al coperto: "+dentro.nome+" ("+kmTxt(km(p,dentro))+")."
     :(peg.tipo==="pioggia"||peg.tipo==="temporale"?"Porta un ombrello o spostala a un'altra ora.":"")}
-function wxHtml(a,breve){if(!a||a.nota)return"";
-  return`<div class="wx l${a.lvl}">${IC[a.ic]}<div><b>${esc(a.testo)}</b>${a.alt&&!breve?" "+esc(a.alt):""}</div></div>`}
+// avvisi meteo: una riga di icone; il tocco su un'icona apre il dettaglio sotto (WXO = aperti, WXA = dati per chiave)
+const WXO={},WXA={};
+const METND=`<div class="dmet"><span class="wxr"><span class="wxi l0" style="cursor:default" role="img" aria-label="Meteo non disponibile">${IC.nuvola}<span>n.d.</span></span></span></div>`;
+function wxId(key){return"wxd-"+String(key).replace(/[^a-zA-Z0-9_-]/g,"_")}
+function wxHtml(a,key){if(!a||!a.lst||!a.lst.length)return"";WXA[key]=a;const ap=a.lst.some(z=>z.tipo===WXO[key])?WXO[key]:null;const id=wxId(key);
+  return`<span class="wxb" data-wxk="${esc(key)}"><span class="wxr">${a.lst.map(z=>`<button type="button" class="wxi l${z.lvl}${ap===z.tipo?" on":""}" data-wx="${z.tipo}" aria-expanded="${ap===z.tipo}" aria-controls="${id}" aria-label="${esc(z.nome)}${z.lab?" "+esc(z.lab):""}: dettagli">${IC[z.ic]}${z.lab?`<span>${esc(z.lab)}</span>`:""}</button>`).join("")}</span><span class="wxd" id="${id}"${ap?"":" hidden"}>${ap?wxDet(a,ap):""}</span></span>`}
+function wxDet(a,tipo){const z=a.lst.find(x=>x.tipo===tipo);if(!z)return"";
+  let s=`<b>${esc(z.nome)}${z.m!=null?" alle "+m2hm(z.m):""}</b>`;
+  if(z.det)s+=": "+esc(z.det)+".";else if(z.w)s+=": "+esc(wxTxt(z.w))+".";
+  if(z.extra)s+=" "+esc(z.extra);if(z.alt)s+=" "+esc(z.alt);return s}
+function wxClick(e){const t=e.target.closest("[data-wx]");if(!t)return;e.stopPropagation();
+  const b=t.closest(".wxb");if(!b)return;const k=b.dataset.wxk,a=WXA[k];const tipo=WXO[k]!==t.dataset.wx?t.dataset.wx:null;
+  if(tipo)WXO[k]=tipo;else delete WXO[k];
+  b.querySelectorAll("[data-wx]").forEach(x=>{const on=x.dataset.wx===tipo;x.classList.toggle("on",on);x.setAttribute("aria-expanded",on)});
+  const dd=b.querySelector(".wxd");dd.innerHTML=tipo&&a?wxDet(a,tipo):"";dd.hidden=!tipo}
+document.addEventListener("click",wxClick);
 function meteoOra(){if(!WX)return WXerr?"meteo non disponibile":"";const pt=io?io:HOTEL;const T=adesso(),off=0;const w=wxIn(pt,T+off);if(!w)return"meteo non disponibile";
   let s=Math.round(w.T)+"°";if(w.AT>=31)s+=", percepiti "+Math.round(w.AT)+"°";
   const piove=m=>{const x=wxIn({...pt,ar:"fuori"},m);return x&&problemi({...pt,ar:"fuori"},x).some(z=>z.tipo==="pioggia"||z.tipo==="temporale")};
@@ -630,9 +663,11 @@ function renderDett(){const d=$("#tDett");const id=dettId;if(!id)return;
   const giro=s===null?(visti[p.id]?`<button class="big grigio" disabled>Visto: non entra nel giro</button>`:""):`<button class="big ${s?"grigio":"nero"}" data-giro="${p.id}">${s?"Togli dall'itinerario":"Aggiungi all'itinerario"}</button>`;
   // meteo: all'ora del giro se è una tappa, altrimenti adesso
   const pl=piano();const x=pl&&pl.out.find(x=>!x.ko&&x.p.id===p.id);let met="";
-  if(WX&&p.h){const ini=x?x.ini:adesso(),fi=x?x.fine:adesso()+p.dur;const a=alertTappa(p,ini,fi,true,x?offDom():0);const w0=wxIn(p,Math.floor(ini/60)*60+(x?offDom():0));
-    met=`<div class="dmeteo"><b>Meteo ${x?"alle "+m2hm(ini)+" (quando ci arrivi)":"adesso"}:</b> ${w0?esc(wxTxt(w0)):"non disponibile"}.${p.ar==="dentro"?" Posto al coperto.":p.ar==="misto"?" In parte al coperto.":""}</div>`+wxHtml(a,false)}
-  else if(WXerr)met=`<div class="dmeteo">Meteo non disponibile.</div>`;
+  if(WX&&p.h){const ini=x?x.ini:adesso(),fi=x?x.fine:adesso()+p.dur,off=x?offDom():0;const a=alertTappa(p,ini,fi,true,off);const m0=Math.floor(ini/60)*60;const w0=wxIn(p,m0+off);
+    if(w0){const bag=a&&a.lst?a.lst:[],gia=bag.some(z=>z.tipo==="temporale"||z.tipo==="pioggia"||z.tipo==="hko");const base={tipo:"base",lvl:0,ic:!gia&&w0.WC>=95?"fulmine":!gia&&w0.WC>=51?"pioggia":w0.WC<=1&&w0.ora>=7&&w0.ora<18?"sole":"nuvola",lab:Math.round(w0.T)+"°",nome:x?"Meteo quando ci arrivi":"Meteo adesso",m:x?ini:null,w:w0,
+      extra:p.ar==="dentro"?"Posto al coperto.":p.ar==="misto"?"In parte al coperto.":""};
+      met=`<div class="dmet">${wxHtml({lst:[base].concat(a&&a.lst?a.lst:[])},"d:"+p.id)}</div>`}else met=METND}
+  else if(WXerr)met=METND;
   d.innerHTML=back+`<div class="dsez" style="margin-top:2px"><i style="background:${SEZC[p.s]}"></i>${SEZ[p.s]}${p.dur?" · visita "+fmtMin(p.dur):""}${s==="giro"&&x?" · nel giro alle "+m2hm(x.ini):""}</div><h2>${esc(p.nome)}</h2>
    ${visti[p.id]?'<span class="lab k-visto">Visto</span> ':""}<span class="lab k-${g.k}">${esc(g.t)}</span>
    <div class="ddist">${w.min>900?`<div><b>${kmTxt(w.d)}</b>${daTxt()}, dall'altra parte del porto</div>`:`<div><b>${fmtMin(w.min)}</b>a piedi ${daTxt()}, ${kmTxt(w.d*1.3)}</div>`}<div><b>${w.min<=8?"Non serve":"circa "+fmtMin(m)}</b>${w.min<=8?"coi mezzi: vai a piedi":esc(p.mezzo||"coi mezzi")+(w.min>900?" (MTR o Star Ferry)":"")}</div></div>
@@ -796,7 +831,7 @@ function linkGm(pl){const nodi=[{q:q(pl.S),nome:pl.S.gps?"la tua posizione":pl.S
 const GRIP='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/></svg>';
 // segmento di spostamento nella timeline
 function segHtml(a,b,v,parti){const mz=mezzo(a,b,v,parti);const d=v.w?v.d*1.3:v.d;let pio="";
-  if(v.w&&v.min>=10&&WX){const w=wxIn({...a,ar:"fuori"},Math.floor(parti/60)*60+offDom());if(w&&problemi({...a,ar:"fuori"},w).some(z=>z.tipo==="pioggia"||z.tipo==="temporale"))pio="<small>Pioggia: meglio coi mezzi o in taxi</small>"}
+  if(v.w&&v.min>=10&&WX){const w=wxIn({...a,ar:"fuori"},Math.floor(parti/60)*60+offDom());const z=w&&problemi({...a,ar:"fuori"},w).find(z=>z.tipo==="temporale"||z.tipo==="pioggia");if(z)pio=wxHtml({lst:[{...z,nome:z.nome+" sul tratto a piedi",m:parti,w,alt:"Meglio coi mezzi o in taxi."}]},"s:"+(a.id||"p")+">"+(b.id||"h"))}
   return`<li class="sg${v.w?"":" mezzi"}"><span class="ln"><i></i></span><span class="ic">${IC[mz.ic]}</span><span class="tx"><b>${fmtMin(v.min)}</b> ${esc(mz.t)} · ${v.w?"":"circa "}${kmTxt(d)}${pio}</span></li>`}
 let impAperto=false,gmAperto=false;
 function itiRender(fit){
@@ -826,8 +861,8 @@ function itiRender(fit){
     if(!x.ko)h+=segHtml(x.da,x.ent||p,x.v,x.parti);
     const a=x.ko?null:alertTappa(p,x.ini,x.fine,true);const qui=!x.ko&&nx&&nx.p.id===p.id&&nx.qui;
     h+=`<li class="tp${x.ko?" ko":""}${qui?" qui":""}" data-id="${p.id}"><div class="tcard"><span class="tnum">${x.ko?"!":n}</span>${foto(p)}
-     <button class="ti" data-apri="${p.id}"><div class="tora">${x.ko?"Non entra":m2hm(x.ini)+"-"+m2hm(x.fine)}${qui?" · sei qui":""}</div><div class="tn">${esc(p.nome)}</div>${x.w>5?`<div class="tw">Aspetti ${Math.round(x.w)} min: apre alle ${m2hm(x.ini)}</div>`:""}${p.altro&&!x.ko?`<div class="tw" style="color:#0a6b50">Traversata da ${esc(x.ent.nome)} a ${esc(x.usc.nome)}, ogni 8-20 min, si paga con Octopus</div>`:""}${x.ko?`<div class="tw">${esc(x.ko)}</div>`:""}${wxHtml(a,false)}</button>
-     <label class="tck"><input type="checkbox" checked data-tog="${p.id}" aria-label="Tieni nel giro"></label><div class="drag" data-drag aria-label="Trascina per spostare">${GRIP}</div></div></li>`});
+     <button class="ti" data-apri="${p.id}"><div class="tora">${x.ko?"Non entra":m2hm(x.ini)+"-"+m2hm(x.fine)}${qui?" · sei qui":""}</div><div class="tn">${esc(p.nome)}</div>${x.w>5?`<div class="tw">Aspetti ${Math.round(x.w)} min: apre alle ${m2hm(x.ini)}</div>`:""}${p.altro&&!x.ko?`<div class="tw" style="color:#0a6b50">Traversata da ${esc(x.ent.nome)} a ${esc(x.usc.nome)}, ogni 8-20 min, si paga con Octopus</div>`:""}${x.ko?`<div class="tw">${esc(x.ko)}</div>`:""}</button>
+     <label class="tck"><input type="checkbox" checked data-tog="${p.id}" aria-label="Tieni nel giro"></label><div class="drag" data-drag aria-label="Trascina per spostare">${GRIP}</div>${wxHtml(a,"i:"+p.id)}</div></li>`});
   if(pl.rit){h+=segHtml(pl.rit.da,HOTEL,pl.rit.v,pl.rit.parti);h+=`<li class="tl-n tl-e"><span class="np">H</span><span><b>${m2hm(pl.rit.arr)}</b> · Rientro in hotel</span></li>`}
   else if(ok.length)h+=`<li class="tl-n tl-e"><span class="np" style="background:#555">F</span><span><b>${m2hm(pl.fineT)}</b> · Fine del giro</span></li>`;
   const fk=pl.fuori.filter(f=>!f.chiuso),fc=pl.fuori.filter(f=>f.chiuso);
@@ -850,7 +885,7 @@ function itiMappa(pl,fit){lIti.clearLayers();const pts=[[pl.S.lat,pl.S.lng]];
   let prev=pl.S,n=0;
   pl.out.filter(x=>!x.ko).forEach(x=>{n++;const p=x.ent||x.p;const a=alertTappa(x.p,x.ini,x.fine,false);
     L.polyline([[prev.lat,prev.lng],[p.lat,p.lng]],{color:x.v.w?"#1e74ff":"#e63946",weight:5,opacity:.85,dashArray:x.v.w?null:"9 9"}).addTo(lIti);
-    const mk=L.marker([p.lat,p.lng],{icon:L.divIcon({className:"",html:`<div class="npin" style="background:${SEZC[x.p.s]}">${n}${a&&!a.nota&&a.lvl>=2?"<b></b>":""}</div>`,iconSize:[28,28],iconAnchor:[14,14]}),zIndexOffset:100+n}).addTo(lIti);
+    const mk=L.marker([p.lat,p.lng],{icon:L.divIcon({className:"",html:`<div class="npin" style="background:${SEZC[x.p.s]}">${n}${a&&a.lvl>=2?"<b></b>":""}</div>`,iconSize:[28,28],iconAnchor:[14,14]}),zIndexOffset:100+n}).addTo(lIti);
     mk.on("click",()=>apriDett(x.p.id));pts.push([p.lat,p.lng]);
     if(x.usc&&x.usc!==x.ent){L.polyline([[p.lat,p.lng],[x.usc.lat,x.usc.lng]],{color:"#0a8f6a",weight:5,opacity:.9,dashArray:"2 8"}).addTo(lIti);pts.push([x.usc.lat,x.usc.lng])}
     prev=x.usc||p});
