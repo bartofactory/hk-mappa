@@ -571,6 +571,9 @@ html.std,html.std body{height:100vh}
 @media (prefers-reduced-motion:reduce){#onb .oscr,#onb .oscr.su,#onb .oscr.esce,.oc,.ocf,.pcard,.oico{animation:none!important}.oprog i.on::after{animation:none}}
 #tProf .pf{padding:0 16px 30px}#tProf .dsx:first-child{margin-top:8px}.piccole .oc{min-height:52px;animation:none}.piccole .oc .oct b{font-size:16px}
 .pfb{display:grid;gap:8px;margin-top:18px}
+.stayw{display:grid;gap:8px;margin-top:6px}.stayw .stayq{font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid #ccc;border-radius:12px;background:#fff;color:#111;width:100%}
+.stayris{display:grid;gap:6px}.stayr{display:grid;text-align:left;gap:2px;padding:10px 12px;border:1px solid #e3e3e3;border-radius:12px;background:#fff;color:#111;font:inherit}.stayr small{color:#666;font-size:13px}
+.stayalt summary{font-size:14px;color:#444;cursor:pointer;padding:4px 0}
 .stayf{display:grid;gap:8px;margin-top:8px}.stayf input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid #ddd;border-radius:10px;background:#fff;color:#111}
 
 /* feel da app (v24) */
@@ -657,7 +660,7 @@ button,a,[role=button]{-webkit-touch-callout:none}
   document.write('<script src="destinations/'+id+'/destination.js"><\/script>')})();
 </script>
 <script>
-const VER=30;
+const VER=31;
 const D=window.ATLANTIS_DESTINATION;
 // Where the traveler sleeps is private: it lives only on this phone, never in the code or on the site.
 // It is set from Profile or by opening a private link with #stay=lat,lng,name|address (sent by the assistant).
@@ -803,6 +806,7 @@ const OI={
   indietro:SV('<path d="M15 4l-8 8 8 8"/>'),
 };
 const DOM=[
+  {k:"stay",t:"Dove alloggi?",s:"Così il giro parte e finisce lì.",stay:true,o:[]},
   {k:"cat",t:"Cosa ti piace?",s:"Scegli quanto vuoi",multi:true,o:[["cibo","Mangiare","cibo"],["mercati","Mercati","mercati"],["cultura","Templi e storia","cultura"],["natura","Parchi e panorami","natura"],["notte","Bar e notte","notte"],["giri",CAT.giri[0],"giri"]]},
   {k:"ritmo",t:"Che ritmo?",o:[["tranquillo","Tranquillo","tazza","poche tappe, con calma"],["giusto","Giusto","piedi","un giro pieno ma umano"],["intenso","Intenso","fulmine","più tappe, visite più brevi"]]},
   {k:"mezzi",t:"Come ti muovi?",o:[["piedi","A piedi","piedi","cammino anche 25 minuti"],["misto","A piedi e coi mezzi","mtr",(D.onboarding&&D.onboarding.mixedMobilityHint)||"oltre i 20 minuti coi mezzi"],["poco","Poco a piedi","taxi","appena posso prendo un mezzo"]]},
@@ -839,7 +843,7 @@ function lasciaFare(){const prima=JSON.stringify(IT);IT.sez=["stasera","citta","
 
 // ===== onboarding: una domanda per schermata, chips con icone, dissolvenze =====
 let ONB=null;
-function apriOnb(passo){ONB={p:Math.max(0,Math.min(passo||0,DOM.length+1))};let o=$("#onb");
+function apriOnb(passo,solo){ONB={p:Math.max(0,Math.min(passo||0,DOM.length+1)),solo:!!solo};let o=$("#onb");
   if(!o){o=document.createElement("div");o.id="onb";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");document.body.appendChild(o);
     o.addEventListener("click",onbClick)}
   o.hidden=false;o.classList.remove("via");onbRender(0)}
@@ -851,7 +855,9 @@ function selDi(d){const p=prof();if(d.k==="visti")return Object.keys(visti).filt
 function onbRender(dir){const o=$("#onb");if(!o||!ONB)return;if(!P.length&&ONB.p>0){setTimeout(()=>onbRender(0),150);return}const n=ONB.p,tot=DOM.length;let h="";
   const prog=n>=1&&n<=tot?`<div class="oprog">${DOM.map((_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</div>`:"";
   const top=`<div class="otop">${n>=1?`<button class="oback" data-o="indietro" aria-label="Indietro">${OI.indietro}</button>`:"<span></span>"}${prog}${n<=tot?`<button class="oskip" data-o="salta">Salta</button>`:`<button class="oskip" data-o="chiudi">Chiudi</button>`}</div>`;
-  if(n===0)h=`<div class="ocorpo ozero"><div class="obig">${esc(D.name)},<br>a modo tuo</div><div class="osub">Sei domande, mezzo minuto.<br>Poi il giro è pronto.</div></div><div class="opie"><button class="obtn" data-o="avanti">Inizia</button></div>`;
+  if(n===0)h=`<div class="ocorpo ozero"><div class="obig">${esc(D.name)},<br>a modo tuo</div><div class="osub">${["","Una domanda","Due domande","Tre domande","Quattro domande","Cinque domande","Sei domande","Sette domande","Otto domande"][DOM.length]||DOM.length+" domande"}, mezzo minuto.<br>Poi il giro è pronto.</div></div><div class="opie"><button class="obtn" data-o="avanti">Inizia</button></div>`;
+  else if(n<=tot&&DOM[n-1].stay){const d=DOM[n-1];
+    h=`<div class="ocorpo"><div class="otit">${esc(d.t)}</div><div class="osub">${esc(d.s)}</div>${stayWidget()}</div><div class="opie"><button class="obtn" data-o="avanti">${STAY.provvisorio?"Lo dico dopo":"Avanti"}</button></div>`}
   else if(n<=tot){const d=DOM[n-1],sel=selDi(d);
     h=`<div class="ocorpo"><div class="otit">${esc(d.t)}</div>${d.s?`<div class="osub">${esc(d.s)}</div>`:""}<div class="${d.foto?"ogf":d.o[0][3]?"ol1":"ogr"}" data-k="${d.k}">${chipsHtml(d,sel)}</div></div>`
       +(d.multi?`<div class="opie"><button class="obtn" data-o="avanti">Avanti</button></div>`:"")}
@@ -863,7 +869,9 @@ function onbRender(dir){const o=$("#onb");if(!o||!ONB)return;if(!P.length&&ONB.p
   const mostra=()=>{o.innerHTML=`<div class="oscr${dir<0?" su":""}">${top}${h}</div>`};
   if(vec&&dir&&!matchMedia("(prefers-reduced-motion: reduce)").matches){vec.classList.add("esce");setTimeout(mostra,150)}else mostra()}
 function onbVai(n,dir){if(!ONB)return;ONB.p=n;if(n<=DOM.length)profSalva({passo:n});onbRender(dir)}
-function onbClick(e){const t=e.target;if(!ONB)return;
+function onbClick(e){const t=e.target;if(!ONB)return;if(stayClick(e))return;
+  // asked only for the hotel: any button closes, the tastes stay as they are
+  if(ONB.solo&&t.closest("[data-o]")){chiudiOnb(true);return}
   const b=t.closest("[data-o]");if(b){const a=b.dataset.o;
     if(a==="avanti")onbVai(ONB.p+1,1);else if(a==="indietro")onbVai(ONB.p-1,-1);else if(a==="salta")onbVai(DOM.length+1,1);else if(a==="auto")lasciaFare();else if(a==="chiudi")chiudiOnb(true);return}
   const pc=t.closest("[data-piano]");if(pc){applicaPiano(pc.dataset.piano);return}
@@ -875,28 +883,41 @@ function onbClick(e){const t=e.target;if(!ONB)return;
   profSalva({[d.k]:v});$$("#onb [data-v]").forEach(x=>{x.classList.toggle("on",x===c);x.setAttribute("aria-pressed",x===c)});setTimeout(()=>{if(ONB&&ONB.p===DOM.indexOf(d)+1)onbVai(ONB.p+1,1)},300)}
 
 // ===== vista Profilo: gli stessi gusti, modificabili sul posto, e i piani =====
-function stayHtml(){return`<h3 class="dsx">Il tuo hotel</h3>
-  <div class="inota">${STAY.provvisorio?`Non ancora impostato: intanto parto dal centro di ${esc(D.name)}.`:`<b>${esc(STAY.nome)}</b>${STAY.indirizzo?" · "+esc(STAY.indirizzo):""}.`} Resta solo su questo telefono.</div>
-  <div class="stayf"><input id="stayNome" placeholder="Nome" value="${STAY.provvisorio?"":esc(STAY.nome)}" autocomplete="off">
-  <input id="stayInd" placeholder="Indirizzo (per il taxi)" value="${esc(STAY.indirizzo)}" autocomplete="off">
-  <input id="stayPos" placeholder="Coordinate, link lungo di Google Maps o link dell'hotel" inputmode="url" autocomplete="off">
-  <button class="big grigio" data-pf="stay">Salva l'hotel</button><div class="inota" id="stayMsg"></div></div>`}
-function salvaStay(){const nome=$("#stayNome").value.trim(),indirizzo=$("#stayInd").value.trim(),pos=$("#stayPos").value.trim();
-  const link=leggiStayLink(pos);if(link){LSS(STAY_KEY,link);dopoStay();return}
-  let lat=STAY.lat,lng=STAY.lng;if(pos){const r=leggiCoord(pos);if(r.err){$("#stayMsg").textContent=r.err;return}lat=r.lat;lng=r.lng}else if(STAY.provvisorio){$("#stayMsg").textContent="Serve la posizione: incolla le coordinate o un link lungo di Google Maps.";return}
-  LSS(STAY_KEY,{lat,lng,nome:nome||"Hotel",indirizzo});dopoStay()}
-function dopoStay(){STAY=leggiStay();invalida();disegnaPin();aggiornaViste();profRender();toast("Hotel salvato")}
+// Where the traveler sleeps: searched by name in the destination, or pasted (link, coordinates). Saved only on the phone.
+function stayAttuale(){return STAY.provvisorio?`Non ancora impostato: intanto parto dal centro di ${esc(D.name)}.`:`<b>${esc(STAY.nome)}</b>${STAY.indirizzo?" · "+esc(STAY.indirizzo):""}.`}
+function stayWidget(){return`<div class="stayw"><div class="inota stayora">${stayAttuale()} Resta solo su questo telefono.</div>
+  <input class="stayq" placeholder="Cerca il tuo hotel per nome" autocomplete="off" enterkeyhint="search">
+  <div class="stayris" aria-live="polite"></div>
+  <details class="stayalt"><summary>Non lo trovi?</summary><div class="stayf"><input class="staypos" placeholder="Incolla coordinate, link lungo di Google Maps o link dell'hotel" inputmode="url" autocomplete="off">
+  <button class="big grigio" data-stay="incolla">Usa questo</button></div></details><div class="inota staymsg"></div></div>`}
+function stayHtml(){return`<h3 class="dsx">Il tuo hotel</h3>`+stayWidget()}
+let stayCerca=null;
+function stayInput(e){const q=e.target.closest(".stayq");if(!q)return;const w=q.closest(".stayw");clearTimeout(stayCerca);
+  const testo=q.value.trim();if(testo.length<3){w.querySelector(".stayris").innerHTML="";return}
+  stayCerca=setTimeout(async()=>{let ris=[];try{ris=await photon(testo,{lat:D.center.lat,lng:D.center.lng})}catch(err){}
+    if(q.value.trim()!==testo)return;w._ris=ris.slice(0,5);
+    w.querySelector(".stayris").innerHTML=w._ris.length?w._ris.map((x,i)=>`<button class="stayr" data-stayi="${i}"><b>${esc(x.nome)}</b><small>${esc(x.dove||x.gm||"")}</small></button>`).join(""):`<div class="inota">Non trovo niente con questo nome. Prova con meno parole, o incolla il link qui sotto.</div>`},400)}
+function stayClick(e){const w=e.target.closest(".stayw");if(!w)return false;
+  const r=e.target.closest("[data-stayi]");if(r){const x=w._ris&&w._ris[+r.dataset.stayi];if(!x)return true;LSS(STAY_KEY,{lat:x.lat,lng:x.lng,nome:x.nome,indirizzo:x.dove||""});dopoStay();return true}
+  if(e.target.closest('[data-stay="incolla"]')){const pos=w.querySelector(".staypos").value.trim();const msg=w.querySelector(".staymsg");
+    const link=leggiStayLink(pos);if(link){LSS(STAY_KEY,link);dopoStay();return true}
+    const c=leggiCoord(pos);if(c.err){msg.textContent=c.err;return true}LSS(STAY_KEY,{lat:c.lat,lng:c.lng,nome:"Hotel",indirizzo:""});dopoStay();return true}
+  return false}
+document.addEventListener("input",stayInput);
+function dopoStay(){STAY=leggiStay();invalida();disegnaPin();aggiornaViste();profRender();toast("Hotel salvato");
+  if(ONB&&DOM[ONB.p-1]&&DOM[ONB.p-1].k==="stay"){onbRender(0);setTimeout(()=>{if(!ONB||!DOM[ONB.p-1]||DOM[ONB.p-1].k!=="stay")return;if(ONB.solo)chiudiOnb(true);else onbVai(ONB.p+1,1)},600)}}
 addEventListener("hashchange",()=>{if(stayDaLink())dopoStay()});
 function profRender(){const s=$("#tProf");if(!s)return;const p=prof();
   let h=`<div class="pf">`+stayHtml();
-  for(const d of DOM){if(d.foto)continue;h+=`<h3 class="dsx">${esc(d.t)}</h3><div class="${d.o[0][3]?"ol1":"ogr"} piccole" data-k="${d.k}">${chipsHtml(d,p[d.k])}</div>`}
+  for(const d of DOM){if(d.foto||d.stay)continue;h+=`<h3 class="dsx">${esc(d.t)}</h3><div class="${d.o[0][3]?"ol1":"ogr"} piccole" data-k="${d.k}">${chipsHtml(d,p[d.k])}</div>`}
   const nv=Object.keys(visti).filter(k=>visti[k]).length;
   h+=`<h3 class="dsx">Piani per te</h3><div class="opiani">${pianiPerTe().map(pianoCard).join("")||'<div class="inota">Oggi non trovo piani adatti.</div>'}</div>
     <div class="pfb"><button class="big grigio" data-pf="auto">Lascia fare a me</button><button class="big grigio" data-pf="rifai">Rifai le domande</button></div>
     ${nv?`<div class="inota">${nv} posti segnati come visti: non entrano nel giro.</div>`:""}</div>`;
   s.innerHTML=h}
 (function(){const s=$("#tProf");s.addEventListener("click",e=>{const t=e.target;
-  const pf=t.closest("[data-pf]");if(pf){if(pf.dataset.pf==="stay")salvaStay();else if(pf.dataset.pf==="auto")lasciaFare();else apriOnb(1);return}
+  if(stayClick(e))return;
+  const pf=t.closest("[data-pf]");if(pf){if(pf.dataset.pf==="auto")lasciaFare();else apriOnb(1);return}
   const pc=t.closest("[data-piano]");if(pc){applicaPiano(pc.dataset.piano);return}
   const c=t.closest("[data-v]");if(!c)return;const k=c.closest("[data-k]").dataset.k;const d=DOM.find(x=>x.k===k);const v=c.dataset.v;
   if(d.multi){const L=(prof()[k]||[]).slice();const i=L.indexOf(v);if(i<0)L.push(v);else L.splice(i,1);profSalva({[k]:L})}else profSalva({[k]:v});
@@ -1958,6 +1979,8 @@ if(history.state&&history.state.dett)history.back();
 $("#cercaT").addEventListener("blur",()=>setTimeout(renderZona,150));
 orologio();renderZona();posiziona(altezze()[shStato],false);body.style.overflowY=shStato==="alto"?"auto":"hidden";
 if(!prof().fatto)apriOnb(PROF&&PROF.passo||0);
+  // who did the onboarding before the hotel question gets asked once, and only that
+  else if(STAY.provvisorio&&!LSG("atlantis-stay-chiesto",false)){LSS("atlantis-stay-chiesto",true);apriOnb(DOM.findIndex(d=>d.stay)+1,true)}
 (async()=>{
   try{const r=await fetch(D.catalog+"?v="+VER,{cache:"no-store"});P=await r.json();P=P.concat(LSG(MK,[]).filter(p=>p&&p.id&&p.lat!=null&&!P.some(q=>q.id===p.id)))}catch(e){$("#sugg").innerHTML='<div class="st">Errore</div><button class="sn">Non riesco a caricare i posti: ricarica la pagina.</button>';return}
   if(filtro!=="tutte"&&!CAT[filtro])filtro="tutte";
