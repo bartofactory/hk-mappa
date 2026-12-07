@@ -139,7 +139,6 @@ button{font:inherit;cursor:pointer;color:inherit}
 #iRiep{margin:10px 2px 4px;font-size:16px;line-height:1.35}
 #iRiep b{font-weight:800}
 .wxsum{font-size:14px;color:#7a3e00;background:#fff1e0;border-radius:12px;padding:8px 10px;margin:6px 0 0;line-height:1.35}
-.info1{font-size:12.5px;color:#888;margin:8px 2px 2px;line-height:1.35}
 .nota0{font-size:14px;color:#555;background:#f4f4f4;border-radius:12px;padding:8px 10px;margin:6px 0 0;line-height:1.35}
 .riga2{display:flex;align-items:center;justify-content:space-between;gap:10px;width:calc(100% - 28px);margin:10px 14px 0;text-align:left;background:#f4f4f4;border:0;border-radius:14px;padding:12px 14px;min-height:50px;font-size:15px}
 .riga2 b{font-weight:800}
@@ -269,7 +268,7 @@ li.ko,li.via{margin-bottom:8px}
       <ol id="iTappe"></ol>
       <button class="riga2" id="iGmBtn"><span><b>Tutto il giro in Google Maps</b> <span id="iGmN"></span></span><span class="fr">&rsaquo;</span></button>
       <div id="iGm" hidden></div>
-      <div class="isez"><div class="inota" id="iNota">Tempi e chilometri stimati dalla distanza in linea d'aria: a piedi fino a 20 minuti, altrimenti MTR, tram, bus o traghetto. Orari del lunedì 7 dicembre, controllati il 6/12. Meteo da Open-Meteo e avvisi dall'Osservatorio di Hong Kong. Per il percorso preciso usa Google Maps. I posti aggiunti si scelgono dai Luoghi con il tasto +.</div></div>
+      <div class="isez"><div class="inota" id="iNota">Ordine automatico per distanza e orari di apertura, trascina per cambiarlo. Tempi stimati in linea d'aria: a piedi fino a 20 minuti, poi mezzi. Orari da verificare su Google Maps.</div></div>
     </section>
   </div>
 </div>
@@ -791,13 +790,12 @@ function itiRender(fit){
   $("#iImpT").innerHTML=`<b>${domani()?"Domani ":""}${m2hm(i0)}-${m2hm(f0)}</b>, ${esc(partT)}${IT.ritorno?", fine in hotel":""}`;
   $("#iImpBtn").classList.toggle("aperta",impAperto);$("#iImp").hidden=!impAperto;
   const ok=pl.out.filter(x=>!x.ko);
-    // in cima: prossima tappa con Naviga, riepilogo, meteo
+    // in cima: solo la prossima tappa con Naviga (niente riepiloghi o note del giorno)
   const nx=prossima(pl);let top="";
   if(nx&&!domani()){const v=nx.qui?null:viaggio(origine(),nx.x.ent||nx.p);
     top+=`<div class="prox"><div class="pt">${nx.qui?"Sei qui":"Prossima tappa"}</div><div class="pn">${esc(nx.p.nome)}</div><div class="pd">${nx.qui?"Quando hai finito tocca Fatto.":esc(proxTxt(nx))}</div>`+
       (nx.qui?`<button class="big giallo" data-fatto="${nx.p.id}">Fatto, prossima tappa</button>`:`<a class="big giallo" data-nav href="${navUrl(nx)}" target="_blank" rel="noopener">Naviga in Google Maps</a>`)+`</div>`}
   if(!ok.length)top+=`<div class="nota0">Con questi orari non entra nessuna tappa: allarga l'orario o aggiungi posti dai Luoghi.</div>`;
-  top+=`<div class="info1">Ordine automatico per distanza e orari di apertura, trascina per cambiarlo. Tempi stimati: orari da verificare su Google Maps.</div>`;
   $("#iTop").innerHTML=top;
   $("#iRicalcola").hidden=!pl.man;
   // timeline
