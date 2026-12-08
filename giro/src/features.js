@@ -1,4 +1,4 @@
-import { loadPackData } from "./destination/pack-loader.js";
+import { loadPackData } from "./seam/pack-loader.js";
 import { startCitySwitch } from "./ui/city-switch.js";
 import { startCityPicker } from "./ui/city-picker.js";
 import { startRoutesStrip } from "./ui/routes-strip.js";

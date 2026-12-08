@@ -1,7 +1,7 @@
 import { VERSION } from "./version.js";
 import { LocalStore, migrateStorage, keyFor } from "./platform/storage.js";
-import { loadRegistry, loadDestination, loadConnections } from "./destination/pack-loader.js";
-import { toLegacyDestination, toLegacyPlace } from "./destination/legacy-mapper.js";
+import { loadRegistry, loadDestination, loadConnections } from "./seam/pack-loader.js";
+import { toLegacyDestination, toLegacyPlace } from "./seam/legacy-mapper.js";
 import { TripRepository } from "./trip/trip-repository.js";
 import { arrivalGateway, anyArrivalGateway } from "./connections/connections.js";
 import { startFeatures } from "./features.js";
